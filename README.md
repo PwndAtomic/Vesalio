@@ -41,7 +41,8 @@ All files are on the **[Releases](https://github.com/PwndAtomic/Vesalio/releases
 | 🪟 Windows (installer) | `...-Setup-<version>.exe` | Double-click and follow the wizard |
 | 🪟 Windows (portable) | `...-Portable-<version>.exe` | Double-click, no installation needed |
 | 🤖 Android | `.apk` | See below |
-| 🍎 iPhone / iPad | `.ipa` | See below (iloader) |
+| 🍎 iPhone / iPad (web app) | - | Safari → Share → Add to Home Screen (see below) |
+| 🍎 iPhone / iPad (IPA) | `.ipa` | See below (iloader) |
 
 ### 🌐 Website
 
@@ -67,7 +68,18 @@ Open **<https://pwndatomic.github.io/Vesalio-Old/>** in a modern browser. Nothin
 2. Open it and allow **Install unknown apps** for your browser or file manager.
 3. Tap **Install**.
 
-### 🍎 iPhone / iPad (IPA via iloader)
+### 🍎 iPhone / iPad: web app (no computer needed)
+
+Add the website to your Home Screen so it opens like an app. No Apple ID or file download required.
+
+1. Open **<https://pwndatomic.github.io/Vesalio-Old/>** in **Safari**.
+2. Tap the **Share** button (square with an arrow).
+3. Scroll down and tap **Add to Home Screen**.
+4. Tap **Add**. Vesalio now appears on your Home Screen.
+
+> It must be done in Safari. On iPhone, other browsers may not show the option.
+
+### 🍎 iPhone / iPad: IPA via iloader
 
 The IPA is unsigned and not on the App Store. Install it with [iloader](https://github.com/nab138/iloader) using an Apple ID.
 
