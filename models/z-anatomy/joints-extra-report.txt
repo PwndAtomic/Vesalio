@@ -1,0 +1,64 @@
+already in the other .glb files: 3846 node names
+joint tree meshes: 407
+new meshes for joints-extra.glb: 60
+
+Anterior talofibular ligament.l
+Anterior talofibular ligament.r
+Calcaneofibular ligament.l
+Calcaneofibular ligament.r
+Capitohamate interosseous ligament.l
+Capitohamate interosseous ligament.r
+Coraco-acromial ligament.l
+Coraco-acromial ligament.r
+Costoclavicular ligament.l
+Costoclavicular ligament.r
+Dorsal calcaneocuboid ligament.l
+Dorsal calcaneocuboid ligament.r
+Dorsal cuboideonavicular ligament.l
+Dorsal cuboideonavicular ligament.r
+Dorsal cuneocuboid ligament.l
+Dorsal cuneocuboid ligament.r
+Dorsal radio-ulnar ligament.l
+Dorsal radio-ulnar ligament.r
+Inferior transverse scapular ligament.l
+Inferior transverse scapular ligament.r
+Lunotriquetral interosseous ligament.l
+Lunotriquetral interosseous ligament.r
+Oblique cord.l
+Oblique cord.r
+Palmar capitohamate ligament.l
+Palmar capitohamate ligament.r
+Palmar lunotriquetral ligament.l
+Palmar lunotriquetral ligament.r
+Palmar trapezoideocapitate ligament.l
+Palmar trapezoideocapitate ligament.r
+Pisohamate ligament.l
+Pisohamate ligament.r
+Pisometacarpal ligament.l
+Pisometacarpal ligament.r
+Plantar calcaneonavicular ligament.l
+Plantar calcaneonavicular ligament.r
+Plantar cuboideonavicular ligament.l
+Plantar cuboideonavicular ligament.r
+Posterior talofibular ligament.l
+Posterior talofibular ligament.r
+Pterygospinous ligament.l
+Pterygospinous ligament.r
+Quadrate ligament.l
+Quadrate ligament.r
+Radiocapitate ligament.l
+Radiocapitate ligament.r
+Scaphocapitate ligament.l
+Scaphocapitate ligament.r
+Scapholunate interosseous ligament.l
+Scapholunate interosseous ligament.r
+Superior transverse scapular ligament.l
+Superior transverse scapular ligament.r
+Trapeziotrapezoidal interosseous ligament.l
+Trapeziotrapezoidal interosseous ligament.r
+Trapezoideocapitate interosseous ligament.l
+Trapezoideocapitate interosseous ligament.r
+Triquetrohamate ligament.l
+Triquetrohamate ligament.r
+Ulnopisiform ligament
+Ulnopisiform ligament.l

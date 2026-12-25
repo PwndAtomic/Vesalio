@@ -1,0 +1,94 @@
+/* Browser version, round 3: the look of Anatomy Studio (https://github.com/anaba5is/anatomy-studio, MIT licence, Copyright (c) its authors; colours, spacing and slider styles adapted) (warm-neutral glass, coral accent, serif titles, hairline sliders, system colours). Scoped to the browser build. */
+@keyframes popIn { from { opacity: 0; transform: translateX(10px) scale(.97); } to { opacity: 1; transform: none; } }
+
+/* palette of Anatomy Studio (dark and light) */
+:root:not([data-theme="light"]) { --scene: #1b1e1e !important; --glass: rgba(29, 32, 33, .78) !important; --glass-mica: rgba(29, 32, 33, .66) !important; --text: #f3f4f2 !important; --muted: #939a96 !important; --on-accent: #2a1511 !important; --line: rgba(240, 244, 242, .10) !important; --highlight: rgba(255, 255, 255, .14) !important; --accent: #ffa691 !important; --accent-soft: rgba(255, 166, 145, .16) !important; --bg: #1d2020; --fill: #272b2b; --stage-1: #262a2a; --stage-2: #141616; }
+:root[data-theme="light"] { --scene: #eeede9 !important; --glass: rgba(255, 255, 255, .78) !important; --glass-mica: rgba(255, 255, 255, .66) !important; --text: #171918 !important; --muted: #5c625f !important; --on-accent: #ffffff !important; --line: rgba(17, 20, 18, .10) !important; --highlight: rgba(255, 255, 255, .8) !important; --accent: #9c3e2e !important; --accent-soft: rgba(156, 62, 46, .12) !important; --bg: #ffffff; --fill: #f0efec; --stage-1: #fbfbfa; --stage-2: #ecebe7; }
+
+/* serif titles */
+.app:not(.phone) .brand .app-title { font-family: "Newsreader", "Iowan Old Style", Georgia, serif; font-weight: 560; font-size: 18px; letter-spacing: -.04em; }
+.app:not(.phone) .info-panel h1, .app:not(.phone) .info-panel h2 { font-family: "Newsreader", "Iowan Old Style", Georgia, serif; font-weight: 500; font-size: 25px; line-height: 1.15; letter-spacing: -.03em; }
+
+/* floating glass header */
+.app:not(.phone) .titlebar { height: 52px; }
+.app:not(.phone) .titlebar-inner { top: 8px; left: 10px; right: 10px; width: auto; height: 38px; padding: 0 8px 0 10px; border-radius: 19px; border: 1px solid var(--line); background: var(--glass); -webkit-backdrop-filter: blur(24px) saturate(150%); backdrop-filter: blur(24px) saturate(150%); box-shadow: inset 0 1px 0 var(--highlight), 0 8px 22px -8px rgba(0, 0, 0, .35); }
+.app:not(.phone) .titlebar .searchbar { background: color-mix(in srgb, var(--text) 6%, transparent); border-color: transparent; box-shadow: inset 0 1px 2px var(--line); }
+
+/* stage: studio gradient, dot grain, soft vignette */
+.app:not(.phone) .stage { border: 1px solid var(--line); background: radial-gradient(ellipse at 53% 47%, var(--stage-1) 0%, var(--stage-1) 21%, var(--stage-2) 100%); }
+.app:not(.phone) .stage::after { content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 1; background-image: radial-gradient(circle, var(--line) .7px, transparent 1px); background-size: 20px 20px; opacity: .5; -webkit-mask-image: radial-gradient(ellipse 55% 78% at 54% 49%, #0002, #000 96%); mask-image: radial-gradient(ellipse 55% 78% at 54% 49%, #0002, #000 96%); box-shadow: inset 0 0 140px rgba(0, 0, 0, .22); }
+
+/* glass surfaces */
+.app:not(.phone) .sidebar, .app:not(.phone) .info-wrap, .app:not(.phone) .web-rail, .app:not(.phone) .web-bar, .app:not(.phone) .web-dock, .app:not(.phone) .tools-panel { border: 1px solid var(--line); box-shadow: inset 0 1px 0 var(--highlight), 0 12px 32px rgba(0, 0, 0, .28); }
+.app:not(.phone) .web-bar, .app:not(.phone) .web-dock, .app:not(.phone) .web-rail { border-radius: 16px; background: var(--glass); }
+.app:not(.phone) .web-dock { border-radius: 20px; }
+
+/* system colours on the layer rows */
+.app:not(.phone) .layer-row { --glyph: #939a96; }
+.app:not(.phone) .layer-row[data-layer="skeleton"] { --glyph: #c9a878; }
+.app:not(.phone) .layer-row[data-layer="joints"] { --glyph: #8fb1c0; }
+.app:not(.phone) .layer-row[data-layer="ligaments"] { --glyph: #b5aa90; }
+.app:not(.phone) .layer-row[data-layer="muscles"] { --glyph: #e0735a; }
+.app:not(.phone) .layer-row[data-layer="vessels"] { --glyph: #e0705b; }
+.app:not(.phone) .layer-row[data-layer="nerves"] { --glyph: #d9b050; }
+.app:not(.phone) .layer-row[data-layer="organs"] { --glyph: #c08470; }
+.app:not(.phone) .layer-title::before { content: ""; display: inline-block; width: 9px; height: 9px; margin-right: 9px; border-radius: 50%; background: var(--glyph); box-shadow: 0 0 0 3px color-mix(in srgb, var(--glyph) 22%, transparent); vertical-align: 1px; }
+.app:not(.phone) .layer-row { border: none; border-radius: 10px; background: transparent; }
+.app:not(.phone) .layer-row:hover:not(.disabled) { background: color-mix(in srgb, var(--text) 6%, transparent); }
+
+/* buttons: solid ink primary, quiet chips, raised segmented pill */
+.app:not(.phone) .primary { background: var(--text); color: var(--scene); border-radius: 10px; box-shadow: none; font-weight: 560; }
+.app:not(.phone) .primary:hover:not(:disabled) { filter: brightness(1.1); box-shadow: 0 3px 9px rgba(0, 0, 0, .25); }
+.app:not(.phone) .chip { border-radius: 10px; background: color-mix(in srgb, var(--text) 5%, transparent); border-color: var(--line); }
+.app:not(.phone) .segmented { background: color-mix(in srgb, var(--text) 6%, transparent); box-shadow: inset 0 1px 2px var(--line); }
+.app:not(.phone) .segmented button.selected { background: color-mix(in srgb, var(--text) 16%, transparent); color: var(--text); box-shadow: inset 0 1px 0 var(--highlight), 0 0 0 1px var(--line); }
+
+/* hairline sliders */
+@media (forced-colors: none) {
+  .app:not(.phone) input[type="range"] { -webkit-appearance: none; appearance: none; background: transparent; height: 18px; }
+  .app:not(.phone) input[type="range"]::-webkit-slider-runnable-track { height: 2px; border-radius: 2px; background: color-mix(in srgb, var(--text) 24%, transparent); }
+  .app:not(.phone) input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; margin-top: -5px; width: 12px; height: 12px; border-radius: 50%; background: var(--text); box-shadow: 0 0 0 2px var(--bg), 0 1px 3px rgba(0, 0, 0, .4); transition: transform .12s ease; }
+  .app:not(.phone) input[type="range"]:hover::-webkit-slider-thumb { transform: scale(1.18); }
+  .app:not(.phone) input[type="range"]::-moz-range-track { height: 2px; border-radius: 2px; background: color-mix(in srgb, var(--text) 24%, transparent); }
+  .app:not(.phone) input[type="range"]::-moz-range-thumb { width: 12px; height: 12px; border: none; border-radius: 50%; background: var(--text); box-shadow: 0 0 0 2px var(--bg), 0 1px 3px rgba(0, 0, 0, .4); }
+}
+
+/* view cube like Anatomy Studio: paper faces with hairlines */
+.app:not(.phone) .web-cube-scene { filter: drop-shadow(0 3px 3px rgba(0, 0, 0, .2)); }
+.app:not(.phone) .web-cube i { border-radius: 4px; background: var(--bg); border: 1px solid color-mix(in srgb, var(--text) 22%, transparent); color: color-mix(in srgb, var(--text) 80%, transparent); }
+.app:not(.phone) .web-cube i:nth-child(even) { background: var(--fill); }
+.app:not(.phone) .web-cube i.on { background: var(--text); color: var(--scene); }
+
+/* section / opacity / spread toolbar and popover */
+.web-studio { position: fixed; right: 18px; top: 50%; transform: translateY(-50%); z-index: 118; display: flex; flex-direction: row-reverse; align-items: center; gap: 10px; transition: right .3s cubic-bezier(.2, .9, .3, 1.1); }
+.web-studio.shifted { right: 330px; }
+.web-tools { display: flex; flex-direction: column; gap: 3px; padding: 5px; border-radius: 16px; border: 1px solid var(--line); background: var(--glass); -webkit-backdrop-filter: blur(24px) saturate(150%); backdrop-filter: blur(24px) saturate(150%); box-shadow: inset 0 1px 0 var(--highlight), 0 12px 32px rgba(0, 0, 0, .28); animation: ctlIn .55s cubic-bezier(.2, .9, .3, 1.15) both; }
+.web-tools button { position: relative; width: 37px; height: 37px; display: grid; place-items: center; border: none; border-radius: 12px; background: none; color: var(--text); cursor: pointer; transition: background-color .2s, transform .25s cubic-bezier(.2, .9, .3, 1.3), color .2s; }
+.web-tools button:hover { background: color-mix(in srgb, var(--text) 8%, transparent); transform: translateX(-2px); }
+.web-tools button:active { transform: scale(.92); }
+.web-tools button.on { background: var(--accent-soft); color: var(--accent); }
+.web-tools button::after { content: attr(data-tip); position: absolute; right: calc(100% + 10px); top: 50%; transform: translate(6px, -50%); padding: 5px 10px; border-radius: 10px; background: var(--bg); border: 1px solid var(--line); font-size: 12px; font-weight: 600; white-space: nowrap; pointer-events: none; opacity: 0; transition: opacity .15s, transform .15s; }
+.web-tools button:hover::after { opacity: 1; transform: translate(0, -50%); }
+.web-pop { width: 236px; display: grid; gap: 10px; padding: 12px 14px 14px; border-radius: 16px; border: 1px solid var(--line); background: var(--glass); -webkit-backdrop-filter: blur(24px) saturate(150%); backdrop-filter: blur(24px) saturate(150%); box-shadow: inset 0 1px 0 var(--highlight), 0 14px 36px rgba(0, 0, 0, .32); animation: popIn .25s cubic-bezier(.2, .9, .3, 1.1) both; }
+.web-pop h4 { margin: 0; font-size: 10px; font-weight: 650; letter-spacing: .105em; text-transform: uppercase; color: var(--muted); }
+.web-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 13px; }
+.web-slider { display: grid; gap: 6px; font-size: 12px; color: var(--muted); }
+.web-slider input { width: 100%; }
+.web-seg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; padding: 3px; border-radius: 12px; background: color-mix(in srgb, var(--text) 6%, transparent); box-shadow: inset 0 1px 2px var(--line); }
+.web-seg button { height: 30px; border: none; border-radius: 9px; background: none; color: var(--muted); font: inherit; font-size: 11px; font-weight: 560; cursor: pointer; transition: background-color .2s, color .2s; }
+.web-seg button.on { background: color-mix(in srgb, var(--text) 16%, transparent); color: var(--text); box-shadow: inset 0 1px 0 var(--highlight), 0 0 0 1px var(--line); }
+.web-seg button:disabled { opacity: .4; cursor: default; }
+.web-note { margin: 0; font-size: 12px; color: var(--muted); line-height: 1.5; }
+.web-pop input[type="checkbox"] { -webkit-appearance: none; appearance: none; position: relative; flex: none; width: 38px; height: 22px; margin: 0; border: none; border-radius: 999px; background: color-mix(in srgb, var(--text) 22%, transparent); transition: background-color .2s; }
+.web-pop input[type="checkbox"]::after { content: ""; position: absolute; top: 2px; left: 2px; width: 18px; height: 18px; border-radius: 50%; background: #fff; box-shadow: 0 1px 4px rgba(0, 0, 0, .35); transition: transform .2s cubic-bezier(.2, .9, .3, 1.3); }
+.web-pop input[type="checkbox"]:checked { background: var(--accent); }
+.web-pop input[type="checkbox"]:checked::after { transform: translateX(16px); }
+
+/* first-time hints */
+.web-hint { position: fixed; left: 50%; bottom: 100px; transform: translateX(-50%); z-index: 117; display: flex; align-items: center; gap: 16px; padding: 8px 10px 8px 16px; border-radius: 14px; border: 1px solid var(--line); background: var(--glass); -webkit-backdrop-filter: blur(24px) saturate(150%); backdrop-filter: blur(24px) saturate(150%); box-shadow: 0 12px 32px rgba(0, 0, 0, .3); font-size: 12px; color: var(--muted); animation: dockIn .6s .6s cubic-bezier(.2, .9, .3, 1.15) both; }
+.web-hint b { color: var(--text); font-weight: 600; }
+.web-hint button { width: 26px; height: 26px; border: none; border-radius: 8px; background: none; color: var(--muted); font-size: 18px; line-height: 1; cursor: pointer; }
+.web-hint button:hover { background: color-mix(in srgb, var(--text) 8%, transparent); color: var(--text); }
+
+/* the explode toggle moved into the toolbar at the right */
+.web-bar button[data-tip="Uit elkaar trekken"], .web-bar button[data-tip="Explode"] { display: none; }

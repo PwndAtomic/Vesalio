@@ -1,0 +1,317 @@
+{
+  "version": 1,
+  "region": "abdomen",
+  "sex": "male",
+  "orientation": "radiological",
+  "width": 320,
+  "height": 256,
+  "yMin": 0.965,
+  "yMax": 1.135,
+  "xMin": -0.20042,
+  "xMax": 0.20636,
+  "zMin": -0.11733,
+  "zMax": 0.12238,
+  "windows": {
+    "soft": {
+      "label": "Soft tissue",
+      "wl": 40,
+      "ww": 400
+    },
+    "bone": {
+      "label": "Bone",
+      "wl": 300,
+      "ww": 1500
+    }
+  },
+  "levels": [
+    {
+      "level": "L1",
+      "yMin": 1.0933,
+      "yMax": 1.1501,
+      "yCenter": 1.1217
+    },
+    {
+      "level": "L2",
+      "yMin": 1.0704,
+      "yMax": 1.1179,
+      "yCenter": 1.0941
+    },
+    {
+      "level": "L3",
+      "yMin": 1.0414,
+      "yMax": 1.0878,
+      "yCenter": 1.0646
+    },
+    {
+      "level": "L4",
+      "yMin": 1.0087,
+      "yMax": 1.0615,
+      "yCenter": 1.0351
+    },
+    {
+      "level": "L5",
+      "yMin": 0.9729,
+      "yMax": 1.0329,
+      "yCenter": 1.0029
+    }
+  ],
+  "slices": [
+    {
+      "index": 0,
+      "z": 125,
+      "y": 0.965,
+      "heightMm": 965,
+      "level": "L5",
+      "soft": "./ct/abd-soft-00.webp",
+      "bone": "./ct/abd-bone-00.webp"
+    },
+    {
+      "index": 1,
+      "z": 130,
+      "y": 0.9713,
+      "heightMm": 971,
+      "level": "L5",
+      "soft": "./ct/abd-soft-01.webp",
+      "bone": "./ct/abd-bone-01.webp"
+    },
+    {
+      "index": 2,
+      "z": 134,
+      "y": 0.9776,
+      "heightMm": 978,
+      "level": "L5",
+      "soft": "./ct/abd-soft-02.webp",
+      "bone": "./ct/abd-bone-02.webp"
+    },
+    {
+      "index": 3,
+      "z": 139,
+      "y": 0.9839,
+      "heightMm": 984,
+      "level": "L5",
+      "soft": "./ct/abd-soft-03.webp",
+      "bone": "./ct/abd-bone-03.webp"
+    },
+    {
+      "index": 4,
+      "z": 144,
+      "y": 0.9902,
+      "heightMm": 990,
+      "level": "L5",
+      "soft": "./ct/abd-soft-04.webp",
+      "bone": "./ct/abd-bone-04.webp"
+    },
+    {
+      "index": 5,
+      "z": 149,
+      "y": 0.9965,
+      "heightMm": 996,
+      "level": "L5",
+      "soft": "./ct/abd-soft-05.webp",
+      "bone": "./ct/abd-bone-05.webp"
+    },
+    {
+      "index": 6,
+      "z": 153,
+      "y": 1.0028,
+      "heightMm": 1003,
+      "level": "L5",
+      "soft": "./ct/abd-soft-06.webp",
+      "bone": "./ct/abd-bone-06.webp"
+    },
+    {
+      "index": 7,
+      "z": 158,
+      "y": 1.0091,
+      "heightMm": 1009,
+      "level": "L5",
+      "soft": "./ct/abd-soft-07.webp",
+      "bone": "./ct/abd-bone-07.webp"
+    },
+    {
+      "index": 8,
+      "z": 163,
+      "y": 1.0154,
+      "heightMm": 1015,
+      "level": "L5",
+      "soft": "./ct/abd-soft-08.webp",
+      "bone": "./ct/abd-bone-08.webp"
+    },
+    {
+      "index": 9,
+      "z": 168,
+      "y": 1.0217,
+      "heightMm": 1022,
+      "level": "L4",
+      "soft": "./ct/abd-soft-09.webp",
+      "bone": "./ct/abd-bone-09.webp"
+    },
+    {
+      "index": 10,
+      "z": 172,
+      "y": 1.028,
+      "heightMm": 1028,
+      "level": "L4",
+      "soft": "./ct/abd-soft-10.webp",
+      "bone": "./ct/abd-bone-10.webp"
+    },
+    {
+      "index": 11,
+      "z": 177,
+      "y": 1.0343,
+      "heightMm": 1034,
+      "level": "L4",
+      "soft": "./ct/abd-soft-11.webp",
+      "bone": "./ct/abd-bone-11.webp"
+    },
+    {
+      "index": 12,
+      "z": 182,
+      "y": 1.0406,
+      "heightMm": 1041,
+      "level": "L4",
+      "soft": "./ct/abd-soft-12.webp",
+      "bone": "./ct/abd-bone-12.webp"
+    },
+    {
+      "index": 13,
+      "z": 187,
+      "y": 1.0469,
+      "heightMm": 1047,
+      "level": "L4",
+      "soft": "./ct/abd-soft-13.webp",
+      "bone": "./ct/abd-bone-13.webp"
+    },
+    {
+      "index": 14,
+      "z": 191,
+      "y": 1.0531,
+      "heightMm": 1053,
+      "level": "L3",
+      "soft": "./ct/abd-soft-14.webp",
+      "bone": "./ct/abd-bone-14.webp"
+    },
+    {
+      "index": 15,
+      "z": 196,
+      "y": 1.0594,
+      "heightMm": 1059,
+      "level": "L3",
+      "soft": "./ct/abd-soft-15.webp",
+      "bone": "./ct/abd-bone-15.webp"
+    },
+    {
+      "index": 16,
+      "z": 201,
+      "y": 1.0657,
+      "heightMm": 1066,
+      "level": "L3",
+      "soft": "./ct/abd-soft-16.webp",
+      "bone": "./ct/abd-bone-16.webp"
+    },
+    {
+      "index": 17,
+      "z": 206,
+      "y": 1.072,
+      "heightMm": 1072,
+      "level": "L3",
+      "soft": "./ct/abd-soft-17.webp",
+      "bone": "./ct/abd-bone-17.webp"
+    },
+    {
+      "index": 18,
+      "z": 210,
+      "y": 1.0783,
+      "heightMm": 1078,
+      "level": "L3",
+      "soft": "./ct/abd-soft-18.webp",
+      "bone": "./ct/abd-bone-18.webp"
+    },
+    {
+      "index": 19,
+      "z": 215,
+      "y": 1.0846,
+      "heightMm": 1085,
+      "level": "L2",
+      "soft": "./ct/abd-soft-19.webp",
+      "bone": "./ct/abd-bone-19.webp"
+    },
+    {
+      "index": 20,
+      "z": 220,
+      "y": 1.0909,
+      "heightMm": 1091,
+      "level": "L2",
+      "soft": "./ct/abd-soft-20.webp",
+      "bone": "./ct/abd-bone-20.webp"
+    },
+    {
+      "index": 21,
+      "z": 225,
+      "y": 1.0972,
+      "heightMm": 1097,
+      "level": "L2",
+      "soft": "./ct/abd-soft-21.webp",
+      "bone": "./ct/abd-bone-21.webp"
+    },
+    {
+      "index": 22,
+      "z": 229,
+      "y": 1.1035,
+      "heightMm": 1104,
+      "level": "L2",
+      "soft": "./ct/abd-soft-22.webp",
+      "bone": "./ct/abd-bone-22.webp"
+    },
+    {
+      "index": 23,
+      "z": 234,
+      "y": 1.1098,
+      "heightMm": 1110,
+      "level": "L1",
+      "soft": "./ct/abd-soft-23.webp",
+      "bone": "./ct/abd-bone-23.webp"
+    },
+    {
+      "index": 24,
+      "z": 239,
+      "y": 1.1161,
+      "heightMm": 1116,
+      "level": "L1",
+      "soft": "./ct/abd-soft-24.webp",
+      "bone": "./ct/abd-bone-24.webp"
+    },
+    {
+      "index": 25,
+      "z": 244,
+      "y": 1.1224,
+      "heightMm": 1122,
+      "level": "L1",
+      "soft": "./ct/abd-soft-25.webp",
+      "bone": "./ct/abd-bone-25.webp"
+    },
+    {
+      "index": 26,
+      "z": 248,
+      "y": 1.1287,
+      "heightMm": 1129,
+      "level": "L1",
+      "soft": "./ct/abd-soft-26.webp",
+      "bone": "./ct/abd-bone-26.webp"
+    },
+    {
+      "index": 27,
+      "z": 253,
+      "y": 1.135,
+      "heightMm": 1135,
+      "level": "L1",
+      "soft": "./ct/abd-soft-27.webp",
+      "bone": "./ct/abd-bone-27.webp"
+    }
+  ],
+  "source": "TotalSegmentator CT Lite male case s1045 (Wasserthal et al., University Hospital Basel; packaged by YongchengYAO)",
+  "license": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+  "url": "https://huggingface.co/datasets/YongchengYAO/TotalSegmentator-CT-Lite/resolve/6f14b84ecf8ad7592fd7ad06c57c26d34ee61067/Images.zip",
+  "member": "Images/s1045.nii.gz",
+  "sha256": "f9727bc02cc7e9925cb75c369fa23f783659ad691051ee8148e95ea647707b6a"
+}

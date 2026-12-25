@@ -1,0 +1,19 @@
+/* First-run controls card of the browser version: one tidy card in the middle, three short columns, one button. Loaded after the older rules. */
+@keyframes hintRise { from { opacity: 0; transform: translate(-50%, calc(-50% + 12px)) scale(.97); } to { opacity: 1; transform: translate(-50%, -50%) scale(1); } }
+.web-hint { position: fixed; left: 50%; top: 50%; bottom: auto; right: auto; margin: 0; transform: translate(-50%, -50%); width: min(680px, calc(100vw - 32px)); max-height: calc(100vh - 48px); overflow: auto;
+  display: block; padding: 22px 24px 18px; border-radius: 22px; font-size: 13.5px; line-height: 1.5; z-index: 140; animation: hintRise .45s cubic-bezier(.2, .9, .3, 1.1) both; }
+.web-hint .wh-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 4px; }
+.web-hint .wh-title { margin: 0; font-size: 20px; font-weight: 700; letter-spacing: -.01em; text-transform: none; color: var(--text); }
+.web-hint .wh-sub { margin: 0 0 14px; color: var(--muted); }
+.web-hint .wh-x { flex: none; width: 30px; height: 30px; border: 0; border-radius: 10px; background: none; color: var(--muted); font-size: 20px; line-height: 1; cursor: pointer; }
+.web-hint .wh-x:hover { background: color-mix(in srgb, var(--text) 10%, transparent); color: var(--text); }
+.web-hint .wh-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.web-hint .wh-col { padding: 12px 14px; border-radius: 14px; background: color-mix(in srgb, var(--text) 6%, transparent); }
+.web-hint .wh-col h5 { margin: 0 0 8px; font-size: 10.5px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.web-hint .wh-col ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.web-hint .wh-col li { display: flex; gap: 8px; align-items: baseline; justify-content: space-between; }
+.web-hint .wh-col li span { color: var(--muted); text-align: right; }
+.web-hint kbd { display: inline-block; padding: 1px 7px; border-radius: 7px; border: 1px solid var(--line); background: color-mix(in srgb, var(--text) 8%, transparent); font: 600 12px system-ui, sans-serif; white-space: nowrap; }
+.web-hint .wh-foot { display: flex; justify-content: flex-end; margin-top: 16px; }
+.web-hint .wh-foot .primary { min-width: 120px; }
+@media (max-width: 720px) { .web-hint .wh-grid { grid-template-columns: 1fr; } }

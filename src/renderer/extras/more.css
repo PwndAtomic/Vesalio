@@ -1,0 +1,17 @@
+/* More tools in the Extra menu */
+.ex-more { display: flex; flex-direction: column; gap: 6px; flex: none; }
+.ex-more h5 { margin: 8px 4px 0; font-size: 10px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--muted, #9aa3b2); }
+.ex-views { display: flex; flex-direction: column; gap: 4px; }
+.ex-view { display: flex; gap: 4px; }
+.ex-view .chip:first-child { flex: 1; justify-content: flex-start; }
+.ex-view .ex-x { width: 34px; flex: none; justify-content: center; padding-inline: 0; }
+.ex-two { display: grid; grid-template-columns: 1fr auto; gap: 6px; }
+.ex-more .chip { width: 100%; }
+.ex-more .chip.selected { background: var(--accent-soft, rgba(89,210,224,.18)); color: var(--accent, #59d2e0); }
+.ex-slide { display: flex; flex-direction: column; gap: 4px; padding: 2px 4px; font-size: 12px; color: var(--muted, #9aa3b2); }
+.ex-slide input { width: 100%; }
+.ex-build { margin: 6px 4px 2px; font-size: 11px; color: var(--muted, #9aa3b2); word-break: break-all; }
+.ex-unclean { display: none; position: fixed; right: 12px; bottom: 12px; z-index: 2000; box-shadow: 0 6px 20px rgba(0,0,0,.35); }
+html.ex-clean .ex-unclean { display: inline-flex; }
+html.ex-clean .web-rail, html.ex-clean .web-right, html.ex-clean .sidebar, html.ex-clean .info-wrap, html.ex-clean .navbar, html.ex-clean .tools-wrap, html.ex-clean .web-dock, html.ex-clean .web-controls, html.ex-clean .web-studio, html.ex-clean .ptop, html.ex-clean .footer, html.ex-clean .toast { display: none !important; }
+.ex-hint, .ex-hint.glass { position: fixed !important; z-index: 1900 !important; display: flex; align-items: center; gap: 10px; max-width: min(300px, calc(100vw - 24px)); padding: 10px 12px; border-radius: 14px; border: 1px solid var(--line, rgba(127,127,127,.3)); box-shadow: 0 12px 30px rgba(0,0,0,.35); font-size: 13px; line-height: 1.4; }

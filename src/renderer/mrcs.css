@@ -1,0 +1,6 @@
+/* MRCS notes */
+.mr-search { width: 100%; box-sizing: border-box; margin: 4px 0 8px; padding: 11px 13px; border-radius: 12px; border: 1px solid color-mix(in srgb, var(--text) 20%, transparent); background: color-mix(in srgb, var(--text) 6%, transparent); color: var(--text); font: inherit; font-size: 16px; }
+.mr-link { border: none; background: none; padding: 0; color: var(--accent); font: inherit; text-decoration: underline; cursor: pointer; }
+.mr-fact { margin: 4px 0; font-size: 14px; line-height: 1.45; } .mr-text { margin: 0 0 4px; font-size: 14.5px; line-height: 1.55; }
+.mr-pre { white-space: pre-wrap; word-break: break-word; font: 12px/1.45 ui-monospace, Menlo, monospace; max-height: 40vh; overflow: auto; margin: 6px 0; }
+.crs-sec-plain { margin: 0; }

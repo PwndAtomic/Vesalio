@@ -1,0 +1,45 @@
+translations: 7284 English terms with a Latin name
+  'Femur' -> 'Os femoris'
+  'Atlas (C1)' -> 'Atlas (C1)'
+  'Vertebra L1' -> 'Vertebra lumborum I'
+  'Rectus femoris muscle' -> 'Musculus rectus femoris'
+  'Foramen magnum' -> 'Foramen magnum'
+  'Liver' -> 'Hepar'
+  'Aorta' -> 'Aorta'
+  'Kidney' -> 'Ren'
+  lines with 'pinous process': Pterygospinous process;Processus pterygospinosus;Processus ptérygo-épineux;Proceso pterigoespinoso;Processo pterigoespinhoso | Spinous process;Processus spinosus;Processus épineux;Proceso espinoso;Processo espinhoso
+definitions: 3817 text blocks kept
+skeleton: 159 structure names, 159 with a Latin name, 146 with a definition
+   no Latin: 
+joints: 204 structure names, 203 with a Latin name, 155 with a definition
+   no Latin: Frenula capsulae
+muscles: 337 structure names, 328 with a Latin name, 278 with a definition
+   no Latin: Coracobrachial bursa; Cruciform part of fibrous sheath of digit of hand; Subcutaneous acromial bursa; Subfacial prepatellar bursa; Tendon sheath - abd. pollicis longus - ext. pollicis brevis; Tendon sheath of extensor digitorum and extensor indicis; Tendon sheath of extensors carpi radialis; Tendon sheath of tibialis anterior; Trochanteric bursa of gluteus medius muscle
+vessels: 420 structure names, 402 with a Latin name, 272 with a definition
+   no Latin: ????????; ?x; Anterior temporal branch; Artery of central sulcus; Artery of precentral sulcus; Branch to angular gyrus; Distal lateral striate branches; Inferior vein of left ventricle (//Posterior ''); Insular branches of middle cerebral artery (M2-segment); Lateral frontobasal artery; Middle cerebral artery (M3 segment); Middle genicular artery; Posterior lateral nasal branches of sphenopalatine artery.; Posterior parietal artery; Posterior temporal branch; Prefrontal artery; Proximal lateral striate branches; Temporo-occipital branch
+lymphoid: 106 structure names, 104 with a Latin name, 75 with a definition
+   no Latin: Node of arch of azygos vein; Node of ligamentum arteriosum
+nerves: 317 structure names, 288 with a Latin name, 262 with a definition
+   no Latin:  Posterior transverse collateral sulcus; Anterior occipital sulcus*; Central canal'; Ciliary body-curve; Cingulate gyrus (Posteroventral part*); Cingulate gyrus and sulcus (Middle anterior part); Cingulate gyrus and sulcus (Middle posterior part); Cingulate gyrus and sulcus (Posterior dorsal part); Cingulate sulcus (Marginal part*); Inferior occipital gyrus and sulcus*; Insula (Subcentral gyrus and ant. and post. sulci*); Lat_Fis-ant-Horizont; Lat_Fis-ant-Vertical; Lat_Fis-post; Lateral occipital gyrus (Middle occipital gyrus*); Lunate sulcus; Medial occipitotemporal gyrus (Parahippocampal*); Occipitotemporal sulcus (Lateral part*); Orbital gyri (Frontomarginal gyrus and sulcus*); Orbital part of  inferior frontal gyrus; Orbital sulci (H-shaped orbital sulci*); Orbital sulci (Lateral Orbital sulcus*); Paracentral gyrus and sulcus*; Precentral sulcus (Superior part)*; Precentral sulcus (inferior part)*
+organs: 101 structure names, 101 with a Latin name, 97 with a definition
+   no Latin: 
+landmarks: 786 labels; with 2 pin points: 780; with Latin name: 784; unreadable label text: 142
+  per collection: 1: Skeletal system=568, 6: Lymphoid organs=11, 8: Visceral systems=144, 9: Regions of human body=10, 7: Nervous system & Sense organs=40, 5: Cardiovascular system=13
+  LM {"name": "(Canal for vertebral artery)", "label": "(CANAL FOR VERTEBRAL ARTERY)", "collection": "1: Skeletal system", "parent": "Atlas (C1)", "text": [-0.03586, 1.55285, -0.01331], "pin": [[-0.03586, 1.5525, -0.01331], [-0.03586, 1.51785, -0.01331]]}
+  LM {"name": "(External occipital crest)", "label": "(EXTERNAL OCCIPITAL CREST)", "collection": "1: Skeletal system", "parent": "Occipital bone", "text": [-0.0, 1.5617, -0.0782], "pin": [[-0.0, 1.55995, -0.0782], [-0.0, 1.5267, -0.0782]]}
+  LM {"name": "(Internal occipital crest)", "label": "(INTERNAL OCCIPITAL CREST)", "collection": "1: Skeletal system", "parent": "Occipital bone", "text": [-0.0, 1.57511, -0.05684], "pin": [[-0.0, 1.57336, -0.05684], [-0.0, 1.54011, -0.05684]]}
+  LM {"name": "(Mandibular symphysis)", "label": "MANDIBULAR SYMPHYSIS", "collection": "1: Skeletal system", "parent": "Mandible", "text": [0.0, 1.50646, 0.10839], "pin": [[0.0, 1.50496, 0.10839], [0.0, 1.45646, 0.10839]]}
+  LM {"name": "(Middle clinoid process)", "label": "(MIDDLE CLINOID PROCESS)", "collection": "1: Skeletal system", "parent": "Sphenoid bone", "text": [0.00754, 1.6053, 0.01653], "pin": [[0.00754, 1.6048, 0.01653], [0.00754, 1.5553, 0.01653]]}
+  LM {"name": "(Pancreatic impression of spleen)", "label": "(PANCREATIC IMPRESSION OF SPLEEN)", "collection": "6: Lymphoid organs", "parent": "Spleen", "text": [0.04884, 1.1412, -0.00064], "pin": [[0.04884, 1.14045, -0.00064], [0.0487, 1.1162, -0.0004]]}
+  LM {"name": "(Posterior obturator tubercle)", "label": "POSTERIOR OBTURATOR TUBERCLE", "collection": "1: Skeletal system", "parent": "Hip bone.r", "text": [-0.02675, 0.84471, -0.00893], "pin": [[-0.02675, 0.84421, -0.00893], [-0.05013, 0.84607, -0.00893]]}
+  LM {"name": "(Pyramidal lobe)", "label": "\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000@w/[v\u0002\u0000\u0000", "collection": "8: Visceral systems", "parent": "Thyroid gland", "text": [0.0, 1.48074, 0.04875], "pin": [[0.0, 1.47999, 0.04875], [0.0, 1.45574, 0.04875]]}
+  LM {"name": "(Supra-orbital notch)", "label": "(SUPRA-ORBITAL NOTCH)", "collection": "1: Skeletal system", "parent": "Frontal bone", "text": [0.02819, 1.61881, 0.09658], "pin": [[0.02819, 1.61631, 0.09658], [0.02819, 1.56881, 0.09658]]}
+  LM {"name": "(Third trochanter)", "label": "(THIRD TROCHANTER)", "collection": "1: Skeletal system", "parent": "Femur.r", "text": [-0.12941, 0.79611, -0.05041], "pin": [[-0.12941, 0.79661, -0.05041], [-0.12307, 0.79701, -0.03166]]}
+  LM {"name": "(Trochlear spine)", "label": "(TROCHLEAR SPINE)", "collection": "1: Skeletal system", "parent": "Frontal bone", "text": [0.02152, 1.60653, 0.0766], "pin": [[0.02152, 1.60828, 0.0766], [0.02152, 1.58153, 0.0766]]}
+  LM {"name": "(Vermian fossa)", "label": "(VERMIAN FOSSA)", "collection": "1: Skeletal system", "parent": "Occipital bone", "text": [-0.0, 1.56874, -0.04844], "pin": [[-0.0, 1.56699, -0.04844], [-0.0, 1.53374, -0.04844]]}
+  LM {"name": "Olive", "label": "OLIVE", "collection": "7: Nervous system & Sense organs", "parent": "Medulla oblongata.r", "text": [-0.01796, 1.57024, -0.01221], "pin": [[-0.01804, 1.57024, -0.01258], [-0.02039, 1.5701, -0.02448]]}
+  LM {"name": "Omental eminence of pancreas", "label": null, "collection": "8: Visceral systems", "parent": "Pancreas", "text": [0.00751, 1.13962, 0.05613], "pin": [[0.00751, 1.13812, 0.05613], [0.00751, 1.08962, 0.05613]]}
+  LM {"name": "Omental tuberosity of liver", "label": null, "collection": "8: Visceral systems", "parent": "Liver", "text": [0.0188, 1.19039, 0.00273], "pin": [[0.0188, 1.19189, 0.00273], [0.0188, 1.14039, 0.00273]]}
+  LM {"name": "Opening of frontal sinus", "label": "OPENING OF FRONTAL SINUS", "collection": "1: Skeletal system", "parent": "Frontal bone", "text": [0.00632, 1.58222, 0.07582], "pin": [[0.00632, 1.58397, 0.07582], [0.00632, 1.55722, 0.07582]]}
+  LM {"name": "Optic axis", "label": null, "collection": "7: Nervous system & Sense organs", "parent": "External axis of eyeball", "text": [-0.03059, 1.59504, 0.06448], "pin": [[-0.03059, 1.59436, 0.06447], [-0.03059, 1.57254, 0.06414]]}
+  LM {"name": "Optic canal", "label": "OPTIC CANAL", "collection": "1: Skeletal system", "parent": "Sphenoid bone", "text": [-0.01144, 1.60433, 0.04908], "pin": [[-0.01144, 1.60383, 0.04908], [-0.01144, 1.55433, 0.04908]]}

@@ -1,0 +1,25 @@
+/* ONE switch design. Three older style sheets each drew the same on/off switch on the phone (51x31 with a 27 px knob in polish.css, 46x28 with a 22 px knob in phone3.css,
+   40x24 with an 18 px knob in tools2.css), and they were applied on top of each other: a small knob showed up inside the big one.
+   Here the big design wins and only one knob is drawn. On a computer the Tools panel and the right-hand menu keep their own size, with one knob as well. Loaded last. */
+
+/* phone: every switch is 51x31 with one 27 px white knob */
+.app.phone input[type="checkbox"] {
+  -webkit-appearance: none !important; appearance: none !important;
+  position: relative !important; flex: none !important; box-sizing: border-box !important;
+  width: 51px !important; min-width: 51px !important; height: 31px !important; min-height: 31px !important; margin: 0 !important; padding: 0 !important;
+  border: 0 !important; border-radius: 999px !important; cursor: pointer;
+  background: color-mix(in srgb, var(--text, #fff) 22%, transparent) !important;
+  transition: background-color .2s !important;
+}
+.app.phone input[type="checkbox"]::before { content: none !important; display: none !important; }
+.app.phone input[type="checkbox"]::after {
+  content: "" !important; display: block !important; position: absolute !important; top: 2px !important; left: 2px !important;
+  width: 27px !important; height: 27px !important; border-radius: 50% !important; background: #fff !important;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, .3) !important; transform: none !important; transition: transform .2s cubic-bezier(.2, .9, .3, 1.3) !important;
+}
+.app.phone input[type="checkbox"]:checked { background: var(--accent, #59d2e0) !important; }
+.app.phone input[type="checkbox"]:checked::after { transform: translateX(20px) !important; }
+.app.phone input[type="checkbox"]:disabled { opacity: .4 !important; }
+
+/* computer: the Tools panel (40x24) and the right-hand menu (38x22): one knob each, no second layer */
+.tools-panel input[type="checkbox"]::before, .web-pop input[type="checkbox"]::before { content: none !important; display: none !important; }

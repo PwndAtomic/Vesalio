@@ -1,0 +1,74 @@
+/* Browser version, PC layout: nothing at the top or bottom. Left rail and panels, right dock, quiz layout. Loaded last, so it wins over the earlier rounds. */
+@keyframes hintIn { from { opacity: 0; transform: scale(.96); } to { opacity: 1; transform: none; } }
+
+/* no top bar, no footer: the picture uses the whole window */
+.app:not(.phone) .titlebar, .app:not(.phone) .footer { display: none; }
+.app:not(.phone) .stage { inset: 10px; }
+
+/* left: rail, location, panels */
+.app:not(.phone) .web-rail { left: 20px; top: 20px; width: 52px; align-items: center; }
+.app:not(.phone) .web-rail button.text { font-size: 11px; font-weight: 700; letter-spacing: .02em; }
+.app:not(.phone) .web-rail button:disabled { opacity: .35; cursor: default; }
+.app:not(.phone) .web-fly-wrap { position: relative; }
+.app:not(.phone) .web-fly { position: absolute; left: calc(100% + 12px); top: 0; z-index: 30; width: 220px; padding: 5px; display: grid; gap: 1px; border-radius: 16px; border: 1px solid var(--line); background: var(--glass); -webkit-backdrop-filter: blur(24px) saturate(150%); backdrop-filter: blur(24px) saturate(150%); box-shadow: inset 0 1px 0 var(--highlight), 0 14px 36px rgba(0, 0, 0, .32); animation: railIn .22s cubic-bezier(.2, .9, .3, 1.1) both; }
+.app:not(.phone) .web-fly button { width: 100%; height: 38px; justify-content: flex-start; display: flex; align-items: center; gap: 10px; padding: 0 10px; border-radius: 11px; font-size: 13px; font-weight: 560; text-align: left; }
+.app:not(.phone) .web-fly button::after { display: none; }
+.app:not(.phone) .web-fly hr { border: 0; border-top: 1px solid var(--line); margin: 4px 6px; }
+.app:not(.phone) .navbar, .app:not(.phone) .body:has(.sidebar) .navbar { left: 84px; right: auto; top: 20px; width: 260px; height: 44px; padding: 0 12px; flex-wrap: nowrap; overflow: hidden; align-items: center; }
+.app:not(.phone) .navbar .mini, .app:not(.phone) .navbar .zoom-badge, .app:not(.phone) .navbar .chip { display: none; }
+.app:not(.phone) .crumbs { flex-wrap: nowrap; min-width: 0; overflow: hidden; white-space: nowrap; font-size: 13px; }
+.app:not(.phone) .sidebar { left: 84px; top: 72px; bottom: 20px; width: 260px !important; }
+.app:not(.phone) .sidebar:has(.quiz-panel) { top: 20px; width: 400px !important; }
+.app:not(.phone) .tools-toggle { display: none; }
+.app:not(.phone) .tools-wrap, .app:not(.phone) .body:has(.sidebar) .tools-wrap { left: 84px; right: auto; top: 72px; width: 320px; z-index: 9; }
+.app:not(.phone) .tools-panel { max-height: calc(100vh - 110px); }
+.app:not(.phone) .loading-bar { left: 84px; bottom: auto; top: 72px; transform: none; min-width: 260px; z-index: 20; }
+
+/* right: dock, info card, panels */
+.web-right { position: fixed; right: 18px; top: 18px; bottom: 18px; z-index: 118; display: flex; flex-direction: column; align-items: center; gap: 8px; overflow-y: auto; padding: 2px; scrollbar-width: none; }
+.web-right::-webkit-scrollbar { display: none; }
+.web-card { flex: none; padding: 6px; border-radius: 16px; border: 1px solid var(--line); background: var(--glass); -webkit-backdrop-filter: blur(24px) saturate(150%); backdrop-filter: blur(24px) saturate(150%); box-shadow: inset 0 1px 0 var(--highlight), 0 12px 32px rgba(0, 0, 0, .28); animation: ctlIn .55s cubic-bezier(.2, .9, .3, 1.15) both; }
+.web-pad { display: grid; grid-template-columns: repeat(3, 36px); grid-auto-rows: 36px; gap: 2px; }
+.web-pad i { display: block; }
+.web-pad button, .web-card button { position: relative; }
+.web-pad button { width: 36px; height: 36px; display: grid; place-items: center; border: none; border-radius: 12px; background: none; color: var(--text); cursor: pointer; transition: background-color .2s, transform .2s cubic-bezier(.2, .9, .3, 1.3), color .2s; touch-action: none; }
+.web-pad button:hover:not(:disabled) { background: color-mix(in srgb, var(--text) 8%, transparent); }
+.web-pad button:active:not(:disabled) { transform: scale(.88); background: var(--accent-soft); color: var(--accent); }
+.web-pad button:disabled { opacity: .35; cursor: default; }
+.web-pad button.on { background: var(--accent-soft); color: var(--accent); }
+.web-pad button::after { content: attr(data-tip); position: absolute; right: calc(100% + 10px); top: 50%; transform: translate(6px, -50%); padding: 5px 10px; border-radius: 10px; background: var(--bg, #1d2020); border: 1px solid var(--line); font-size: 12px; font-weight: 600; white-space: nowrap; pointer-events: none; opacity: 0; transition: opacity .15s, transform .15s; z-index: 5; }
+.web-pad button:hover::after { opacity: 1; transform: translate(0, -50%); }
+.web-cube-card { padding: 8px 6px 6px; }
+.web-cube-wrap { width: 112px; }
+.web-cube-scene { width: 100px; height: 88px; }
+.web-cube { width: 52px; height: 52px; }
+.web-cube-cap { font-size: 11px; font-weight: 650; letter-spacing: .02em; color: var(--text); }
+.app:not(.phone) .web-cube i { font-size: 9.5px; }
+.app:not(.phone) .web-cube i.on { background: var(--accent); color: var(--on-accent); }
+.app:not(.phone) .info-wrap { top: 20px; bottom: 20px; right: 160px; width: 300px !important; }
+.web-pop { position: fixed; right: 172px; top: calc(50% - 130px); transform: none; z-index: 119; animation: popIn .25s cubic-bezier(.2, .9, .3, 1.1) both; }
+.web-atlas { inset: 20px 160px 20px auto; width: min(560px, 38vw); }
+@media (min-width: 900px) {
+  .app:not(.phone) .crs-sheet { right: 160px; top: 20px; bottom: 20px; width: min(500px, 38vw); }
+  .app:not(.phone) .tl-sheet { inset: 20px 160px 20px auto !important; width: min(560px, 38vw); }
+}
+.web-hint { left: 50%; top: 50%; bottom: auto; transform: none; width: 400px; margin: -120px 0 0 -200px; display: grid; gap: 8px; padding: 18px 20px; border-radius: 18px; font-size: 13px; line-height: 1.5; animation: hintIn .5s .5s cubic-bezier(.2, .9, .3, 1.15) both; z-index: 140; }
+.web-hint h4 { margin: 0; font-size: 10px; font-weight: 650; letter-spacing: .105em; text-transform: uppercase; color: var(--muted); }
+.web-hint p { margin: 0; }
+.web-hint .primary { justify-self: end; margin-top: 4px; }
+
+/* quiz: a wide panel on the left, big question, numbered answers (keys 1-9 choose, Enter goes on) */
+.app:not(.phone) .quiz-panel { gap: 14px; padding: 4px; }
+.app:not(.phone) .quiz-top, .app:not(.phone) .quiz-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.app:not(.phone) .quiz-run { display: grid; gap: 14px; align-content: start; }
+.app:not(.phone) .quiz-run .prompt-name { font-family: "Newsreader", "Iowan Old Style", Georgia, serif; font-weight: 500; font-size: 30px; line-height: 1.12; letter-spacing: -.03em; padding: 4px 2px 2px; }
+.app:not(.phone) .quiz-run .choices { grid-template-columns: 1fr; counter-reset: ch; gap: 8px; }
+.app:not(.phone) .quiz-run .choice { display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 10px 14px; border-radius: 14px; border: 1px solid var(--line); background: color-mix(in srgb, var(--text) 4%, transparent); font-size: 14px; font-weight: 500; }
+.app:not(.phone) .quiz-run .choice::before { counter-increment: ch; content: counter(ch); flex: none; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 8px; background: var(--fill, rgba(255, 255, 255, .08)); font-size: 12px; font-weight: 650; color: var(--muted); }
+.app:not(.phone) .quiz-run .choice:hover:not(:disabled) { border-color: var(--text); transform: none; background: color-mix(in srgb, var(--text) 8%, transparent); }
+.app:not(.phone) .quiz-run .btn-row { display: flex; gap: 8px; }
+.app:not(.phone) .quiz-run .btn-row .primary { flex: 1; min-height: 44px; font-size: 14px; }
+.app:not(.phone) .quiz-run .meter, .app:not(.phone) .quiz-run .timer { height: 5px; border-radius: 5px; }
+.app:not(.phone) .quiz-run .fb { padding: 12px 14px; border-radius: 14px; background: color-mix(in srgb, var(--text) 6%, transparent); }
+.app:not(.phone) .quiz-run::after { content: "1\2013 9 kiezen  \00b7  Enter volgende"; justify-self: center; font-size: 11px; color: var(--muted); }
+.app:not(.phone) .quiz-score { text-align: center; }

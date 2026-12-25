@@ -1,0 +1,134 @@
+{
+ "schemaVersion": 1,
+ "layers": [
+  {
+   "id": "skeleton",
+   "latin": "Skeleton",
+   "dutch": "Skeleton",
+   "english": "Skelet",
+   "order": 1,
+   "dataFile": "skeleton.json",
+   "modelFile": "skeleton.glb",
+   "extraModelFiles": ["skeleton-extra.glb", "skeleton-bp.glb"],
+   "availability": "sourced-export",
+   "unavailableReason": null,
+   "modelFolder": "z-anatomy"
+  },
+  {
+   "id": "joints",
+   "latin": "Juncturae",
+   "dutch": "Gewrichten",
+   "english": "Joints (capsules, discs, menisci)",
+   "order": 2,
+   "dataFile": "joints.json",
+   "modelFile": "joints.glb",
+   "extraModelFiles": ["joints-extra.glb", "joints-bp.glb"],
+   "availability": "sourced-export",
+   "unavailableReason": null,
+   "modelFolder": "z-anatomy"
+  },
+  {
+   "id": "ligaments",
+   "latin": "Ligamenta",
+   "dutch": "Banden",
+   "english": "Ligaments",
+   "order": 3,
+   "dataFile": "ligaments.json",
+   "modelFile": "joints.glb",
+   "extraModelFiles": ["joints-extra.glb", "joints-bp.glb"],
+   "availability": "sourced-export",
+   "unavailableReason": null,
+   "modelFolder": "z-anatomy"
+  },
+  {
+   "id": "muscles",
+   "latin": "Musculi",
+   "dutch": "Spieren",
+   "english": "Muscles",
+   "order": 4,
+   "dataFile": "muscles.json",
+   "modelFile": "muscles.glb",
+   "extraModelFiles": ["muscles-extra.glb", "muscles-bp.glb"],
+   "availability": "sourced-export",
+   "unavailableReason": null,
+   "modelFolder": "z-anatomy"
+  },
+  {
+   "id": "nerves",
+   "latin": "Nervi",
+   "dutch": "Zenuwen",
+   "english": "Nerves",
+   "order": 5,
+   "dataFile": "nerves.json",
+   "modelFile": "nerves.glb",
+   "extraModelFiles": ["nerves-extra.glb", "nerves-bp.glb"],
+   "availability": "sourced-export",
+   "unavailableReason": null,
+   "modelFolder": "z-anatomy"
+  },
+  {
+   "id": "vessels",
+   "latin": "Vasa",
+   "dutch": "Vaten",
+   "english": "Vessels",
+   "order": 6,
+   "dataFile": "vessels.json",
+   "modelFile": "vessels.glb",
+   "extraModelFiles": ["vessels-extra.glb", "vessels-bp.glb"],
+   "availability": "sourced-export",
+   "unavailableReason": null,
+   "modelFolder": "z-anatomy"
+  },
+  {
+   "id": "organs",
+   "latin": "Viscera et organa lymphoidea",
+   "dutch": "Organen en lymfoïde organen",
+   "english": "Organs and lymphoid organs",
+   "order": 7,
+   "dataFile": "organs.json",
+   "modelFile": "organs.glb",
+   "availability": "sourced-export",
+   "unavailableReason": null,
+   "modelFolder": "z-anatomy",
+   "extraModelFiles": [
+    "lymphoid.glb", "organs-extra.glb", "organs-bp.glb"
+   ]
+  },
+  {
+   "id": "insertions",
+   "latin": "Insertiones musculares",
+   "dutch": "Spieraanhechtingen",
+   "english": "Muscle attachments",
+   "order": 8,
+   "dataFile": "insertions.json",
+   "modelFile": "insertions.glb",
+   "availability": "sourced-export",
+   "unavailableReason": null,
+   "modelFolder": "z-anatomy"
+  },
+  {
+   "id": "bodyregions",
+   "latin": "Regiones corporis",
+   "dutch": "Lichaamsstreken",
+   "english": "Regions of the body",
+   "order": 9,
+   "dataFile": "bodyregions.json",
+   "modelFile": "regions.glb",
+   "availability": "sourced-export",
+   "unavailableReason": null,
+   "modelFolder": "z-anatomy"
+  },
+  {
+   "id": "reference",
+   "latin": "Lineae et plana",
+   "dutch": "Referentielijnen en -vlakken",
+   "english": "Reference lines, planes and movements",
+   "order": 10,
+   "dataFile": "reference.json",
+   "modelFile": "reference.glb",
+   "availability": "sourced-export",
+   "unavailableReason": null,
+   "modelFolder": "z-anatomy"
+  }
+ ]
+}

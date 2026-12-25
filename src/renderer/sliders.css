@@ -1,0 +1,21 @@
+/* ONE slider style everywhere: the large, native slider (big thumb, easy to grab).
+   The computer layout styled every slider as a second, thin "hairline" slider (2 px track, 12 px thumb) on top of the Tools panel's own large slider,
+   so two different sliders were active at the same time. The hairline look is switched off here; nothing else about the sliders changes. Loaded last. */
+input[type="range"],
+.app:not(.phone) input[type="range"],
+.app:not(.phone) .web-pop input[type="range"],
+.tools-panel input[type="range"],
+.web-slider input[type="range"] {
+  -webkit-appearance: auto !important; appearance: auto !important;
+  background: none !important; border: 0; outline-offset: 2px;
+  width: 100%; height: 28px !important; min-height: 28px; margin: 0; padding: 0;
+  accent-color: var(--accent, #59d2e0); cursor: pointer;
+}
+input[type="range"]:disabled { opacity: .4; cursor: default; }
+
+/* Firefox keeps custom track and thumb styles even with a native slider: give them back their defaults */
+input[type="range"]::-moz-range-track { height: revert !important; background: revert !important; border-radius: revert !important; }
+input[type="range"]::-moz-range-thumb { width: revert !important; height: revert !important; border: revert !important; border-radius: revert !important; background: revert !important; box-shadow: none !important; }
+
+/* the hover grow of the old thumb is gone with it */
+.app:not(.phone) input[type="range"]:hover::-webkit-slider-thumb { transform: none !important; }

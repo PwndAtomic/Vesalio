@@ -1,0 +1,2235 @@
+file;layer;english;latin;found
+FJ1252;organs;gingiva of upper jaw;Gingiva of upper jaw;no
+FJ1253;organs;gingiva of lower jaw;Gingiva of lower jaw;no
+FJ1254;organs;left lower first secondary molar tooth;Dens molaris primus inferior.l;yes
+FJ1255;organs;left lower first secondary premolar tooth;Dens premolaris primus inferior.l;yes
+FJ1256;organs;left lower second secondary molar tooth;Dens molaris secundus inferior.l;yes
+FJ1257;organs;left lower second secondary premolar tooth;Dens premolaris secundus inferior.l;yes
+FJ1258;organs;left lower central secondary incisor tooth;Dens incisivus medialis inferior.l;yes
+FJ1259;organs;left lower lateral secondary incisor tooth;Dens incisivus lateralis inferior.l;yes
+FJ1260;organs;left lower secondary canine tooth;Dens caninus inferior.l;yes
+FJ1261;organs;left upper first secondary molar tooth;Dens molaris primus superior.l;yes
+FJ1262;organs;left upper first secondary premolar tooth;Dens premolaris primus superior.l;yes
+FJ1263;organs;left upper second secondary molar tooth;Dens molaris secundus superior.l;yes
+FJ1264;organs;left upper second secondary premolar tooth;Dens premolaris secundus superior.l;yes
+FJ1265;organs;left upper central secondary incisor tooth;Dens incisivus medialis superior.l;yes
+FJ1266;organs;left upper lateral secondary incisor tooth;Dens incisivus lateralis superior.l;yes
+FJ1267;organs;left upper secondary canine tooth;Dens caninus superior.l;yes
+FJ1268;organs;right lower first secondary molar tooth;Dens molaris primus inferior.r;yes
+FJ1269;organs;right lower first secondary premolar tooth;Dens premolaris primus inferior.r;yes
+FJ1270;organs;right lower second secondary molar tooth;Dens molaris secundus inferior.r;yes
+FJ1271;organs;right lower second secondary premolar tooth;Dens premolaris secundus inferior.r;yes
+FJ1272;organs;right lower central secondary incisor tooth;Dens incisivus medialis inferior.r;yes
+FJ1273;organs;right lower lateral secondary incisor tooth;Dens incisivus lateralis inferior.r;yes
+FJ1274;organs;right lower secondary canine tooth;Dens caninus inferior.r;yes
+FJ1275;organs;right upper second secondary molar tooth;Dens molaris secundus superior.r;yes
+FJ1276;organs;right upper first secondary molar tooth;Dens molaris primus superior.r;yes
+FJ1277;organs;right upper first secondary premolar tooth;Dens premolaris primus superior.r;yes
+FJ1278;organs;right upper second secondary premolar tooth;Dens premolaris secundus superior.r;yes
+FJ1279;organs;right upper central secondary incisor tooth;Dens incisivus medialis superior.r;yes
+FJ1280;organs;right upper lateral secondary incisor tooth;Dens incisivus lateralis superior.r;yes
+FJ1281;organs;right upper secondary canine tooth;Dens caninus superior.r;yes
+FJ1282;organs;anterior chamber of left eyeball;Camera anterior bulbi oculi.l;yes
+FJ1283;nerves;left anterior ethmoidal nerve;Nervus ethmoideus anterior.l;yes
+FJ1284;joints;check ligament of left lateral rectus;Lacertus musculi recti lateralis.l;yes
+FJ1285;vessels;left choroid;Chorioidea.l;yes
+FJ1286;vessels;left choroid;Chorioidea.l;yes
+FJ1287;organs;left corona ciliaris;Corona ciliaris.l;yes
+FJ1288;nerves;left ciliary ganglion;Ganglion ciliare.l;yes
+FJ1289;organs;left cornea;Cornea.l;yes
+FJ1290;nerves;left frontal nerve;Nervus frontalis.l;yes
+FJ1291;organs;left common tendinous ring;Anulus tendineus communis.l;yes
+FJ1292;joints;check ligament of left medial rectus;Check ligament of medial rectus.l;no
+FJ1293;nerves;inferior branch of left oculomotor nerve;Ramus inferior nervi oculomotorii.l;yes
+FJ1294;muscles;left inferior oblique;Musculus obliquus inferior bulbi oculi.l;yes
+FJ1295;muscles;left inferior rectus;Musculus rectus inferior.l;yes
+FJ1296;nerves;left infratrochlear nerve;Nervus infratrochlearis.l;yes
+FJ1297;vessels;left iris;Iris.l;yes
+FJ1298;organs;left lacrimal canaliculus;Canaliculus lacrimalis.l;yes
+FJ1299;organs;left lacrimal gland;Glandula lacrimalis.l;yes
+FJ1300;nerves;left lacrimal nerve;Nervus lacrimalis.l;yes
+FJ1301;organs;left lacrimal lake;Lacrimal lake.l;no
+FJ1302;organs;left nasolacrimal duct;Ductus nasolacrimalis.l;yes
+FJ1304;muscles;left lateral rectus;Musculus rectus lateralis bulbi oculi.l;yes
+FJ1305;organs;left lens;Lens.l;yes
+FJ1306;muscles;left levator palpebrae superioris;Levator palpebrae superioris.l;yes
+FJ1308;muscles;left medial rectus;Musculus rectus medialis.l;yes
+FJ1309;organs;left lacrimal sac;Saccus lacrimalis.l;yes
+FJ1310;nerves;left nasociliary nerve;Nervus nasociliaris.l;yes
+FJ1311;nerves;communicating branch of left nasociliary nerve with left ciliary ganglion;Communicating branch of nasociliary nerve with ciliary ganglion.l;no
+FJ1312;nerves;left ophthalmic nerve;Nervus ophthalmicus.l;yes
+FJ1313;nerves;left optic nerve;Optic nerve.l;no
+FJ1315;nerves;left posterior ethmoidal nerve;Nervus ethmoideus posterior.l;yes
+FJ1316;organs;optic part of left retina;Pars optica retinae.l;yes
+FJ1317;organs;left sclera;Sclera.l;yes
+FJ1318;nerves;left long ciliary nerve;Long ciliary nerve.l;no
+FJ1319;nerves;branch of ciliary ganglion;Branch of ciliary ganglion;no
+FJ1320;joints;suspensory ligament of left lens;Suspensory ligament of lens.l;no
+FJ1321;nerves;superior branch of left oculomotor nerve;Ramus superior nervi oculomotorii.l;yes
+FJ1322;muscles;left superior oblique;Musculus obliquus superior bulbi oculi.l;yes
+FJ1323;muscles;left superior rectus;Musculus rectus superior.l;yes
+FJ1324;organs;tarsal plate of left upper eyelid;Tarsal plate of upper eyelid.l;no
+FJ1325;nerves;left supra-orbital nerve;Nervus supraorbitalis.l;yes
+FJ1326;nerves;left supratrochlear nerve;Nervus supratrochlearis.l;yes
+FJ1328;organs;tarsal plate of left lower eyelid;Tarsal plate of lower eyelid.l;no
+FJ1329;joints;trochlea of left superior oblique;Trochlea musculi obliqui superioris.l;yes
+FJ1330;nerves;left trochlear nerve;Trochlear nerve.l;no
+FJ1331;organs;left vitreous body;Corpus vitreum.l;yes
+FJ1332;organs;anterior chamber of right eyeball;Camera anterior bulbi oculi.r;yes
+FJ1333;nerves;right anterior ethmoidal nerve;Nervus ethmoideus anterior.r;yes
+FJ1334;joints;check ligament of right lateral rectus;Lacertus musculi recti lateralis.r;yes
+FJ1335;joints;check ligament of right medial rectus;Check ligament of medial rectus.r;no
+FJ1336;vessels;right choroid;Chorioidea.r;yes
+FJ1337;vessels;right choroid;Chorioidea.r;yes
+FJ1338;organs;right corona ciliaris;Corona ciliaris.r;yes
+FJ1339;nerves;right ciliary ganglion;Ganglion ciliare.r;yes
+FJ1340;organs;right cornea;Cornea.r;yes
+FJ1341;nerves;right frontal nerve;Nervus frontalis.r;yes
+FJ1342;organs;right common tendinous ring;Anulus tendineus communis.r;yes
+FJ1343;organs;tendon of levator palpebrae superioris;Tendon of levator palpebrae superioris;no
+FJ1344;nerves;inferior branch of right oculomotor nerve;Ramus inferior nervi oculomotorii.r;yes
+FJ1345;muscles;right inferior oblique;Musculus obliquus inferior bulbi oculi.r;yes
+FJ1346;muscles;right inferior rectus;Musculus rectus inferior.r;yes
+FJ1347;nerves;right infratrochlear nerve;Nervus infratrochlearis.r;yes
+FJ1348;vessels;right iris;Iris.r;yes
+FJ1349;organs;right lacrimal canaliculus;Canaliculus lacrimalis.r;yes
+FJ1350;organs;right lacrimal gland;Glandula lacrimalis.r;yes
+FJ1351;nerves;right lacrimal nerve;Nervus lacrimalis.r;yes
+FJ1352;organs;right lacrimal lake;Lacrimal lake.r;no
+FJ1353;organs;right nasolacrimal duct;Ductus nasolacrimalis.r;yes
+FJ1355;muscles;right lateral rectus;Musculus rectus lateralis bulbi oculi.r;yes
+FJ1356;organs;right lens;Lens.r;yes
+FJ1357;muscles;right levator palpebrae superioris;Levator palpebrae superioris.r;yes
+FJ1359;muscles;right medial rectus;Musculus rectus medialis.r;yes
+FJ1360;organs;right lacrimal sac;Saccus lacrimalis.r;yes
+FJ1361;nerves;right nasociliary nerve;Nervus nasociliaris.r;yes
+FJ1362;nerves;communicating branch of right nasociliary nerve with right ciliary ganglion;Communicating branch of nasociliary nerve with ciliary ganglion.r;no
+FJ1363;nerves;right ophthalmic nerve;Nervus ophthalmicus.r;yes
+FJ1364;nerves;right optic nerve;Optic nerve.r;no
+FJ1366;nerves;right posterior ethmoidal nerve;Nervus ethmoideus posterior.r;yes
+FJ1367;organs;optic part of right retina;Pars optica retinae.r;yes
+FJ1368;organs;right sclera;Sclera.r;yes
+FJ1369;nerves;right long ciliary nerve;Long ciliary nerve.r;no
+FJ1370;nerves;branch of ciliary ganglion;Branch of ciliary ganglion;no
+FJ1371;joints;suspensory ligament of right lens;Suspensory ligament of lens.r;no
+FJ1372;nerves;superior branch of right oculomotor nerve;Ramus superior nervi oculomotorii.r;yes
+FJ1373;muscles;right superior oblique;Musculus obliquus superior bulbi oculi.r;yes
+FJ1374;muscles;right superior rectus;Musculus rectus superior.r;yes
+FJ1375;organs;tarsal plate of right upper eyelid;Tarsal plate of upper eyelid.r;no
+FJ1376;nerves;right supra-orbital nerve;Nervus supraorbitalis.r;yes
+FJ1377;nerves;right supratrochlear nerve;Nervus supratrochlearis.r;yes
+FJ1379;organs;tarsal plate of right lower eyelid;Tarsal plate of lower eyelid.r;no
+FJ1380;joints;trochlea of right superior oblique;Trochlea musculi obliqui superioris.r;yes
+FJ1381;nerves;right trochlear nerve;Trochlear nerve.r;no
+FJ1382;organs;right vitreous body;Corpus vitreum.r;yes
+FJ1383;muscles;first lumbrical of right foot;First lumbrical of foot.r;no
+FJ1383M;muscles;first lumbrical of left foot;First lumbrical of foot.l;no
+FJ1384;muscles;first plantar interosseous of right foot;First plantar interosseous of foot.r;no
+FJ1384M;muscles;first plantar interosseous of left foot;First plantar interosseous of foot.l;no
+FJ1385;muscles;second lumbrical of right foot;Second lumbrical of foot.r;no
+FJ1385M;muscles;second lumbrical of left foot;Second lumbrical of foot.l;no
+FJ1386;muscles;second plantar interosseous of right foot;Second plantar interosseous of foot.r;no
+FJ1386M;muscles;second plantar interosseous of left foot;Second plantar interosseous of foot.l;no
+FJ1387;muscles;third lumbrical of right foot;Third lumbrical of foot.r;no
+FJ1387M;muscles;third lumbrical of left foot;Third lumbrical of foot.l;no
+FJ1388;muscles;third plantar interosseous of right foot;Third plantar interosseous of foot.r;no
+FJ1388M;muscles;third plantar interosseous of left foot;Third plantar interosseous of foot.l;no
+FJ1389;muscles;fourth lumbrical of right foot;Fourth lumbrical of foot.r;no
+FJ1389M;muscles;fourth lumbrical of left foot;Fourth lumbrical of foot.l;no
+FJ1390;muscles;abductor digiti minimi of right foot;Abductor digiti minimi pedis.r;yes
+FJ1390M;muscles;abductor digiti minimi of left foot;Abductor digiti minimi pedis.l;yes
+FJ1391;muscles;flexor digiti minimi brevis of right foot;Flexor digiti minimi brevis of foot.r;no
+FJ1391M;muscles;flexor digiti minimi brevis of left foot;Flexor digiti minimi brevis of foot.l;no
+FJ1392;organs;interosseous membrane of right leg;Membrana interossea cruris.r;yes
+FJ1392M;organs;interosseous membrane of left leg;Membrana interossea cruris.l;yes
+FJ1393;muscles;lateral head of right flexor hallucis brevis;Caput laterale flexoris brevis hallucis.r;yes
+FJ1393M;muscles;lateral head of left flexor hallucis brevis;Caput laterale flexoris brevis hallucis.l;yes
+FJ1394;muscles;lateral head of right gastrocnemius;Caput laterale musculi gastrocnemii.r;yes
+FJ1394M;muscles;lateral head of left gastrocnemius;Caput laterale musculi gastrocnemii.l;yes
+FJ1395;muscles;long head of right biceps femoris;Caput longum musculi bicipitis femoris.r;yes
+FJ1395M;muscles;long head of left biceps femoris;Caput longum musculi bicipitis femoris.l;yes
+FJ1396;muscles;medial head of right flexor hallucis brevis;Caput mediale flexoris brevis hallucis.r;yes
+FJ1396M;muscles;medial head of left flexor hallucis brevis;Caput mediale flexoris brevis hallucis.l;yes
+FJ1397;muscles;medial head of right gastrocnemius;Caput mediale musculi gastrocnemii.r;yes
+FJ1397M;muscles;medial head of left gastrocnemius;Caput mediale musculi gastrocnemii.l;yes
+FJ1398;muscles;oblique head of right adductor hallucis;Caput obliquum adductoris hallucis.r;yes
+FJ1398M;muscles;oblique head of left adductor hallucis;Caput obliquum adductoris hallucis.l;yes
+FJ1399;muscles;opponens digiti minimi of right foot;Opponens digiti minimi of foot.r;no
+FJ1399M;muscles;opponens digiti minimi of left foot;Opponens digiti minimi of foot.l;no
+FJ1400;muscles;right abductor hallucis;Abductor hallucis.r;yes
+FJ1400M;muscles;left abductor hallucis;Abductor hallucis.l;yes
+FJ1401;muscles;right adductor brevis;Adductor brevis.r;yes
+FJ1401M;muscles;left adductor brevis;Adductor brevis.l;yes
+FJ1402;muscles;right adductor longus;Adductor longus.r;yes
+FJ1402M;muscles;left adductor longus;Adductor longus.l;yes
+FJ1403;muscles;right adductor magnus;Adductor magnus.r;yes
+FJ1403M;muscles;left adductor magnus;Adductor magnus.l;yes
+FJ1404;muscles;right adductor minimus;Adductor minimus.r;no
+FJ1404M;muscles;left adductor minimus;Adductor minimus.l;no
+FJ1405;joints;right calcaneal tendon;Tendo calcaneus.r;yes
+FJ1405M;joints;left calcaneal tendon;Tendo calcaneus.l;yes
+FJ1406;muscles;right extensor digitorum longus;Extensor longus digitorum.r;yes
+FJ1406M;muscles;left extensor digitorum longus;Extensor longus digitorum.l;yes
+FJ1407;muscles;right extensor hallucis brevis;Extensor brevis hallucis.r;yes
+FJ1407M;muscles;left extensor hallucis brevis;Extensor brevis hallucis.l;yes
+FJ1408;muscles;right extensor hallucis longus;Extensor longus hallucis.r;yes
+FJ1408M;muscles;left extensor hallucis longus;Extensor longus hallucis.l;yes
+FJ1409;muscles;right fibularis brevis;Musculus fibularis brevis.r;yes
+FJ1409M;muscles;left fibularis brevis;Musculus fibularis brevis.l;yes
+FJ1410;muscles;right fibularis longus;Musculus fibularis longus.r;yes
+FJ1410M;muscles;left fibularis longus;Musculus fibularis longus.l;yes
+FJ1411;muscles;right fibularis tertius;Musculus fibularis tertius.r;yes
+FJ1411M;muscles;left fibularis tertius;Musculus fibularis tertius.l;yes
+FJ1412;muscles;right flexor accessorius;Flexor accessorius.r;no
+FJ1412M;muscles;left flexor accessorius;Flexor accessorius.l;no
+FJ1413;muscles;right flexor digitorum brevis;Flexor brevis digitorum.r;yes
+FJ1413M;muscles;left flexor digitorum brevis;Flexor brevis digitorum.l;yes
+FJ1414;muscles;right flexor digitorum longus;Musculus flexor digitorum longus.r;yes
+FJ1414M;muscles;left flexor digitorum longus;Musculus flexor digitorum longus.l;yes
+FJ1415;muscles;right flexor hallucis longus;Flexor longus hallucis.r;yes
+FJ1415M;muscles;left flexor hallucis longus;Flexor longus hallucis.l;yes
+FJ1416;muscles;right gemellus inferior;Gemellus inferior.r;no
+FJ1416M;muscles;left gemellus inferior;Gemellus inferior.l;no
+FJ1417;muscles;right gemellus superior;Gemellus superior.r;no
+FJ1417M;muscles;left gemellus superior;Gemellus superior.l;no
+FJ1418;muscles;right gluteus maximus;Musculus gluteus maximus.r;yes
+FJ1418M;muscles;left gluteus maximus;Musculus gluteus maximus.l;yes
+FJ1419;muscles;right gluteus medius;Musculus gluteus medius.r;yes
+FJ1419M;muscles;left gluteus medius;Musculus gluteus medius.l;yes
+FJ1420;muscles;right gluteus minimus;Musculus gluteus minimus.r;yes
+FJ1420M;muscles;left gluteus minimus;Musculus gluteus minimus.l;yes
+FJ1421;muscles;right gracilis;Musculus gracilis.r;yes
+FJ1421M;muscles;left gracilis;Musculus gracilis.l;yes
+FJ1422;muscles;right iliacus;Musculus iliacus.r;yes
+FJ1422M;muscles;left iliacus;Musculus iliacus.l;yes
+FJ1423;organs;right iliotibial tract;Tractus iliotibialis.r;yes
+FJ1423M;organs;left iliotibial tract;Tractus iliotibialis.l;yes
+FJ1424;joints;right long plantar ligament;Ligamentum plantare longum.r;yes
+FJ1424M;joints;left long plantar ligament;Ligamentum plantare longum.l;yes
+FJ1425;muscles;right obturator externus;Obturator externus.r;yes
+FJ1425M;muscles;left obturator externus;Obturator externus.l;yes
+FJ1426;muscles;right obturator internus;Obturator internus.r;yes
+FJ1426M;muscles;left obturator internus;Obturator internus.l;yes
+FJ1427;muscles;right pectineus;Musculus pectineus.r;yes
+FJ1427M;muscles;left pectineus;Musculus pectineus.l;yes
+FJ1428;muscles;right piriformis;Musculus piriformis.r;yes
+FJ1428M;muscles;left piriformis;Musculus piriformis.l;yes
+FJ1429;muscles;right plantaris;Musculus plantaris.r;yes
+FJ1429M;muscles;left plantaris;Musculus plantaris.l;yes
+FJ1430;muscles;right popliteus;Musculus popliteus.r;yes
+FJ1430M;muscles;left popliteus;Musculus popliteus.l;yes
+FJ1431;muscles;right psoas major;Psoas major.r;yes
+FJ1431M;muscles;left psoas major;Psoas major.l;yes
+FJ1432;muscles;right quadratus femoris;Musculus quadratus femoris.r;yes
+FJ1432M;muscles;left quadratus femoris;Musculus quadratus femoris.l;yes
+FJ1433;muscles;right rectus femoris;Musculus rectus femoris.r;yes
+FJ1433M;muscles;left rectus femoris;Musculus rectus femoris.l;yes
+FJ1434;muscles;right sartorius;Musculus sartorius.r;yes
+FJ1434M;muscles;left sartorius;Musculus sartorius.l;yes
+FJ1435;muscles;right semimembranosus;Musculus semimembranosus.r;yes
+FJ1435M;muscles;left semimembranosus;Musculus semimembranosus.l;yes
+FJ1436;muscles;right semitendinosus;Musculus semitendinosus.r;yes
+FJ1436M;muscles;left semitendinosus;Musculus semitendinosus.l;yes
+FJ1437;muscles;right soleus;Musculus soleus.r;yes
+FJ1437M;muscles;left soleus;Musculus soleus.l;yes
+FJ1438;muscles;right tensor fasciae latae;Tensor fasciae latae.r;yes
+FJ1438M;muscles;left tensor fasciae latae;Tensor fasciae latae.l;yes
+FJ1439;muscles;right tibialis anterior;Musculus tibialis anterior.r;yes
+FJ1439M;muscles;left tibialis anterior;Musculus tibialis anterior.l;yes
+FJ1440;muscles;right tibialis posterior;Musculus tibialis posterior.r;yes
+FJ1440M;muscles;left tibialis posterior;Musculus tibialis posterior.l;yes
+FJ1441;muscles;right vastus intermedius;Musculus vastus intermedius.r;yes
+FJ1441M;muscles;left vastus intermedius;Musculus vastus intermedius.l;yes
+FJ1442;muscles;right vastus lateralis;Musculus vastus lateralis.r;yes
+FJ1442M;muscles;left vastus lateralis;Musculus vastus lateralis.l;yes
+FJ1443;muscles;right vastus medialis;Musculus vastus medialis.r;yes
+FJ1443M;muscles;left vastus medialis;Musculus vastus medialis.l;yes
+FJ1444;muscles;short head of right biceps femoris;Caput breve musculi bicipitis femoris.r;yes
+FJ1444M;muscles;short head of left biceps femoris;Caput breve musculi bicipitis femoris.l;yes
+FJ1445;muscles;transverse head of right adductor hallucis;Caput transversum adductoris hallucis.r;yes
+FJ1445M;muscles;transverse head of left adductor hallucis;Caput transversum adductoris hallucis.l;yes
+FJ1446;muscles;abdominal part of right pectoralis major;Abdominal part of pectoralis major.r;no
+FJ1446M;muscles;abdominal part of left pectoralis major;Abdominal part of pectoralis major.l;no
+FJ1447;muscles;clavicular part of right pectoralis major;Clavicular part of pectoralis major.r;no
+FJ1447M;muscles;clavicular part of left pectoralis major;Clavicular part of pectoralis major.l;no
+FJ1448;organs;decussation;Decussation;no
+FJ1449M;muscles;left coccygeus;Musculus coccygeus.l;yes
+FJ1450;muscles;perineal muscle;Perineal muscle;no
+FJ1450M;muscles;perineal muscle;Perineal muscle;no
+FJ1451;muscles;external intercostal muscle;External intercostal muscle;no
+FJ1451M;muscles;external intercostal muscle;External intercostal muscle;no
+FJ1452;muscles;right external oblique;External oblique.r;no
+FJ1452M;muscles;left external oblique;External oblique.l;no
+FJ1453M;muscles;left iliococcygeus;Musculus iliococcygeus.l;yes
+FJ1454;muscles;innermost intercostal muscle;Innermost intercostal muscle;no
+FJ1454M;muscles;innermost intercostal muscle;Innermost intercostal muscle;no
+FJ1455;muscles;internal intercostal muscle;Internal intercostal muscle;no
+FJ1455M;muscles;internal intercostal muscle;Internal intercostal muscle;no
+FJ1456;muscles;right pectoralis minor;Musculus pectoralis minor.r;yes
+FJ1456M;muscles;left pectoralis minor;Musculus pectoralis minor.l;yes
+FJ1457M;muscles;left pubococcygeus;Musculus pubococcygeus.l;yes
+FJ1458M;muscles;left puborectalis;Puborectalis.l;no
+FJ1459;muscles;right serratus anterior;Musculus serratus anterior.r;yes
+FJ1459M;muscles;left serratus anterior;Musculus serratus anterior.l;yes
+FJ1460;muscles;right subclavius;Musculus subclavius.r;yes
+FJ1460M;muscles;left subclavius;Musculus subclavius.l;yes
+FJ1461;muscles;right transversus thoracis;Musculus transversus thoracis.r;yes
+FJ1461M;muscles;left transversus thoracis;Musculus transversus thoracis.l;yes
+FJ1462;organs;set of right levatores costarum breves;Set of levatores costarum breves.r;no
+FJ1462M;organs;set of left levatores costarum breves;Set of levatores costarum breves.l;no
+FJ1463;organs;set of right levatores costarum longi;Set of levatores costarum longi.r;no
+FJ1463M;organs;set of left levatores costarum longi;Set of levatores costarum longi.l;no
+FJ1464;muscles;sternocostal part of right pectoralis major;Sternocostal part of pectoralis major.r;no
+FJ1464M;muscles;sternocostal part of left pectoralis major;Sternocostal part of pectoralis major.l;no
+FJ1465;organs;tendinous arch of levator ani;Arcus tendineus levatoris ani;yes
+FJ1465M;organs;tendinous arch of levator ani;Arcus tendineus levatoris ani;yes
+FJ1466;muscles;abductor digiti minimi of right hand;Abductor digiti minimi manus.r;yes
+FJ1466M;muscles;abductor digiti minimi of left hand;Abductor digiti minimi manus.l;yes
+FJ1467;muscles;acromial part of right deltoid;Pars acromialis musculi deltoidei.r;yes
+FJ1467M;muscles;acromial part of left deltoid;Pars acromialis musculi deltoidei.l;yes
+FJ1468;muscles;clavicular part of right deltoid;Pars clavicularis musculi deltoidei.r;yes
+FJ1468M;muscles;clavicular part of left deltoid;Pars clavicularis musculi deltoidei.l;yes
+FJ1469;muscles;left flexor pollicis brevis;Flexor brevis pollicis.l;yes
+FJ1469M;muscles;right flexor pollicis brevis;Flexor brevis pollicis.r;yes
+FJ1470;muscles;flexor digiti minimi brevis of right hand;Flexor digiti minimi brevis of hand.r;no
+FJ1470M;muscles;flexor digiti minimi brevis of left hand;Flexor digiti minimi brevis of hand.l;no
+FJ1471;organs;flexor retinaculum of right wrist;Retinaculum flexorium carpi.r;yes
+FJ1471M;organs;flexor retinaculum of left wrist;Retinaculum flexorium carpi.l;yes
+FJ1472;muscles;right extensor carpi ulnaris;Extensor ulnaris carpi.r;yes
+FJ1472M;muscles;left extensor carpi ulnaris;Extensor ulnaris carpi.l;yes
+FJ1473;muscles;humeral head of right flexor carpi ulnaris;Caput humerale flexoris ulnaris carpi.r;yes
+FJ1473M;muscles;humeral head of left flexor carpi ulnaris;Caput humerale flexoris ulnaris carpi.l;yes
+FJ1474;muscles;humeral head of right pronator teres;Humeral head of pronator teres.r;no
+FJ1474M;muscles;humeral head of left pronator teres;Humeral head of pronator teres.l;no
+FJ1475;muscles;right flexor digitorum superficialis;Flexor superficialis digitorum superficialis.r;yes
+FJ1475M;muscles;left flexor digitorum superficialis;Flexor superficialis digitorum superficialis.l;yes
+FJ1476;organs;interosseous membrane of right forearm;Membrana interossea antebrachii.r;yes
+FJ1476M;organs;interosseous membrane of left forearm;Membrana interossea antebrachii.l;yes
+FJ1477;muscles;lateral head of right triceps brachii;Caput laterale musculi tricipitis brachii.r;yes
+FJ1477M;muscles;lateral head of left triceps brachii;Caput laterale musculi tricipitis brachii.l;yes
+FJ1478;muscles;long head of right biceps brachii;Caput longum musculi bicipitis brachii.r;yes
+FJ1478M;muscles;long head of left biceps brachii;Caput longum musculi bicipitis brachii.l;yes
+FJ1479;muscles;long head of right triceps brachii;Caput longum musculi tricipitis brachii.r;yes
+FJ1479M;muscles;long head of left triceps brachii;Caput longum musculi tricipitis brachii.l;yes
+FJ1480;muscles;medial head of right triceps brachii;Caput mediale musculi tricipitis caput brachii.r;yes
+FJ1480M;muscles;medial head of left triceps brachii;Caput mediale musculi tricipitis caput brachii.l;yes
+FJ1481;muscles;oblique head of right adductor pollicis;Caput obliquum adductoris pollicis.r;yes
+FJ1481M;muscles;oblique head of left adductor pollicis;Caput obliquum adductoris pollicis.l;yes
+FJ1482;muscles;opponens digiti minimi of right hand;Opponens digiti minimi of hand.r;no
+FJ1482M;muscles;opponens digiti minimi of left hand;Opponens digiti minimi of hand.l;no
+FJ1483;muscles;right abductor pollicis brevis;Abductor brevis pollicis.r;yes
+FJ1483M;muscles;left abductor pollicis brevis;Abductor brevis pollicis.l;yes
+FJ1484;muscles;right abductor pollicis longus;Abductor longus pollicis.r;yes
+FJ1484M;muscles;left abductor pollicis longus;Abductor longus pollicis.l;yes
+FJ1485;muscles;right anconeus;Musculus anconeus.r;yes
+FJ1485M;muscles;left anconeus;Musculus anconeus.l;yes
+FJ1486;muscles;right brachialis;Musculus brachialis.r;yes
+FJ1486M;muscles;left brachialis;Musculus brachialis.l;yes
+FJ1487;muscles;right brachioradialis;Musculus brachioradialis.r;yes
+FJ1487M;muscles;left brachioradialis;Musculus brachioradialis.l;yes
+FJ1488;muscles;right coracobrachialis;Musculus coracobrachialis.r;yes
+FJ1488M;muscles;left coracobrachialis;Musculus coracobrachialis.l;yes
+FJ1489;muscles;right extensor carpi radialis brevis;Extensor radialis brevis carpi.r;yes
+FJ1489M;muscles;left extensor carpi radialis brevis;Extensor radialis brevis carpi.l;yes
+FJ1490;muscles;right extensor carpi radialis longus;Extensor radialis longus carpi.r;yes
+FJ1490M;muscles;left extensor carpi radialis longus;Extensor radialis longus carpi.l;yes
+FJ1491;muscles;right extensor digiti minimi;Extensor digiti minimi.r;yes
+FJ1491M;muscles;left extensor digiti minimi;Extensor digiti minimi.l;yes
+FJ1492;muscles;right extensor digitorum;Extensor digitorum.r;yes
+FJ1492M;muscles;left extensor digitorum;Extensor digitorum.l;yes
+FJ1493;muscles;right extensor indicis;Extensor indicis.r;yes
+FJ1493M;muscles;left extensor indicis;Extensor indicis.l;yes
+FJ1494;muscles;right extensor pollicis brevis;Extensor brevis pollicis.r;yes
+FJ1494M;muscles;left extensor pollicis brevis;Extensor brevis pollicis.l;yes
+FJ1495;muscles;right extensor pollicis longus;Extensor longus pollicis.r;yes
+FJ1495M;muscles;left extensor pollicis longus;Extensor longus pollicis.l;yes
+FJ1496;muscles;right flexor carpi radialis;Flexor radialis carpi.r;yes
+FJ1496M;muscles;left flexor carpi radialis;Flexor radialis carpi.l;yes
+FJ1497;muscles;right flexor digitorum profundus;Flexor profundus digitorum.r;yes
+FJ1497M;muscles;left flexor digitorum profundus;Flexor profundus digitorum.l;yes
+FJ1498;muscles;right flexor pollicis longus;Flexor longus pollicis.r;yes
+FJ1498M;muscles;left flexor pollicis longus;Flexor longus pollicis.l;yes
+FJ1499;muscles;right flexor digitorum superficialis;Flexor superficialis digitorum superficialis.r;yes
+FJ1499M;muscles;left flexor digitorum superficialis;Flexor superficialis digitorum superficialis.l;yes
+FJ1500;muscles;right infraspinatus muscle;Musculus infraspinatus.r;yes
+FJ1500M;muscles;left infraspinatus muscle;Musculus infraspinatus.l;yes
+FJ1501;muscles;right opponens pollicis;Musculus opponens pollicis.r;yes
+FJ1501M;muscles;left opponens pollicis;Musculus opponens pollicis.l;yes
+FJ1502;muscles;right palmaris longus;Musculus palmaris longus.r;yes
+FJ1502M;muscles;left palmaris longus;Musculus palmaris longus.l;yes
+FJ1503;muscles;right pronator quadratus;Pronator quadratus.r;yes
+FJ1503M;muscles;left pronator quadratus;Pronator quadratus.l;yes
+FJ1504;muscles;right subscapularis;Musculus subscapularis.r;yes
+FJ1504M;muscles;left subscapularis;Musculus subscapularis.l;yes
+FJ1505;muscles;right supinator;Supinator.r;yes
+FJ1505M;muscles;left supinator;Supinator.l;yes
+FJ1506;muscles;right supraspinatus;Musculus supraspinatus.r;yes
+FJ1506M;muscles;left supraspinatus;Musculus supraspinatus.l;yes
+FJ1507;muscles;right teres major;Musculus teres major.r;yes
+FJ1507M;muscles;left teres major;Musculus teres major.l;yes
+FJ1508;muscles;right teres minor;Musculus teres minor.r;yes
+FJ1508M;muscles;left teres minor;Musculus teres minor.l;yes
+FJ1509;organs;set of dorsal interossei of right hand;Set of dorsal interossei of hand.r;no
+FJ1509M;organs;set of dorsal interossei of left hand;Set of dorsal interossei of hand.l;no
+FJ1510;organs;set of lumbricals of right hand;Set of lumbricals of hand.r;no
+FJ1510M;organs;set of lumbricals of left hand;Set of lumbricals of hand.l;no
+FJ1511;organs;set of palmar interossei of right hand;Set of palmar interossei of hand.r;no
+FJ1511M;organs;set of palmar interossei of left hand;Set of palmar interossei of hand.l;no
+FJ1512;muscles;short head of right biceps brachii;Caput breve musculi bicipitis brachii.r;yes
+FJ1512M;muscles;short head of left biceps brachii;Caput breve musculi bicipitis brachii.l;yes
+FJ1513;muscles;spinal part of right deltoid;Spinal part of deltoid.r;no
+FJ1513M;muscles;spinal part of left deltoid;Spinal part of deltoid.l;no
+FJ1514;muscles;superficial head of right flexor pollicis brevis;Caput superficiale flexoris brevis pollicis.r;yes
+FJ1514M;muscles;superficial head of left flexor pollicis brevis;Caput superficiale flexoris brevis pollicis.l;yes
+FJ1515;muscles;transverse head of right adductor pollicis;Caput transversum adductoris pollicis.r;yes
+FJ1515M;muscles;transverse head of left adductor pollicis;Caput transversum adductoris pollicis.l;yes
+FJ1516;muscles;ulnar head of right pronator teres;Ulnar head of pronator teres.r;no
+FJ1516M;muscles;ulnar head of left pronator teres;Ulnar head of pronator teres.l;no
+FJ1517;muscles;right extensor carpi ulnaris;Extensor ulnaris carpi.r;yes
+FJ1517M;muscles;left extensor carpi ulnaris;Extensor ulnaris carpi.l;yes
+FJ1518;muscles;ulnar head of right flexor carpi ulnaris;Caput ulnare flexoris ulnaris carpi.r;yes
+FJ1518M;muscles;ulnar head of left flexor carpi ulnaris;Caput ulnare flexoris ulnaris carpi.l;yes
+FJ1520;organs;ascending part of right trapezius;Pars ascendens musculi trapezii.r;yes
+FJ1520M;organs;ascending part of left trapezius;Pars ascendens musculi trapezii.l;yes
+FJ1521;organs;descending part of right trapezius;Pars descendens musculi trapezii.r;yes
+FJ1521M;organs;descending part of left trapezius;Pars descendens musculi trapezii.l;yes
+FJ1522;muscles;right lumbar rotator;Lumbar rotator.r;no
+FJ1522M;muscles;left lumbar rotator;Lumbar rotator.l;no
+FJ1524;muscles;right cervical rotator;Cervical rotator.r;no
+FJ1524M;muscles;left cervical rotator;Cervical rotator.l;no
+FJ1525;muscles;thoracic rotator;Thoracic rotator;no
+FJ1525M;muscles;thoracic rotator;Thoracic rotator;no
+FJ1526;muscles;right iliocostalis cervicis;Iliocostalis cervicis.r;no
+FJ1526M;muscles;left iliocostalis cervicis;Iliocostalis cervicis.l;no
+FJ1527;muscles;right iliocostalis lumborum;Musculus iliocostalis lumborum.r;yes
+FJ1527M;muscles;left iliocostalis lumborum;Musculus iliocostalis lumborum.l;yes
+FJ1528;muscles;right iliocostalis thoracis;Musculus iliocostalis thoracis.r;yes
+FJ1528M;muscles;left iliocostalis thoracis;Musculus iliocostalis thoracis.l;yes
+FJ1532;muscles;right levator scapulae;Levator scapulae.r;yes
+FJ1532M;muscles;left levator scapulae;Levator scapulae.l;yes
+FJ1533;muscles;right longissimus capitis;Musculus longissimus capitis.r;yes
+FJ1533M;muscles;left longissimus capitis;Musculus longissimus capitis.l;yes
+FJ1534;muscles;right longissimus cervicis;Longissimus cervicis.r;no
+FJ1534M;muscles;left longissimus cervicis;Longissimus cervicis.l;no
+FJ1535;muscles;right longissimus thoracis;Musculus longissimus thoracis.r;yes
+FJ1535M;muscles;left longissimus thoracis;Musculus longissimus thoracis.l;yes
+FJ1536;muscles;right rhomboid major;Musculus rhomboideus major.r;yes
+FJ1536M;muscles;left rhomboid major;Musculus rhomboideus major.l;yes
+FJ1537;muscles;right rhomboid minor;Musculus rhomboideus minor.r;yes
+FJ1537M;muscles;left rhomboid minor;Musculus rhomboideus minor.l;yes
+FJ1538;muscles;right semispinalis capitis;Musculus semispinalis capitis.r;yes
+FJ1538M;muscles;left semispinalis capitis;Musculus semispinalis capitis.l;yes
+FJ1539;muscles;right semispinalis cervicis;Semispinalis cervicis.r;no
+FJ1539M;muscles;left semispinalis cervicis;Semispinalis cervicis.l;no
+FJ1540;muscles;right semispinalis thoracis;Musculus semispinalis thoracis.r;yes
+FJ1540M;muscles;left semispinalis thoracis;Musculus semispinalis thoracis.l;yes
+FJ1541;muscles;right serratus posterior inferior;Musculus serratus posterior inferior.r;yes
+FJ1541M;muscles;left serratus posterior inferior;Musculus serratus posterior inferior.l;yes
+FJ1542;muscles;right serratus posterior superior;Musculus serratus posterior superior.r;yes
+FJ1542M;muscles;left serratus posterior superior;Musculus serratus posterior superior.l;yes
+FJ1543;muscles;spinalis;Spinalis;no
+FJ1543M;muscles;spinalis;Spinalis;no
+FJ1544;muscles;right spinalis thoracis;Musculus spinalis thoracis.r;yes
+FJ1544M;muscles;left spinalis thoracis;Musculus spinalis thoracis.l;yes
+FJ1545;muscles;right splenius capitis;Musculus splenius capitis.r;yes
+FJ1545M;muscles;left splenius capitis;Musculus splenius capitis.l;yes
+FJ1546;muscles;right splenius cervicis;Splenius cervicis.r;no
+FJ1546M;muscles;left splenius cervicis;Splenius cervicis.l;no
+FJ1547;muscles;lateral lumbar intertransversarius;Lateral lumbar intertransversarius;no
+FJ1547M;muscles;lateral lumbar intertransversarius;Lateral lumbar intertransversarius;no
+FJ1548;muscles;medial lumbar intertransversarius;Medial lumbar intertransversarius;no
+FJ1548M;muscles;medial lumbar intertransversarius;Medial lumbar intertransversarius;no
+FJ1549;organs;set of anterior cervical intertransversarii;Set of anterior cervical intertransversarii;no
+FJ1549M;organs;set of anterior cervical intertransversarii;Set of anterior cervical intertransversarii;no
+FJ1550;nerves;set of interspinales lumborum;Set of interspinales lumborum;no
+FJ1550M;nerves;set of interspinales lumborum;Set of interspinales lumborum;no
+FJ1551;muscles;right interspinalis thoracis;Interspinalis thoracis.r;no
+FJ1551M;muscles;left interspinalis thoracis;Interspinalis thoracis.l;no
+FJ1552;nerves;set of interspinales cervicis;Set of interspinales cervicis;no
+FJ1552M;nerves;set of interspinales cervicis;Set of interspinales cervicis;no
+FJ1553;organs;set of posterior cervical intertransversarii;Set of posterior cervical intertransversarii;no
+FJ1553M;organs;set of posterior cervical intertransversarii;Set of posterior cervical intertransversarii;no
+FJ1554;muscles;transverse part of right trapezius;Pars transversa musculi trapezii.r;yes
+FJ1554M;muscles;transverse part of left trapezius;Pars transversa musculi trapezii.l;yes
+FJ1555;muscles;left digastric;Musculus digastricus.l;yes
+FJ1556;muscles;right digastric;Musculus digastricus.r;yes
+FJ1557;muscles;inferior oblique part of longus colli;Inferior oblique part of longus colli;no
+FJ1558;muscles;left platysma;Platysma.l;yes
+FJ1559;muscles;left geniohyoid;Musculus geniohyoideus.l;yes
+FJ1560;muscles;left digastric;Musculus digastricus.l;yes
+FJ1561;muscles;left longus capitis;Musculus longus capitis.l;yes
+FJ1562;muscles;left mylohyoid;Musculus mylohyoideus.l;yes
+FJ1563;muscles;left obliquus capitis inferior;Obliquus capitis inferior.l;no
+FJ1564;muscles;left obliquus capitis superior;Obliquus capitis superior.l;no
+FJ1565;muscles;left omohyoid;Musculus omohyoideus.l;yes
+FJ1566;muscles;left rectus capitis anterior;Rectus capitis anterior.l;no
+FJ1567;muscles;left rectus capitis posterior major;Rectus capitis posterior major.l;no
+FJ1568;muscles;left rectus capitis posterior minor;Rectus capitis posterior minor.l;no
+FJ1569;muscles;left rectus capitis lateralis;Rectus capitis lateralis.l;no
+FJ1570;muscles;left scalenus anterior;Musculus scalenus anterior.l;yes
+FJ1571;muscles;left scalenus medius;Musculus scalenus medius.l;yes
+FJ1572;muscles;left scalenus posterior;Musculus scalenus posterior.l;yes
+FJ1573;muscles;left sternocleidomastoid;Musculus sternocleidomastoideus.l;yes
+FJ1574;muscles;left sternohyoid;Musculus sternohyoideus.l;yes
+FJ1575;muscles;left sternothyroid;Musculus sternothyreoideus.l;yes
+FJ1576;muscles;left stylohyoid;Musculus stylohyoideus.l;yes
+FJ1577;muscles;left thyrohyoid;Musculus thyreohyoideus.l;yes
+FJ1578;muscles;left digastric;Musculus digastricus.l;yes
+FJ1579;muscles;right digastric;Musculus digastricus.r;yes
+FJ1580;muscles;right geniohyoid;Musculus geniohyoideus.r;yes
+FJ1581;organs;intermediate tendon;Tendo intermedius;yes
+FJ1582;muscles;right longus capitis;Musculus longus capitis.r;yes
+FJ1583;muscles;right mylohyoid;Musculus mylohyoideus.r;yes
+FJ1584;muscles;right obliquus capitis inferior;Obliquus capitis inferior.r;no
+FJ1585;muscles;right obliquus capitis superior;Obliquus capitis superior.r;no
+FJ1586;muscles;right omohyoid;Musculus omohyoideus.r;yes
+FJ1587;muscles;right platysma;Platysma.r;yes
+FJ1588;muscles;right rectus capitis anterior;Rectus capitis anterior.r;no
+FJ1589;muscles;right rectus capitis posterior major;Rectus capitis posterior major.r;no
+FJ1590;muscles;right rectus capitis posterior minor;Rectus capitis posterior minor.r;no
+FJ1591;muscles;right rectus capitis lateralis;Rectus capitis lateralis.r;no
+FJ1592;muscles;right scalenus anterior;Musculus scalenus anterior.r;yes
+FJ1593;muscles;right scalenus medius;Musculus scalenus medius.r;yes
+FJ1594;muscles;right scalenus posterior;Musculus scalenus posterior.r;yes
+FJ1595;muscles;right sternocleidomastoid;Musculus sternocleidomastoideus.r;yes
+FJ1596;muscles;right sternohyoid;Musculus sternohyoideus.r;yes
+FJ1597;muscles;right sternothyroid;Musculus sternothyreoideus.r;yes
+FJ1598;muscles;right stylohyoid;Musculus stylohyoideus.r;yes
+FJ1599;muscles;right thyrohyoid;Musculus thyreohyoideus.r;yes
+FJ1600;muscles;superior oblique part of longus colli;Superior oblique part of longus colli;no
+FJ1601;muscles;vertical intermediate part of longus colli;Vertical intermediate part of longus colli;no
+FJ1654;vessels;right anterior cerebral artery;Arteria cerebri anterior.r;yes
+FJ1654M;vessels;left anterior cerebral artery;Arteria cerebri anterior.l;yes
+FJ1655;vessels;anterior communicating artery;Arteria communicans anterior;yes
+FJ1656;vessels;anterior inferior cerebellar artery;Arteria cerebelli inferior anterior;yes
+FJ1656M;vessels;anterior inferior cerebellar artery;Arteria cerebelli inferior anterior;yes
+FJ1657;nerves;right anterior spinal artery;Arteria spinalis anterior.r;yes
+FJ1657M;nerves;left anterior spinal artery;Arteria spinalis anterior.l;yes
+FJ1658;vessels;right anterior choroidal artery;Arteria choroidea anterior.r;yes
+FJ1658M;vessels;left anterior choroidal artery;Arteria choroidea anterior.l;yes
+FJ1659;vessels;right anterior temporal artery;Anterior temporal artery.r;no
+FJ1659M;vessels;left anterior temporal artery;Anterior temporal artery.l;no
+FJ1660;vessels;insular part of right middle cerebral artery;Insular part of middle cerebral artery.r;no
+FJ1660M;vessels;insular part of left middle cerebral artery;Insular part of middle cerebral artery.l;no
+FJ1661;vessels;anterior temporal branch of right lateral occipital artery;Anterior temporal branch of lateral occipital artery.r;no
+FJ1661M;vessels;anterior temporal branch of left lateral occipital artery;Anterior temporal branch of lateral occipital artery.l;no
+FJ1662;vessels;anterolateral central branch of right middle cerebral artery;Anterolateral central branch of middle cerebral artery.r;no
+FJ1662M;vessels;anterolateral central branch of left middle cerebral artery;Anterolateral central branch of middle cerebral artery.l;no
+FJ1663;vessels;anterolateral central branch of right middle cerebral artery;Anterolateral central branch of middle cerebral artery.r;no
+FJ1663M;vessels;anterolateral central branch of left middle cerebral artery;Anterolateral central branch of middle cerebral artery.l;no
+FJ1664;vessels;artery of central sulcus;Artery of central sulcus;no
+FJ1664M;vessels;artery of central sulcus;Artery of central sulcus;no
+FJ1665;vessels;artery of central sulcus;Artery of central sulcus;no
+FJ1665M;vessels;artery of central sulcus;Artery of central sulcus;no
+FJ1666;vessels;artery of right postcentral sulcus;Artery of postcentral sulcus.r;no
+FJ1666M;vessels;artery of left postcentral sulcus;Artery of postcentral sulcus.l;no
+FJ1667;vessels;right anterior parietal artery;Anterior parietal artery.r;no
+FJ1667M;vessels;left anterior parietal artery;Anterior parietal artery.l;no
+FJ1668;vessels;artery of right precentral sulcus;Artery of precentral sulcus.r;no
+FJ1668M;vessels;artery of left precentral sulcus;Artery of precentral sulcus.l;no
+FJ1669;vessels;artery of right precentral sulcus;Artery of precentral sulcus.r;no
+FJ1669M;vessels;artery of left precentral sulcus;Artery of precentral sulcus.l;no
+FJ1670;vessels;artery of right precentral sulcus;Artery of precentral sulcus.r;no
+FJ1670M;vessels;artery of left precentral sulcus;Artery of precentral sulcus.l;no
+FJ1671;vessels;precuneal branch of right pericallosal artery;Precuneal branch of pericallosal artery.r;no
+FJ1671M;vessels;precuneal branch of left pericallosal artery;Precuneal branch of pericallosal artery.l;no
+FJ1672;vessels;basilar artery;Arteria basilaris;yes
+FJ1673;vessels;branch of right middle cerebral artery to right angular gyrus;Branch of middle cerebral artery to angular gyrus.r;no
+FJ1673M;vessels;branch of left middle cerebral artery to left angular gyrus;Branch of middle cerebral artery to angular gyrus.l;no
+FJ1674;vessels;branch of right anterior choroidal artery to posterior limb of right internal capsule;Branch of anterior choroidal artery to posterior limb of internal capsule.r;no
+FJ1674M;vessels;branch of left anterior choroidal artery to posterior limb of left internal capsule;Branch of anterior choroidal artery to posterior limb of internal capsule.l;no
+FJ1675;vessels;right thalamogeniculate artery;Thalamogeniculate artery.r;no
+FJ1675M;vessels;left thalamogeniculate artery;Thalamogeniculate artery.l;no
+FJ1676;vessels;right callosomarginal artery;Arteria callosomarginalis.r;yes
+FJ1676M;vessels;left callosomarginal artery;Arteria callosomarginalis.l;yes
+FJ1677;vessels;right splenial artery;Splenial artery.r;no
+FJ1677M;vessels;left splenial artery;Splenial artery.l;no
+FJ1678;vessels;right splenial artery;Splenial artery.r;no
+FJ1678M;vessels;left splenial artery;Splenial artery.l;no
+FJ1679;vessels;hypothalamic branch of right posterior communicating artery;Hypothalamic branch of posterior communicating artery.r;no
+FJ1679M;vessels;hypothalamic branch of left posterior communicating artery;Hypothalamic branch of posterior communicating artery.l;no
+FJ1680;vessels;middle temporal branch of right lateral occipital artery;Middle temporal branch of lateral occipital artery.r;no
+FJ1680M;vessels;middle temporal branch of left lateral occipital artery;Middle temporal branch of lateral occipital artery.l;no
+FJ1681;vessels;intermediomedial branch of right callosomarginal artery;Intermediomedial branch of callosomarginal artery.r;no
+FJ1681M;vessels;intermediomedial branch of left callosomarginal artery;Intermediomedial branch of callosomarginal artery.l;no
+FJ1682;vessels;right internal carotid artery;Carotis interna.r;yes
+FJ1682M;vessels;left internal carotid artery;Carotis interna.l;yes
+FJ1683;vessels;lateral branch of right superior cerebellar artery;Lateral branch of superior cerebellar artery.r;no
+FJ1683M;vessels;lateral branch of left superior cerebellar artery;Lateral branch of superior cerebellar artery.l;no
+FJ1684;vessels;lateral branch of right pontine artery;Lateral branch of pontine artery.r;no
+FJ1684M;vessels;lateral branch of left pontine artery;Lateral branch of pontine artery.l;no
+FJ1685;vessels;right lateral frontobasal artery;Lateral frontobasal artery.r;no
+FJ1685M;vessels;left lateral frontobasal artery;Lateral frontobasal artery.l;no
+FJ1686;vessels;right lateral frontobasal artery;Lateral frontobasal artery.r;no
+FJ1686M;vessels;left lateral frontobasal artery;Lateral frontobasal artery.l;no
+FJ1687;vessels;right lateral occipital artery;Arteria occipitalis lateralis.r;yes
+FJ1687M;vessels;left lateral occipital artery;Arteria occipitalis lateralis.l;yes
+FJ1688;vessels;medial branch of right superior cerebellar artery;Medial branch of superior cerebellar artery.r;no
+FJ1688M;vessels;medial branch of left superior cerebellar artery;Medial branch of superior cerebellar artery.l;no
+FJ1689;vessels;medial branch of right pontine artery;Medial branch of pontine artery.r;no
+FJ1689M;vessels;medial branch of left pontine artery;Medial branch of pontine artery.l;no
+FJ1690;vessels;right medial frontobasal artery;Medial frontobasal artery.r;no
+FJ1690M;vessels;left medial frontobasal artery;Medial frontobasal artery.l;no
+FJ1691;vessels;right medial occipital artery;Arteria occipitalis medialis.r;yes
+FJ1691M;vessels;left medial occipital artery;Arteria occipitalis medialis.l;yes
+FJ1692;vessels;sphenoid part of right middle cerebral artery;Sphenoid part of middle cerebral artery.r;no
+FJ1692M;vessels;sphenoid part of left middle cerebral artery;Sphenoid part of middle cerebral artery.l;no
+FJ1693;vessels;middle temporal branch of right middle cerebral artery;Middle temporal branch of middle cerebral artery.r;no
+FJ1693M;vessels;middle temporal branch of left middle cerebral artery;Middle temporal branch of middle cerebral artery.l;no
+FJ1694;vessels;insular part of right middle cerebral artery;Insular part of middle cerebral artery.r;no
+FJ1694M;vessels;insular part of left middle cerebral artery;Insular part of middle cerebral artery.l;no
+FJ1695;vessels;right ophthalmic artery;Arteria ophthalmica.r;yes
+FJ1695M;vessels;left ophthalmic artery;Arteria ophthalmica.l;yes
+FJ1696;vessels;paracentral branch of right callosomarginal artery;Paracentral branch of callosomarginal artery.r;no
+FJ1696M;vessels;paracentral branch of left callosomarginal artery;Paracentral branch of callosomarginal artery.l;no
+FJ1697;vessels;paracentral branch of right callosomarginal artery;Paracentral branch of callosomarginal artery.r;no
+FJ1697M;vessels;paracentral branch of left callosomarginal artery;Paracentral branch of callosomarginal artery.l;no
+FJ1698;vessels;paracentral branch of right callosomarginal artery;Paracentral branch of callosomarginal artery.r;no
+FJ1698M;vessels;paracentral branch of left callosomarginal artery;Paracentral branch of callosomarginal artery.l;no
+FJ1699;vessels;right pericallosal artery;Arteria pericallosa.r;yes
+FJ1699M;vessels;left pericallosal artery;Arteria pericallosa.l;yes
+FJ1700;vessels;right posterior inferior cerebellar artery;Arteria cerebelli inferior posterior.r;yes
+FJ1700M;vessels;left posterior inferior cerebellar artery;Arteria cerebelli inferior posterior.l;yes
+FJ1701;vessels;right posterior inferior cerebellar artery;Arteria cerebelli inferior posterior.r;yes
+FJ1701M;vessels;left posterior inferior cerebellar artery;Arteria cerebelli inferior posterior.l;yes
+FJ1702;vessels;right posterior inferior cerebellar artery;Arteria cerebelli inferior posterior.r;yes
+FJ1702M;vessels;left posterior inferior cerebellar artery;Arteria cerebelli inferior posterior.l;yes
+FJ1703;vessels;right posterior inferior cerebellar artery;Arteria cerebelli inferior posterior.r;yes
+FJ1703M;vessels;left posterior inferior cerebellar artery;Arteria cerebelli inferior posterior.l;yes
+FJ1704;vessels;right posterior inferior cerebellar artery;Arteria cerebelli inferior posterior.r;yes
+FJ1704M;vessels;left posterior inferior cerebellar artery;Arteria cerebelli inferior posterior.l;yes
+FJ1705;vessels;right posterior inferior cerebellar artery;Arteria cerebelli inferior posterior.r;yes
+FJ1705M;vessels;left posterior inferior cerebellar artery;Arteria cerebelli inferior posterior.l;yes
+FJ1706;vessels;right posterior inferior cerebellar artery;Arteria cerebelli inferior posterior.r;yes
+FJ1706M;vessels;left posterior inferior cerebellar artery;Arteria cerebelli inferior posterior.l;yes
+FJ1707;vessels;right posterior inferior cerebellar artery;Arteria cerebelli inferior posterior.r;yes
+FJ1707M;vessels;left posterior inferior cerebellar artery;Arteria cerebelli inferior posterior.l;yes
+FJ1708;vessels;right posterior inferior cerebellar artery;Arteria cerebelli inferior posterior.r;yes
+FJ1708M;vessels;left posterior inferior cerebellar artery;Arteria cerebelli inferior posterior.l;yes
+FJ1709;vessels;right posterior inferior cerebellar artery;Arteria cerebelli inferior posterior.r;yes
+FJ1709M;vessels;left posterior inferior cerebellar artery;Arteria cerebelli inferior posterior.l;yes
+FJ1710;vessels;right posterior inferior cerebellar artery;Arteria cerebelli inferior posterior.r;yes
+FJ1710M;vessels;left posterior inferior cerebellar artery;Arteria cerebelli inferior posterior.l;yes
+FJ1711;vessels;right posterior inferior cerebellar artery;Arteria cerebelli inferior posterior.r;yes
+FJ1711M;vessels;left posterior inferior cerebellar artery;Arteria cerebelli inferior posterior.l;yes
+FJ1712;vessels;right polar temporal artery;Polar temporal artery.r;no
+FJ1712M;vessels;left polar temporal artery;Polar temporal artery.l;no
+FJ1713;vessels;right posterior communicating artery;Arteria communicans posterior.r;yes
+FJ1713M;vessels;left posterior communicating artery;Arteria communicans posterior.l;yes
+FJ1714;vessels;postcommunicating part of right posterior cerebral artery;Postcommunicating part of posterior cerebral artery.r;no
+FJ1714M;vessels;postcommunicating part of left posterior cerebral artery;Postcommunicating part of posterior cerebral artery.l;no
+FJ1715;vessels;right posterior inferior cerebellar artery;Arteria cerebelli inferior posterior.r;yes
+FJ1715M;vessels;left posterior inferior cerebellar artery;Arteria cerebelli inferior posterior.l;yes
+FJ1716;vessels;right posterior parietal artery;Posterior parietal artery.r;no
+FJ1716M;vessels;left posterior parietal artery;Posterior parietal artery.l;no
+FJ1717;vessels;posterior temporal branch of right middle cerebral artery;Posterior temporal branch of middle cerebral artery.r;no
+FJ1717M;vessels;posterior temporal branch of left middle cerebral artery;Posterior temporal branch of middle cerebral artery.l;no
+FJ1718;vessels;trunk of inferior terminal branch of right middle cerebral artery;Trunk of inferior terminal branch of middle cerebral artery.r;no
+FJ1718M;vessels;trunk of inferior terminal branch of left middle cerebral artery;Trunk of inferior terminal branch of middle cerebral artery.l;no
+FJ1719;vessels;set of posterior temporal branches of lateral occipital artery;Set of posterior temporal branches of lateral occipital artery;no
+FJ1719M;vessels;set of posterior temporal branches of lateral occipital artery;Set of posterior temporal branches of lateral occipital artery;no
+FJ1720;vessels;right thalamoperforating artery;Thalamoperforating artery.r;no
+FJ1720M;vessels;left thalamoperforating artery;Thalamoperforating artery.l;no
+FJ1721;vessels;posteromedial central branch of right posterior cerebral artery;Posteromedial central branch of posterior cerebral artery.r;no
+FJ1721M;vessels;posteromedial central branch of left posterior cerebral artery;Posteromedial central branch of posterior cerebral artery.l;no
+FJ1722;vessels;posteromedial branch of right callosomarginal artery;Posteromedial branch of callosomarginal artery.r;no
+FJ1722M;vessels;posteromedial branch of left callosomarginal artery;Posteromedial branch of callosomarginal artery.l;no
+FJ1723;vessels;precommunicating part of right posterior cerebral artery;Precommunicating part of posterior cerebral artery.r;no
+FJ1723M;vessels;precommunicating part of left posterior cerebral artery;Precommunicating part of posterior cerebral artery.l;no
+FJ1724;vessels;right prefrontal artery;Prefrontal artery.r;no
+FJ1724M;vessels;left prefrontal artery;Prefrontal artery.l;no
+FJ1725;vessels;right vertebral artery;Arteria vertebralis.r;yes
+FJ1725M;vessels;left vertebral artery;Arteria vertebralis.l;yes
+FJ1726;vessels;right superior cerebellar artery;Arteria cerebelli superior.r;yes
+FJ1726M;vessels;left superior cerebellar artery;Arteria cerebelli superior.l;yes
+FJ1727;vessels;right posterior medial choroidal artery;Posterior medial choroidal artery.r;no
+FJ1727M;vessels;left posterior medial choroidal artery;Posterior medial choroidal artery.l;no
+FJ1728;vessels;superior vermian branch of medial branch of right superior cerebellar artery;Superior vermian branch of medial branch of superior cerebellar artery.r;no
+FJ1728M;vessels;superior vermian branch of medial branch of left superior cerebellar artery;Superior vermian branch of medial branch of superior cerebellar artery.l;no
+FJ1729;vessels;temporo-occipital branch of right middle cerebral artery;Temporo-occipital branch of middle cerebral artery.r;no
+FJ1729M;vessels;temporo-occipital branch of left middle cerebral artery;Temporo-occipital branch of middle cerebral artery.l;no
+FJ1730;nerves;third ventricle;Ventriculus tertius;yes
+FJ1731;nerves;fourth ventricle;Ventriculus quartus;yes
+FJ1732;nerves;left angular gyrus;Gyrus angularis.l;yes
+FJ1733;nerves;right angular gyrus;Gyrus angularis.r;yes
+FJ1734;nerves;anterior commissure;Commissura anterior;yes
+FJ1735;nerves;brachium of left superior colliculus;Brachium colliculi superioris.l;yes
+FJ1736;nerves;brachium of right superior colliculus;Brachium colliculi superioris.r;yes
+FJ1737;nerves;central canal of spinal cord;Central canal of spinal cord;no
+FJ1738;nerves;cerebral aqueduct;Cerebral aqueduct;no
+FJ1739;nerves;left cingulate gyrus;Gyrus cinguli.l;yes
+FJ1740;nerves;right cingulate gyrus;Gyrus cinguli.r;yes
+FJ1741;nerves;commissure of fornix of forebrain;Commissure of fornix of forebrain;no
+FJ1742;nerves;corpus callosum;Corpus callosum;yes
+FJ1743;nerves;habenula;Habenula;yes
+FJ1744;nerves;left inferior frontal gyrus;Gyrus frontalis inferior.l;yes
+FJ1745;nerves;right inferior frontal gyrus;Gyrus frontalis inferior.r;yes
+FJ1746;nerves;left inferior temporal gyrus;Gyrus temporalis inferior.l;yes
+FJ1747;nerves;right inferior temporal gyrus;Gyrus temporalis inferior.r;yes
+FJ1748;nerves;left insula;Insula.l;yes
+FJ1749;nerves;right insula;Insula.r;yes
+FJ1750;nerves;left internal capsule;Capsula interna.l;yes
+FJ1751;nerves;right internal capsule;Capsula interna.r;yes
+FJ1752;organs;anatomical conduit space;Anatomical conduit space;no
+FJ1753;nerves;left amygdala;Amygdala.l;no
+FJ1754;nerves;left caudate nucleus;Nucleus caudatus.l;yes
+FJ1755;nerves;choroid plexus of cerebral hemisphere;Choroid plexus of cerebral hemisphere;no
+FJ1756;nerves;left fornix of forebrain;Fornix of forebrain.l;no
+FJ1757;nerves;left globus pallidus;Globus pallidus.l;yes
+FJ1758;nerves;white matter of left cerebral hemisphere;White matter of cerebral hemisphere.l;no
+FJ1759;organs;left hippocampus;Hippocampus.l;yes
+FJ1760;nerves;hypothalamus;Hypothalamus;yes
+FJ1761;nerves;brachium of left inferior colliculus;Brachium colliculi inferioris.l;yes
+FJ1762;nerves;left inferior colliculus;Colliculus inferior.l;yes
+FJ1763;organs;subarachnoid incisure;Subarachnoid incisure;no
+FJ1764;nerves;lamina terminalis;Lamina terminalis;yes
+FJ1766;nerves;left lateral geniculate body;Corpus geniculatum laterale.l;yes
+FJ1767;nerves;left lateral ventricle;Ventriculus lateralis.l;yes
+FJ1768;nerves;mammillary body;Mammillary body;no
+FJ1769;nerves;segment of hindbrain;Segment of hindbrain;no
+FJ1770;nerves;cardinal segment of brain;Cardinal segment of brain;no
+FJ1771;nerves;optic chiasm;Chiasma opticum;yes
+FJ1772;nerves;left optic nerve;Optic nerve.l;no
+FJ1773;nerves;left optic tract;Tractus opticus.l;yes
+FJ1774;nerves;peduncle of midbrain;Peduncle of midbrain;no
+FJ1775;nerves;segment of metencephalon;Segment of metencephalon;no
+FJ1776;nerves;left putamen;Putamen.l;yes
+FJ1777;nerves;left stria medullaris of thalamus;Stria medullaris of thalamus.l;no
+FJ1778;nerves;left stria terminalis;Stria terminalis.l;yes
+FJ1779;nerves;left superior colliculus;Colliculus superior.l;yes
+FJ1780;nerves;tuber cinereum;Tuber cinereum;yes
+FJ1781;nerves;cerebellum;Cerebellum;yes
+FJ1782;nerves;left thalamus;Thalamus.l;yes
+FJ1783;nerves;left fusiform gyrus;Fusiform gyrus.l;no
+FJ1784;nerves;right fusiform gyrus;Fusiform gyrus.r;no
+FJ1785;nerves;left parahippocampal gyrus;Gyrus parahippocampalis.l;yes
+FJ1786;nerves;right parahippocampal gyrus;Gyrus parahippocampalis.r;yes
+FJ1787;nerves;left middle frontal gyrus;Gyrus frontalis medius.l;yes
+FJ1788;nerves;right middle frontal gyrus;Gyrus frontalis medius.r;yes
+FJ1789;nerves;left middle temporal gyrus;Gyrus temporalis medius.l;yes
+FJ1790;nerves;right middle temporal gyrus;Gyrus temporalis medius.r;yes
+FJ1791;nerves;left occipital lobe;Lobus occipitalis.l;yes
+FJ1792;nerves;right occipital lobe;Lobus occipitalis.r;yes
+FJ1793;nerves;orbital gyrus;Orbital gyrus;no
+FJ1794;nerves;orbital gyrus;Orbital gyrus;no
+FJ1795;nerves;pineal body;Pineal body;no
+FJ1796;organs;pituitary gland;Glandula pituitana;yes
+FJ1797;nerves;left postcentral gyrus;Gyrus postcentralis.l;yes
+FJ1798;nerves;right postcentral gyrus;Gyrus postcentralis.r;yes
+FJ1799;nerves;posterior commissure;Commissura posterior;yes
+FJ1800;nerves;left precentral gyrus;Gyrus precentralis.l;yes
+FJ1801;nerves;right precentral gyrus;Gyrus precentralis.r;yes
+FJ1802;nerves;right caudate nucleus;Nucleus caudatus.r;yes
+FJ1803;nerves;choroid plexus of cerebral hemisphere;Choroid plexus of cerebral hemisphere;no
+FJ1804;nerves;right fornix of forebrain;Fornix of forebrain.r;no
+FJ1805;nerves;right globus pallidus;Globus pallidus.r;yes
+FJ1806;nerves;white matter of right cerebral hemisphere;White matter of cerebral hemisphere.r;no
+FJ1807;organs;right hippocampus;Hippocampus.r;yes
+FJ1808;nerves;hypothalamus;Hypothalamus;yes
+FJ1809;nerves;brachium of right inferior colliculus;Brachium colliculi inferioris.r;yes
+FJ1810;nerves;right inferior colliculus;Colliculus inferior.r;yes
+FJ1811;organs;subarachnoid incisure;Subarachnoid incisure;no
+FJ1812;nerves;lamina terminalis;Lamina terminalis;yes
+FJ1813;nerves;right lateral geniculate body;Corpus geniculatum laterale.r;yes
+FJ1814;nerves;right lateral ventricle;Ventriculus lateralis.r;yes
+FJ1815;nerves;mammillary body;Mammillary body;no
+FJ1816;nerves;right medial geniculate body;Corpus geniculatum mediale.r;yes
+FJ1816M;nerves;left medial geniculate body;Corpus geniculatum mediale.l;yes
+FJ1817;nerves;cardinal segment of brain;Cardinal segment of brain;no
+FJ1818;nerves;optic chiasm;Chiasma opticum;yes
+FJ1819;nerves;right optic nerve;Optic nerve.r;no
+FJ1820;nerves;right optic tract;Tractus opticus.r;yes
+FJ1821;nerves;peduncle of midbrain;Peduncle of midbrain;no
+FJ1822;nerves;segment of metencephalon;Segment of metencephalon;no
+FJ1823;nerves;right putamen;Putamen.r;yes
+FJ1824;nerves;right stria medullaris of thalamus;Stria medullaris of thalamus.r;no
+FJ1825;nerves;stria terminalis;Stria terminalis;yes
+FJ1826;nerves;right superior colliculus;Colliculus superior.r;yes
+FJ1827;nerves;right thalamus;Thalamus.r;yes
+FJ1828;nerves;tuber cinereum;Tuber cinereum;yes
+FJ1829;nerves;right amygdala;Amygdala.r;no
+FJ1830;nerves;cerebellum;Cerebellum;yes
+FJ1831;nerves;segment of hindbrain;Segment of hindbrain;no
+FJ1832;nerves;septum of telencephalon;Septum of telencephalon;no
+FJ1833;nerves;left superior frontal gyrus;Gyrus frontalis superior.l;yes
+FJ1834;nerves;right superior frontal gyrus;Gyrus frontalis superior.r;yes
+FJ1835;nerves;left superior parietal lobule;Lobulus parietalis superior.l;yes
+FJ1836;nerves;right superior parietal lobule;Lobulus parietalis superior.r;yes
+FJ1837;nerves;anterior part of left superior temporal gyrus;Anterior part of superior temporal gyrus.l;no
+FJ1838;nerves;anterior part of right superior temporal gyrus;Anterior part of superior temporal gyrus.r;no
+FJ1839;nerves;posterior part of left superior temporal gyrus;Posterior part of superior temporal gyrus.l;no
+FJ1840;nerves;posterior part of right superior temporal gyrus;Posterior part of superior temporal gyrus.r;no
+FJ1841;nerves;left supramarginal gyrus;Gyrus supramarginalis.l;yes
+FJ1842;nerves;right supramarginal gyrus;Gyrus supramarginalis.r;yes
+FJ1843;organs;region of dura mater;Region of dura mater;no
+FJ1844;vessels;basilar artery;Arteria basilaris;yes
+FJ1846;vessels;celiac artery;Celiac artery;no
+FJ1853;vessels;hepatic portal vein;Vena portae hepatis;yes
+FJ1858;organs;hepatovenous segment ix;Hepatovenous segment ix;no
+FJ1867;vessels;tributary of middle hepatic vein;Tributary of middle hepatic vein;no
+FJ1874;vessels;left lobe branch of left hepatic artery;Lobe branch of hepatic artery.l;no
+FJ1883;organs;caudate lobe tributary of left hepatic biliary tree;Caudate lobe tributary of hepatic biliary tree.l;no
+FJ1893;vessels;left portal vein;Portal vein.l;no
+FJ1895;organs;pancreas;Pancreas;yes
+FJ1896;organs;pancreatic duct;Ductus pancreaticus;yes
+FJ1913;vessels;right portal vein;Portal vein.r;no
+FJ1914;vessels;caudate lobe branch of right portal vein;Caudate lobe branch of portal vein.r;no
+FJ1916;vessels;caudate lobe branch of right hepatic artery;Caudate lobe branch of hepatic artery.r;no
+FJ1924;vessels;right lobe branch of right hepatic artery;Lobe branch of hepatic artery.r;no
+FJ1928;vessels;superior mesenteric artery;Arteria mesenterica superior;yes
+FJ1931;vessels;descending thoracic aorta;Descending thoracic aorta;no
+FJ1932;vessels;abdominal aorta;Aorta abdominalis;yes
+FJ1933;vessels;bronchial artery;Bronchial artery;no
+FJ1934;vessels;esophageal artery;Esophageal artery;no
+FJ1935;vessels;right superior intercostal artery;Superior intercostal artery.r;no
+FJ1936;vessels;right superior epigastric artery;Arteria epigastrica superior.r;yes
+FJ1937;vessels;right internal thoracic artery;Arteria thoracica interna.r;yes
+FJ1938;vessels;right lateral thoracic artery;Arteria thoracica lateralis.r;yes
+FJ1939;vessels;right first posterior intercostal artery;Arteria intercostalis posterior prima.r;yes
+FJ1950;vessels;right second posterior intercostal artery;Arteria intercostalis posterior secunda.r;yes
+FJ1961;organs;posterior intercostal arteries;Arteriae intercostales posteriores;yes
+FJ1967;vessels;right subcostal artery;Arteria subcostalis.r;yes
+FJ1969;vessels;right musculophrenic artery;Arteria musculophrenica.r;yes
+FJ1970;vessels;left superior intercostal artery;Superior intercostal artery.l;no
+FJ1971;vessels;left superior epigastric artery;Arteria epigastrica superior.l;yes
+FJ1972;vessels;left internal thoracic artery;Arteria thoracica interna.l;yes
+FJ1973;vessels;left first posterior intercostal artery;Arteria intercostalis posterior prima.l;yes
+FJ1974;vessels;left second posterior intercostal artery;Arteria intercostalis posterior secunda.l;yes
+FJ1975;organs;posterior intercostal arteries;Arteriae intercostales posteriores;yes
+FJ1976;vessels;left lateral thoracic artery;Arteria thoracica lateralis.l;yes
+FJ1977;vessels;left subcostal artery;Arteria subcostalis.l;yes
+FJ1979;vessels;left musculophrenic artery;Arteria musculophrenica.l;yes
+FJ1981;vessels;accessory hemiazygos vein;Accessory hemiazygos vein;no
+FJ1985;organs;set of anterior intercostal veins;Set of anterior intercostal veins;no
+FJ1986;vessels;left superior intercostal vein;Superior intercostal vein.l;no
+FJ1987;vessels;left subcostal vein;Subcostal vein.l;no
+FJ1988;vessels;left musculophrenic vein;Musculophrenic vein.l;no
+FJ1991;vessels;right superior intercostal vein;Superior intercostal vein.r;no
+FJ1993;vessels;internal thoracic vein;Internal thoracic vein;no
+FJ1994;organs;set of anterior intercostal veins;Set of anterior intercostal veins;no
+FJ1995;vessels;right subcostal vein;Subcostal vein.r;no
+FJ1996;vessels;right musculophrenic vein;Musculophrenic vein.r;no
+FJ2011;vessels;superior mesenteric artery;Arteria mesenterica superior;yes
+FJ2013;vessels;celiac artery;Celiac artery;no
+FJ2025;vessels;marginal colic artery;Marginal colic artery;no
+FJ2034;vessels;ileal branch of inferior branch of ileocolic artery;Ileal branch of inferior branch of ileocolic artery;no
+FJ2038;vessels;right renal artery;Arteria renalis.r;yes
+FJ2041;vessels;right anterior segmental artery;Arteria segmentalis anterior.r;yes
+FJ2042;vessels;superior segmental branch of right renal artery;Superior segmental branch of renal artery.r;no
+FJ2043;vessels;inferior segmental branch of right renal artery;Inferior segmental branch of renal artery.r;no
+FJ2044;vessels;right anterior segmental artery;Arteria segmentalis anterior.r;yes
+FJ2045;vessels;posterior segmental branch of right renal artery;Posterior segmental branch of renal artery.r;no
+FJ2046;vessels;left renal artery;Arteria renalis.l;yes
+FJ2049;vessels;inferior segmental branch of left renal artery;Inferior segmental branch of renal artery.l;no
+FJ2052;vessels;superior segmental branch of left renal artery;Superior segmental branch of renal artery.l;no
+FJ2053;vessels;posterior segmental branch of left renal artery;Posterior segmental branch of renal artery.l;no
+FJ2054;vessels;posterior segmental branch of left renal artery;Posterior segmental branch of renal artery.l;no
+FJ2055;vessels;right dorsalis pedis artery;Arteria dorsalis pedis.r;yes
+FJ2056;vessels;tributary of internal pudendal vein;Tributary of internal pudendal vein;no
+FJ2057;vessels;descending branch of right lateral circumflex femoral artery;Ramus descendens arteriae circumflexae lateralis femoris.r;yes
+FJ2058;vessels;branch of lateral plantar artery;Branch of lateral plantar artery;no
+FJ2059;vessels;dorsal venous arch of left foot;Arcus venosus dorsalis pedis.l;yes
+FJ2060;vessels;dorsal venous arch of left foot;Arcus venosus dorsalis pedis.l;yes
+FJ2061;vessels;dorsal venous arch of right foot;Arcus venosus dorsalis pedis.r;yes
+FJ2062;vessels;dorsal venous arch of right foot;Arcus venosus dorsalis pedis.r;yes
+FJ2063;vessels;descending branch of left lateral circumflex femoral artery;Ramus descendens arteriae circumflexae lateralis femoris.l;yes
+FJ2064;vessels;branch of lateral plantar artery;Branch of lateral plantar artery;no
+FJ2065;vessels;left anterior tibial artery;Arteria tibialis anterior.l;yes
+FJ2066;vessels;left anterior tibial recurrent artery;Arteria recurrens tibialis anterior.l;yes
+FJ2067;vessels;left arcuate artery;Arteria arcuata.l;yes
+FJ2068;vessels;left deep plantar artery;Arteria plantaris profunda.l;yes
+FJ2069;vessels;left descending genicular artery;Arteria descendens genus.l;yes
+FJ2072;vessels;dorsal digital artery of foot;Dorsal digital artery of foot;no
+FJ2073;vessels;left dorsalis pedis artery;Arteria dorsalis pedis.l;yes
+FJ2074;vessels;left femoral artery;Arteria femoralis.l;yes
+FJ2076;vessels;left inferior lateral genicular artery;Arteria inferior lateralis genus.l;yes
+FJ2077;vessels;left inferior medial genicular artery;Arteria inferior medialis genus.l;yes
+FJ2078;vessels;left lateral circumflex femoral artery;Arteria circumflexa lateralis femoris.l;yes
+FJ2079;vessels;left lateral plantar artery;Arteria plantaris lateralis.l;yes
+FJ2080;vessels;left lateral superior genicular artery;Lateral superior genicular artery.l;no
+FJ2081;vessels;left lateral tarsal artery;Arteria tarsea lateralis.l;yes
+FJ2082;vessels;left medial plantar artery;Arteria plantaris medialis.l;yes
+FJ2083;vessels;left medial superior genicular artery;Medial superior genicular artery.l;no
+FJ2084;vessels;left middle genicular artery;Middle genicular artery.l;no
+FJ2085;vessels;left plantar arch;Arcus plantaris.l;yes
+FJ2086;vessels;left popliteal artery;Arteria poplitea.l;yes
+FJ2087;vessels;left posterior tibial artery;Arteria tibialis posterior.l;yes
+FJ2089;vessels;left superficial medial plantar artery;Superficial medial plantar artery.l;no
+FJ2090;organs;set of perforating arteries;Set of perforating arteries;no
+FJ2091;vessels;set of calcaneal branches of posterior tibial artery;Set of calcaneal branches of posterior tibial artery;no
+FJ2092;organs;set of common plantar digital arteries;Set of common plantar digital arteries;no
+FJ2093;organs;set of dorsal digital arteries;Set of dorsal digital arteries;no
+FJ2094;organs;set of perforating arteries;Set of perforating arteries;no
+FJ2095;organs;set of plantar digital arteries proper;Set of plantar digital arteries proper;no
+FJ2096;vessels;plantar metatarsal artery;Plantar metatarsal artery;no
+FJ2097;vessels;left anterior tibial vein;Anterior tibial vein.l;no
+FJ2099;vessels;left deep femoral vein;Vena profunda femoris.l;yes
+FJ2100;organs;set of perforating veins;Set of perforating veins;no
+FJ2102;vessels;left femoral vein;Vena femoralis.l;yes
+FJ2103;vessels;left great saphenous vein;Vena saphena magna.l;yes
+FJ2107;vessels;left genicular vein;Genicular vein.l;no
+FJ2108;vessels;left genicular vein;Genicular vein.l;no
+FJ2113;vessels;tributary of plantar venous arch;Tributary of plantar venous arch;no
+FJ2115;vessels;tributary of plantar venous arch;Tributary of plantar venous arch;no
+FJ2117;vessels;left popliteal vein;Vena poplitea.l;yes
+FJ2118;vessels;left posterior tibial vein;Vena tibialis posterior.l;yes
+FJ2119;organs;set of perforating veins;Set of perforating veins;no
+FJ2120;organs;set of plantar digital veins;Set of plantar digital veins;no
+FJ2121;vessels;left small saphenous vein;Vena saphena parva.l;yes
+FJ2122;vessels;left superficial epigastric vein;Vena epigastrica superficialis.l;yes
+FJ2124;vessels;left genicular vein;Genicular vein.l;no
+FJ2125;vessels;left genicular vein;Genicular vein.l;no
+FJ2127;organs;set of perforating arteries;Set of perforating arteries;no
+FJ2128;vessels;plantar venous arch of left foot;Plantar venous arch of foot.l;no
+FJ2129;vessels;plantar venous arch of right foot;Plantar venous arch of foot.r;no
+FJ2130;vessels;right anterior tibial artery;Arteria tibialis anterior.r;yes
+FJ2131;vessels;right anterior tibial recurrent artery;Arteria recurrens tibialis anterior.r;yes
+FJ2132;vessels;right anterior tibial vein;Anterior tibial vein.r;no
+FJ2133;vessels;right arcuate artery;Arteria arcuata.r;yes
+FJ2135;vessels;right deep femoral vein;Vena profunda femoris.r;yes
+FJ2136;vessels;right deep plantar artery;Arteria plantaris profunda.r;yes
+FJ2137;vessels;right descending genicular artery;Arteria descendens genus.r;yes
+FJ2138;organs;set of perforating veins;Set of perforating veins;no
+FJ2141;vessels;dorsal digital artery of foot;Dorsal digital artery of foot;no
+FJ2143;vessels;right femoral artery;Arteria femoralis.r;yes
+FJ2144;vessels;right femoral vein;Vena femoralis.r;yes
+FJ2145;vessels;right great saphenous vein;Vena saphena magna.r;yes
+FJ2150;vessels;right inferior lateral genicular artery;Arteria inferior lateralis genus.r;yes
+FJ2151;vessels;right genicular vein;Genicular vein.r;no
+FJ2152;vessels;right inferior medial genicular artery;Arteria inferior medialis genus.r;yes
+FJ2153;vessels;right genicular vein;Genicular vein.r;no
+FJ2158;vessels;right lateral circumflex femoral artery;Arteria circumflexa lateralis femoris.r;yes
+FJ2159;vessels;right lateral plantar artery;Arteria plantaris lateralis.r;yes
+FJ2160;vessels;tributary of plantar venous arch;Tributary of plantar venous arch;no
+FJ2162;vessels;right lateral superior genicular artery;Lateral superior genicular artery.r;no
+FJ2163;vessels;right lateral tarsal artery;Arteria tarsea lateralis.r;yes
+FJ2164;vessels;right medial plantar artery;Arteria plantaris medialis.r;yes
+FJ2165;vessels;tributary of plantar venous arch;Tributary of plantar venous arch;no
+FJ2166;vessels;right medial superior genicular artery;Medial superior genicular artery.r;no
+FJ2167;vessels;right middle genicular artery;Middle genicular artery.r;no
+FJ2169;vessels;right plantar arch;Arcus plantaris.r;yes
+FJ2170;vessels;right popliteal artery;Arteria poplitea.r;yes
+FJ2171;vessels;right popliteal vein;Vena poplitea.r;yes
+FJ2172;vessels;right posterior tibial artery;Arteria tibialis posterior.r;yes
+FJ2173;vessels;right posterior tibial vein;Vena tibialis posterior.r;yes
+FJ2174;organs;set of perforating veins;Set of perforating veins;no
+FJ2175;organs;set of plantar digital veins;Set of plantar digital veins;no
+FJ2176;vessels;right small saphenous vein;Vena saphena parva.r;yes
+FJ2178;vessels;right superficial epigastric vein;Vena epigastrica superficialis.r;yes
+FJ2179;vessels;right superficial medial plantar artery;Superficial medial plantar artery.r;no
+FJ2181;vessels;right genicular vein;Genicular vein.r;no
+FJ2182;vessels;right genicular vein;Genicular vein.r;no
+FJ2183;vessels;left anterior tibial vein;Anterior tibial vein.l;no
+FJ2184;vessels;left fibular vein;Vena fibularis.l;yes
+FJ2185;organs;set of dorsal digital veins;Set of dorsal digital veins;no
+FJ2186;vessels;dorsal metacarpal vein;Dorsal metacarpal vein;no
+FJ2187;vessels;left fibular vein;Vena fibularis.l;yes
+FJ2188;vessels;left lateral circumflex femoral vein;Lateral circumflex femoral vein.l;no
+FJ2189;vessels;left medial circumflex femoral vein;Medial circumflex femoral vein.l;no
+FJ2190;vessels;right fibular vein;Vena fibularis.r;yes
+FJ2191;vessels;plantar metatarsal vein;Plantar metatarsal vein;no
+FJ2192;organs;set of perforating veins;Set of perforating veins;no
+FJ2193;vessels;right anterior tibial vein;Anterior tibial vein.r;no
+FJ2194;vessels;right fibular vein;Vena fibularis.r;yes
+FJ2195;vessels;set of calcaneal branches of posterior tibial artery;Set of calcaneal branches of posterior tibial artery;no
+FJ2196;organs;set of common plantar digital arteries;Set of common plantar digital arteries;no
+FJ2197;organs;set of dorsal digital arteries;Set of dorsal digital arteries;no
+FJ2198;organs;set of dorsal digital veins;Set of dorsal digital veins;no
+FJ2199;vessels;dorsal metacarpal vein;Dorsal metacarpal vein;no
+FJ2200;vessels;right fibular vein;Vena fibularis.r;yes
+FJ2201;vessels;right lateral circumflex femoral vein;Lateral circumflex femoral vein.r;no
+FJ2202;vessels;right medial circumflex femoral vein;Medial circumflex femoral vein.r;no
+FJ2203;organs;set of perforating arteries;Set of perforating arteries;no
+FJ2204;organs;set of plantar digital arteries proper;Set of plantar digital arteries proper;no
+FJ2205;organs;set of plantar digital arteries proper;Set of plantar digital arteries proper;no
+FJ2206;vessels;plantar metatarsal artery;Plantar metatarsal artery;no
+FJ2207;vessels;plantar metatarsal vein;Plantar metatarsal vein;no
+FJ2208;vessels;tributary of superficial external pudendal vein;Tributary of superficial external pudendal vein;no
+FJ2209;vessels;right inferior thyroid artery;Arteria thyreoidea inferior arteria thyroidea inferior.r;yes
+FJ2210;vessels;left inferior thyroid artery;Arteria thyreoidea inferior arteria thyroidea inferior.l;yes
+FJ2211;vessels;acromial branch of left thoraco-acromial artery;Ramus acromialis arteriae thoracoacromialis.l;yes
+FJ2212;vessels;left anterior circumflex humeral artery;Arteria circumflexa anterior humeri.l;yes
+FJ2213;vessels;left anterior circumflex humeral vein;Vena circumflexa anterior humeri.l;yes
+FJ2214;vessels;left anterior interosseous artery;Arteria interossea anterior.l;yes
+FJ2215;vessels;left inferior ulnar collateral artery;Arteria collateralis ulnaris inferior.l;yes
+FJ2216;vessels;left axillary artery;Arteria axillaris.l;yes
+FJ2217;vessels;left axillary vein;Vena axillaris.l;yes
+FJ2218;vessels;left basilic vein;Vena basilica.l;yes
+FJ2219;vessels;left brachial artery;Arteria brachialis.l;yes
+FJ2220;vessels;left cephalic vein;Vena cephalica.l;yes
+FJ2221;vessels;left circumflex scapular artery;Arteria circumflexa scapulae.l;yes
+FJ2222;vessels;left circumflex scapular vein;Vena circumflexa scapulae.l;yes
+FJ2223;vessels;left common interosseous artery;Arteria interossea communis.l;yes
+FJ2224;vessels;left costocervical trunk;Truncus costocervicalis.l;yes
+FJ2225;vessels;left deep brachial artery;Arteria profunda brachii.l;yes
+FJ2226;vessels;left deep cervical artery;Arteria cervicalis profunda.l;yes
+FJ2227;vessels;left deep palmar arch;Arcus palmaris profundus.l;yes
+FJ2228;organs;dorsal venous network of left hand;Rete venosum dorsale manus.l;yes
+FJ2229;vessels;left deep palmar venous arch;Deep palmar venous arch.l;no
+FJ2230;vessels;deltoid branch of left thoraco-acromial artery;Ramus deltoideus arteriae thoracoacromialis.l;yes
+FJ2231;vessels;dorsal carpal branch of left radial artery;Ramus carpeus dorsalis arteriae.l;yes
+FJ2232;vessels;left dorsal scapular artery;Arteria dorsalis scapulae.l;yes
+FJ2233;vessels;left lateral thoracic vein;Vena thoracica lateralis.l;yes
+FJ2234;vessels;left median antebrachial vein;Vena mediana antebrachii.l;yes
+FJ2235;vessels;left median cubital vein;Vena mediana cubiti.l;yes
+FJ2236;vessels;left dorsal carpal branch of ulnar artery;Ramus carpeus dorsalis arteriae ulnaris.l;yes
+FJ2237;vessels;left palmar metacarpal artery;Palmar metacarpal artery.l;no
+FJ2238;vessels;left palmar metacarpal vein;Palmar metacarpal vein.l;no
+FJ2239;vessels;left posterior circumflex humeral artery;Arteria circumflexa posterior humeri.l;yes
+FJ2240;vessels;left posterior circumflex humeral artery;Arteria circumflexa posterior humeri.l;yes
+FJ2241;vessels;left posterior ulnar recurrent artery;Arteria recurrens ulnaris posterior.l;yes
+FJ2242;vessels;left radial artery;Arteria radialis.l;yes
+FJ2243;vessels;left radial recurrent artery;Arteria recurrens radialis.l;yes
+FJ2244;vessels;left radial vein;Radial vein.l;no
+FJ2245;vessels;left recurrent interosseous artery;Arteria interossea recurrens.l;yes
+FJ2246;vessels;left subscapular artery;Arteria subscapularis.l;yes
+FJ2247;vessels;left subscapular vein;Vena subscapularis.l;yes
+FJ2248;vessels;left superficial palmar arterial arch;Superficial palmar arterial arch.l;no
+FJ2249;vessels;left superficial palmar venous arch;Superficial palmar venous arch.l;no
+FJ2250;vessels;left suprascapular vein;Vena suprascapularis.l;yes
+FJ2251;vessels;left suprascapular artery;Arteria suprascapularis.l;yes
+FJ2252;vessels;trunk of left thoraco-acromial artery;Trunk of thoraco-acromial artery.l;no
+FJ2253;vessels;left thoracodorsal artery;Arteria thoracodorsalis.l;yes
+FJ2254;vessels;left thoracodorsal vein;Vena thoracodorsalis.l;yes
+FJ2255;vessels;left thyrocervical trunk;Truncus thyreocervicalis.l;yes
+FJ2256;vessels;left superficial cervical artery;Superficial cervical artery.l;no
+FJ2257;vessels;left transverse cervical artery;Arteria transversa colli arteria transversa cervicis.l;yes
+FJ2258;vessels;left ulnar artery;Arteria ulnaris.l;yes
+FJ2259;vessels;left anterior ulnar recurrent artery;Arteria recurrens ulnaris anterior.l;yes
+FJ2260;vessels;left ulnar vein;Ulnar vein.l;no
+FJ2261;vessels;radial collateral branch of left deep brachial artery;Radial collateral branch of deep brachial artery.l;no
+FJ2262;vessels;radial collateral branch of right deep brachial artery;Radial collateral branch of deep brachial artery.r;no
+FJ2263;vessels;acromial branch of right thoraco-acromial artery;Ramus acromialis arteriae thoracoacromialis.r;yes
+FJ2264;vessels;right anterior circumflex humeral artery;Arteria circumflexa anterior humeri.r;yes
+FJ2265;vessels;right anterior circumflex humeral vein;Vena circumflexa anterior humeri.r;yes
+FJ2266;vessels;right anterior interosseous artery;Arteria interossea anterior.r;yes
+FJ2267;vessels;right inferior ulnar collateral artery;Arteria collateralis ulnaris inferior.r;yes
+FJ2268;vessels;right axillary artery;Arteria axillaris.r;yes
+FJ2269;vessels;right axillary vein;Vena axillaris.r;yes
+FJ2270;vessels;right basilic vein;Vena basilica.r;yes
+FJ2271;vessels;right brachial artery;Arteria brachialis.r;yes
+FJ2272;vessels;right cephalic vein;Vena cephalica.r;yes
+FJ2273;vessels;right circumflex scapular artery;Arteria circumflexa scapulae.r;yes
+FJ2274;vessels;right circumflex scapular vein;Vena circumflexa scapulae.r;yes
+FJ2275;vessels;right common interosseous artery;Arteria interossea communis.r;yes
+FJ2276;vessels;right costocervical trunk;Truncus costocervicalis.r;yes
+FJ2277;vessels;right deep brachial artery;Arteria profunda brachii.r;yes
+FJ2278;vessels;right deep cervical artery;Arteria cervicalis profunda.r;yes
+FJ2279;vessels;right deep palmar arch;Arcus palmaris profundus.r;yes
+FJ2280;organs;dorsal venous network of right hand;Rete venosum dorsale manus.r;yes
+FJ2281;vessels;right deep palmar venous arch;Deep palmar venous arch.r;no
+FJ2282;vessels;deltoid branch of right thoraco-acromial artery;Ramus deltoideus arteriae thoracoacromialis.r;yes
+FJ2283;vessels;dorsal carpal branch of right radial artery;Ramus carpeus dorsalis arteriae.r;yes
+FJ2284;vessels;right dorsal scapular artery;Arteria dorsalis scapulae.r;yes
+FJ2285;vessels;right lateral thoracic vein;Vena thoracica lateralis.r;yes
+FJ2286;vessels;right median antebrachial vein;Vena mediana antebrachii.r;yes
+FJ2287;vessels;right median cubital vein;Vena mediana cubiti.r;yes
+FJ2288;vessels;right dorsal carpal branch of ulnar artery;Ramus carpeus dorsalis arteriae ulnaris.r;yes
+FJ2289;vessels;right palmar metacarpal artery;Palmar metacarpal artery.r;no
+FJ2290;vessels;right palmar metacarpal vein;Palmar metacarpal vein.r;no
+FJ2291;vessels;right posterior circumflex humeral artery;Arteria circumflexa posterior humeri.r;yes
+FJ2292;vessels;right posterior circumflex humeral artery;Arteria circumflexa posterior humeri.r;yes
+FJ2293;vessels;right posterior ulnar recurrent artery;Arteria recurrens ulnaris posterior.r;yes
+FJ2294;vessels;right radial artery;Arteria radialis.r;yes
+FJ2295;vessels;right radial recurrent artery;Arteria recurrens radialis.r;yes
+FJ2296;vessels;right radial vein;Radial vein.r;no
+FJ2297;vessels;right recurrent interosseous artery;Arteria interossea recurrens.r;yes
+FJ2298;vessels;right subscapular artery;Arteria subscapularis.r;yes
+FJ2299;vessels;right subscapular vein;Vena subscapularis.r;yes
+FJ2300;vessels;right superficial palmar arterial arch;Superficial palmar arterial arch.r;no
+FJ2301;vessels;right superficial palmar venous arch;Superficial palmar venous arch.r;no
+FJ2302;vessels;right suprascapular vein;Vena suprascapularis.r;yes
+FJ2303;vessels;right suprascapular artery;Arteria suprascapularis.r;yes
+FJ2304;vessels;trunk of right thoraco-acromial artery;Trunk of thoraco-acromial artery.r;no
+FJ2305;vessels;right thoracodorsal artery;Arteria thoracodorsalis.r;yes
+FJ2306;vessels;right thoracodorsal vein;Vena thoracodorsalis.r;yes
+FJ2307;vessels;right thyrocervical trunk;Truncus thyreocervicalis.r;yes
+FJ2308;vessels;right superficial cervical artery;Superficial cervical artery.r;no
+FJ2309;vessels;right transverse cervical artery;Arteria transversa colli arteria transversa cervicis.r;yes
+FJ2310;vessels;right ulnar artery;Arteria ulnaris.r;yes
+FJ2311;vessels;right anterior ulnar recurrent artery;Arteria recurrens ulnaris anterior.r;yes
+FJ2312;vessels;right ulnar vein;Ulnar vein.r;no
+FJ2313;vessels;left medial brachial vein;Medial brachial vein.l;no
+FJ2314;vessels;left arteria radialis indicis;Arteria radialis indicis.l;no
+FJ2315;vessels;left first common palmar digital artery;First common palmar digital artery.l;no
+FJ2316;vessels;left second common palmar digital artery;Second common palmar digital artery.l;no
+FJ2317;vessels;left third common palmar digital artery;Third common palmar digital artery.l;no
+FJ2318;organs;set of dorsal digital arteries;Set of dorsal digital arteries;no
+FJ2319;vessels;proper palmar digital vein of left little finger;Proper palmar digital vein of little finger.l;no
+FJ2320;vessels;left palmar metacarpal vein;Palmar metacarpal vein.l;no
+FJ2321;vessels;proper palmar digital vein of left little finger;Proper palmar digital vein of little finger.l;no
+FJ2322;vessels;common palmar digital vein;Vena digitalis palmaris communis;yes
+FJ2323;vessels;left palmar metacarpal vein;Palmar metacarpal vein.l;no
+FJ2324;vessels;proper palmar digital vein of left index finger;Proper palmar digital vein of index finger.l;no
+FJ2325;vessels;proper palmar digital vein of left index finger;Proper palmar digital vein of index finger.l;no
+FJ2326;vessels;proper palmar digital vein of left middle finger;Proper palmar digital vein of middle finger.l;no
+FJ2327;vessels;proper palmar digital vein of left ring finger;Proper palmar digital vein of ring finger.l;no
+FJ2328;vessels;proper palmar digital vein of left ring finger;Proper palmar digital vein of ring finger.l;no
+FJ2329;vessels;proper palmar digital vein of left little finger;Proper palmar digital vein of little finger.l;no
+FJ2330;vessels;pectoral branch of left thoraco-acromial artery;Pectoral branch of thoraco-acromial artery.l;no
+FJ2331;vessels;middle collateral branch of left deep brachial artery;Middle collateral branch of deep brachial artery.l;no
+FJ2332;vessels;left arteria radialis indicis;Arteria radialis indicis.l;no
+FJ2333;vessels;medial proper palmar digital artery of left index finger;Medial proper palmar digital artery of index finger.l;no
+FJ2334;vessels;lateral proper palmar digital artery of left middle finger;Lateral proper palmar digital artery of middle finger.l;no
+FJ2335;vessels;lateral proper palmar digital artery of left ring finger;Lateral proper palmar digital artery of ring finger.l;no
+FJ2336;vessels;lateral proper palmar digital artery of left little finger;Lateral proper palmar digital artery of little finger.l;no
+FJ2337;vessels;left fourth common palmar digital artery;Fourth common palmar digital artery.l;no
+FJ2338;vessels;left arteria princeps pollicis;Arteria princeps pollicis.l;no
+FJ2339;vessels;left arteria princeps pollicis;Arteria princeps pollicis.l;no
+FJ2340;vessels;proper palmar digital vein of left middle finger;Proper palmar digital vein of middle finger.l;no
+FJ2341;vessels;right medial brachial vein;Medial brachial vein.r;no
+FJ2342;vessels;right arteria radialis indicis;Arteria radialis indicis.r;no
+FJ2343;vessels;right first common palmar digital artery;First common palmar digital artery.r;no
+FJ2344;vessels;right second common palmar digital artery;Second common palmar digital artery.r;no
+FJ2345;vessels;right third common palmar digital artery;Third common palmar digital artery.r;no
+FJ2346;organs;set of dorsal digital arteries;Set of dorsal digital arteries;no
+FJ2347;organs;set of dorsal metacarpal arteries;Set of dorsal metacarpal arteries;no
+FJ2348;organs;set of dorsal metacarpal arteries;Set of dorsal metacarpal arteries;no
+FJ2349;vessels;proper palmar digital vein of right little finger;Proper palmar digital vein of little finger.r;no
+FJ2350;vessels;right palmar metacarpal vein;Palmar metacarpal vein.r;no
+FJ2351;vessels;proper palmar digital vein of right little finger;Proper palmar digital vein of little finger.r;no
+FJ2352;vessels;common palmar digital vein;Vena digitalis palmaris communis;yes
+FJ2353;vessels;right palmar metacarpal vein;Palmar metacarpal vein.r;no
+FJ2354;vessels;proper palmar digital vein of right index finger;Proper palmar digital vein of index finger.r;no
+FJ2355;vessels;proper palmar digital vein of right index finger;Proper palmar digital vein of index finger.r;no
+FJ2356;vessels;proper palmar digital vein of right middle finger;Proper palmar digital vein of middle finger.r;no
+FJ2357;vessels;proper palmar digital vein of right middle finger;Proper palmar digital vein of middle finger.r;no
+FJ2358;vessels;proper palmar digital vein of right ring finger;Proper palmar digital vein of ring finger.r;no
+FJ2359;vessels;proper palmar digital vein of right ring finger;Proper palmar digital vein of ring finger.r;no
+FJ2360;vessels;proper palmar digital vein of right little finger;Proper palmar digital vein of little finger.r;no
+FJ2361;vessels;pectoral branch of right thoraco-acromial artery;Pectoral branch of thoraco-acromial artery.r;no
+FJ2362;vessels;middle collateral branch of right deep brachial artery;Middle collateral branch of deep brachial artery.r;no
+FJ2363;vessels;right arteria radialis indicis;Arteria radialis indicis.r;no
+FJ2364;vessels;medial proper palmar digital artery of right index finger;Medial proper palmar digital artery of index finger.r;no
+FJ2365;vessels;lateral proper palmar digital artery of right middle finger;Lateral proper palmar digital artery of middle finger.r;no
+FJ2366;vessels;lateral proper palmar digital artery of right ring finger;Lateral proper palmar digital artery of ring finger.r;no
+FJ2367;vessels;medial proper palmar digital artery of middle finger;Medial proper palmar digital artery of middle finger;no
+FJ2368;vessels;lateral proper palmar digital artery of right little finger;Lateral proper palmar digital artery of little finger.r;no
+FJ2369;vessels;medial proper palmar digital artery of ring finger;Medial proper palmar digital artery of ring finger;no
+FJ2370;vessels;right fourth common palmar digital artery;Fourth common palmar digital artery.r;no
+FJ2371;vessels;right arteria princeps pollicis;Arteria princeps pollicis.r;no
+FJ2372;vessels;right arteria princeps pollicis;Arteria princeps pollicis.r;no
+FJ2373;vessels;right superior ulnar collateral artery;Arteria collateralis ulnaris superior.r;yes
+FJ2374;vessels;left superior ulnar collateral artery;Arteria collateralis ulnaris superior.l;yes
+FJ2386;vessels;caudate lobe branch of right hepatic artery;Caudate lobe branch of hepatic artery.r;no
+FJ2394;vessels;right lobe branch of right hepatic artery;Lobe branch of hepatic artery.r;no
+FJ2404;vessels;left portal vein;Portal vein.l;no
+FJ2405;vessels;right portal vein;Portal vein.r;no
+FJ2409;organs;hepatovenous segment vii;Hepatovenous segment vii;no
+FJ2414;vessels;middle hepatic vein;Middle hepatic vein;no
+FJ2415;vessels;left hepatic vein;Hepatic vein.l;no
+FJ2416;vessels;right hepatic vein;Hepatic vein.r;no
+FJ2417;organs;left anterior cusp of pulmonary valve;Anterior cusp of pulmonary valve.l;no
+FJ2418;muscles;anterolateral head of lateral papillary muscle of left ventricle;Anterolateral head of lateral papillary muscle of ventricle.l;no
+FJ2419;muscles;anterior papillary muscle of right ventricle;Anterior papillary muscle of ventricle.r;no
+FJ2420;organs;anterior leaflet of mitral valve;Anterior leaflet of mitral valve;no
+FJ2421;organs;anterior leaflet of tricuspid valve;Anterior leaflet of tricuspid valve;no
+FJ2422;organs;cavity of left ventricle;Cavity of ventricle.l;no
+FJ2423;organs;cavity of right ventricle;Cavity of ventricle.r;no
+FJ2424;organs;cavity of right atrium;Cavity of atrium.r;no
+FJ2425;organs;cavity of left atrium;Cavity of atrium.l;no
+FJ2426;organs;left posterior cusp of aortic valve;Posterior cusp of aortic valve.l;no
+FJ2427;organs;posterior cusp of pulmonary valve;Posterior cusp of pulmonary valve;no
+FJ2428;organs;wall of ventricle;Wall of ventricle;no
+FJ2429;muscles;lateral papillary muscle of left ventricle;Lateral papillary muscle of ventricle.l;no
+FJ2430;muscles;posterior papillary muscle of right ventricle;Posterior papillary muscle of ventricle.r;no
+FJ2431;organs;right posterior cusp of aortic valve;Posterior cusp of aortic valve.r;no
+FJ2432;organs;posterior leaflet of mitral valve;Posterior leaflet of mitral valve;no
+FJ2433;organs;posterior leaflet of tricuspid valve;Posterior leaflet of tricuspid valve;no
+FJ2434;organs;right anterior cusp of pulmonary valve;Anterior cusp of pulmonary valve.r;no
+FJ2435;organs;anterior cusp of aortic valve;Anterior cusp of aortic valve;no
+FJ2436;organs;septal leaflet of tricuspid valve;Septal leaflet of tricuspid valve;no
+FJ2437;muscles;septal papillary muscle of right ventricle;Septal papillary muscle of ventricle.r;no
+FJ2438;organs;wall of left atrium;Wall of atrium.l;no
+FJ2439;organs;wall of right atrium;Wall of atrium.r;no
+FJ2440;joints;cricoid cartilage;Cartilago cricoidea;yes
+FJ2441;organs;inferior lingular bronchial tree;Inferior lingular bronchial tree;no
+FJ2442;organs;left medial basal segmental bronchial tree;Bronchus segmentalis basalis medialis.l;yes
+FJ2443;organs;left anterior segmental bronchial tree;Bronchus segmentalis anterior.l;yes
+FJ2444;organs;left apical segmental bronchial tree;Bronchus segmentalis apicalis.l;yes
+FJ2445;organs;left lateral basal segmental bronchial tree;Bronchus segmentalis basalis lateralis.l;yes
+FJ2446;organs;left posterior basal segmental bronchial tree;Bronchus segmentalis basalis posterior.l;yes
+FJ2447;organs;left posterior segmental bronchial tree;Bronchus segmentalis posterior.l;yes
+FJ2448;organs;left superior segmental bronchial tree;Bronchus segmentalis superior.l;yes
+FJ2449;organs;lateral segmental bronchial tree;Bronchus segmentalis lateralis;yes
+FJ2450;organs;left main bronchus;Bronchus principalis.l;yes
+FJ2451;organs;medial segmental bronchial tree;Bronchus segmentalis medialis;yes
+FJ2452;organs;right anterior basal segmental bronchial tree;Bronchus segmentalis basalis anterior.r;yes
+FJ2453;organs;right anterior segmental bronchial tree;Bronchus segmentalis anterior.r;yes
+FJ2454;organs;right apical segmental bronchial tree;Bronchus segmentalis apicalis.r;yes
+FJ2455;organs;right lateral basal segmental bronchial tree;Bronchus segmentalis basalis lateralis.r;yes
+FJ2456;organs;right medial basal segmental bronchial tree;Bronchus segmentalis basalis medialis.r;yes
+FJ2457;organs;right posterior basal segmental bronchial tree;Bronchus segmentalis basalis posterior.r;yes
+FJ2458;organs;right posterior segmental bronchial tree;Bronchus segmentalis posterior.r;yes
+FJ2459;organs;right superior segmental bronchial tree;Bronchus segmentalis superior.r;yes
+FJ2460;organs;left apical segmental bronchial tree;Bronchus segmentalis apicalis.l;yes
+FJ2461;organs;left apical segmental bronchial tree;Bronchus segmentalis apicalis.l;yes
+FJ2462;organs;left apical segmental bronchial tree;Bronchus segmentalis apicalis.l;yes
+FJ2463;organs;left apical segmental bronchial tree;Bronchus segmentalis apicalis.l;yes
+FJ2464;organs;left apical segmental bronchial tree;Bronchus segmentalis apicalis.l;yes
+FJ2465;organs;left posterior segmental bronchial tree;Bronchus segmentalis posterior.l;yes
+FJ2466;organs;left posterior segmental bronchial tree;Bronchus segmentalis posterior.l;yes
+FJ2467;organs;left anterior segmental bronchial tree;Bronchus segmentalis anterior.l;yes
+FJ2468;organs;left anterior segmental bronchial tree;Bronchus segmentalis anterior.l;yes
+FJ2469;organs;left anterior segmental bronchial tree;Bronchus segmentalis anterior.l;yes
+FJ2470;organs;right posterior basal segmental bronchial tree;Bronchus segmentalis basalis posterior.r;yes
+FJ2471;organs;left anterior segmental bronchial tree;Bronchus segmentalis anterior.l;yes
+FJ2472;organs;left anterior segmental bronchial tree;Bronchus segmentalis anterior.l;yes
+FJ2473;organs;left anterior segmental bronchial tree;Bronchus segmentalis anterior.l;yes
+FJ2474;organs;left anterior segmental bronchial tree;Bronchus segmentalis anterior.l;yes
+FJ2475;organs;inferior lingular bronchial tree;Inferior lingular bronchial tree;no
+FJ2476;organs;superior lingular bronchial tree;Superior lingular bronchial tree;no
+FJ2477;organs;superior lingular bronchial tree;Superior lingular bronchial tree;no
+FJ2478;organs;superior lingular bronchial tree;Superior lingular bronchial tree;no
+FJ2479;organs;left superior segmental bronchial tree;Bronchus segmentalis superior.l;yes
+FJ2480;organs;left superior segmental bronchial tree;Bronchus segmentalis superior.l;yes
+FJ2481;organs;right posterior basal segmental bronchial tree;Bronchus segmentalis basalis posterior.r;yes
+FJ2482;organs;left superior segmental bronchial tree;Bronchus segmentalis superior.l;yes
+FJ2483;organs;left superior segmental bronchial tree;Bronchus segmentalis superior.l;yes
+FJ2484;organs;left superior segmental bronchial tree;Bronchus segmentalis superior.l;yes
+FJ2485;organs;left superior segmental bronchial tree;Bronchus segmentalis superior.l;yes
+FJ2486;organs;right posterior basal segmental bronchial tree;Bronchus segmentalis basalis posterior.r;yes
+FJ2487;organs;right posterior basal segmental bronchial tree;Bronchus segmentalis basalis posterior.r;yes
+FJ2488;organs;right medial basal segmental bronchial tree;Bronchus segmentalis basalis medialis.r;yes
+FJ2489;organs;right posterior basal segmental bronchial tree;Bronchus segmentalis basalis posterior.r;yes
+FJ2490;organs;right lateral basal segmental bronchial tree;Bronchus segmentalis basalis lateralis.r;yes
+FJ2491;organs;right lateral basal segmental bronchial tree;Bronchus segmentalis basalis lateralis.r;yes
+FJ2492;organs;right lateral basal segmental bronchial tree;Bronchus segmentalis basalis lateralis.r;yes
+FJ2493;organs;right anterior basal segmental bronchial tree;Bronchus segmentalis basalis anterior.r;yes
+FJ2494;organs;right anterior basal segmental bronchial tree;Bronchus segmentalis basalis anterior.r;yes
+FJ2495;organs;right superior segmental bronchial tree;Bronchus segmentalis superior.r;yes
+FJ2496;organs;right superior segmental bronchial tree;Bronchus segmentalis superior.r;yes
+FJ2497;organs;right superior segmental bronchial tree;Bronchus segmentalis superior.r;yes
+FJ2498;organs;right superior segmental bronchial tree;Bronchus segmentalis superior.r;yes
+FJ2499;organs;right superior segmental bronchial tree;Bronchus segmentalis superior.r;yes
+FJ2500;organs;right superior segmental bronchial tree;Bronchus segmentalis superior.r;yes
+FJ2501;organs;right superior segmental bronchial tree;Bronchus segmentalis superior.r;yes
+FJ2502;organs;right superior segmental bronchial tree;Bronchus segmentalis superior.r;yes
+FJ2503;organs;lateral segmental bronchial tree;Bronchus segmentalis lateralis;yes
+FJ2504;organs;lateral segmental bronchial tree;Bronchus segmentalis lateralis;yes
+FJ2505;organs;lateral segmental bronchial tree;Bronchus segmentalis lateralis;yes
+FJ2506;organs;medial segmental bronchial tree;Bronchus segmentalis medialis;yes
+FJ2507;organs;medial segmental bronchial tree;Bronchus segmentalis medialis;yes
+FJ2508;organs;medial segmental bronchial tree;Bronchus segmentalis medialis;yes
+FJ2509;organs;right anterior segmental bronchial tree;Bronchus segmentalis anterior.r;yes
+FJ2510;organs;right anterior segmental bronchial tree;Bronchus segmentalis anterior.r;yes
+FJ2511;organs;right anterior segmental bronchial tree;Bronchus segmentalis anterior.r;yes
+FJ2512;organs;right anterior segmental bronchial tree;Bronchus segmentalis anterior.r;yes
+FJ2513;organs;right anterior segmental bronchial tree;Bronchus segmentalis anterior.r;yes
+FJ2514;organs;right anterior segmental bronchial tree;Bronchus segmentalis anterior.r;yes
+FJ2515;organs;right posterior segmental bronchial tree;Bronchus segmentalis posterior.r;yes
+FJ2516;organs;right posterior segmental bronchial tree;Bronchus segmentalis posterior.r;yes
+FJ2517;organs;right posterior segmental bronchial tree;Bronchus segmentalis posterior.r;yes
+FJ2518;organs;right posterior segmental bronchial tree;Bronchus segmentalis posterior.r;yes
+FJ2519;organs;right posterior segmental bronchial tree;Bronchus segmentalis posterior.r;yes
+FJ2520;organs;right apical segmental bronchial tree;Bronchus segmentalis apicalis.r;yes
+FJ2521;organs;right apical segmental bronchial tree;Bronchus segmentalis apicalis.r;yes
+FJ2522;organs;right apical segmental bronchial tree;Bronchus segmentalis apicalis.r;yes
+FJ2523;organs;right apical segmental bronchial tree;Bronchus segmentalis apicalis.r;yes
+FJ2524;organs;right apical segmental bronchial tree;Bronchus segmentalis apicalis.r;yes
+FJ2525;organs;right apical segmental bronchial tree;Bronchus segmentalis apicalis.r;yes
+FJ2526;organs;right apical segmental bronchial tree;Bronchus segmentalis apicalis.r;yes
+FJ2527;organs;left posterior basal segmental bronchial tree;Bronchus segmentalis basalis posterior.l;yes
+FJ2528;organs;left posterior basal segmental bronchial tree;Bronchus segmentalis basalis posterior.l;yes
+FJ2529;organs;left posterior basal segmental bronchial tree;Bronchus segmentalis basalis posterior.l;yes
+FJ2530;organs;left posterior basal segmental bronchial tree;Bronchus segmentalis basalis posterior.l;yes
+FJ2531;organs;left posterior basal segmental bronchial tree;Bronchus segmentalis basalis posterior.l;yes
+FJ2532;organs;left lateral basal segmental bronchial tree;Bronchus segmentalis basalis lateralis.l;yes
+FJ2533;organs;left lateral basal segmental bronchial tree;Bronchus segmentalis basalis lateralis.l;yes
+FJ2534;organs;left lateral basal segmental bronchial tree;Bronchus segmentalis basalis lateralis.l;yes
+FJ2535;organs;left anterior basal segmental bronchial tree;Bronchus segmentalis basalis anterior.l;yes
+FJ2536;organs;left anterior basal segmental bronchial tree;Bronchus segmentalis basalis anterior.l;yes
+FJ2537;organs;left medial basal segmental bronchial tree;Bronchus segmentalis basalis medialis.l;yes
+FJ2538;organs;left anterior basal segmental bronchial tree;Bronchus segmentalis basalis anterior.l;yes
+FJ2539;organs;right main bronchus proper;Main bronchus proper.r;no
+FJ2540;organs;superior lingular bronchial tree;Superior lingular bronchial tree;no
+FJ2541;organs;trachea;Trachea;yes
+FJ2542;muscles;left coccygeus;Musculus coccygeus.l;yes
+FJ2543;muscles;perineal muscle;Perineal muscle;no
+FJ2544;muscles;left iliococcygeus;Musculus iliococcygeus.l;yes
+FJ2545;muscles;left pubococcygeus;Musculus pubococcygeus.l;yes
+FJ2546;muscles;left puborectalis;Puborectalis.l;no
+FJ2547;muscles;right coccygeus;Musculus coccygeus.r;yes
+FJ2548;muscles;perineal muscle;Perineal muscle;no
+FJ2549;muscles;right iliococcygeus;Musculus iliococcygeus.r;yes
+FJ2550;muscles;right pubococcygeus;Musculus pubococcygeus.r;yes
+FJ2551;muscles;right puborectalis;Puborectalis.r;no
+FJ2552;organs;tendinous arch of levator ani;Arcus tendineus levatoris ani;yes
+FJ2553;organs;tendinous arch of levator ani;Arcus tendineus levatoris ani;yes
+FJ2554;joints;right major alar cartilage;Cartilago alaris major.r;yes
+FJ2555;joints;left major alar cartilage;Cartilago alaris major.l;yes
+FJ2556;joints;left lateral nasal cartilage;Lateral nasal cartilage.l;no
+FJ2557;joints;septal nasal cartilage;Septal nasal cartilage;no
+FJ2558;joints;right lateral nasal cartilage;Lateral nasal cartilage.r;no
+FJ2561;organs;spleen;Lien;yes
+FJ2562;vessels;splenic artery;Arteria splenica;yes
+FJ2563;organs;esophagus;Oesophagus;yes
+FJ2564;organs;stomach;Gaster;yes
+FJ2565;organs;appendix;Appendix;no
+FJ2566;organs;ascending colon;Colon ascendens;yes
+FJ2567;organs;descending colon;Colon descendens;yes
+FJ2568;muscles;taenia libera;Taenia libera;no
+FJ2569;muscles;taenia mesocolica;Taenia mesocolica;no
+FJ2570;muscles;taenia omentalis;Taenia omentalis;no
+FJ2571;organs;rectum;Rectum;yes
+FJ2572;organs;transverse colon;Colon transversum;yes
+FJ2573;organs;duodenum;Duodenum;yes
+FJ2574;organs;proximal part of ileum;Ileum;yes
+FJ2575;organs;proximal part of ileum;Ileum;yes
+FJ2576;organs;middle part of ileum;Ileum;yes
+FJ2577;organs;middle part of ileum;Ileum;yes
+FJ2578;organs;middle part of ileum;Ileum;yes
+FJ2579;organs;middle part of ileum;Ileum;yes
+FJ2580;organs;middle part of ileum;Ileum;yes
+FJ2581;organs;middle part of ileum;Ileum;yes
+FJ2582;organs;middle part of ileum;Ileum;yes
+FJ2583;organs;middle part of ileum;Ileum;yes
+FJ2584;organs;middle part of ileum;Ileum;yes
+FJ2585;organs;proximal part of ileum;Ileum;yes
+FJ2586;organs;middle part of ileum;Ileum;yes
+FJ2587;organs;distal part of ileum;Ileum;yes
+FJ2588;organs;distal part of ileum;Ileum;yes
+FJ2589;organs;distal part of ileum;Ileum;yes
+FJ2590;organs;distal part of ileum;Ileum;yes
+FJ2591;organs;distal part of ileum;Ileum;yes
+FJ2592;organs;distal part of ileum;Ileum;yes
+FJ2593;organs;distal part of ileum;Ileum;yes
+FJ2594;organs;distal part of ileum;Ileum;yes
+FJ2595;organs;distal part of ileum;Ileum;yes
+FJ2596;organs;proximal part of ileum;Ileum;yes
+FJ2597;organs;distal part of ileum;Ileum;yes
+FJ2598;organs;distal part of ileum;Ileum;yes
+FJ2599;organs;ileocecal junction;Ileocecal junction;no
+FJ2600;organs;proximal part of ileum;Ileum;yes
+FJ2601;organs;proximal part of ileum;Ileum;yes
+FJ2602;organs;proximal part of ileum;Ileum;yes
+FJ2603;organs;proximal part of ileum;Ileum;yes
+FJ2604;organs;proximal part of ileum;Ileum;yes
+FJ2605;organs;proximal part of ileum;Ileum;yes
+FJ2606;organs;proximal part of jejunum;Jejunum;yes
+FJ2607;organs;middle part of jejunum;Jejunum;yes
+FJ2608;organs;middle part of jejunum;Jejunum;yes
+FJ2609;organs;middle part of jejunum;Jejunum;yes
+FJ2610;organs;middle part of jejunum;Jejunum;yes
+FJ2611;organs;distal part of jejunum;Jejunum;yes
+FJ2612;organs;distal part of jejunum;Jejunum;yes
+FJ2613;organs;distal part of jejunum;Jejunum;yes
+FJ2614;organs;distal part of jejunum;Jejunum;yes
+FJ2615;organs;distal part of jejunum;Jejunum;yes
+FJ2616;organs;distal part of jejunum;Jejunum;yes
+FJ2617;organs;proximal part of jejunum;Jejunum;yes
+FJ2618;organs;distal part of jejunum;Jejunum;yes
+FJ2619;organs;distal part of jejunum;Jejunum;yes
+FJ2620;organs;distal part of jejunum;Jejunum;yes
+FJ2621;organs;distal part of jejunum;Jejunum;yes
+FJ2622;organs;proximal part of jejunum;Jejunum;yes
+FJ2623;organs;proximal part of jejunum;Jejunum;yes
+FJ2624;organs;proximal part of jejunum;Jejunum;yes
+FJ2625;organs;proximal part of jejunum;Jejunum;yes
+FJ2626;organs;proximal part of jejunum;Jejunum;yes
+FJ2627;organs;proximal part of jejunum;Jejunum;yes
+FJ2628;organs;middle part of jejunum;Jejunum;yes
+FJ2629;organs;parenchyma;Parenchyma;no
+FJ2630;organs;pancreatic duct tree;Pancreatic duct tree;no
+FJ2631;vessels;trunk of branch of coronary artery;Trunk of branch of coronary artery;no
+FJ2632;vessels;first right anterior branch of anterior interventricular branch of left coronary artery;First anterior branch of anterior interventricular branch of coronary artery.r;no
+FJ2633;vessels;diagonal branch of anterior descending branch of left coronary artery;Diagonal branch of anterior descending branch of coronary artery.l;no
+FJ2634;vessels;diagonal branch of anterior descending branch of left coronary artery;Diagonal branch of anterior descending branch of coronary artery.l;no
+FJ2635;vessels;diagonal branch of anterior descending branch of left coronary artery;Diagonal branch of anterior descending branch of coronary artery.l;no
+FJ2636;vessels;diagonal branch of anterior descending branch of left coronary artery;Diagonal branch of anterior descending branch of coronary artery.l;no
+FJ2637;vessels;diagonal branch of anterior descending branch of left coronary artery;Diagonal branch of anterior descending branch of coronary artery.l;no
+FJ2638;vessels;diagonal branch of anterior descending branch of left coronary artery;Diagonal branch of anterior descending branch of coronary artery.l;no
+FJ2639;vessels;diagonal branch of anterior descending branch of left coronary artery;Diagonal branch of anterior descending branch of coronary artery.l;no
+FJ2640;vessels;diagonal branch of anterior descending branch of left coronary artery;Diagonal branch of anterior descending branch of coronary artery.l;no
+FJ2641;vessels;third right anterior branch of anterior interventricular branch of left coronary artery;Third anterior branch of anterior interventricular branch of coronary artery.r;no
+FJ2642;vessels;diagonal branch of anterior descending branch of left coronary artery;Diagonal branch of anterior descending branch of coronary artery.l;no
+FJ2643;vessels;conus branch of anterior interventricular branch of left coronary artery;Conus branch of anterior interventricular branch of coronary artery.l;no
+FJ2644;vessels;conus branch of anterior interventricular branch of left coronary artery;Conus branch of anterior interventricular branch of coronary artery.l;no
+FJ2645;vessels;first right anterior branch of anterior interventricular branch of left coronary artery;First anterior branch of anterior interventricular branch of coronary artery.r;no
+FJ2646;vessels;second right anterior branch of anterior interventricular branch of left coronary artery;Second anterior branch of anterior interventricular branch of coronary artery.r;no
+FJ2647;vessels;third right anterior branch of anterior interventricular branch of left coronary artery;Third anterior branch of anterior interventricular branch of coronary artery.r;no
+FJ2648;vessels;diagonal branch of anterior descending branch of left coronary artery;Diagonal branch of anterior descending branch of coronary artery.l;no
+FJ2649;vessels;circumflex branch of left coronary artery;Circumflex branch of coronary artery.l;no
+FJ2650;vessels;circumflex branch of left coronary artery;Circumflex branch of coronary artery.l;no
+FJ2651;vessels;circumflex branch of left coronary artery;Circumflex branch of coronary artery.l;no
+FJ2652;vessels;circumflex branch of left coronary artery;Circumflex branch of coronary artery.l;no
+FJ2653;vessels;circumflex branch of left coronary artery;Circumflex branch of coronary artery.l;no
+FJ2654;vessels;circumflex branch of left coronary artery;Circumflex branch of coronary artery.l;no
+FJ2655;vessels;coronary sinus;Sinus coronarius;yes
+FJ2656;vessels;great cardiac vein;Vena magna cordis;yes
+FJ2657;vessels;anterior interventricular vein;Vena interventricularis anterior;yes
+FJ2658;vessels;anterior interventricular vein;Vena interventricularis anterior;yes
+FJ2659;vessels;anterior interventricular vein;Vena interventricularis anterior;yes
+FJ2660;vessels;anterior interventricular vein;Vena interventricularis anterior;yes
+FJ2661;vessels;anterior interventricular vein;Vena interventricularis anterior;yes
+FJ2662;vessels;anterior interventricular vein;Vena interventricularis anterior;yes
+FJ2663;vessels;anterior interventricular vein;Vena interventricularis anterior;yes
+FJ2664;vessels;anterior interventricular vein;Vena interventricularis anterior;yes
+FJ2665;vessels;anterior interventricular vein;Vena interventricularis anterior;yes
+FJ2667;vessels;marginal branch of right coronary artery;Marginal branch of coronary artery.r;no
+FJ2668;vessels;marginal branch of right coronary artery;Marginal branch of coronary artery.r;no
+FJ2670;vessels;right conus artery;Conus artery.r;no
+FJ2671;vessels;first anterior ventricular branch of right coronary artery;First anterior ventricular branch of coronary artery.r;no
+FJ2672;vessels;marginal branch of right coronary artery;Marginal branch of coronary artery.r;no
+FJ2673;vessels;first anterior ventricular branch of right coronary artery;First anterior ventricular branch of coronary artery.r;no
+FJ2674;vessels;marginal branch of right coronary artery;Marginal branch of coronary artery.r;no
+FJ2675;vessels;marginal branch of right coronary artery;Marginal branch of coronary artery.r;no
+FJ2676;vessels;right conus artery;Conus artery.r;no
+FJ2677;vessels;first anterior ventricular branch of right coronary artery;First anterior ventricular branch of coronary artery.r;no
+FJ2678;vessels;middle cardiac vein;Vena media cordis interventricularis inferior;yes
+FJ2679;vessels;middle cardiac vein;Vena media cordis interventricularis inferior;yes
+FJ2680;vessels;middle cardiac vein;Vena media cordis interventricularis inferior;yes
+FJ2681;vessels;middle cardiac vein;Vena media cordis interventricularis inferior;yes
+FJ2682;vessels;middle cardiac vein;Vena media cordis interventricularis inferior;yes
+FJ2683;vessels;middle cardiac vein;Vena media cordis interventricularis inferior;yes
+FJ2684;vessels;middle cardiac vein;Vena media cordis interventricularis inferior;yes
+FJ2685;vessels;middle cardiac vein;Vena media cordis interventricularis inferior;yes
+FJ2686;vessels;middle cardiac vein;Vena media cordis interventricularis inferior;yes
+FJ2687;vessels;middle cardiac vein;Vena media cordis interventricularis inferior;yes
+FJ2688;vessels;middle cardiac vein;Vena media cordis interventricularis inferior;yes
+FJ2689;vessels;middle cardiac vein;Vena media cordis interventricularis inferior;yes
+FJ2690;vessels;middle cardiac vein;Vena media cordis interventricularis inferior;yes
+FJ2691;vessels;middle cardiac vein;Vena media cordis interventricularis inferior;yes
+FJ2692;vessels;posterior interventricular branch of right coronary artery;Posterior interventricular branch of coronary artery.r;no
+FJ2693;vessels;posterior interventricular branch of right coronary artery;Posterior interventricular branch of coronary artery.r;no
+FJ2694;vessels;posterior interventricular branch of right coronary artery;Posterior interventricular branch of coronary artery.r;no
+FJ2695;vessels;posterior interventricular branch of right coronary artery;Posterior interventricular branch of coronary artery.r;no
+FJ2696;vessels;posterior interventricular branch of right coronary artery;Posterior interventricular branch of coronary artery.r;no
+FJ2697;vessels;posterior interventricular branch of right coronary artery;Posterior interventricular branch of coronary artery.r;no
+FJ2698;vessels;posterior interventricular branch of right coronary artery;Posterior interventricular branch of coronary artery.r;no
+FJ2699;vessels;posterior interventricular branch of right coronary artery;Posterior interventricular branch of coronary artery.r;no
+FJ2700;vessels;posterior interventricular branch of right coronary artery;Posterior interventricular branch of coronary artery.r;no
+FJ2701;vessels;posterior vein of left ventricle;Posterior vein of ventricle.l;no
+FJ2702;vessels;posterior vein of left ventricle;Posterior vein of ventricle.l;no
+FJ2703;vessels;left marginal vein;Marginal vein.l;no
+FJ2704;vessels;left marginal vein;Marginal vein.l;no
+FJ2705;vessels;left marginal vein;Marginal vein.l;no
+FJ2706;vessels;posterior vein of left ventricle;Posterior vein of ventricle.l;no
+FJ2707;vessels;posterior vein of left ventricle;Posterior vein of ventricle.l;no
+FJ2708;vessels;posterior vein of left ventricle;Posterior vein of ventricle.l;no
+FJ2709;vessels;posterior vein of left ventricle;Posterior vein of ventricle.l;no
+FJ2710;vessels;posterior vein of left ventricle;Posterior vein of ventricle.l;no
+FJ2711;vessels;posterior vein of left ventricle;Posterior vein of ventricle.l;no
+FJ2712;vessels;posterior vein of left ventricle;Posterior vein of ventricle.l;no
+FJ2713;vessels;posterior vein of left ventricle;Posterior vein of ventricle.l;no
+FJ2714;vessels;posterior ventricular branch of right coronary artery;Posterior ventricular branch of coronary artery.r;no
+FJ2715;vessels;posterior ventricular branch of right coronary artery;Posterior ventricular branch of coronary artery.r;no
+FJ2716;vessels;posterior ventricular branch of right coronary artery;Posterior ventricular branch of coronary artery.r;no
+FJ2717;vessels;posterior ventricular branch of right coronary artery;Posterior ventricular branch of coronary artery.r;no
+FJ2718;vessels;posterior ventricular branch of right coronary artery;Posterior ventricular branch of coronary artery.r;no
+FJ2719;vessels;posterior ventricular branch of right coronary artery;Posterior ventricular branch of coronary artery.r;no
+FJ2720;vessels;posterior ventricular branch of right coronary artery;Posterior ventricular branch of coronary artery.r;no
+FJ2721;vessels;posterior ventricular branch of right coronary artery;Posterior ventricular branch of coronary artery.r;no
+FJ2722;vessels;posterior ventricular branch of right coronary artery;Posterior ventricular branch of coronary artery.r;no
+FJ2723;vessels;trunk of right coronary artery;Trunk of coronary artery.r;no
+FJ2724;vessels;small cardiac vein;Vena parva cordis;yes
+FJ2725;vessels;anterior cardiac vein;Anterior cardiac vein;no
+FJ2727;vessels;right marginal vein;Marginal vein.r;no
+FJ2728;vessels;right marginal vein;Marginal vein.r;no
+FJ2729;vessels;right marginal vein;Marginal vein.r;no
+FJ2730;vessels;anterior cardiac vein;Anterior cardiac vein;no
+FJ2731;vessels;small cardiac vein;Vena parva cordis;yes
+FJ2732;vessels;septal branch of anterior interventricular artery;Septal branch of anterior interventricular artery;no
+FJ2733;vessels;septal branch of anterior interventricular artery;Septal branch of anterior interventricular artery;no
+FJ2734;vessels;septal branch of anterior interventricular artery;Septal branch of anterior interventricular artery;no
+FJ2735;vessels;first septal branch of right posterior interventricular artery;First septal branch of posterior interventricular artery.r;no
+FJ2736;vessels;second septal branch of right posterior interventricular artery;Second septal branch of posterior interventricular artery.r;no
+FJ2737;vessels;trunk of left coronary artery;Trunk of coronary artery.l;no
+FJ2738;muscles;left genioglossus;Musculus genioglossus.l;yes
+FJ2739;muscles;left hyoglossus;Musculus hyoglossus.l;yes
+FJ2740;muscles;left inferior pharyngeal constrictor;Constrictor inferior pharyngis.l;yes
+FJ2741;muscles;left levator veli palatini;Levator veli palatini.l;yes
+FJ2742;muscles;right middle pharyngeal constrictor;Constrictor medius pharyngis.r;yes
+FJ2743;muscles;left palatopharyngeus;Musculus palatopharyngeus.l;yes
+FJ2744;organs;left pterygomandibular raphe;Raphe pterygomandibularis.l;yes
+FJ2745;muscles;left salpingopharyngeus;Musculus salpingopharyngeus.l;yes
+FJ2746;muscles;left stylopharyngeus;Musculus stylopharyngeus.l;yes
+FJ2747;muscles;left superior pharyngeal constrictor;Constrictor superior pharyngis.l;yes
+FJ2748;muscles;left tensor veli palatini;Tensor veli palatini.l;yes
+FJ2749;organs;pharyngeal raphe;Raphe pharyngis;yes
+FJ2750;muscles;right genioglossus;Musculus genioglossus.r;yes
+FJ2751;muscles;right hyoglossus;Musculus hyoglossus.r;yes
+FJ2752;muscles;right inferior pharyngeal constrictor;Constrictor inferior pharyngis.r;yes
+FJ2753;muscles;right levator veli palatini;Levator veli palatini.r;yes
+FJ2754;muscles;left middle pharyngeal constrictor;Constrictor medius pharyngis.l;yes
+FJ2755;muscles;right palatopharyngeus;Musculus palatopharyngeus.r;yes
+FJ2756;organs;right pterygomandibular raphe;Raphe pterygomandibularis.r;yes
+FJ2757;muscles;right salpingopharyngeus;Musculus salpingopharyngeus.r;yes
+FJ2758;muscles;right stylopharyngeus;Musculus stylopharyngeus.r;yes
+FJ2759;muscles;right superior pharyngeal constrictor;Constrictor superior pharyngis.r;yes
+FJ2760;muscles;right tensor veli palatini;Tensor veli palatini.r;yes
+FJ2761;organs;tongue;Lingua;yes
+FJ2762;muscles;uvular muscle;Uvular muscle;no
+FJ2763;joints;left stylohyoid ligament;Ligamentum stylohyoideum.l;yes
+FJ2764;joints;right stylohyoid ligament;Ligamentum stylohyoideum.r;yes
+FJ2765;organs;left sublingual gland;Glandula sublingualis.l;yes
+FJ2766;organs;left submandibular gland;Glandula submandibularis.l;yes
+FJ2767;organs;right sublingual gland;Glandula sublingualis.r;yes
+FJ2768;organs;right submandibular gland;Glandula submandibularis.r;yes
+FJ2769;joints;cricoid cartilage;Cartilago cricoidea;yes
+FJ2770;organs;subdivision of pharynx;Subdivision of pharynx;no
+FJ2771;joints;extrinsic ligament of larynx;Extrinsic ligament of larynx;no
+FJ2772;skeleton;hyoid bone;Os hyoideum;yes
+FJ2773;joints;left cuneiform cartilage;Cartilago cuneiformis.l;yes
+FJ2774;muscles;left aryepiglotticus;Aryepiglotticus.l;no
+FJ2775;joints;left arytenoid cartilage;Cartilago arytenoidea.l;yes
+FJ2776;joints;left corniculate cartilage;Cartilago corniculata.l;yes
+FJ2777;organs;left conus elasticus;Conus elasticus.l;yes
+FJ2778;muscles;left lateral crico-arytenoid;Musculus cricoarytendoideus lateralis.l;yes
+FJ2779;joints;left lateral thyrohyoid ligament;Ligamentum thyreohyoideum laterale.l;yes
+FJ2780;muscles;left oblique arytenoid;Musculus arytenoideus obliquus.l;yes
+FJ2781;muscles;oblique part of left cricothyroid;Pars obliqua musculi cricothyreoidei.l;yes
+FJ2782;muscles;left posterior crico-arytenoid;Musculus cricoarytenoideus posterior.l;yes
+FJ2783;muscles;straight part of left cricothyroid;Pars recta musculi cricothyreoidei.l;yes
+FJ2784;muscles;left thyro-arytenoid;Musculus thyreoarytenoideus.l;yes
+FJ2785;muscles;left thyro-arytenoid;Musculus thyreoarytenoideus.l;yes
+FJ2786;organs;left thyrohyoid membrane;Membrana thyreohyoidea.l;yes
+FJ2787;joints;left vocal ligament;Ligamentum vocale.l;yes
+FJ2788;muscles;left vocalis;Musculus vocalis.l;yes
+FJ2789;joints;cricothyroid ligament;Cricothyroid ligament;no
+FJ2790;joints;median thyrohyoid ligament;Ligamentum thyreohyoideum medianum;yes
+FJ2791;muscles;right aryepiglotticus;Aryepiglotticus.r;no
+FJ2792;joints;right arytenoid cartilage;Cartilago arytenoidea.r;yes
+FJ2793;joints;right corniculate cartilage;Cartilago corniculata.r;yes
+FJ2794;organs;right conus elasticus;Conus elasticus.r;yes
+FJ2795;joints;right cuneiform cartilage;Cartilago cuneiformis.r;yes
+FJ2796;muscles;right lateral crico-arytenoid;Musculus cricoarytendoideus lateralis.r;yes
+FJ2797;joints;right lateral thyrohyoid ligament;Ligamentum thyreohyoideum laterale.r;yes
+FJ2798;muscles;right oblique arytenoid;Musculus arytenoideus obliquus.r;yes
+FJ2799;muscles;oblique part of right cricothyroid;Pars obliqua musculi cricothyreoidei.r;yes
+FJ2800;muscles;right posterior crico-arytenoid;Musculus cricoarytenoideus posterior.r;yes
+FJ2801;muscles;straight part of right cricothyroid;Pars recta musculi cricothyreoidei.r;yes
+FJ2802;muscles;right thyro-arytenoid;Musculus thyreoarytenoideus.r;yes
+FJ2803;muscles;right thyro-arytenoid;Musculus thyreoarytenoideus.r;yes
+FJ2804;organs;right thyrohyoid membrane;Membrana thyreohyoidea.r;yes
+FJ2805;joints;right vocal ligament;Ligamentum vocale.r;yes
+FJ2806;muscles;right vocalis;Musculus vocalis.r;yes
+FJ2807;joints;thyro-epiglottic ligament;Ligamentum thyreoepiglotticum;yes
+FJ2808;joints;thyroid cartilage;Cartilago thyreoidea;yes
+FJ2809;muscles;transverse arytenoid;Musculus arytenoideus transversus;yes
+FJ2810;organs;skin;Cutis;yes
+FJ2811;organs;external ear;Auris externa;yes
+FJ2812;organs;eyebrow;Supercilium;yes
+FJ2813;organs;hair of head;Hair of head;no
+FJ2814;organs;subdivision of mouth;Subdivision of mouth;no
+FJ2815;organs;hair of trunk;Hair of trunk;no
+FJ2816;organs;caudate lobe of liver;Caudate lobe of liver;no
+FJ2817;organs;gallbladder;Vesica biliaris;yes
+FJ2818;organs;hepatovenous segment ii;Hepatovenous segment ii;no
+FJ2819;organs;hepatovenous segment iii;Hepatovenous segment iii;no
+FJ2820;organs;hepatovenous segment iv;Hepatovenous segment iv;no
+FJ2821;organs;hepatovenous segment v;Hepatovenous segment v;no
+FJ2822;organs;hepatovenous segment vi;Hepatovenous segment vi;no
+FJ2823;organs;hepatovenous segment viii;Hepatovenous segment viii;no
+FJ2824;organs;hepatovenous segment viii;Hepatovenous segment viii;no
+FJ2881;vessels;left posterior basal segmental artery;Arteria segmentalis basalis posterior.l;yes
+FJ2882;vessels;left lateral basal segmental artery;Arteria segmentalis basalis lateralis.l;yes
+FJ2883;vessels;left anterior basal segmental artery;Arteria segmentalis basalis anterior.l;yes
+FJ2884;vessels;left medial basal segmental artery;Arteria segmentalis basalis medialis.l;yes
+FJ2885;vessels;left medial basal segmental artery;Arteria segmentalis basalis medialis.l;yes
+FJ2886;vessels;left anterior basal segmental artery;Arteria segmentalis basalis anterior.l;yes
+FJ2887;vessels;left anterior basal segmental artery;Arteria segmentalis basalis anterior.l;yes
+FJ2888;vessels;left superior segmental artery;Arteria segmentalis superior.l;yes
+FJ2889;vessels;left superior segmental artery;Arteria segmentalis superior.l;yes
+FJ2890;vessels;left superior segmental artery;Arteria segmentalis superior.l;yes
+FJ2891;vessels;left superior segmental artery;Arteria segmentalis superior.l;yes
+FJ2892;vessels;left posterior basal segmental artery;Arteria segmentalis basalis posterior.l;yes
+FJ2893;vessels;left superior segmental artery;Arteria segmentalis superior.l;yes
+FJ2894;vessels;left superior segmental artery;Arteria segmentalis superior.l;yes
+FJ2895;vessels;left superior segmental artery;Arteria segmentalis superior.l;yes
+FJ2896;vessels;inferior lingular artery;Arteria lingularis inferior;yes
+FJ2897;vessels;inferior lingular artery;Arteria lingularis inferior;yes
+FJ2898;vessels;superior lingular artery;Arteria lingularis superior;yes
+FJ2899;vessels;superior lingular artery;Arteria lingularis superior;yes
+FJ2900;vessels;superior lingular artery;Arteria lingularis superior;yes
+FJ2901;vessels;superior lingular artery;Arteria lingularis superior;yes
+FJ2902;vessels;left anterior segmental artery;Arteria segmentalis anterior.l;yes
+FJ2903;vessels;left posterior basal segmental artery;Arteria segmentalis basalis posterior.l;yes
+FJ2904;vessels;left anterior segmental artery;Arteria segmentalis anterior.l;yes
+FJ2905;vessels;left anterior segmental artery;Arteria segmentalis anterior.l;yes
+FJ2906;vessels;left anterior segmental artery;Arteria segmentalis anterior.l;yes
+FJ2907;vessels;left anterior segmental artery;Arteria segmentalis anterior.l;yes
+FJ2908;vessels;left anterior segmental artery;Arteria segmentalis anterior.l;yes
+FJ2909;vessels;left anterior segmental artery;Arteria segmentalis anterior.l;yes
+FJ2910;vessels;left anterior segmental artery;Arteria segmentalis anterior.l;yes
+FJ2911;vessels;left posterior segmental artery;Arteria segmentalis posterior.l;yes
+FJ2912;vessels;left posterior segmental artery;Arteria segmentalis posterior.l;yes
+FJ2913;vessels;left posterior segmental artery;Arteria segmentalis posterior.l;yes
+FJ2914;vessels;left posterior basal segmental artery;Arteria segmentalis basalis posterior.l;yes
+FJ2915;vessels;left apical segmental artery;Arteria segmentalis apicalis.l;yes
+FJ2916;vessels;left apical segmental artery;Arteria segmentalis apicalis.l;yes
+FJ2917;vessels;left apical segmental artery;Arteria segmentalis apicalis.l;yes
+FJ2918;vessels;left apical segmental artery;Arteria segmentalis apicalis.l;yes
+FJ2919;vessels;left posterior basal segmental artery;Arteria segmentalis basalis posterior.l;yes
+FJ2920;vessels;left posterior basal segmental artery;Arteria segmentalis basalis posterior.l;yes
+FJ2921;vessels;left lateral basal segmental artery;Arteria segmentalis basalis lateralis.l;yes
+FJ2922;vessels;left lateral basal segmental artery;Arteria segmentalis basalis lateralis.l;yes
+FJ2923;vessels;left lateral basal segmental artery;Arteria segmentalis basalis lateralis.l;yes
+FJ2924;vessels;left pulmonary artery;Pulmonary artery.l;no
+FJ2925;vessels;left superior pulmonary vein;Superior pulmonary vein.l;no
+FJ2926;vessels;left posterior segmental vein;Vena segmentalis posterior.l;yes
+FJ2927;vessels;left posterior segmental vein;Vena segmentalis posterior.l;yes
+FJ2928;vessels;left posterior segmental vein;Vena segmentalis posterior.l;yes
+FJ2929;vessels;left posterior segmental vein;Vena segmentalis posterior.l;yes
+FJ2930;vessels;left anterior segmental vein;Vena segmentalis anterior.l;yes
+FJ2931;vessels;left anterior segmental vein;Vena segmentalis anterior.l;yes
+FJ2932;vessels;left anterior segmental vein;Vena segmentalis anterior.l;yes
+FJ2933;vessels;left superior pulmonary vein;Superior pulmonary vein.l;no
+FJ2934;vessels;inferior lingular vein;Vena lingularis inferior;yes
+FJ2935;vessels;inferior lingular vein;Vena lingularis inferior;yes
+FJ2936;vessels;left apical segmental vein;Vena segmentalis apicalis.l;yes
+FJ2937;vessels;superior lingular vein;Vena lingularis superior;yes
+FJ2938;vessels;superior lingular vein;Vena lingularis superior;yes
+FJ2939;vessels;left posterior segmental vein;Vena segmentalis posterior.l;yes
+FJ2940;vessels;left posterior segmental vein;Vena segmentalis posterior.l;yes
+FJ2941;vessels;left posterior segmental vein;Vena segmentalis posterior.l;yes
+FJ2942;vessels;left posterior segmental vein;Vena segmentalis posterior.l;yes
+FJ2943;vessels;left posterior segmental vein;Vena segmentalis posterior.l;yes
+FJ2944;vessels;left inferior pulmonary vein;Inferior pulmonary vein.l;no
+FJ2945;vessels;left posterior basal segmental vein;Vena segmentalis basalis posterior.l;yes
+FJ2946;vessels;left posterior basal segmental vein;Vena segmentalis basalis posterior.l;yes
+FJ2947;vessels;left apical segmental vein;Vena segmentalis apicalis.l;yes
+FJ2948;vessels;left posterior basal segmental vein;Vena segmentalis basalis posterior.l;yes
+FJ2949;vessels;left posterior basal segmental vein;Vena segmentalis basalis posterior.l;yes
+FJ2950;vessels;left inferior pulmonary vein;Inferior pulmonary vein.l;no
+FJ2951;vessels;left lateral basal segmental vein;Vena segmentalis basalis lateralis.l;yes
+FJ2952;vessels;left lateral basal segmental vein;Vena segmentalis basalis lateralis.l;yes
+FJ2953;vessels;left lateral basal segmental vein;Vena segmentalis basalis lateralis.l;yes
+FJ2954;vessels;left lateral basal segmental vein;Vena segmentalis basalis lateralis.l;yes
+FJ2955;vessels;left inferior pulmonary vein;Inferior pulmonary vein.l;no
+FJ2956;vessels;left anterior basal segmental vein;Vena segmentalis basalis anterior.l;yes
+FJ2957;vessels;left anterior basal segmental vein;Vena segmentalis basalis anterior.l;yes
+FJ2958;vessels;left apical segmental vein;Vena segmentalis apicalis.l;yes
+FJ2959;vessels;left anterior basal segmental vein;Vena segmentalis basalis anterior.l;yes
+FJ2960;vessels;left anterior basal segmental vein;Vena segmentalis basalis anterior.l;yes
+FJ2961;vessels;left apical segmental vein;Vena segmentalis apicalis.l;yes
+FJ2962;vessels;left apical segmental vein;Vena segmentalis apicalis.l;yes
+FJ2963;vessels;left apical segmental vein;Vena segmentalis apicalis.l;yes
+FJ2964;vessels;left apical segmental vein;Vena segmentalis apicalis.l;yes
+FJ2965;vessels;left posterior segmental vein;Vena segmentalis posterior.l;yes
+FJ2966;vessels;pulmonary trunk;Truncus pulmonalis;yes
+FJ2967;vessels;apical part of apical segmental artery;Apical part of apical segmental artery;no
+FJ2968;vessels;apical part of posterior segmental artery;Apical part of posterior segmental artery;no
+FJ2969;vessels;apical part of posterior segmental artery;Apical part of posterior segmental artery;no
+FJ2970;vessels;posterior part of posterior segmental artery;Posterior part of posterior segmental artery;no
+FJ2971;vessels;posterior part of posterior segmental artery;Posterior part of posterior segmental artery;no
+FJ2972;vessels;posterior part of posterior segmental artery;Posterior part of posterior segmental artery;no
+FJ2973;vessels;upper lobar artery;Upper lobar artery;no
+FJ2974;vessels;posterior part of anterior segmental artery;Posterior part of anterior segmental artery;no
+FJ2975;vessels;anterior branch of anterior segmental artery;Anterior branch of anterior segmental artery;no
+FJ2976;vessels;anterior branch of anterior segmental artery;Anterior branch of anterior segmental artery;no
+FJ2977;vessels;anterior branch of anterior segmental artery;Anterior branch of anterior segmental artery;no
+FJ2978;vessels;anterior part of apical segmental artery;Anterior part of apical segmental artery;no
+FJ2979;vessels;anterior branch of anterior segmental artery;Anterior branch of anterior segmental artery;no
+FJ2980;vessels;posterior part of anterior segmental artery;Posterior part of anterior segmental artery;no
+FJ2981;vessels;posterior part of anterior segmental artery;Posterior part of anterior segmental artery;no
+FJ2982;vessels;anterior branch of lateral segmental artery;Anterior branch of lateral segmental artery;no
+FJ2983;vessels;posterior branch of lateral segmental artery;Posterior branch of lateral segmental artery;no
+FJ2984;vessels;posterior branch of lateral segmental artery;Posterior branch of lateral segmental artery;no
+FJ2985;vessels;anterior branch of lateral segmental artery;Anterior branch of lateral segmental artery;no
+FJ2986;vessels;superior branch of medial segmental artery;Superior branch of medial segmental artery;no
+FJ2987;vessels;inferior branch of medial segmental artery;Inferior branch of medial segmental artery;no
+FJ2988;vessels;inferior branch of medial segmental artery;Inferior branch of medial segmental artery;no
+FJ2989;vessels;anterior part of apical segmental artery;Anterior part of apical segmental artery;no
+FJ2990;vessels;superior branch of medial segmental artery;Superior branch of medial segmental artery;no
+FJ2991;vessels;lateral branch of superior segmental artery;Lateral branch of superior segmental artery;no
+FJ2992;vessels;lateral branch of superior segmental artery;Lateral branch of superior segmental artery;no
+FJ2993;vessels;lateral branch of superior segmental artery;Lateral branch of superior segmental artery;no
+FJ2994;vessels;medial branch of superior segmental artery;Medial branch of superior segmental artery;no
+FJ2995;vessels;medial branch of superior segmental artery;Medial branch of superior segmental artery;no
+FJ2996;vessels;medial branch of superior segmental artery;Medial branch of superior segmental artery;no
+FJ2997;vessels;superior branch of superior segmental artery;Superior branch of superior segmental artery;no
+FJ2998;vessels;superior branch of superior segmental artery;Superior branch of superior segmental artery;no
+FJ2999;vessels;superior branch of superior segmental artery;Superior branch of superior segmental artery;no
+FJ3000;vessels;anterior part of apical segmental artery;Anterior part of apical segmental artery;no
+FJ3001;vessels;lateral branch of anterior basal segmental artery;Lateral branch of anterior basal segmental artery;no
+FJ3002;vessels;basal branch of anterior basal segmental artery;Basal branch of anterior basal segmental artery;no
+FJ3003;vessels;basal branch of anterior basal segmental artery;Basal branch of anterior basal segmental artery;no
+FJ3004;vessels;subsegmental part of lateral basal segmental artery;Subsegmental part of lateral basal segmental artery;no
+FJ3005;vessels;subsegmental part of lateral basal segmental artery;Subsegmental part of lateral basal segmental artery;no
+FJ3006;vessels;subsegmental part of lateral basal segmental artery;Subsegmental part of lateral basal segmental artery;no
+FJ3007;vessels;subsegmental part of lateral basal segmental artery;Subsegmental part of lateral basal segmental artery;no
+FJ3008;vessels;mediobasal branch of posterior basal segmental artery;Mediobasal branch of posterior basal segmental artery;no
+FJ3009;vessels;accessory subsuperior branch of posterior basal segmental artery;Accessory subsuperior branch of posterior basal segmental artery;no
+FJ3010;vessels;accessory subsuperior branch of posterior basal segmental artery;Accessory subsuperior branch of posterior basal segmental artery;no
+FJ3011;vessels;anterior part of apical segmental artery;Anterior part of apical segmental artery;no
+FJ3012;vessels;mediobasal branch of posterior basal segmental artery;Mediobasal branch of posterior basal segmental artery;no
+FJ3013;vessels;laterobasal branch of posterior basal segmental artery;Laterobasal branch of posterior basal segmental artery;no
+FJ3014;vessels;laterobasal branch of posterior basal segmental artery;Laterobasal branch of posterior basal segmental artery;no
+FJ3015;vessels;apical part of apical segmental artery;Apical part of apical segmental artery;no
+FJ3016;vessels;apical part of apical segmental artery;Apical part of apical segmental artery;no
+FJ3017;vessels;apical part of apical segmental artery;Apical part of apical segmental artery;no
+FJ3018;vessels;apical part of posterior segmental artery;Apical part of posterior segmental artery;no
+FJ3019;vessels;right pulmonary artery;Pulmonary artery.r;no
+FJ3020;vessels;right superior pulmonary vein;Superior pulmonary vein.r;no
+FJ3021;vessels;inferior part of anterior segmental vein;Inferior part of anterior segmental vein;no
+FJ3022;vessels;right posterior segmental vein;Vena segmentalis posterior.r;yes
+FJ3023;vessels;right posterior segmental vein;Vena segmentalis posterior.r;yes
+FJ3024;vessels;right posterior segmental vein;Vena segmentalis posterior.r;yes
+FJ3025;vessels;right posterior segmental vein;Vena segmentalis posterior.r;yes
+FJ3026;vessels;right posterior segmental vein;Vena segmentalis posterior.r;yes
+FJ3027;vessels;superior part of anterior segmental vein;Superior part of anterior segmental vein;no
+FJ3028;vessels;right anterior segmental vein;Vena segmentalis anterior.r;yes
+FJ3029;vessels;right anterior segmental vein;Vena segmentalis anterior.r;yes
+FJ3030;vessels;superior part of medial segmental vein;Superior part of medial segmental vein;no
+FJ3031;vessels;trunk of pulmonary vein;Trunk of pulmonary vein;no
+FJ3032;vessels;inferior part of medial segmental vein;Inferior part of medial segmental vein;no
+FJ3033;vessels;inferior part of medial segmental vein;Inferior part of medial segmental vein;no
+FJ3034;vessels;anterior part of lateral segmental vein;Anterior part of lateral segmental vein;no
+FJ3035;vessels;anterior part of lateral segmental vein;Anterior part of lateral segmental vein;no
+FJ3036;vessels;anterior part of lateral segmental vein;Anterior part of lateral segmental vein;no
+FJ3037;vessels;posterior part of lateral segmental vein;Posterior part of lateral segmental vein;no
+FJ3038;vessels;posterior part of lateral segmental vein;Posterior part of lateral segmental vein;no
+FJ3039;vessels;posterior part of lateral segmental vein;Posterior part of lateral segmental vein;no
+FJ3040;vessels;right inferior pulmonary vein;Inferior pulmonary vein.r;no
+FJ3041;vessels;right posterior basal segmental vein;Vena segmentalis basalis posterior.r;yes
+FJ3042;vessels;anterior part of apical segmental vein;Anterior part of apical segmental vein;no
+FJ3043;vessels;right posterior basal segmental vein;Vena segmentalis basalis posterior.r;yes
+FJ3044;vessels;right posterior basal segmental vein;Vena segmentalis basalis posterior.r;yes
+FJ3045;vessels;right posterior basal segmental vein;Vena segmentalis basalis posterior.r;yes
+FJ3046;vessels;right posterior basal segmental vein;Vena segmentalis basalis posterior.r;yes
+FJ3047;vessels;right posterior basal segmental vein;Vena segmentalis basalis posterior.r;yes
+FJ3048;vessels;right posterior basal segmental vein;Vena segmentalis basalis posterior.r;yes
+FJ3049;vessels;right anterior basal segmental vein;Vena segmentalis basalis anterior.r;yes
+FJ3050;vessels;right superior segmental vein;Vena segmentalis superior.r;yes
+FJ3051;vessels;right superior segmental vein;Vena segmentalis superior.r;yes
+FJ3052;vessels;right superior segmental vein;Vena segmentalis superior.r;yes
+FJ3053;vessels;anterior part of apical segmental vein;Anterior part of apical segmental vein;no
+FJ3054;vessels;right medial basal segmental vein;Vena segmentalis basalis medialis.r;yes
+FJ3055;vessels;right medial basal segmental vein;Vena segmentalis basalis medialis.r;yes
+FJ3056;vessels;right anterior basal segmental vein;Vena segmentalis basalis anterior.r;yes
+FJ3057;vessels;right posterior basal segmental vein;Vena segmentalis basalis posterior.r;yes
+FJ3058;vessels;right posterior basal segmental vein;Vena segmentalis basalis posterior.r;yes
+FJ3059;vessels;right lateral basal segmental vein;Vena segmentalis basalis lateralis.r;yes
+FJ3060;vessels;right lateral basal segmental vein;Vena segmentalis basalis lateralis.r;yes
+FJ3061;vessels;right lateral basal segmental vein;Vena segmentalis basalis lateralis.r;yes
+FJ3062;vessels;right lateral basal segmental vein;Vena segmentalis basalis lateralis.r;yes
+FJ3063;vessels;right superior segmental vein;Vena segmentalis superior.r;yes
+FJ3064;vessels;apical part of right apical segmental vein;Apical part of apical segmental vein.r;no
+FJ3065;vessels;right superior segmental vein;Vena segmentalis superior.r;yes
+FJ3066;vessels;right superior segmental vein;Vena segmentalis superior.r;yes
+FJ3067;vessels;apical part of right apical segmental vein;Apical part of apical segmental vein.r;no
+FJ3068;vessels;apical part of right apical segmental vein;Apical part of apical segmental vein.r;no
+FJ3069;vessels;right posterior segmental vein;Vena segmentalis posterior.r;yes
+FJ3070;vessels;right posterior segmental vein;Vena segmentalis posterior.r;yes
+FJ3071;organs;anterior superior tributary of right hepatic biliary tree;Anterior superior tributary of hepatic biliary tree.r;no
+FJ3072;organs;anterior inferior tributary of right hepatic biliary tree;Anterior inferior tributary of hepatic biliary tree.r;no
+FJ3073;vessels;anterior superior segmental branch of right portal vein;Anterior superior segmental branch of portal vein.r;no
+FJ3074;vessels;anterior inferior segmental branch of right portal vein;Anterior inferior segmental branch of portal vein.r;no
+FJ3075;vessels;anterior inferior segmental hepatic artery;Anterior inferior segmental hepatic artery;no
+FJ3076;vessels;anterior superior segmental hepatic artery;Anterior superior segmental hepatic artery;no
+FJ3077;vessels;caudate lobe branch of left hepatic artery;Caudate lobe branch of hepatic artery.l;no
+FJ3078;vessels;common hepatic artery;Arteria hepatica communis;yes
+FJ3079;organs;common hepatic duct;Ductus hepaticus communis;yes
+FJ3080;organs;cystic duct;Ductus cysticus;yes
+FJ3081;vessels;hepatic artery proper;Hepatic artery proper;no
+FJ3082;vessels;pre-hepatic portal vein;Pre-hepatic portal vein;no
+FJ3083;vessels;anterior inferior segmental tributary of middle hepatic vein;Anterior inferior segmental tributary of middle hepatic vein;no
+FJ3084;vessels;medial inferior segmental tributary of middle hepatic vein;Medial inferior segmental tributary of middle hepatic vein;no
+FJ3085;vessels;medial inferior segmental tributary of middle hepatic vein;Medial inferior segmental tributary of middle hepatic vein;no
+FJ3086;vessels;anterior inferior segmental tributary of middle hepatic vein;Anterior inferior segmental tributary of middle hepatic vein;no
+FJ3088;organs;lateral superior tributary of left hepatic biliary tree;Lateral superior tributary of hepatic biliary tree.l;no
+FJ3089;organs;lateral inferior tributary of left hepatic biliary tree;Lateral inferior tributary of hepatic biliary tree.l;no
+FJ3090;organs;lateral superior tributary of left hepatic biliary tree;Lateral superior tributary of hepatic biliary tree.l;no
+FJ3091;vessels;lateral superior segmental hepatic artery;Lateral superior segmental hepatic artery;no
+FJ3092;vessels;lateral inferior segmental hepatic artery;Lateral inferior segmental hepatic artery;no
+FJ3093;vessels;lateral superior segmental hepatic artery;Lateral superior segmental hepatic artery;no
+FJ3094;organs;left duct of caudate lobe of liver;Duct of caudate lobe of liver.l;no
+FJ3095;vessels;trunk of left hepatic artery;Trunk of hepatic artery.l;no
+FJ3096;organs;left hepatic duct;Hepatic duct.l;no
+FJ3097;vessels;lateral inferior segmental tributary of left hepatic vein;Lateral inferior segmental tributary of hepatic vein.l;no
+FJ3098;vessels;lateral superior segmental tributary of left hepatic vein;Lateral superior segmental tributary of hepatic vein.l;no
+FJ3099;vessels;lateral inferior segmental tributary of left hepatic vein;Lateral inferior segmental tributary of hepatic vein.l;no
+FJ3100;vessels;lateral inferior segmental tributary of left hepatic vein;Lateral inferior segmental tributary of hepatic vein.l;no
+FJ3101;vessels;medial superior segmental tributary of left hepatic vein;Medial superior segmental tributary of hepatic vein.l;no
+FJ3102;vessels;trunk of left portal vein;Trunk of portal vein.l;no
+FJ3103;organs;medial inferior tributary of left hepatic biliary tree;Medial inferior tributary of hepatic biliary tree.l;no
+FJ3104;organs;medial superior tributary of left hepatic biliary tree;Medial superior tributary of hepatic biliary tree.l;no
+FJ3105;organs;medial superior tributary of left hepatic biliary tree;Medial superior tributary of hepatic biliary tree.l;no
+FJ3106;vessels;medial inferior segmental hepatic artery;Medial inferior segmental hepatic artery;no
+FJ3107;vessels;medial superior segmental hepatic artery;Medial superior segmental hepatic artery;no
+FJ3108;organs;posterior inferior tributary of right hepatic biliary tree;Posterior inferior tributary of hepatic biliary tree.r;no
+FJ3109;organs;posterior superior tributary of right hepatic biliary tree;Posterior superior tributary of hepatic biliary tree.r;no
+FJ3110;organs;posterior superior tributary of right hepatic biliary tree;Posterior superior tributary of hepatic biliary tree.r;no
+FJ3111;vessels;posterior inferior segmental branch of right portal vein;Posterior inferior segmental branch of portal vein.r;no
+FJ3112;vessels;posterior superior segmental branch of right portal vein;Posterior superior segmental branch of portal vein.r;no
+FJ3113;vessels;posterior superior segmental branch of right portal vein;Posterior superior segmental branch of portal vein.r;no
+FJ3114;vessels;posterior inferior segmental hepatic artery;Posterior inferior segmental hepatic artery;no
+FJ3115;vessels;posterior superior segmental hepatic artery;Posterior superior segmental hepatic artery;no
+FJ3116;vessels;posterior superior segmental hepatic artery;Posterior superior segmental hepatic artery;no
+FJ3117;vessels;trunk of right hepatic artery;Trunk of hepatic artery.r;no
+FJ3118;vessels;posterior inferior segmental tributary of right hepatic vein;Posterior inferior segmental tributary of hepatic vein.r;no
+FJ3119;vessels;posterior superior segmental tributary of right hepatic vein;Posterior superior segmental tributary of hepatic vein.r;no
+FJ3120;vessels;posterior inferior segmental tributary of right hepatic vein;Posterior inferior segmental tributary of hepatic vein.r;no
+FJ3121;vessels;anterior superior segmental tributary of right hepatic vein;Anterior superior segmental tributary of hepatic vein.r;no
+FJ3122;vessels;trunk of right portal vein;Trunk of portal vein.r;no
+FJ3123;organs;right hepatic duct;Hepatic duct.r;no
+FJ3124;vessels;caudate lobe branch of left portal vein;Caudate lobe branch of portal vein.l;no
+FJ3125;vessels;lateral inferior segmental branch of left portal vein;Lateral inferior segmental branch of portal vein.l;no
+FJ3126;vessels;lateral superior segmental branch of left portal vein;Lateral superior segmental branch of portal vein.l;no
+FJ3127;vessels;medial superior segmental branch of left portal vein;Medial superior segmental branch of portal vein.l;no
+FJ3128;vessels;medial inferior segmental branch of left portal vein;Medial inferior segmental branch of portal vein.l;no
+FJ3129;organs;left adrenal gland;Adrenal gland.l;no
+FJ3130;organs;right adrenal gland;Adrenal gland.r;no
+FJ3131;muscles;diaphragm;Diaphragma;yes
+FJ3132;organs;corpus cavernosum of penis;Corpus cavernosum penis;yes
+FJ3133;organs;corpus spongiosum of penis;Corpus spongiosum penis;yes
+FJ3134;organs;glans penis;Glans penis;yes
+FJ3135;organs;left deferent duct;Deferent duct.l;no
+FJ3136;organs;left epididymis;Epididymis.l;yes
+FJ3137;organs;left seminal vesicle;Seminal vesicle.l;no
+FJ3138;organs;left testis;Testis.l;yes
+FJ3139;organs;prostate;Prostata;yes
+FJ3140;organs;right deferent duct;Deferent duct.r;no
+FJ3141;organs;right epididymis;Epididymis.r;yes
+FJ3142;organs;right testis;Testis.r;yes
+FJ3143;organs;right seminal vesicle;Seminal vesicle.r;no
+FJ3144;organs;left ureter;Ureter.l;yes
+FJ3145;organs;left kidney;Ren.l;yes
+FJ3146;organs;right ureter;Ureter.r;yes
+FJ3147;organs;right kidney;Ren.r;yes
+FJ3148;organs;urethra;Urethra;yes
+FJ3149;organs;urinary bladder;Vesica urinaria;yes
+FJ3150;organs;left lobe of thymus;Lobus thymi.l;yes
+FJ3151;organs;right lobe of thymus;Lobus thymi.r;yes
+FJ3152;skeleton;right hip bone;Os coxae.r;yes
+FJ3153;organs;xiphoid process;Processus xiphoideus;yes
+FJ3154;skeleton;tenth thoracic vertebra;Vertebra thoracica X;yes
+FJ3155;skeleton;eleventh thoracic vertebra;Vertebra thoracica XI;yes
+FJ3156;skeleton;twelfth thoracic vertebra;Vertebra thoracica XII;yes
+FJ3157;skeleton;first lumbar vertebra;Vertebra lumbalis I;yes
+FJ3158;skeleton;first thoracic vertebra;Vertebra thoracica I;yes
+FJ3159;skeleton;second lumbar vertebra;Vertebra lumbalis II;yes
+FJ3160;skeleton;second thoracic vertebra;Vertebra thoracica II;yes
+FJ3161;skeleton;third cervical vertebra;Vertebra cervicalis III;yes
+FJ3162;skeleton;third lumbar vertebra;Vertebra lumbalis III;yes
+FJ3163;skeleton;third thoracic vertebra;Vertebra thoracica III;yes
+FJ3164;skeleton;fourth cervical vertebra;Vertebra cervicalis IV;yes
+FJ3165;skeleton;fourth lumbar vertebra;Vertebra lumbalis IV;yes
+FJ3166;skeleton;fourth thoracic vertebra;Vertebra thoracica IV;yes
+FJ3167;skeleton;fifth cervical vertebra;Vertebra cervicalis V;yes
+FJ3168;skeleton;fifth lumbar vertebra;Vertebra lumbalis V;yes
+FJ3169;skeleton;fifth thoracic vertebra;Vertebra thoracica V;yes
+FJ3170;skeleton;sixth cervical vertebra;Vertebra cervicalis VI;yes
+FJ3171;skeleton;sixth thoracic vertebra;Vertebra thoracica VI;yes
+FJ3172;skeleton;seventh cervical vertebra;Vertebra cervicalis VII;yes
+FJ3173;skeleton;seventh thoracic vertebra;Vertebra thoracica VII;yes
+FJ3174;skeleton;eighth thoracic vertebra;Vertebra thoracica VIII;yes
+FJ3175;skeleton;ninth thoracic vertebra;Vertebra thoracica IX;yes
+FJ3176;skeleton;atlas;Atlas;no
+FJ3177;skeleton;axis;Axis;no
+FJ3178;organs;body of sternum;Corpus sterni;yes
+FJ3179;skeleton;distal phalanx of left second toe;Phalanx distalis digiti II pedis.l;yes
+FJ3180;skeleton;distal phalanx of left third toe;Phalanx distalis digiti III pedis.l;yes
+FJ3181;skeleton;distal phalanx of left fourth toe;Phalanx distalis digiti IV pedis.l;yes
+FJ3182;skeleton;distal phalanx of left big toe;Distal phalanx of big toe.l;no
+FJ3183;skeleton;distal phalanx of left index finger;Phalanx distalis digiti II manus.l;yes
+FJ3184;skeleton;distal phalanx of left little finger;Phalanx distalis digiti V manus.l;yes
+FJ3185;skeleton;distal phalanx of left little toe;Phalanx distalis digiti V pedis.l;yes
+FJ3186;skeleton;distal phalanx of left middle finger;Phalanx distalis digiti III manus.l;yes
+FJ3187;skeleton;distal phalanx of left ring finger;Phalanx distalis digiti IV manus.l;yes
+FJ3188;skeleton;distal phalanx of left thumb;Phalanx distalis pollicis.l;yes
+FJ3189;skeleton;distal phalanx of right second toe;Phalanx distalis digiti II pedis.r;yes
+FJ3190;skeleton;distal phalanx of right third toe;Phalanx distalis digiti III pedis.r;yes
+FJ3191;skeleton;distal phalanx of right fourth toe;Phalanx distalis digiti IV pedis.r;yes
+FJ3192;skeleton;distal phalanx of right big toe;Distal phalanx of big toe.r;no
+FJ3193;skeleton;distal phalanx of right index finger;Phalanx distalis digiti II manus.r;yes
+FJ3194;skeleton;distal phalanx of right little finger;Phalanx distalis digiti V manus.r;yes
+FJ3195;skeleton;distal phalanx of right little toe;Phalanx distalis digiti V pedis.r;yes
+FJ3196;skeleton;distal phalanx of right middle finger;Phalanx distalis digiti III manus.r;yes
+FJ3197;skeleton;distal phalanx of right ring finger;Phalanx distalis digiti IV manus.r;yes
+FJ3198;skeleton;distal phalanx of right thumb;Phalanx distalis pollicis.r;yes
+FJ3199;skeleton;ethmoid;Os ethmoideum;yes
+FJ3200;skeleton;frontal bone;Os frontale;yes
+FJ3201;skeleton;hyoid bone;Os hyoideum;yes
+FJ3202;joints;intervertebral disk of axis;Intervertebral disk of axis;no
+FJ3203;joints;intervertebral disk of fourth thoracic vertebra;Intervertebral disk of fourth thoracic vertebra;no
+FJ3204;joints;intervertebral disk of fifth thoracic vertebra;Intervertebral disk of fifth thoracic vertebra;no
+FJ3205;joints;intervertebral disk of sixth thoracic vertebra;Intervertebral disk of sixth thoracic vertebra;no
+FJ3206;joints;intervertebral disk of seventh thoracic vertebra;Intervertebral disk of seventh thoracic vertebra;no
+FJ3207;joints;intervertebral disk of eighth thoracic vertebra;Intervertebral disk of eighth thoracic vertebra;no
+FJ3208;joints;intervertebral disk of ninth thoracic vertebra;Intervertebral disk of ninth thoracic vertebra;no
+FJ3209;joints;intervertebral disk of tenth thoracic vertebra;Intervertebral disk of tenth thoracic vertebra;no
+FJ3210;joints;intervertebral disk of eleventh thoracic vertebra;Intervertebral disk of eleventh thoracic vertebra;no
+FJ3211;joints;intervertebral disk;Discus intervertebralis;yes
+FJ3212;joints;intervertebral disk of first lumbar vertebra;Intervertebral disk of first lumbar vertebra;no
+FJ3213;joints;intervertebral disk of third cervical vertebra;Intervertebral disk of third cervical vertebra;no
+FJ3214;joints;intervertebral disk of second lumbar vertebra;Intervertebral disk of second lumbar vertebra;no
+FJ3215;joints;intervertebral disk of third lumbar vertebra;Intervertebral disk of third lumbar vertebra;no
+FJ3216;joints;intervertebral disk of fourth lumbar vertebra;Intervertebral disk of fourth lumbar vertebra;no
+FJ3217;joints;intervertebral disk of fifth lumbar vertebra;Intervertebral disk of fifth lumbar vertebra;no
+FJ3218;joints;intervertebral disk of fourth cervical vertebra;Intervertebral disk of fourth cervical vertebra;no
+FJ3219;joints;intervertebral disk of fifth cervical vertebra;Intervertebral disk of fifth cervical vertebra;no
+FJ3220;joints;intervertebral disk of sixth cervical vertebra;Intervertebral disk of sixth cervical vertebra;no
+FJ3221;joints;intervertebral disk of seventh cervical vertebra;Intervertebral disk of seventh cervical vertebra;no
+FJ3222;joints;intervertebral disk of first thoracic vertebra;Intervertebral disk of first thoracic vertebra;no
+FJ3223;joints;intervertebral disk of second thoracic vertebra;Intervertebral disk of second thoracic vertebra;no
+FJ3224;joints;intervertebral disk of third thoracic vertebra;Intervertebral disk of third thoracic vertebra;no
+FJ3225;skeleton;left tenth rib;Costa X.l;yes
+FJ3226;skeleton;left eleventh rib;Costa XI.l;yes
+FJ3227;skeleton;left twelfth rib;Costa XII.l;yes
+FJ3228;skeleton;left first rib;Costa I.l;yes
+FJ3229;skeleton;left second rib;Costa II.l;yes
+FJ3230;skeleton;left third rib;Costa III.l;yes
+FJ3231;skeleton;left fourth rib;Costa IV.l;yes
+FJ3232;skeleton;left fifth rib;Costa V.l;yes
+FJ3233;skeleton;left sixth rib;Costa VI.l;yes
+FJ3234;skeleton;left seventh rib;Costa VII.l;yes
+FJ3235;skeleton;left eighth rib;Costa VIII.l;yes
+FJ3236;skeleton;left ninth rib;Costa IX.l;yes
+FJ3237;skeleton;left clavicle;Clavicula.l;yes
+FJ3239;joints;left first costal cartilage;First costal cartilage.l;no
+FJ3240;skeleton;left first metacarpal bone;Os primum metarcapi.l;yes
+FJ3241;skeleton;left first metatarsal bone;Os primum metatarsi.l;yes
+FJ3242;joints;left second costal cartilage;Second costal cartilage.l;no
+FJ3243;skeleton;left second metacarpal bone;Os secundum metacarpi.l;yes
+FJ3244;skeleton;left second metatarsal bone;Os secundum metatarsi.l;yes
+FJ3245;joints;left third costal cartilage;Third costal cartilage.l;no
+FJ3246;skeleton;left third metacarpal bone;Os tertium metacarpi.l;yes
+FJ3247;skeleton;left third metatarsal bone;Os tertium metatarsi.l;yes
+FJ3248;joints;left fourth costal cartilage;Fourth costal cartilage.l;no
+FJ3249;skeleton;left fourth metacarpal bone;Os quartum metacarpi.l;yes
+FJ3250;skeleton;left fourth metatarsal bone;Os quatum metatarsi.l;yes
+FJ3251;joints;left fifth costal cartilage;Fifth costal cartilage.l;no
+FJ3252;skeleton;left fifth metacarpal bone;Os quintum metacarpi.l;yes
+FJ3253;skeleton;left fifth metatarsal bone;Os quintum metatarsi.l;yes
+FJ3254;joints;left sixth costal cartilage;Sixth costal cartilage.l;no
+FJ3255;joints;left seventh costal cartilage;Seventh costal cartilage.l;no
+FJ3256;skeleton;left calcaneus;Calcaneus.l;yes
+FJ3257;skeleton;left capitate;Os capitatum.l;yes
+FJ3258;skeleton;left cuboid bone;Os cuboideum.l;yes
+FJ3259;skeleton;left femur;Os femoris.l;yes
+FJ3260;skeleton;left fibula;Fibula.l;yes
+FJ3261;skeleton;left hamate;Os hamatum.l;yes
+FJ3262;skeleton;left humerus;Humerus.l;yes
+FJ3263;skeleton;left inferior nasal concha;Concha inferior nasi.l;yes
+FJ3264;skeleton;left intermediate cuneiform bone;Os cuneiforme intermedium.l;yes
+FJ3265;skeleton;left lacrimal bone;Os lacrimale.l;yes
+FJ3266;skeleton;sesamoid bone of left foot;Sesamoid bone of foot.l;no
+FJ3267;skeleton;left lateral cuneiform bone;Os cuneiforme laterale.l;yes
+FJ3268;skeleton;left lunate;Os lunatum.l;yes
+FJ3269;skeleton;left maxilla;Maxilla.l;yes
+FJ3270;skeleton;sesamoid bone of left foot;Sesamoid bone of foot.l;no
+FJ3271;skeleton;left medial cuneiform bone;Os cuneiforme mediale.l;yes
+FJ3272;skeleton;left nasal bone;Os nasale.l;yes
+FJ3273;skeleton;left palatine bone;Os palatinum.l;yes
+FJ3274;skeleton;left parietal bone;Os parietale.l;yes
+FJ3275;skeleton;left patella;Patella.l;yes
+FJ3276;skeleton;left pisiform;Os pisiforme.l;yes
+FJ3277;skeleton;left radius;Radius.l;yes
+FJ3278;skeleton;left scaphoid;Os scaphoideum.l;yes
+FJ3279;skeleton;left scapula;Scapula.l;yes
+FJ3280;skeleton;left talus;Os tali.l;yes
+FJ3281;skeleton;left temporal bone;Os temporale.l;yes
+FJ3282;skeleton;left tibia;Tibia.l;yes
+FJ3283;skeleton;left trapezium;Os trapezium.l;yes
+FJ3284;skeleton;left trapezoid;Os trapezoideum.l;yes
+FJ3285;skeleton;left triquetral;Triquetral.l;no
+FJ3286;skeleton;left ulna;Ulna.l;yes
+FJ3287;skeleton;left zygomatic bone;Os zygomaticum.l;yes
+FJ3288;skeleton;left hip bone;Os coxae.l;yes
+FJ3289;skeleton;mandible;Mandibula;yes
+FJ3290;organs;manubrium;Manubrium;no
+FJ3291;skeleton;middle phalanx of left ring finger;Phalanx media digiti IV manus.l;yes
+FJ3292;skeleton;middle phalanx of right ring finger;Phalanx media digiti IV manus.r;yes
+FJ3293;skeleton;middle phalanx of left second toe;Phalanx media digiti II pedis.l;yes
+FJ3294;skeleton;middle phalanx of left third toe;Phalanx media digiti III pedis.l;yes
+FJ3295;skeleton;middle phalanx of left fourth toe;Phalanx media digiti IV pedis.l;yes
+FJ3296;skeleton;middle phalanx of left index finger;Phalanx media digiti II manus.l;yes
+FJ3297;skeleton;middle phalanx of left little finger;Phalanx media digiti V manus.l;yes
+FJ3298;skeleton;middle phalanx of left little toe;Phalanx media digiti V pedis.l;yes
+FJ3299;skeleton;middle phalanx of left middle finger;Phalanx media digiti III manus.l;yes
+FJ3300;skeleton;middle phalanx of right second toe;Phalanx media digiti II pedis.r;yes
+FJ3301;skeleton;middle phalanx of right third toe;Phalanx media digiti III pedis.r;yes
+FJ3302;skeleton;middle phalanx of right fourth toe;Phalanx media digiti IV pedis.r;yes
+FJ3303;skeleton;middle phalanx of right index finger;Phalanx media digiti II manus.r;yes
+FJ3304;skeleton;middle phalanx of right little finger;Phalanx media digiti V manus.r;yes
+FJ3305;skeleton;middle phalanx of right little toe;Phalanx media digiti V pedis.r;yes
+FJ3306;skeleton;middle phalanx of right middle finger;Phalanx media digiti III manus.r;yes
+FJ3307;skeleton;navicular bone of left foot;Navicular bone of foot.l;no
+FJ3308;skeleton;navicular bone of right foot;Navicular bone of foot.r;no
+FJ3309;skeleton;occipital bone;Os occipitale;yes
+FJ3310;skeleton;proximal phalanx of right big toe;Proximal phalanx of big toe.r;no
+FJ3311;skeleton;proximal phalanx of left third toe;Phalanx proximalis digiti III pedis.l;yes
+FJ3312;skeleton;proximal phalanx of left fourth toe;Phalanx proximalis digiti IV pedis.l;yes
+FJ3313;skeleton;proximal phalanx of left index finger;Phalanx proximalis digiti II manus.l;yes
+FJ3314;skeleton;proximal phalanx of left little finger;Phalanx proximalis digiti V manus.l;yes
+FJ3315;skeleton;proximal phalanx of left little toe;Phalanx proximalis digiti V pedis.l;yes
+FJ3316;skeleton;proximal phalanx of left middle finger;Phalanx proximalis digiti III manus.l;yes
+FJ3317;skeleton;proximal phalanx of left ring finger;Phalanx proximalis digiti IV manus.l;yes
+FJ3318;skeleton;proximal phalanx of left thumb;Phalanx proximalis pollicis.l;yes
+FJ3319;skeleton;proximal phalanx of right second toe;Phalanx proximalis digiti II pedis.r;yes
+FJ3320;skeleton;proximal phalanx of right third toe;Phalanx proximalis digiti III pedis.r;yes
+FJ3321;skeleton;proximal phalanx of right fourth toe;Phalanx proximalis digiti IV pedis.r;yes
+FJ3322;skeleton;proximal phalanx of right index finger;Phalanx proximalis digiti II manus.r;yes
+FJ3323;skeleton;proximal phalanx of right little finger;Phalanx proximalis digiti V manus.r;yes
+FJ3324;skeleton;proximal phalanx of right little toe;Phalanx proximalis digiti V pedis.r;yes
+FJ3325;skeleton;proximal phalanx of right middle finger;Phalanx proximalis digiti III manus.r;yes
+FJ3326;skeleton;proximal phalanx of right ring finger;Phalanx proximalis digiti IV manus.r;yes
+FJ3327;skeleton;proximal phalanx of right thumb;Phalanx proximalis pollicis.r;yes
+FJ3328;skeleton;proximal phalanx of left second toe;Phalanx proximalis digiti II pedis.l;yes
+FJ3329;skeleton;proximal phalanx of left big toe;Proximal phalanx of big toe.l;no
+FJ3330;skeleton;right tenth rib;Costa X.r;yes
+FJ3331;skeleton;right eleventh rib;Costa XI.r;yes
+FJ3332;skeleton;right twelfth rib;Costa XII.r;yes
+FJ3333;joints;right first costal cartilage;First costal cartilage.r;no
+FJ3334;skeleton;right first rib;Costa I.r;yes
+FJ3335;joints;right second costal cartilage;Second costal cartilage.r;no
+FJ3336;skeleton;right second rib;Costa II.r;yes
+FJ3337;joints;right third costal cartilage;Third costal cartilage.r;no
+FJ3338;skeleton;right third rib;Costa III.r;yes
+FJ3339;joints;right fourth costal cartilage;Fourth costal cartilage.r;no
+FJ3340;skeleton;right fourth rib;Costa IV.r;yes
+FJ3341;joints;right fifth costal cartilage;Fifth costal cartilage.r;no
+FJ3342;skeleton;right fifth rib;Costa V.r;yes
+FJ3343;joints;right sixth costal cartilage;Sixth costal cartilage.r;no
+FJ3344;skeleton;right sixth rib;Costa VI.r;yes
+FJ3345;joints;right seventh costal cartilage;Seventh costal cartilage.r;no
+FJ3346;skeleton;right seventh rib;Costa VII.r;yes
+FJ3347;skeleton;right eighth rib;Costa VIII.r;yes
+FJ3348;skeleton;right ninth rib;Costa IX.r;yes
+FJ3349;skeleton;right radius;Radius.r;yes
+FJ3350;skeleton;right first metacarpal bone;Os primum metarcapi.r;yes
+FJ3351;skeleton;right first metatarsal bone;Os primum metatarsi.r;yes
+FJ3352;skeleton;right second metacarpal bone;Os secundum metacarpi.r;yes
+FJ3353;skeleton;right second metatarsal bone;Os secundum metatarsi.r;yes
+FJ3354;skeleton;right third metacarpal bone;Os tertium metacarpi.r;yes
+FJ3355;skeleton;right third metatarsal bone;Os tertium metatarsi.r;yes
+FJ3356;skeleton;right fourth metacarpal bone;Os quartum metacarpi.r;yes
+FJ3357;skeleton;right fourth metatarsal bone;Os quatum metatarsi.r;yes
+FJ3358;skeleton;right fifth metacarpal bone;Os quintum metacarpi.r;yes
+FJ3359;skeleton;right fifth metatarsal bone;Os quintum metatarsi.r;yes
+FJ3360;skeleton;right calcaneus;Calcaneus.r;yes
+FJ3361;skeleton;right capitate;Os capitatum.r;yes
+FJ3362;skeleton;right clavicle;Clavicula.r;yes
+FJ3364;skeleton;right cuboid bone;Os cuboideum.r;yes
+FJ3365;skeleton;right femur;Os femoris.r;yes
+FJ3366;skeleton;right fibula;Fibula.r;yes
+FJ3367;skeleton;right hamate;Os hamatum.r;yes
+FJ3368;skeleton;right humerus;Humerus.r;yes
+FJ3369;skeleton;right inferior nasal concha;Concha inferior nasi.r;yes
+FJ3370;skeleton;right intermediate cuneiform bone;Os cuneiforme intermedium.r;yes
+FJ3371;skeleton;right lacrimal bone;Os lacrimale.r;yes
+FJ3372;skeleton;sesamoid bone of right foot;Sesamoid bone of foot.r;no
+FJ3373;skeleton;right lateral cuneiform bone;Os cuneiforme laterale.r;yes
+FJ3374;skeleton;right lunate;Os lunatum.r;yes
+FJ3375;skeleton;right maxilla;Maxilla.r;yes
+FJ3376;skeleton;sesamoid bone of right foot;Sesamoid bone of foot.r;no
+FJ3377;skeleton;right medial cuneiform bone;Os cuneiforme mediale.r;yes
+FJ3378;skeleton;right nasal bone;Os nasale.r;yes
+FJ3379;skeleton;right palatine bone;Os palatinum.r;yes
+FJ3380;skeleton;right parietal bone;Os parietale.r;yes
+FJ3381;skeleton;right patella;Patella.r;yes
+FJ3382;skeleton;right pisiform;Os pisiforme.r;yes
+FJ3383;skeleton;right scaphoid;Os scaphoideum.r;yes
+FJ3384;skeleton;right scapula;Scapula.r;yes
+FJ3385;skeleton;right talus;Os tali.r;yes
+FJ3386;skeleton;right temporal bone;Os temporale.r;yes
+FJ3387;skeleton;right tibia;Tibia.r;yes
+FJ3388;skeleton;right trapezium;Os trapezium.r;yes
+FJ3389;skeleton;right trapezoid;Os trapezoideum.r;yes
+FJ3390;skeleton;right triquetral;Triquetral.r;no
+FJ3391;skeleton;right ulna;Ulna.r;yes
+FJ3392;skeleton;right zygomatic bone;Os zygomaticum.r;yes
+FJ3393;skeleton;sacrum;Os sacrum;yes
+FJ3394;skeleton;sphenoid bone;Os sphenoideum;yes
+FJ3395;skeleton;vomer;Vomer;yes
+FJ3396;organs;mesentery of small intestine;Mesentery of small intestine;no
+FJ3397;organs;mesoappendix;Mesoappendix;no
+FJ3398;organs;transverse mesocolon;Mesocolon transversum;yes
+FJ3399;vessels;ascending branch of left colic artery;Ascending branch of colic artery.l;no
+FJ3400;vessels;left colic vein;Colic vein.l;no
+FJ3401;vessels;anterior inferior pancreaticoduodenal artery;Arteria pancreaticoduodenalis inferior anterior;yes
+FJ3406;vessels;anterior cecal artery;Anterior cecal artery;no
+FJ3409;vessels;anterior superior pancreaticoduodenal artery;Anterior superior pancreaticoduodenal artery;no
+FJ3410;vessels;appendicular artery;Arteria appendicularis;yes
+FJ3411;vessels;arch of aorta;Arch of aorta;no
+FJ3413;vessels;ascending aorta;Aorta ascendens;yes
+FJ3414;vessels;ascending branch of inferior branch of ileocolic artery;Ascending branch of inferior branch of ileocolic artery;no
+FJ3415;vessels;ileocolic vein;Ileocolic vein;no
+FJ3416;vessels;azygos vein;Vena azyga;yes
+FJ3417;vessels;brachiocephalic artery;Brachiocephalic artery;no
+FJ3418;vessels;variant artery;Variant artery;no
+FJ3419;vessels;caudal pancreatic artery;Caudal pancreatic artery;no
+FJ3420;vessels;splenic artery;Arteria splenica;yes
+FJ3421;vessels;celiac trunk;Celiac trunk;no
+FJ3426;vessels;left superficial dorsal vein of penis;Superficial dorsal vein of penis.l;no
+FJ3427;vessels;descending aorta;Aorta descendens;yes
+FJ3428;vessels;descending branch of left colic artery;Descending branch of colic artery.l;no
+FJ3429;vessels;left colic vein;Colic vein.l;no
+FJ3430;vessels;dorsal pancreatic artery;Arteria pancreatica dorsalis;yes
+FJ3431;organs;set of oesophageal branches of thoracic aorta;Set of oesophageal branches of thoracic aorta;no
+FJ3432;vessels;trunk of gastroduodenal artery;Trunk of gastroduodenal artery;no
+FJ3433;vessels;great pancreatic artery;Arteria pancreatica maqna;yes
+FJ3434;vessels;hemiazygos vein;Hemiazygos vein;no
+FJ3437;vessels;ileal artery;Ileal artery;no
+FJ3438;vessels;ileal vein;Ileal vein;no
+FJ3439;vessels;ileocolic artery;Arteria ileocolica;yes
+FJ3440;vessels;ileocolic vein;Ileocolic vein;no
+FJ3441;vessels;inferior vena cava;Vena cava inferior;yes
+FJ3442;vessels;inferior mesenteric artery;Arteria mesenterica inferior;yes
+FJ3443;vessels;inferior mesenteric vein;Vena mesenterica inferior;yes
+FJ3444;vessels;inferior pancreatic artery;Arteria pancreatica inferior;yes
+FJ3446;vessels;inferior pancreaticoduodenal artery;Arteria pancreaticoduodenalis;yes
+FJ3447;vessels;inferior phrenic vein;Inferior phrenic vein;no
+FJ3448;vessels;inferior phrenic vein;Inferior phrenic vein;no
+FJ3449;vessels;inferior phrenic vein;Inferior phrenic vein;no
+FJ3450;vessels;inferior phrenic vein;Inferior phrenic vein;no
+FJ3451;vessels;inferior phrenic vein;Inferior phrenic vein;no
+FJ3452;vessels;inferior phrenic vein;Inferior phrenic vein;no
+FJ3458;vessels;anterior division of left renal artery;Anterior division of renal artery.l;no
+FJ3459;vessels;anterior division of left renal artery;Anterior division of renal artery.l;no
+FJ3460;vessels;anterior division of left renal artery;Anterior division of renal artery.l;no
+FJ3461;vessels;anterior division of left renal artery;Anterior division of renal artery.l;no
+FJ3462;vessels;anterior division of left renal artery;Anterior division of renal artery.l;no
+FJ3463;vessels;anterior division of left renal artery;Anterior division of renal artery.l;no
+FJ3464;vessels;left common iliac artery;Arteria iliaca communis.l;yes
+FJ3465;vessels;left common iliac vein;Vena iliaca communis.l;yes
+FJ3466;vessels;left external iliac artery;Arteria iliaca externa.l;yes
+FJ3467;vessels;left inferior suprarenal artery;Arteria suprarenalis inferior.l;yes
+FJ3468;vessels;left internal iliac artery;Arteria iliaca interna.l;yes
+FJ3469;vessels;left internal iliac vein;Vena iliaca interna.l;yes
+FJ3470;vessels;left internal iliac vein;Vena iliaca interna.l;yes
+FJ3471;vessels;left internal iliac vein;Vena iliaca interna.l;yes
+FJ3472;vessels;left middle suprarenal artery;Arteria suprarenalis media.l;yes
+FJ3473;vessels;posterior division of left renal artery;Posterior division of renal artery.l;no
+FJ3474;vessels;posterior division of left renal artery;Posterior division of renal artery.l;no
+FJ3475;vessels;posterior division of left renal artery;Posterior division of renal artery.l;no
+FJ3476;vessels;trunk of left renal artery;Trunk of renal artery.l;no
+FJ3477;vessels;left renal vein;Renal vein.l;no
+FJ3478;vessels;left renal vein;Renal vein.l;no
+FJ3479;vessels;left subclavian artery;Arteria subclavia.l;yes
+FJ3480;vessels;left suprarenal vein;Suprarenal vein.l;no
+FJ3481;vessels;ureteric segment of left renal artery;Ureteric segment of renal artery.l;no
+FJ3482;vessels;left brachiocephalic vein;Vena brachiocephalica.l;yes
+FJ3483;vessels;left common carotid artery;Carotis communis.l;yes
+FJ3484;vessels;left external iliac vein;Vena iliaca externa.l;yes
+FJ3485;vessels;left internal jugular vein;Vena jugularis interna.l;yes
+FJ3486;vessels;left subclavian vein;Vena subclavia.l;yes
+FJ3493;vessels;left ascending lumbar vein;Ascending lumbar vein.l;no
+FJ3494;vessels;left colic artery;Colic artery.l;no
+FJ3495;vessels;left colic vein;Colic vein.l;no
+FJ3496;vessels;left dorsal artery of penis;Arteria dorsalis penis.l;yes
+FJ3497;vessels;left dorsal artery of penis;Arteria dorsalis penis.l;yes
+FJ3499;vessels;left gastric artery;Gastric artery.l;no
+FJ3500;vessels;left gastric vein;Gastric vein.l;no
+FJ3501;vessels;left gastro-epiploic artery;Gastro-epiploic artery.l;no
+FJ3502;vessels;left gastroepiploic vein;Gastroepiploic vein.l;no
+FJ3510;vessels;left iliolumbar vein;Vena iliolumbalis.l;yes
+FJ3511;vessels;left inferior epigastric artery;Arteria epigastrica inferior.l;yes
+FJ3512;vessels;left inferior epigastric vein;Vena epigastrica inferior.l;yes
+FJ3513;vessels;left inferior gluteal vein;Inferior gluteal vein.l;no
+FJ3514;vessels;left inferior phrenic artery;Arteria phrenica inferior.l;yes
+FJ3515;vessels;left inferior phrenic artery;Arteria phrenica inferior.l;yes
+FJ3516;vessels;left inferior phrenic artery;Arteria phrenica inferior.l;yes
+FJ3517;vessels;left inferior phrenic artery;Arteria phrenica inferior.l;yes
+FJ3518;vessels;left inferior phrenic artery;Arteria phrenica inferior.l;yes
+FJ3519;vessels;left inferior phrenic artery;Arteria phrenica inferior.l;yes
+FJ3520;vessels;left inferior phrenic artery;Arteria phrenica inferior.l;yes
+FJ3522;vessels;left external iliac vein;Vena iliaca externa.l;yes
+FJ3523;vessels;left external iliac vein;Vena iliaca externa.l;yes
+FJ3524;vessels;left external iliac vein;Vena iliaca externa.l;yes
+FJ3525;vessels;left internal pudendal vein;Vena pudendalis interna.l;yes
+FJ3526;vessels;left lateral sacral vein;Lateral sacral vein.l;no
+FJ3527;vessels;left obturator vein;Obturator vein.l;no
+FJ3529;vessels;left superficial epigastric artery;Arteria epigastrica superficialis.l;yes
+FJ3530;vessels;left superior epigastric vein;Superior epigastric vein.l;no
+FJ3531;vessels;left superior gluteal vein;Superior gluteal vein.l;no
+FJ3532;vessels;left testicular artery;Arteria testicularis.l;yes
+FJ3533;vessels;left testicular vein;Testicular vein.l;no
+FJ3534;vessels;marginal artery of colon;Marginal artery of colon;no
+FJ3541;vessels;median sacral vein;Vena sacralis mediana;yes
+FJ3542;vessels;middle colic artery;Arteria colica media;yes
+FJ3543;vessels;middle colic vein;Vena colica media;yes
+FJ3544;vessels;splenic artery;Arteria splenica;yes
+FJ3545;vessels;pancreaticoduodenal vein;Pancreaticoduodenal vein;no
+FJ3546;vessels;posterior inferior pancreaticoduodenal artery;Arteria pancreaticoduodenalis inferior posterior;yes
+FJ3553;vessels;posterior cecal artery;Posterior cecal artery;no
+FJ3557;vessels;posterior superior pancreaticoduodenal artery;Arteria pancreaticoduodenalis superior posterior;yes
+FJ3558;vessels;anterior division of right renal artery;Anterior division of renal artery.r;no
+FJ3559;vessels;anterior division of right renal artery;Anterior division of renal artery.r;no
+FJ3560;vessels;anterior division of right renal artery;Anterior division of renal artery.r;no
+FJ3561;vessels;anterior division of right renal artery;Anterior division of renal artery.r;no
+FJ3562;vessels;anterior division of right renal artery;Anterior division of renal artery.r;no
+FJ3563;vessels;anterior division of right renal artery;Anterior division of renal artery.r;no
+FJ3564;vessels;right common carotid artery;Carotis communis.r;yes
+FJ3565;vessels;right common iliac artery;Arteria iliaca communis.r;yes
+FJ3566;vessels;right common iliac vein;Vena iliaca communis.r;yes
+FJ3567;vessels;right external iliac artery;Arteria iliaca externa.r;yes
+FJ3568;vessels;right external iliac vein;Vena iliaca externa.r;yes
+FJ3569;vessels;right internal iliac artery;Arteria iliaca interna.r;yes
+FJ3570;vessels;right internal iliac vein;Vena iliaca interna.r;yes
+FJ3571;vessels;right internal iliac vein;Vena iliaca interna.r;yes
+FJ3572;vessels;right internal iliac vein;Vena iliaca interna.r;yes
+FJ3573;vessels;posterior division of right renal artery;Posterior division of renal artery.r;no
+FJ3574;vessels;posterior division of right renal artery;Posterior division of renal artery.r;no
+FJ3575;vessels;posterior division of right renal artery;Posterior division of renal artery.r;no
+FJ3576;vessels;trunk of right renal artery;Trunk of renal artery.r;no
+FJ3577;vessels;right renal vein;Renal vein.r;no
+FJ3578;vessels;right renal vein;Renal vein.r;no
+FJ3579;vessels;right subclavian artery;Arteria subclavia.r;yes
+FJ3580;vessels;right suprarenal vein;Suprarenal vein.r;no
+FJ3581;vessels;ureteric segment of right renal artery;Ureteric segment of renal artery.r;no
+FJ3582;vessels;ureteric segment of right renal artery;Ureteric segment of renal artery.r;no
+FJ3583;vessels;right brachiocephalic vein;Vena brachiocephalica.r;yes
+FJ3584;vessels;right inferior suprarenal artery;Arteria suprarenalis inferior.r;yes
+FJ3585;vessels;right internal jugular vein;Vena jugularis interna.r;yes
+FJ3586;vessels;right middle suprarenal artery;Arteria suprarenalis media.r;yes
+FJ3587;vessels;right subclavian vein;Vena subclavia.r;yes
+FJ3589;vessels;right ascending lumbar vein;Ascending lumbar vein.r;no
+FJ3590;vessels;right colic artery;Colic artery.r;no
+FJ3591;vessels;right colic vein;Colic vein.r;no
+FJ3592;vessels;right dorsal artery of penis;Arteria dorsalis penis.r;yes
+FJ3593;vessels;right dorsal artery of penis;Arteria dorsalis penis.r;yes
+FJ3594;vessels;right gastric artery;Gastric artery.r;no
+FJ3595;vessels;right gastric vein;Gastric vein.r;no
+FJ3596;vessels;right gastro-epiploic artery;Gastro-epiploic artery.r;no
+FJ3597;vessels;right gastroepiploic vein;Gastroepiploic vein.r;no
+FJ3603;vessels;right iliolumbar vein;Vena iliolumbalis.r;yes
+FJ3604;vessels;right inferior epigastric artery;Arteria epigastrica inferior.r;yes
+FJ3605;vessels;right inferior epigastric vein;Vena epigastrica inferior.r;yes
+FJ3606;vessels;right inferior gluteal vein;Inferior gluteal vein.r;no
+FJ3607;vessels;right internal iliac vein;Vena iliaca interna.r;yes
+FJ3608;vessels;right internal iliac vein;Vena iliaca interna.r;yes
+FJ3609;vessels;right internal iliac vein;Vena iliaca interna.r;yes
+FJ3610;vessels;right internal pudendal vein;Vena pudendalis interna.r;yes
+FJ3611;vessels;right lateral sacral vein;Lateral sacral vein.r;no
+FJ3612;vessels;right obturator vein;Obturator vein.r;no
+FJ3614;vessels;right superficial epigastric artery;Arteria epigastrica superficialis.r;yes
+FJ3615;vessels;right superior epigastric vein;Superior epigastric vein.r;no
+FJ3616;vessels;right superior gluteal vein;Superior gluteal vein.r;no
+FJ3617;vessels;right testicular artery;Arteria testicularis.r;yes
+FJ3618;vessels;right testicular vein;Testicular vein.r;no
+FJ3619;vessels;right inferior phrenic artery;Arteria phrenica inferior.r;yes
+FJ3620;vessels;right inferior phrenic artery;Arteria phrenica inferior.r;yes
+FJ3621;vessels;right inferior phrenic artery;Arteria phrenica inferior.r;yes
+FJ3622;vessels;right inferior phrenic artery;Arteria phrenica inferior.r;yes
+FJ3623;vessels;right inferior phrenic artery;Arteria phrenica inferior.r;yes
+FJ3624;vessels;right inferior phrenic artery;Arteria phrenica inferior.r;yes
+FJ3625;vessels;right inferior phrenic artery;Arteria phrenica inferior.r;yes
+FJ3626;vessels;right inferior phrenic artery;Arteria phrenica inferior.r;yes
+FJ3631;vessels;lumbar vein;Lumbar vein;no
+FJ3632;vessels;lumbar artery;Lumbar artery;no
+FJ3635;vessels;lumbar vein;Lumbar vein;no
+FJ3636;vessels;lumbar artery;Lumbar artery;no
+FJ3637;vessels;right superficial dorsal vein of penis;Superficial dorsal vein of penis.r;no
+FJ3638;vessels;sigmoid artery;Sigmoid artery;no
+FJ3639;vessels;sigmoid vein;Sigmoid vein;no
+FJ3640;vessels;splenic artery;Arteria splenica;yes
+FJ3641;vessels;splenic vein;Vena splenica;yes
+FJ3644;vessels;trunk of superior mesenteric artery;Trunk of superior mesenteric artery;no
+FJ3645;vessels;superior vena cava;Vena cava superior;yes
+FJ3646;vessels;pancreaticoduodenal vein;Pancreaticoduodenal vein;no
+FJ3647;vessels;superior mesenteric vein;Vena mesenterica superior;yes
+FJ3648;vessels;superior phrenic vein;Superior phrenic vein;no
+FJ3649;vessels;superior phrenic vein;Superior phrenic vein;no
+FJ3650;vessels;superior phrenic vein;Superior phrenic vein;no
+FJ3651;vessels;superior phrenic vein;Superior phrenic vein;no
+FJ3652;vessels;superior phrenic vein;Superior phrenic vein;no
+FJ3653;vessels;superior phrenic vein;Superior phrenic vein;no
+FJ3654;vessels;superior phrenic vein;Superior phrenic vein;no
+FJ3655;vessels;pancreaticoduodenal vein;Pancreaticoduodenal vein;no
+FJ3656;vessels;superior rectal artery;Superior rectal artery;no
+FJ3657;vessels;superior rectal vein;Superior rectal vein;no
+FJ3658;vessels;ascending lumbar vein;Ascending lumbar vein;no
+FJ3659;vessels;inferior vena cava;Vena cava inferior;yes

@@ -1,0 +1,120 @@
+{
+ "blocks": {
+  "foundations": {
+   "title": "Oriëntatie en lichaamsholten",
+   "summary": "Gebruik de borstkas om een lichaamsholte, een orgaan, zijn bekleding en de ruimte tussen de lagen van elkaar te onderscheiden.",
+   "systems": ["Oppervlakteanatomie", "Sereuze vliezen", "Ademhaling"],
+   "sections": [
+    {"title": "Oriënteer je voordat je iets benoemt", "text": "Kijk het model recht aan en zoek het borstbeen, het platte bot aan de voorkant van de borstkas. De rechterkant van de patiënt is links van jou. Draai het model nu naar een zijaanzicht. Het borstbeen blijft vóór het hart liggen en de wervelkolom erachter. Geef elke nieuwe structuur twee van zulke relaties. Benoem nu het bot dat direct voor het hart ligt, zonder terug te draaien."},
+    {"title": "Verdeel de romp in ruimten", "text": "De schedelholte loopt via de grote opening aan de schedelbasis door in het wervelkanaal. Samen herbergen ze hersenen en ruggenmerg. Aan de andere kant van de wervellichamen scheidt het middenrif de borstholte van de buik-bekkenholte. Zoek de lever onder de rechterkoepel. Het buikdeel en het bekkendeel staan over de bekkeningang vrij met elkaar in verbinding. Op die grens ligt geen tweede middenrif."},
+    {"title": "Zoek de ruimte tussen de longen", "text": "Het mediastinum is het middengebied tussen de twee pleurazakken. Het loopt van het borstbeen tot de wervelkolom en van de bovenste borstopening tot het middenrif. Het hart en zijn hartzak liggen in het middelste mediastinum. De slokdarm daalt erachter af. Volg die volgorde van voor naar achter in zijaanzicht en voorspel welke structuur op een dwarsdoorsnede dichter bij de wervelkolom ligt."},
+    {"title": "Onderscheid een vlies van zijn holte", "text": "Stel je voor dat je een vuist in een half opgeblazen ballon drukt. De laag die je vuist raakt is het viscerale vlies, de buitenste laag het pariëtale vlies. Tussen beide ligt een dun laagje vocht in een potentiële ruimte. Rond een long heten deze lagen pleura. Rond het hart vormen ze het sereuze pericard. In de buik heet het overeenkomstige vlies peritoneum. Deze dunne lagen zie je beter in het gelinkte OpenStax-diagram dan op het model."},
+    {"title": "Leg uit waarom lucht op de verkeerde plek telt", "text": "Als het middenrif samentrekt, wordt het platter en vergroot het de borstholte. Normaal glijden de pleurabladen over elkaar terwijl ze nauw gekoppeld blijven, zodat elke long met de borstwand meebeweegt. Bij een pneumothorax komt lucht in de pleuraholte en klapt de long naar binnen. Wijs de aangedane zijde aan en volg de lagen van borstwand naar long. De lucht zit in dit voorbeeld tussen de twee pleurabladen, buiten de luchtwegen."}
+   ]
+  },
+  "back": {
+   "title": "Rug en ruggenmerg",
+   "summary": "Lees een wervel in drie dimensies en gebruik de loop van een zenuwwortel om te voorspellen welk niveau een hernia kan aantasten.",
+   "systems": ["Axiaal skelet", "Bewegingsapparaat", "Centraal zenuwstelsel", "Spinale zenuwen"],
+   "sections": [
+    {"title": "Lees één wervel voordat je niveaus telt", "text": "Bij een typische wervel ligt het draagkrachtige wervellichaam vooraan. Twee pedikels steken naar achteren en de laminae sluiten de boog achter het wervelkanaal. De processus spinosus wijst naar achteren en de processus transversi naar opzij. Stapel in gedachten twee wervels: hun centrale openingen vormen samen het wervelkanaal, en inkepingen in naburige pedikels vormen aan elke kant een kleinere opening voor een spinale zenuw."},
+    {"title": "Herken een regio aan haar oriëntatiepunten", "text": "Halswervels hebben openingen in hun processus transversi. Borstwervels dragen facetten voor de ribben. Lendenwervels hebben grote lichamen die steeds meer gewicht dragen. De meeste mensen hebben zeven hals-, twaalf borst- en vijf lendenwervels. De losse BoneHub-scan heeft zes lendenwervels, een goede herinnering om de niveaus te tellen in de referentie die je bestudeert. In zijaanzicht buigen de hals- en lendenkromming naar voren en de borstkromming naar achteren."},
+    {"title": "Volg het ruggenmerg onder de borstkas", "text": "Het ruggenmerg eindigt bij volwassenen meestal ter hoogte van L1 of L2. De lagere lenden- en heiligbeenwortels moeten verder in het kanaal afdalen om hun uitgang te bereiken. Deze bundel heet de cauda equina. De dura mater omgeeft de zenuwstructuren, de arachnoidea ligt direct onder de dura en de pia mater bedekt het merg nauw. Hersenvocht vult de subarachnoïdale ruimte en loopt door rond de afdalende wortels."},
+    {"title": "Scheid wortels van takken", "text": "Volg een gevoelssignaal van huid naar merg. Het zenuwcel heeft zijn cellichaam in een spinaal ganglion en zijn centrale uitloper komt binnen via de dorsale wortel. Motorische axonen verlaten het merg via de ventrale wortel. De wortels verenigen zich tot een korte gemengde spinale zenuw, die zich splitst in een dorsale en ventrale tak, de rami. Beide rami voeren gevoels- en motorische vezels. De dorsale tak innerveert de eigen rugspieren en de bedekkende huid."},
+    {"title": "Lokaliseer een hernia", "text": "Het soepele midden van een tussenwervelschijf, de nucleus pulposus, ligt in een stevige vezelring. Op het gebruikelijke niveau L4–L5 verlaat de L4-wortel het kanaal door het foramen, terwijl de L5-wortel langs de schijf naar een lagere uitgang loopt. Een hernia net naast de middellijn kan de passerende L5-wortel indrukken. Een hernia ver lateraal op hetzelfde niveau kan juist de uittredende L4-wortel treffen. Teken beide routes."}
+   ]
+  },
+  "upper-limb": {
+   "title": "Schouder tot hand",
+   "summary": "Verbind de beweeglijkheid van de schouder met de zenuwen en pezen die de hand positioneren en de greep sturen.",
+   "systems": ["Bewegingsapparaat", "Plexus brachialis", "Arteriële voorziening"],
+   "sections": [
+    {"title": "Volg de verbinding met de romp", "text": "Volg de clavicula van het borstbeen naar het acromion van de scapula. Het sternoclaviculaire gewricht is de enige directe benige verbinding van de arm met het axiale skelet. De scapula glijdt over de borstwand en neemt de ondiepe kom, de cavitas glenoidalis, mee. De humeruskop draait in die kom. Bij een reikbeweging boven het hoofd combineert het schoudergewricht zijn beweging met opwaartse rotatie van de scapula, zodat de kom naar de arm gericht blijft."},
+    {"title": "Reconstrueer de rotatorenmanchet", "text": "De deltaspier kan de arm optillen, maar trekt de humeruskop ook omhoog. Vier spieren van de rotatorenmanchet houden de kop gecentreerd tegen de glenoïd. De m. supraspinatus helpt bij abductie. De m. infraspinatus en m. teres minor draaien de humerus naar buiten. De m. subscapularis, aan de ribzijde van de scapula, draait hem naar binnen. Zoek de drie pezen die op de tuberculum majus samenkomen en de ene voorste pees naar het tuberculum minus."},
+    {"title": "Volg de zenuwen door de oksel", "text": "De ventrale rami van C5 tot en met T1 vormen meestal de plexus brachialis. Hun vezels ordenen zich opnieuw in truncus, divisies en fasciculi voordat ze in benoemde perifere zenuwen overgaan. De laterale, posterieure en mediale fasciculus omgeven de a. axillaris. Aan de onderrand van de m. teres major wordt dit vat de a. brachialis. Volg twee takken van de posterieure fasciculus: de n. axillaris rond de collum chirurgicum van de humerus en de n. radialis langs de achterkant van de arm."},
+    {"title": "Gebruik compartimenten om beweging te voorspellen", "text": "Bij de elleboog buigen de m. biceps en m. brachialis de onderarm, terwijl de m. triceps hem strekt. Deze spiergroepen krijgen respectievelijk de n. musculocutaneus en n. radialis. Verder naar beneden ligt de radius in anatomische houding aan de duimzijde en kruist hij de ulna bij pronatie. De voorste onderarmspieren buigen over het algemeen pols en vingers, de achterste strekken ze. Volg een pees over de pols en voorspel welke kant haar trek de hand op beweegt."},
+    {"title": "Verklaar een patroon van gevoelloze handen", "text": "De handwortelbeentjes vormen een holle bodem onder een vezelig dak, het retinaculum flexorum. De n. medianus loopt samen met negen buigpezen door deze tunnel. Compressie kan tintelingen geven in duim, wijsvinger, middelvinger en de radiale helft van de ringvinger. Het gevoel over de vlezige duimbal kan intact blijven, omdat de ramus palmaris de n. medianus vóór de tunnel verlaat en oppervlakkig over het dak loopt."}
+   ]
+  },
+  "lower-limb": {
+   "title": "Heup tot voet",
+   "summary": "Volg een belasting van bekken tot grond en leg uit hoe een zwakke spier, gescheurde band of beschadigde zenuw het looppatroon verandert.",
+   "systems": ["Bewegingsapparaat", "Plexus lumbosacralis", "Gang"],
+   "sections": [
+    {"title": "Volg de weg van het lichaamsgewicht", "text": "Gewicht gaat van de wervelkolom naar het os sacrum en over de sacro-iliacale gewrichten naar de heupbeenderen. Het os ilium, os ischii en os pubis komen samen in het acetabulum, de kom voor de femurkop. Volg de femurhals naar de schacht en zoek de trochanter major aan de buitenkant. De afstand tot het heupgewricht geeft de aanhechtende abductoren hefboomwerking om het bekken te stabiliseren."},
+    {"title": "Voorspel welke kant van het bekken zakt", "text": "Stel je voor dat je je linkervoet optilt. Je lichaamsgewicht trekt de niet-ondersteunde linkerkant van het bekken omlaag. De rechter m. gluteus medius en minimus, geïnnerveerd door de n. gluteus superior, trekken vanaf het steunbeen aan het bekken om die kanteling tegen te gaan. Zwakte van de rechter abductoren kan daarom een linker bekkenzakking geven tijdens rechter standfase. Draai het voorbeeld om voordat je verdergaat."},
+    {"title": "Ordenen van het bovenbeen naar zenuwvoorziening", "text": "Het voorste compartiment bevat de m. quadriceps, die het been strekt via de patella en het lig. patellae. De motorische voorziening komt van de n. femoralis. Het mediale compartiment bevat de meeste adductoren, vooral geïnnerveerd door de n. obturatorius. Achteraan krijgen de meeste hamstrings de tibiale tak van de n. ischiadicus en buigen ze de knie. Het korte hoofd van de m. biceps femoris is een nuttige uitzondering: het krijgt de n. fibularis communis."},
+    {"title": "Scheid compressie van afschuiving in de knie", "text": "De femurcondylen rusten op het relatief vlakke tibiaplateau. De menisci verdiepen de contactvlakken en verdelen de belasting. De kruisbanden begrenzen het schuiven tussen de botten. Met een vastgezet femur beperkt de voorste kruisband de voorwaartse verplaatsing van de tibia en de achterste kruisband de achterwaartse. De zijbanden weerstaan het zijwaarts openklappen. Geef aan welk bot beweegt voordat je een afwijkende verplaatsing beschrijft."},
+    {"title": "Volg een hakkende voet terug naar de knie", "text": "De n. fibularis communis slingert om de hals van de fibula voordat hij zich verdeelt. Zijn diepe tak innerveert spieren die de voet optillen en de tenen strekken. Zijn oppervlakkige tak innerveert spieren die de zool naar buiten draaien. Een letsel nabij de fibulahals kan beide bewegingen verzwakken, waardoor de tenen kunnen slepen in de zwaaifase. De n. tibialis voorziet het achterste compartiment, dat de voet nog omlaag kan duwen bij een geïsoleerd letsel van de n. fibularis communis."}
+   ]
+  },
+  "thorax": {
+   "title": "Longen, hart en bloedsomloop",
+   "summary": "Volg lucht en bloed door de borstkas en werk daarna terug van een vernauwde klep naar de vaten onder druk.",
+   "systems": ["Ademhaling", "Hart en bloedvaten", "Lymfevaten"],
+   "sections": [
+    {"title": "Volg lucht van trachea naar alveolus", "text": "De trachea daalt af voor de slokdarm. Bij de carina splitst hij zich in de hoofdbronchi, die vertakken in lobaire en dan segmentale bronchi. Elke segmentale bronchus voorziet een bronchopulmonaal segment. Verder stroomafwaarts gaat lucht door kleinere bronchioli naar de gasuitwisselende gebieden met alveoli. Volg de takken op het mannelijke luchtwegmodel."},
+    {"title": "Volg een rode bloedcel door twee kringlopen", "text": "Bloed uit het lichaam komt via de venae cavae in het rechter atrium. Het passeert de tricuspidalisklep naar de rechter kamer en verlaat die via de pulmonalisklep. De longslagaders brengen het naar de longen. De longvenen brengen zuurstofrijk bloed naar het linker atrium. Het passeert de mitralisklep naar de linker kamer en gaat via de aortaklep de grote bloedsomloop in. Slagaders voeren bloed van het hart af, ongeacht het zuurstofgehalte."},
+    {"title": "Onderscheid de hartwand van zijn inhoud", "text": "De rechter kamer vormt het grootste deel van het voorvlak van het hart. Het linker atrium neemt een groot deel van de achterste basis in, waar de longvenen binnenkomen. De dikke wand van de linker kamer levert de druk voor de grote kring. De spierwand zelf heeft ook bloedvoorziening nodig. De rechter en linker kransslagader ontspringen aan de aortawortel en een groot deel van het veneuze bloed uit de wand bereikt het rechter atrium via de sinus coronarius."},
+    {"title": "Werk terug vanaf de mitralisklep", "text": "Tijdens de vulling opent de mitralisklep normaal om bloed van het linker atrium naar de linker kamer te laten. Als de opening vernauwt, is een groter drukverschil nodig om die stroom te behouden. De druk in het linker atrium kan stijgen en naar achteren doorwerken in de longvenen en longhaarvaten. Zo kan een klepprobleem kortademigheid geven. Benoem in omgekeerde volgorde elke structuur tussen de vernauwde opening en een longhaarvat."},
+    {"title": "Lees de long vanaf zijn mediale vlak", "text": "De rechter long heeft drie kwabben, de linker twee. De lingula steekt uit de linker bovenkwab naast het hart. De hilus is de opening op het mediale vlak en de radix de bundel die er doorheen loopt. De rechter longslagader kruist voor de rechter hoofdbronchus. Zijn linker tegenhanger welft boven de linker hoofdbronchus. Lymfe uit elke long loopt via hilusklieren naar klieren bij de tracheabifurcatie."},
+    {"title": "Koppel hiaten in het middenrif en veneuze omleidingen", "text": "Drie grote doorgangen kruisen het middenrif op verschillende wervelniveaus: de v. cava inferior doorboort de centrale pees op T8, de slokdarm gaat op T10 door de spierachtige rechter crus met de nervi vagi, en de aorta descendens passeert op T12 achter het lig. arcuatum medianum samen met de ductus thoracicus en de v. azygos. Langs de wervelkolom verbinden de v. azygos en v. hemiazygos de onderste en bovenste holle ader."}
+   ]
+  },
+  "abdomen": {"title": "Darm, lever en nieren", "summary": "Gebruik het peritoneum om de organen te ordenen en onderscheid daarna spijsverteringskanalen, poortaderafvoer, arteriële voorziening en urinestroom.", "systems": ["Buikwand", "Spijsvertering", "Poortadercirculatie", "Urinewegen", "Endocrien"]},
+  "pelvis": {"title": "Bekken en perineum", "summary": "Vergelijk de bekkenreferenties via gedeelde oriëntatiepunten en volg de urine- en voortplantingswegen door elk.", "systems": ["Bekkenbodem", "Urinewegen", "Voortplanting", "Autonome zenuwen"]},
+  "head-neck": {"title": "Hoofd, hals en hersenen"}
+ },
+ "labs": {
+  "thoracic-map": {"title": "Holten en oriëntatiepunten in de borstkas"},
+  "pericardium-pleural-spaces": {"title": "Pleuraholten, hartzak en harttussenschot"},
+  "spinal-column": {"title": "Wervelkolom: oriëntatiepunten en krommingen"},
+  "back-muscles-spinal-cord": {"title": "Rugspieren, suboccipitaal draaipunt en lendenniveaus"},
+  "cord-localization": {"title": "Lokaliseren van een ruggenmergletsel"},
+  "lumbar-access": {"title": "Lumbaalpunctie en wortelletsel"},
+  "cervical-trauma": {"title": "Hoog cervicaal trauma"},
+  "rotator-cuff": {"title": "Rotatorenmanchet en schoudermechanica"},
+  "brachial-plexus-nerves": {"title": "Plexus brachialis en zenuwen van de arm"},
+  "forearm-elbow": {"title": "Elleboog, onderarmcompartimenten en arteriële voorziening"},
+  "wrist-hand": {"title": "Pols en carpale tunnel"},
+  "scapular-winging": {"title": "Scapula alata en schouderheffing"},
+  "axillary-injury": {"title": "Okselletsel en zwakte van de arm"},
+  "median-compression": {"title": "Compressieplaatsen van de n. medianus"},
+  "arm-pulses": {"title": "Polsplaatsen in de arm"},
+  "hip-thigh": {"title": "Heupstabiliteit en bovenbeen"},
+  "lower-limb-nerves": {"title": "Plexus lumbosacralis en zenuwen van het been"},
+  "male-knee-stability": {"title": "Kniebanden, menisci en instabiliteit"},
+  "leg-ankle-foot": {"title": "Onderbeencompartimenten, enkelvork en polsslag"},
+  "hip-gait": {"title": "Heupmechanica en loopstoornissen"},
+  "thigh-compartments": {"title": "Bovenbeencompartimenten en zenuwletsels"},
+  "foot-drop": {"title": "Lokaliseren van een hakkende voet"},
+  "ankle-load": {"title": "Enkelbelasting en peesruptuur"},
+  "bronchial-tree": {"title": "Trachea en bronchiale vertakking"},
+  "male-lung-lobes": {"title": "Longkwabben, fissuren en bronchopulmonale segmenten"},
+  "cardiac-flow": {"title": "Instroom en uitstroom van het hart"},
+  "male-coronary-circulation": {"title": "Kransslagadertakken en dominantie"},
+  "posterior-mediastinum": {"title": "Hiaten van het middenrif en achterste mediastinum"},
+  "mediastinal-nerve-routes": {"title": "Zenuwletsel in het mediastinum"},
+  "azygos-collaterals": {"title": "Caval obstructie en azygos-collateralen"},
+  "aortic-arch-branches": {"title": "Takken van de aortaboog en hersendoorbloeding"},
+  "inguinal-abdominal-wall": {"title": "Buikwand, lieskanaal en peritoneum"},
+  "pancreatic-relations": {"title": "Pancreas en de samenvloeiing van de poortader"},
+  "retroperitoneum-aorta": {"title": "Aorta abdominalis, nieren en retroperitoneale relaties"},
+  "portal-return": {"title": "Poortaderstroom en collaterale circulatie"},
+  "biliary-obstruction": {"title": "Galwegobstructie en pancreasafvoer"},
+  "gut-territories": {"title": "Darmgebieden en watershed-letsel"},
+  "renal-hilum": {"title": "Rechter nierhilus en urineobstructie"},
+  "male-pelvic-organs": {"title": "Blaas, prostaat en zaadwegen"},
+  "seminal-pathway": {"title": "Zaadtransport en accessoire secreten"},
+  "pelvic-floor": {"title": "Bekkensteun en continentie"},
+  "larynx-neck": {"title": "Larynx en voorste halsregio"},
+  "thyroid-neck": {"title": "Schildklier, halsslagaderschede en voorste hals"},
+  "csf-pathways": {"title": "Ventrikels en liquorstroom"},
+  "cerebral-arteries": {"title": "Cirkel van Willis en herseninfarctgebieden"},
+  "male-orbital-motility": {"title": "Linker oogkas en blikverlamming"},
+  "cranial-nerves-brainstem": {"title": "Hersenstam, schedelbasis en hersenzenuwen"},
+  "dural-drainage": {"title": "Veneuze afvoer van de dura"},
+  "cavernous-sinus": {"title": "Sinus cavernosus en oogafwijkingen"},
+  "visual-media": {"title": "Optische media en gezichtsverlies"}
+ }
+}

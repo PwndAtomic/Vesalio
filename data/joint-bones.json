@@ -1,0 +1,349 @@
+{
+ "_note": "Bones that form each joint, by the name of the joint collection in the Z-Anatomy file. A pattern is an exact Z-Anatomy bone name (without .l/.r) or a /regular expression/. paired: true = a left and a right joint. Added to the parts that Z-Anatomy itself has in the joint collection.",
+ "Temporomandibular joint": {
+  "paired": true,
+  "bones": [
+   "Mandible",
+   "Temporal bone"
+  ]
+ },
+ "Atlanto-occipital joint": {
+  "paired": true,
+  "bones": [
+   "Occipital bone",
+   "Atlas (C1)"
+  ]
+ },
+ "Median atlanto-axial joint": {
+  "paired": false,
+  "bones": [
+   "Atlas (C1)",
+   "Axis (C2)"
+  ]
+ },
+ "Sacrococcygeal joint": {
+  "paired": false,
+  "bones": [
+   "Sacrum",
+   "Coccyx"
+  ]
+ },
+ "Intervertebral symphysis": {
+  "paired": false,
+  "bones": [
+   "/^Vertebra [CTL]\\d+$|^(Atlas|Axis) \\(C[12]\\)$/",
+   "Sacrum"
+  ]
+ },
+ "Cricothyroid joint": {
+  "paired": true,
+  "bones": [
+   "Thyroid cartilage",
+   "Cricoid cartilage"
+  ]
+ },
+ "Crico-arythenoid joint": {
+  "paired": true,
+  "bones": [
+   "Cricoid cartilage",
+   "Arytenoid cartilage"
+  ]
+ },
+ "Articulations of auditory ossicles": {
+  "paired": true,
+  "bones": [
+   "Malleus",
+   "Incus",
+   "Stapes"
+  ]
+ },
+ "Costovertebral joints": {
+  "paired": true,
+  "bones": [
+   "/^(First|Second|Third|Fourth|Fifth|Sixth|Seventh|Eighth|Ninth|Tenth|Eleventh|Twelfth) rib$/",
+   "/^Vertebra T\\d+$/"
+  ]
+ },
+ "Joint of head of rib": {
+  "paired": true,
+  "bones": [
+   "/^(First|Second|Third|Fourth|Fifth|Sixth|Seventh|Eighth|Ninth|Tenth|Eleventh|Twelfth) rib$/",
+   "/^Vertebra T\\d+$/"
+  ]
+ },
+ "Costotransverse joint": {
+  "paired": true,
+  "bones": [
+   "/^(First|Second|Third|Fourth|Fifth|Sixth|Seventh|Eighth|Ninth|Tenth|Eleventh|Twelfth) rib$/",
+   "/^Vertebra T\\d+$/"
+  ]
+ },
+ "Sternochondral joints": {
+  "paired": true,
+  "bones": [
+   "Manubrium of sternum",
+   "Body of sternum",
+   "/^Costal cartilage of /"
+  ]
+ },
+ "Interchondral joints": {
+  "paired": true,
+  "bones": [
+   "/^Costal cartilage of /"
+  ]
+ },
+ "Cartilaginous joints of sternum": {
+  "paired": false,
+  "bones": [
+   "Manubrium of sternum",
+   "Body of sternum",
+   "Xiphoid process"
+  ]
+ },
+ "Acromioclavicular joint": {
+  "paired": true,
+  "bones": [
+   "Clavicle",
+   "Scapula"
+  ]
+ },
+ "Sternoclavicular joint": {
+  "paired": true,
+  "bones": [
+   "Clavicle",
+   "Manubrium of sternum"
+  ]
+ },
+ "Glenohumeral joint": {
+  "paired": true,
+  "bones": [
+   "Scapula",
+   "Humerus"
+  ]
+ },
+ "Elbow joint": {
+  "paired": true,
+  "bones": [
+   "Humerus",
+   "Radius",
+   "Ulna"
+  ]
+ },
+ "Distal radio-ulnar joint": {
+  "paired": true,
+  "bones": [
+   "Radius",
+   "Ulna"
+  ]
+ },
+ "Radio-ulnar syndesmoses": {
+  "paired": true,
+  "bones": [
+   "Radius",
+   "Ulna"
+  ]
+ },
+ "Radiocarpal joint": {
+  "paired": true,
+  "bones": [
+   "Radius",
+   "Scaphoid bone",
+   "Lunate bone",
+   "Triquetrum bone"
+  ]
+ },
+ "Intercarpal joints": {
+  "paired": true,
+  "bones": [
+   "Scaphoid bone",
+   "Lunate bone",
+   "Triquetrum bone",
+   "Pisiform bone",
+   "Trapezium bone",
+   "Trapezoid bone",
+   "Capitate bone",
+   "Hamate bone"
+  ]
+ },
+ "Pisiform joint": {
+  "paired": true,
+  "bones": [
+   "Pisiform bone",
+   "Triquetrum bone"
+  ]
+ },
+ "Carpometacarpal joints": {
+  "paired": true,
+  "bones": [
+   "Trapezium bone",
+   "Trapezoid bone",
+   "Capitate bone",
+   "Hamate bone",
+   "/ metacarpal bone$/"
+  ]
+ },
+ "Intermetacarpal joints": {
+  "paired": true,
+  "bones": [
+   "/ metacarpal bone$/"
+  ]
+ },
+ "Metacarpophalangeal joints": {
+  "paired": true,
+  "bones": [
+   "/ metacarpal bone$/",
+   "/^Proximal phalanx of .* of hand$/"
+  ]
+ },
+ "Interphalangeal joints of hand": {
+  "paired": true,
+  "bones": [
+   "/phalanx of .* of hand$/"
+  ]
+ },
+ "Sacro-iliac joint": {
+  "paired": true,
+  "bones": [
+   "Sacrum",
+   "Hip bone"
+  ]
+ },
+ "Pubic symphysis": {
+  "paired": false,
+  "bones": [
+   "Hip bone"
+  ]
+ },
+ "Tibiofibular syndesmosis": {
+  "paired": true,
+  "bones": [
+   "Tibia",
+   "Fibula"
+  ]
+ },
+ "Superior tibiofibular joint": {
+  "paired": true,
+  "bones": [
+   "Tibia",
+   "Fibula"
+  ]
+ },
+ "Hip joint": {
+  "paired": true,
+  "bones": [
+   "Hip bone",
+   "Femur"
+  ]
+ },
+ "Knee joint": {
+  "paired": true,
+  "bones": [
+   "Femur",
+   "Tibia",
+   "Patella"
+  ]
+ },
+ "Ankle joint": {
+  "paired": true,
+  "bones": [
+   "Tibia",
+   "Fibula",
+   "Talus"
+  ]
+ },
+ "Intertarsal joints": {
+  "paired": true,
+  "bones": [
+   "Talus",
+   "Calcaneus",
+   "Navicular bone",
+   "Cuboid bone",
+   "/ cuneiform bone$/"
+  ]
+ },
+ "Subtalar joint": {
+  "paired": true,
+  "bones": [
+   "Talus",
+   "Calcaneus"
+  ]
+ },
+ "Transverse tarsal joint": {
+  "paired": true,
+  "bones": [
+   "Talus",
+   "Calcaneus",
+   "Navicular bone",
+   "Cuboid bone"
+  ]
+ },
+ "Talocalcaneonavicular joint": {
+  "paired": true,
+  "bones": [
+   "Talus",
+   "Calcaneus",
+   "Navicular bone"
+  ]
+ },
+ "Calcaneocuboid joint": {
+  "paired": true,
+  "bones": [
+   "Calcaneus",
+   "Cuboid bone"
+  ]
+ },
+ "Cuneonavicular joint": {
+  "paired": true,
+  "bones": [
+   "Navicular bone",
+   "/ cuneiform bone$/"
+  ]
+ },
+ "Cuneocuboid joint": {
+  "paired": true,
+  "bones": [
+   "Cuboid bone",
+   "Lateral cuneiform bone"
+  ]
+ },
+ "Cuboidonavicular joint": {
+  "paired": true,
+  "bones": [
+   "Cuboid bone",
+   "Navicular bone"
+  ]
+ },
+ "Intercuneiform joints": {
+  "paired": true,
+  "bones": [
+   "/ cuneiform bone$/"
+  ]
+ },
+ "Tarsometatarsal joints": {
+  "paired": true,
+  "bones": [
+   "Cuboid bone",
+   "/ cuneiform bone$/",
+   "/ metatarsal bone$/"
+  ]
+ },
+ "Intermetatarsal joints": {
+  "paired": true,
+  "bones": [
+   "/ metatarsal bone$/"
+  ]
+ },
+ "Metatarsophalangeal joints": {
+  "paired": true,
+  "bones": [
+   "/ metatarsal bone$/",
+   "/^Proximal phalanx of .* of foot$/"
+  ]
+ },
+ "Interphalangeal joints of foot": {
+  "paired": true,
+  "bones": [
+   "/phalanx of .* of foot$/"
+  ]
+ }
+}

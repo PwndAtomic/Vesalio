@@ -1,0 +1,6 @@
+/* Computer layout: the progress of loading all layers is a tall vertical bar just left of the controls dock (placed by WebExtras.tsx, which measures the dock),
+   running from the bottom of the screen to the top. It fills from the bottom and is gone as soon as every layer is loaded.
+   The wide horizontal bar over the 3D view (LoadingBar in Overlays.tsx) is hidden there. The phone layout keeps its own bar. */
+.app:not(.phone) .loading-bar { display: none; }
+.web-load { position: fixed; top: 52px; bottom: 26px; width: 10px; z-index: 117; border-radius: 10px; overflow: hidden; border: 1px solid var(--line); background: color-mix(in srgb, var(--bg, #14161b) 72%, transparent); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); animation: ctlIn .4s cubic-bezier(.2, .9, .3, 1.15) both; }
+.web-load i { position: absolute; left: 0; right: 0; bottom: 0; border-radius: 10px; background: var(--accent); transition: height .4s var(--ease-out, ease-out); }

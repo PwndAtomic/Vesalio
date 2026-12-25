@@ -1,0 +1,38 @@
+Vesalio 1.7.0
+
+Educational anatomy atlas. Not for diagnosis or treatment.
+The app works fully offline: no telemetry, no automatic updates, no network connections while it runs.
+
+ATTRIBUTIONS AND LICENSES
+
+* Z-Anatomy - The libre 3D atlas of anatomy, CC BY-SA 4.0
+  License: CC BY-SA 4.0 - https://creativecommons.org/licenses/by-sa/4.0/
+  In this installer: yes
+* BodyParts3D, (c) The Database Center for Life Science licensed under CC Attribution-Share Alike 2.1 Japan
+  License: CC BY-SA 2.1 Japan - https://creativecommons.org/licenses/by-sa/2.1/jp/
+  In this installer: yes
+* Wikipedia - CC-BY-SA 3.0
+  License: CC BY-SA 3.0 - https://creativecommons.org/licenses/by-sa/3.0/
+  In this installer: yes
+* Terms and captions: Anatomy Standard (anatomystandard.com), CC BY-NC 4.0. Non-commercial use only.
+  License: CC BY-NC 4.0 (non-commercial) - https://creativecommons.org/licenses/by-nc/4.0/
+  In this installer: yes
+* Inter font, (c) The Inter Project Authors, SIL Open Font License 1.1, via the npm package @fontsource-variable/inter.
+  License: SIL Open Font License 1.1 - https://openfontlicense.org/
+  In this installer: yes
+* Latin structure names follow Terminologia Anatomica (TA2) as far as could be checked. They were not compared with the official TA2.csv file.
+  License: Reference only: no TA2 file is bundled - https://ifaa.unifr.ch/
+  In this installer: no
+* three.js, (c) three.js authors, MIT license.
+  License: MIT - https://github.com/mrdoob/three.js/blob/dev/LICENSE
+  In this installer: yes
+* React, (c) Meta Platforms, Inc. and affiliates, MIT license.
+  License: MIT - https://github.com/facebook/react/blob/main/LICENSE
+  In this installer: yes
+* Electron, MIT license. The licenses of Chromium and the bundled components are in LICENSES.chromium.html and LICENSE.electron.txt next to the executable.
+  License: MIT, plus the licenses of Chromium and its components - https://github.com/electron/electron/blob/main/LICENSE
+  In this installer: yes
+
+The 3D model in this app comes from Z-Anatomy (CC BY-SA 4.0), which is built on BodyParts3D; the descriptions come from Wikipedia (CC BY-SA 3.0). You may use and adapt them, also commercially, but you must keep the attributions, say what you changed, and anything that contains the model or a modified copy of it (the installer, the portable build, an edited model file) must offer the model parts under the same license. The program code of this app is not covered by those licenses. This is a summary, not legal advice.
+
+The complete third-party license texts are in the app: About > Licenses, and in the file THIRD_PARTY_LICENSES.txt.

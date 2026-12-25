@@ -1,0 +1,82 @@
+/* iPhone layout: native-looking tab bar and bottom sheets. Everything is scoped to .app.phone, so the desktop app is not affected. */
+.app.phone {
+  --font: -apple-system, "SF Pro Text", "SF Pro", system-ui, "Segoe UI", sans-serif;
+  --r-sm: 12px; --r-md: 16px; --r-lg: 22px;
+  --tab-h: calc(56px + env(safe-area-inset-bottom, 0px));
+  --safe-top: env(safe-area-inset-top, 0px);
+  position: fixed; inset: 0; font-size: 16px; -webkit-font-smoothing: antialiased;
+}
+.app.phone .body { padding: 0; }
+.app.phone .stage { position: fixed; inset: 0; border-radius: 0; border: none; box-shadow: none; }
+.app.phone .viewer, .app.phone .viewer-canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.app.phone .footer, .app.phone .tools-wrap { display: none; }
+
+/* top: small floating bar with back/forward and the path */
+.app.phone .navbar { top: calc(var(--safe-top) + 8px); left: 12px; right: 64px; padding: 2px 4px; min-height: 40px; gap: 4px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; border-radius: 16px; background: color-mix(in srgb, var(--glass) 88%, transparent); backdrop-filter: blur(24px) saturate(180%); -webkit-backdrop-filter: blur(24px) saturate(180%); border: .5px solid var(--line); }
+.app.phone .navbar::-webkit-scrollbar { display: none; }
+.app.phone .navbar .zoom-badge, .app.phone .navbar .chip { display: none; }
+.app.phone .navbar .mini { min-width: 36px; height: 36px; border-radius: 10px; }
+.app.phone .crumbs { display: flex; white-space: nowrap; min-width: 0; } .app.phone .crumb { min-height: 34px; padding: 0 8px; }
+.app.phone .crumbs .sep, .app.phone .crumb:not(.current) { display: none; } .app.phone .crumb.current { font-weight: 650; max-width: 52vw; overflow: hidden; text-overflow: ellipsis; }
+.app.phone .navbar .mini:nth-of-type(2) { display: none; }
+.app.phone .notice { top: calc(var(--safe-top) + 64px); left: 12px; right: 12px; }
+.app.phone .loading-bar { bottom: calc(var(--tab-h) + 10px); min-width: calc(100% - 24px); }
+.app.phone .toast { bottom: calc(var(--tab-h) + 12px); }
+
+/* tab bar */
+.tabbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 70; display: flex; justify-content: space-around; padding: 6px 6px env(safe-area-inset-bottom, 0px); min-height: var(--tab-h);
+  background: color-mix(in srgb, var(--glass) 92%, transparent); backdrop-filter: blur(26px) saturate(190%); -webkit-backdrop-filter: blur(26px) saturate(190%); border-top: .5px solid var(--line); }
+.tab { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; background: none; border: none; color: var(--muted); font-size: 10.5px; font-weight: 500; letter-spacing: .01em; min-height: 48px; padding: 2px 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.tab .icon { stroke-width: 1.6; transition: transform .25s var(--ease-out); } .tab:active .icon { transform: scale(.88); }
+.tab.active { color: var(--accent); } .tab.active .icon { stroke-width: 2; }
+
+/* bottom sheets */
+.sheet { position: fixed; left: 0; right: 0; bottom: var(--tab-h); z-index: 60; height: min(50vh, 520px); display: flex; flex-direction: column; border-radius: 22px 22px 0 0;
+  background: color-mix(in srgb, var(--glass) 96%, transparent); backdrop-filter: blur(30px) saturate(180%); -webkit-backdrop-filter: blur(30px) saturate(180%);
+  border: .5px solid var(--line); border-bottom: none; box-shadow: 0 -10px 40px rgba(0,0,0,.35); animation: sheet-up .38s var(--ease-out); transition: height .32s var(--ease-out); }
+.sheet.full { height: calc(100vh - var(--tab-h) - var(--safe-top) - 8px); }
+@supports (height: 100dvh) { .sheet { height: min(50dvh, 520px); } .sheet.full { height: calc(100dvh - var(--tab-h) - var(--safe-top) - 8px); } }
+@keyframes sheet-up { from { transform: translateY(40px); opacity: 0; } to { transform: none; opacity: 1; } }
+.sheet-head { position: relative; flex: none; display: flex; align-items: center; justify-content: center; min-height: 52px; padding: 18px 56px 6px; touch-action: none; cursor: grab; }
+.sheet-head h2 { font-size: 17px; font-weight: 650; letter-spacing: -.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.grabber { position: absolute; top: 7px; left: 50%; width: 38px; height: 5px; margin-left: -19px; border-radius: 3px; background: color-mix(in srgb, var(--text) 28%, transparent); }
+.sheet-close { position: absolute; right: 12px; top: 50%; margin-top: -4px; width: 30px; height: 30px; display: grid; place-items: center; border-radius: 50%; border: none; background: color-mix(in srgb, var(--text) 14%, transparent); color: var(--text); cursor: pointer; }
+.sheet-body { flex: 1; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; padding: 0 14px 18px; }
+.sheet .glass, .sheet .info-panel, .sheet .tools-panel, .sheet .quiz-panel, .sheet .left-panel { background: none; border: none; box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none; max-height: none; padding-left: 0; padding-right: 0; animation: none; }
+.sheet .info-head { display: none; }
+.sheet .tools-panel { margin-top: 8px; }
+
+/* selected structure card */
+.peek { position: fixed; left: 12px; right: 12px; bottom: calc(var(--tab-h) + 10px); z-index: 55; display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-radius: 18px; cursor: pointer;
+  background: color-mix(in srgb, var(--glass) 94%, transparent); backdrop-filter: blur(26px) saturate(180%); -webkit-backdrop-filter: blur(26px) saturate(180%); border: .5px solid var(--line); box-shadow: 0 10px 34px rgba(0,0,0,.35); animation: sheet-up .3s var(--ease-out); }
+.peek-text { flex: 1; min-width: 0; display: grid; gap: 1px; } .peek-text strong { font-size: 17px; font-weight: 650; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .peek-text span { font-size: 13px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.peek-chevron { color: var(--muted); font-size: 18px; } .peek .sheet-close { position: static; margin: 0; flex: none; }
+
+/* more list: grouped rows like iOS settings */
+.more-list { display: grid; margin: 4px 0 12px; border-radius: 14px; overflow: hidden; background: color-mix(in srgb, var(--text) 7%, transparent); }
+.more-list button { text-align: left; background: none; border: none; color: var(--text); font: inherit; font-size: 16px; padding: 14px 16px; min-height: 50px; border-bottom: .5px solid var(--line); cursor: pointer; } .more-list button:last-child { border-bottom: none; } .more-list button:active { background: var(--hover); }
+
+/* bigger touch targets and calmer controls inside the sheets */
+.app.phone .tree-btn, .app.phone .structure-list button { min-height: 48px; }
+.app.phone .tabs { border-bottom: none; padding: 0 0 8px; } .app.phone .tabs button { min-height: 38px; border-radius: 10px; font-size: 14px; }
+.app.phone .chip { min-height: 38px; padding: 6px 16px; font-size: 14px; } .app.phone .primary { min-height: 46px; font-size: 16px; border-radius: 14px; }
+.app.phone .modal { width: min(560px, 94vw); max-height: calc(100vh - var(--safe-top) - 24px); border-radius: 22px; } .app.phone .modal-backdrop { align-items: flex-end; padding-bottom: calc(var(--tab-h) + 6px); }
+.app.phone .palette { width: 94vw; top: calc(var(--safe-top) + 12px); }
+.app.phone .info-panel h2.latin-name { font-size: 24px; letter-spacing: -.02em; }
+.app.phone .form-row { min-height: 48px; }
+
+/* search button, compact sheets, selection card actions, study mode */
+.phone-search { position: fixed; z-index: 58; top: calc(var(--safe-top) + 8px); right: 12px; width: 44px; height: 40px; display: grid; place-items: center; border-radius: 14px; border: .5px solid var(--line); color: var(--text); cursor: pointer;
+  background: color-mix(in srgb, var(--glass) 88%, transparent); backdrop-filter: blur(24px) saturate(180%); -webkit-backdrop-filter: blur(24px) saturate(180%); }
+.phone-search:active { transform: scale(.94); }
+.sheet.compact { height: min(38vh, 360px); }
+@supports (height: 100dvh) { .sheet.compact { height: min(38dvh, 360px); } }
+.peek { flex-direction: column; align-items: stretch; gap: 8px; }
+.peek-main { display: flex; align-items: center; gap: 10px; } .peek-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+.peek-actions .chip { min-height: 34px; padding: 4px 14px; font-size: 14px; }
+.study { display: grid; gap: 8px; } .study-label { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin-top: 4px; }
+.study-card { display: grid; gap: 4px; padding: 12px 14px; margin-top: 4px; border-radius: 14px; background: color-mix(in srgb, var(--text) 7%, transparent); } .study-card strong { font-size: 17px; }
+.orient { position: fixed; inset: 0; z-index: 40; pointer-events: none; }
+.orient span { position: absolute; padding: 3px 9px; border-radius: 999px; font-size: 12px; font-weight: 600; letter-spacing: .02em; color: var(--text); background: color-mix(in srgb, var(--glass) 80%, transparent); border: .5px solid var(--line); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+.orient .o-top { top: calc(var(--safe-top) + 56px); left: 50%; transform: translateX(-50%); } .orient .o-bottom { bottom: calc(var(--tab-h) + min(38vh, 360px) + 8px); left: 50%; transform: translateX(-50%); }
+.orient .o-left { left: 8px; top: 34%; } .orient .o-right { right: 8px; top: 34%; }

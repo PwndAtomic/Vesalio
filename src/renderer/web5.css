@@ -1,0 +1,33 @@
+/* Browser version: the 3D window as in Anatomy Studio. Light: paper stage with a soft gradient (white centre, warm grey edges). Dark: charcoal with a lighter centre. */
+:root[data-theme="light"] .app:not(.phone) .stage { background: #fbfbfa; }
+:root[data-theme="light"] .app:not(.phone) .stage::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: radial-gradient(ellipse at 53% 47%, #ffffff 0%, #ffffff 21%, #f0efeb 100%); mix-blend-mode: multiply; }
+:root[data-theme="light"] .app:not(.phone) .stage::after { box-shadow: none; opacity: .42; }
+:root:not([data-theme="light"]) .app:not(.phone) .stage::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: radial-gradient(ellipse at 53% 47%, rgba(255, 255, 255, .075) 0%, rgba(255, 255, 255, .075) 21%, rgba(255, 255, 255, 0) 100%); }
+
+/* Alignment: the location card, tools panel and loading bar sit inside the stage, which starts 10 px in; so they use 10 px less than the panels of the body. */
+.app:not(.phone) .navbar, .app:not(.phone) .body:has(.sidebar) .navbar { left: 74px; top: 10px; width: 330px; }
+.app:not(.phone) .tools-wrap, .app:not(.phone) .body:has(.sidebar) .tools-wrap { left: 74px; top: 62px; }
+.app:not(.phone) .loading-bar { left: 74px; top: 62px; }
+.app:not(.phone) .crumb { display: inline-block; max-width: 150px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; vertical-align: middle; }
+.app:not(.phone) .sidebar, .app:not(.phone) .sidebar * { scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--text) 25%, transparent) transparent; }
+.app:not(.phone) .sidebar ::-webkit-scrollbar { width: 6px; height: 6px; }
+.app:not(.phone) .sidebar ::-webkit-scrollbar-thumb { border: 0; border-radius: 6px; }
+
+/* Labels stay out from under the rail, the panel on the left and the dock on the right (read by labels.ts) */
+.app:not(.phone) .label-host { --lab-left: 76px; --lab-right: 140px; }
+.app:not(.phone) .body:has(.sidebar) .label-host { --lab-left: 340px; }
+.app:not(.phone) .osteo-label, .app:not(.phone) .hover-tag { height: 24px; line-height: 22px; font-size: 12px; border-radius: 12px; padding: 0 10px; box-shadow: 0 2px 8px rgba(0, 0, 0, .18); }
+.app:not(.phone) .label-line { stroke-width: 1; opacity: .55; }
+
+/* Anatomy Standard pictures: the enlarged picture fits the whole window first (zoom buttons then enlarge it) */
+@media (min-width: 900px) {
+  .as-lightbox { z-index: 400; }
+  .as-lightbox .as-lightbox-inner { flex: none; margin: auto; min-height: 0; width: calc(var(--lzs, 1) * 100vw) !important; height: calc(var(--lzs, 1) * 100vh); }
+  .as-lightbox .as-lightbox-inner img { width: 100%; height: 100%; object-fit: contain; }
+  .as-lightbox .as-lightbox-inner .as-b { position: absolute; inset: 0; }
+}
+
+/* Tooltips of the controls: one layer (see WebStudio), so the scrolling dock and the panels cannot clip them */
+.app:not(.phone) [data-tip]::after { display: none !important; }
+.web-tip { position: fixed; left: 0; top: 0; z-index: 600; padding: 5px 10px; border-radius: 10px; background: var(--bg, #14161b); color: var(--text); border: 1px solid var(--line); box-shadow: 0 6px 20px rgba(0, 0, 0, .3); font: 600 12px/1.3 system-ui, -apple-system, sans-serif; white-space: nowrap; pointer-events: none; opacity: 0; transition: opacity .12s ease; }
+.web-tip.on { opacity: 1; }

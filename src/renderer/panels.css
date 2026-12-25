@@ -1,0 +1,33 @@
+/* Left layer list and right info panel: whole words, no sideways scrolling, only up and down. Loaded last. */
+
+/* both panels: never scroll sideways, content may shrink */
+.sidebar, .left-panel, .tab-panel, .info-wrap, .info-panel, .info-body { overflow-x: hidden !important; min-width: 0; box-sizing: border-box; }
+.info-body > *, .info-panel .field, .info-panel .field-body, .info-panel .title-row > div, .left-panel .layer-list > li, .left-panel .layer-row > * { min-width: 0; max-width: 100%; }
+.info-panel .field-body, .info-panel .latin-name, .info-panel .dutch-name, .info-panel .as-hit, .info-panel .source-line { overflow-wrap: break-word; word-break: normal; }
+
+/* layer list: switch, name (whole words, wraps between words), eye button; the button was far wider than its symbol */
+.left-panel .layer-head { display: flex !important; align-items: center; flex-wrap: nowrap; gap: 10px; width: 100%; box-sizing: border-box; }
+.left-panel .layer-head > input[type="checkbox"] { flex: none; }
+.left-panel .layer-title { flex: 1 1 0; min-width: 0; display: block; font-size: 14px; line-height: 1.25; overflow-wrap: normal; word-break: normal; hyphens: none; }
+.left-panel .layer-title small { display: block; font-size: 11.5px; line-height: 1.25; overflow-wrap: normal; word-break: normal; }
+.left-panel .layer-head .mini { flex: none; width: 34px !important; min-width: 34px !important; max-width: 34px; height: 30px; padding: 0 !important; margin-left: auto; display: grid; place-items: center; }
+.left-panel .layer-row > input[type="range"] { width: 100%; box-sizing: border-box; }
+.left-panel .layer-meta, .left-panel .layer-reason, .left-panel .depth { overflow-wrap: break-word; word-break: normal; }
+.left-panel .tree-btn span, .left-panel .preset-row .chip, .left-panel .tabs button { overflow-wrap: break-word; word-break: normal; min-width: 0; }
+.left-panel .preset-row { flex-wrap: wrap; }
+
+/* info panel: the buttons (favourite, learned, speak) sit in a row above the name, so the name has the whole width: written out horizontally, left-aligned, wrapping only between words */
+.info-panel .title-row { display: flex !important; flex-direction: column; align-items: stretch !important; justify-content: flex-start; gap: 6px; }
+.info-panel .title-actions { order: 1; align-self: flex-end; flex: none; display: flex; gap: 2px; }
+.info-panel .title-row > div:first-child { order: 2; flex: none; width: 100%; text-align: left; }
+.info-panel .latin-name, .info-panel .dutch-name { writing-mode: horizontal-tb !important; text-orientation: mixed; text-align: left !important; white-space: normal; hyphens: none; overflow-wrap: break-word; word-break: normal; margin-left: 0; margin-right: 0; line-height: 1.15; }
+.info-panel .latin-name { font-size: clamp(20px, 1.9vw, 26px); }
+.info-panel .dutch-name { font-size: clamp(15px, 1.4vw, 18px); }
+
+/* info panel: the Dutch-name box, the two-column facts */
+.info-panel .dutch-edit-row { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.info-panel .dutch-edit-row input { flex: 1 1 0; min-width: 0; width: auto; box-sizing: border-box; text-overflow: ellipsis; }
+.info-panel .dutch-edit-row .chip { flex: none; white-space: nowrap; }
+.info-panel .meta-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 16px; }
+.info-panel .chips-row { display: flex; flex-wrap: wrap; gap: 6px; }
+.info-panel img, .info-panel svg, .info-panel table { max-width: 100%; }

@@ -1,0 +1,39 @@
+{
+  "name": "vesalio",
+  "productName": "Vesalio",
+  "version": "1.7.0",
+  "description": "Vesalio: 3D human anatomy atlas (education only, not for diagnosis)",
+  "author": "Vesalio",
+  "license": "MIT",
+  "private": true,
+  "main": "desktop/main.cjs",
+  "scripts": {
+    "build": "node scripts/web-prepare.mjs",
+    "start": "node scripts/web-prepare.mjs && electron .",
+    "dist": "node scripts/generate-icon.mjs && node scripts/generate-legal.mjs && node scripts/web-prepare.mjs && electron-builder --win nsis portable --x64 --config electron-builder.config.cjs --publish never",
+    "generate-icon": "node scripts/generate-icon.mjs",
+    "generate-legal": "node scripts/generate-legal.mjs",
+    "fetch-licenses": "node scripts/fetch-licenses.mjs",
+    "copy-decoders": "node scripts/copy-decoders.mjs",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "5.1.0",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "three": "0.170.0"
+  },
+  "devDependencies": {
+    "@types/node": "22.10.1",
+    "@types/react": "18.3.12",
+    "@types/react-dom": "18.3.1",
+    "@types/three": "0.170.0",
+    "@vitejs/plugin-react": "4.3.4",
+    "electron": "33.2.0",
+    "electron-builder": "25.1.8",
+    "esbuild": "0.24.0",
+    "sharp": "0.33.5",
+    "typescript": "5.6.3",
+    "vite": "6.0.3"
+  }
+}

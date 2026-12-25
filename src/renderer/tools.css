@@ -1,0 +1,16 @@
+/* CT slices and ear viewer: full-screen sheets */
+.tl-sheet { position: fixed; inset: 0; z-index: 135; display: flex; flex-direction: column; background: var(--bg, #14161b); color: var(--text); padding-top: var(--safe-top, env(safe-area-inset-top)); padding-bottom: env(safe-area-inset-bottom); animation: fadeIn .2s ease both; }
+.tl-top { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 14px 6px; } .tl-top h1 { margin: 0; font-size: 18px; font-weight: 700; }
+.tl-scroll { flex: 1; overflow-y: auto; padding: 4px 16px 24px; -webkit-overflow-scrolling: touch; }
+.tl-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+.tl-image { position: relative; width: 100%; max-height: 52vh; margin: 8px auto; background: #000; border-radius: 16px; overflow: hidden; }
+.tl-image img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; opacity: 0; transition: opacity .15s; } .tl-image img.on { opacity: 1; }
+.tl-r, .tl-l, .tl-level { position: absolute; top: 8px; padding: 2px 9px; border-radius: 999px; background: rgba(0,0,0,.55); color: #fff; font: 700 12px var(--font); }
+.tl-r { left: 8px; } .tl-l { right: 8px; } .tl-level { left: 50%; transform: translateX(-50%); top: auto; bottom: 8px; font-size: 13px; }
+.tl-slider { display: flex; align-items: center; gap: 10px; font-size: 12.5px; color: var(--muted); } .tl-slider input { flex: 1; accent-color: var(--accent); height: 36px; }
+.tl-note { font-size: 13px; line-height: 1.5; color: var(--muted); margin: 8px 0; } .tl-credit { font-size: 12px; line-height: 1.45; color: var(--muted); margin: 6px 0; }
+.tl-ear { position: relative; flex: 1; min-height: 0; background: radial-gradient(circle at 50% 40%, color-mix(in srgb, var(--text) 10%, transparent), transparent 70%); touch-action: none; } .tl-ear canvas { display: block; width: 100%; height: 100%; }
+.tl-ear-msg { position: absolute; inset: 0; display: grid; place-items: center; padding: 24px; text-align: center; color: var(--muted); }
+.tl-panel { flex: none; padding: 8px 16px 14px; max-height: 42vh; overflow-y: auto; }
+.tl-name { margin: 6px 0 4px; font-size: 18px; } .tl-name em { font-weight: 400; font-size: 14px; color: var(--muted); }
+.tl-text { margin: 0 0 8px; font-size: 14.5px; line-height: 1.5; }

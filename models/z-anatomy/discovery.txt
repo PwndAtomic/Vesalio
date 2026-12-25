@@ -1,0 +1,166 @@
+text blocks: 3839
+Translations present: True
+Translations length: 964130 characters
+English;Latin;Français;Español;Portugues
+Vertical;Verticalis;Vertical;Vertical;Vertical
+Horizontal;Horizontalis;Horizontal;Horizontal;Horizontal
+Median;Medianus;Médian;Mediano;Mediana
+Coronal;Coronalis;Coronal;Coronal;Coronal
+Sagittal;Sagittalis;Sagittal;Sagital;Sagital
+Right;Dexter;Droite;Derecho;Direito
+Left;Sinister;Gauche;Izquierdo;Esquerda
+Intermediate;Intermedius;Intermédiaire;Intermedio;Intermediário
+Medial;Medialis;Médial;Medial;Medial
+Lateral;Lateralis;Latéral;Lateral;Lateral
+Anterior;Anterior;Antérieur;Anterior;Anterior
+Posterior;Posterior;Postérieur;Posterior;Posterior
+Ventral;Ventralis;Ventral;Ventral;Ventral
+Dorsal;Dorsalis;Dorsal;Dorsal;Dorsal
+Frontal;Frontalis;Frontal;Frontal;Frontal
+Occipital;Occipitalis;Occipital;Occipital;Occipital
+Superior;Superior;Supérieur;Superior;Superior
+Inferior;Inferior;Inférieur;Inferior;Inferior
+Cranial;Cranialis;Cranial;Craneal;Craniano
+Caudal;Caudalis;Caudal;Caudal;Caudal
+Rostral;Rostralis;Rostral;Rostral;Rostral
+Apical;Apicalis;Apical;Apical;Apical
+Basal;Basalis;Basal;Basal;Basal
+Middle;Medius;Moyen;Medio;Meio
+Transverse;Transversus;Transverse;Transverso;Transversal
+Longitudinal;Longitudinalis;Longitudinal;Longitudinal;Longitudinal
+Axial;Axialis;Axial;Axial;Axial
+External;Externus;Externe;Externo;Externo
+Internal;Internus;Interne;Interno;Interno
+Luminal;Luminalis;Luminal;Luminal;Luminal
+Superficial;Superficialis;Superficiel;Superficial;Superficial
+Deep;Profundus;Profond;Profundo;Profundo
+Proximal;Proximalis;Proximal;Proximal;Proximal
+Distal;Distalis;Distal;Distal;Distal
+Central;Centralis;Central;Central;Central
+Peripheral;Periphericus;Périphérique;Periferico;Periférico
+Radial;Radialis;Radial;Radial;Radial
+Ulnar;Ulnaris;Ulnaire;Ulnar;Ulnar
+Fibular;Fibularis;Fibulaire;Fibular;Fibular
+Tibial;Tibialis;Tibial;Tibial;Tibial
+Palmar;Palmaris;Palmaire;Palmar;Palmar
+Plantar;Plantaris;Plantaire;Plantar;Plantar
+Flexor;Flexorius;Fléchisseur;Flexor;Flexor
+Extensor;Extensorius;Extenseur;Extensor;Extensor
+Reference planes;Plana referentiae;Plans de référence;Planos de referencia;Planos de referência
+Longitudinal planes;Plana longitudinalia;Coupes longitudinales;Planos longitudinales;Planos longitudinais
+Coronal planes;Plana coronalia;Coupes frontales;Planos coronales;Planos coronais
+Sagittal planes;Plana sagittalia;Coupes sagittales;Planos sagitales;Planos sagitais
+Median plane;Planum medianum;Plan médian;Plano mediano;Plano mediano
+Paramedian plane;Planum paramedianum;Plan paramédian;Plano paramediano;Plano paramediano
+Transverse planes;Plana transversa;Plans transverses;Planos transversos;Planos transversais
+Transpyloric plane;Planum transpyloricum;Plan transpylorique;Plano transpilórico;Plano transpilórico
+Subcostal plane;Planum subcostale;Plan subcostal;Plano subcostal;Plano subcostal
+Transumbilical plane;Planum transumbilicalis;Plan transombillical;Plano transumbilical;Plano transumbilical
+Supracristal plane;Planum supracristale;Plan de la crête iliaque;Plano supracrestal;Plano supracristal
+Intertubercular plane;Planum intertuberculare;Plan intertuberculaire;Plano intertubercular;Plano intertubercular
+Interspinous plane;Planum interspinale;Plan interépineux;Plano interespinoso;Plano interespinhoso
+Reference lines;Lineae referentiae;Lignes de référence;Líneas de referencia;Linhas de referência
+Anterior median line;Linea mediana anterior;Ligne antérieure médiane;Línea mediana anterior;Linha mediana anterior
+Sternal line;Linea sternalis;Ligne sternale;Línea esternal;Linha esternal
+Parasternal line;Linea parasternalis;Ligne parasternale;Línea paraesternal;Linha paraesternal
+Midclavicular line;Linea medioclavicularis;Ligne médioclaviculaire;Línea medioclavicular;Linha hemiclavicular
+Mamillary line;Linea mamillaris;Ligne mamelonnaire;Línea mamilar;Linha mamilar
+Anterior axillary line;Linea axillaris anterior;Ligne axillaire antérieure;Línea axilar anterior;Linha axilar anterior
+Midaxillary line;Linea axillaris media;Ligne axillaire moyenne;Línea axilar media;Linha axilar média
+Posterior axillary line;Linea axillaris posterior;Ligne axillaire postérieure;Línea axilar posterior;Linha axilar posterior
+Scapular line;Linea scapularis;Ligne scapulaire;Línea escapular;Linha escapular
+Paravertebral line;Linea paravertebralis;Ligne paravertébrale;Línea paravertebral;Linha paravertebral
+Posterior median line;Linea mediana posterior;Ligne postérieure médiane;Línea mediana posterior;Linha mediana posterior
+Human body positions;Positiones corporis humani;Positions du corps humain;Posiciones del cuerpo humano;Posições do corpo humano
+Anatomical position;Positio anatomica;Position anatomique;Posición anatomica;Posição anatômica
+Comparative anatomical position;Positio anatomica comparativa;Système de référence en anatomie;Posición anatómica comparativa;Posição anatômica comparativa
+Prone position;Positio prona;Position ventrale;Posición prona;Posição prona
+Supine position;Positio supina;Position dorsale;Posición supina;Posição supina
+Movements;Motus;Mouvements;Movimientos;Movimentos
+Abduction
+--- text block Femur.l: none
+--- text block Atlas (C1): 
+
+ATLAS (C1)
+
+
+In anatomy, the atlas (C1) is the most superior (first) cervical vertebra of the spine and is located in the neck. 
+
+It is named for Atlas of Greek mythology because, just as Atlas supported the globe, it supports the entire head.
+
+The atlas is the topmost vertebra and, with the axis (the vertebra below it), forms the joint connecting the skull and spine. 
+
+The atlas and axis are specialized to allow a greater range of motion than normal vertebrae. 
+
+They are responsible for the n
+--- text block Rectus femoris muscle.l: none
+--- text block Aorta: 
+
+AORTA
+
+
+The aorta ( ay-OR-tə) is the main and largest artery in the human body, originating from the left ventricle of the heart and extending down to the abdomen, where it splits into two smaller arteries (the common iliac arteries). 
+
+The aorta distributes oxygenated blood to all parts of the body through the systemic circulation.
+
+
+== Structure ==
+
+=== Sections ===
+
+
+In anatomical sources, the aorta is usually divided into sections.One way of classifying a part of the aorta is by anatomical
+--- first text blocks: (Abdominal part of pectoralis major muscle), (Accessory pancreas), (Adductor minimus), (Anterior atlanto-occipital ligament), (Anteromedial basal segmental bronchus of left lung), (Canal for vertebral artery), (Ceratocricoid muscle), (Cyamella), (External occipital crest), (Hyaloid artery), (Incisive duct), (Internal occipital crest), (Interparietal bone), (Mandibular symphysis), (Middle clinoid process), (Opponens digiti minimi muscle of foot), (Os centrale), (Pancreatic impression of spleen), (Premaxilla), (Pyramidal lobe), (Retropyloric nodes), (Subpyloric nodes), (Supra-orbital notch), (Suprapyloric node), (Suprasternal bones), (Third trochanter), (Trochlear spine), (Vermian fossa), 1.Licence, [Caroticoclinoid process], [Craniopharyngeal canal], [Foramen petrosum], [Paramastoid process], [Supracondylar process], [Third trochanter], Abdomen, Abdominal aorta, Abdominal aortic plexus, Abdominal fascia, Abdominal lymph nodes
+skeleton: 974 text objects, 1244 mesh objects, 966 without faces
+TEXT  Axial skeleton.g | type=FONT | parent=Skeletal system.g | loc=(0.2963, -0.0090, 1.2262) | props=['Cross-section-X', 'Cross-section-X-inverse', 'Cross-section-Y', 'Cross-section-Y-inverse', 'Cross-section-Z', 'Cross-section-Z-inverse', 'comic_shader', 'background', 'theme'] | body='AXIAL SKELETON'
+TEXT  Facial bones.g | type=FONT | parent=Axial skeleton.g | loc=(0.1043, -0.0617, 1.5633) | props=['Cross-section-X', 'Cross-section-X-inverse', 'Cross-section-Y', 'Cross-section-Y-inverse', 'Cross-section-Z', 'Cross-section-Z-inverse', 'comic_shader', 'background', 'theme'] | body='FACIAL BONES'
+TEXT  Neurocranium.g | type=FONT | parent=Axial skeleton.g | loc=(0.1281, 0.0109, 1.6519) | props=['Cross-section-X', 'Cross-section-X-inverse', 'Cross-section-Y', 'Cross-section-Y-inverse', 'Cross-section-Z', 'Cross-section-Z-inverse', 'comic_shader', 'background', 'theme'] | body='NEUROCRANIUM'
+TEXT  Viscerocranium.g | type=FONT | parent=Axial skeleton.g | loc=(0.1052, -0.0710, 1.5503) | props=['Cross-section-X', 'Cross-section-X-inverse', 'Cross-section-Y', 'Cross-section-Y-inverse', 'Cross-section-Z', 'Cross-section-Z-inverse', 'comic_shader', 'background', 'theme'] | body='VISCEROCRANIUM'
+TEXT  Pectoral girdle.g | type=FONT | parent=Skeleton of upper limbs.g | loc=(0.0931, -0.0075, 1.4478) | props=['Cross-section-X', 'Cross-section-X-inverse', 'Cross-section-Y', 'Cross-section-Y-inverse', 'Cross-section-Z', 'Cross-section-Z-inverse', 'comic_shader', 'background', 'theme'] | body='PECTORAL GIRDLE'
+TEXT  Skeleton of upper limbs.g | type=FONT | parent=Appendicular skeleton.g | loc=(0.3232, 0.0491, 1.1758) | props=['Cross-section-X', 'Cross-section-X-inverse', 'Cross-section-Y', 'Cross-section-Y-inverse', 'Cross-section-Z', 'Cross-section-Z-inverse', 'comic_shader', 'background', 'theme'] | body='SKELETON OF UPPER LIMB'
+TEXT  Skeleton of free upper limb.g | type=FONT | parent=Skeleton of upper limbs.g | loc=(0.3252, 0.0493, 1.1522) | props=['Cross-section-X', 'Cross-section-X-inverse', 'Cross-section-Y', 'Cross-section-Y-inverse', 'Cross-section-Z', 'Cross-section-Z-inverse', 'comic_shader', 'background', 'theme'] | body='SKELETON OF FREE UPPER LIMB'
+TEXT  Pelvic girdle.g | type=FONT | parent=Skeleton of lower limbs.g | loc=(0.1747, 0.0190, 0.9303) | props=['Cross-section-X', 'Cross-section-X-inverse', 'Cross-section-Y', 'Cross-section-Y-inverse', 'Cross-section-Z', 'Cross-section-Z-inverse', 'comic_shader', 'background', 'theme'] | body='PELVIC GIRDLE'
+TEXT  Skeleton of free lower limb.g | type=FONT | parent=Skeleton of lower limbs.g | loc=(0.2297, 0.0184, 0.4941) | props=['Cross-section-X', 'Cross-section-X-inverse', 'Cross-section-Y', 'Cross-section-Y-inverse', 'Cross-section-Z', 'Cross-section-Z-inverse', 'comic_shader', 'background', 'theme'] | body='SKELETON OF FREE LOWER LIMB'
+TEXT  Skeleton of lower limbs.g | type=FONT | parent=Appendicular skeleton.g | loc=(0.2527, 0.0112, 0.5374) | props=['Cross-section-X', 'Cross-section-X-inverse', 'Cross-section-Y', 'Cross-section-Y-inverse', 'Cross-section-Z', 'Cross-section-Z-inverse', 'comic_shader', 'background', 'theme'] | body='SKELETON OF LOWER LIMBS'
+TEXT  Appendicular skeleton.g | type=FONT | parent=Skeletal system.g | loc=(0.3088, 0.0282, 1.2601) | props=['Cross-section-X', 'Cross-section-X-inverse', 'Cross-section-Y', 'Cross-section-Y-inverse', 'Cross-section-Z', 'Cross-section-Z-inverse', 'comic_shader', 'background', 'theme'] | body='APPENDICULAR SKELETON'
+TEXT  Foramen magnum.t | type=FONT | parent=Occipital bone | loc=(0.0007, 0.0289, 1.5472) | props=['Cross-section-X', 'Cross-section-X-inverse', 'Cross-section-Y', 'Cross-section-Y-inverse', 'Cross-section-Z', 'Cross-section-Z-inverse', 'comic_shader', 'background', 'theme'] | body='FORAMEN MAGNUM'
+TEXT  Bones of cranium.g | type=FONT | parent=Cranium.g | loc=(0.1367, 0.0051, 1.6251) | props=['Cross-section-X', 'Cross-section-X-inverse', 'Cross-section-Y', 'Cross-section-Y-inverse', 'Cross-section-Z', 'Cross-section-Z-inverse', 'comic_shader', 'background', 'theme'] | body='BONES OF CRANIUM'
+TEXT  Cranium.g | type=FONT | parent=Skeletal system.g | loc=(0.1256, 0.0068, 1.6745) | props=['Cross-section-X', 'Cross-section-X-inverse', 'Cross-section-Y', 'Cross-section-Y-inverse', 'Cross-section-Z', 'Cross-section-Z-inverse', 'comic_shader', 'background', 'theme'] | body='CRANIUM'
+TEXT  Extracranial bones of head.g | type=FONT | parent=Skeletal system.g | loc=(0.1277, -0.0412, 1.5140) | props=['Cross-section-X', 'Cross-section-X-inverse', 'Cross-section-Y', 'Cross-section-Y-inverse', 'Cross-section-Z', 'Cross-section-Z-inverse', 'comic_shader', 'background', 'theme'] | body='EXTRACRANIAL BONES OF HEAD'
+TEXT  Auditory ossicles.g | type=FONT | parent=Skeletal system.g | loc=(0.1319, 0.0048, 1.5867) | props=['Cross-section-X', 'Cross-section-X-inverse', 'Cross-section-Y', 'Cross-section-Y-inverse', 'Cross-section-Z', 'Cross-section-Z-inverse', 'comic_shader', 'background', 'theme'] | body='AUDITORY OSSICLES'
+TEXT  Teeth.g | type=FONT | parent=Skeletal system.g | loc=(0.0000, -0.1360, 1.5326) | props=['Cross-section-X', 'Cross-section-X-inverse', 'Cross-section-Y', 'Cross-section-Y-inverse', 'Cross-section-Z', 'Cross-section-Z-inverse', 'comic_shader', 'background', 'theme'] | body='TEETH'
+TEXT  Nasal cartilages.g | type=FONT | parent=Skeletal system.g | loc=(0.0002, -0.1526, 1.5746) | props=['Cross-section-X', 'Cross-section-X-inverse', 'Cross-section-Y', 'Cross-section-Y-inverse', 'Cross-section-Z', 'Cross-section-Z-inverse', 'comic_shader', 'background', 'theme'] | body='NASAL CARTILAGES'
+TEXT  Cartilages of ear.g | type=FONT | parent=Skeletal system.g | loc=(0.1414, 0.0129, 1.5967) | props=['Cross-section-X', 'Cross-section-X-inverse', 'Cross-section-Y', 'Cross-section-Y-inverse', 'Cross-section-Z', 'Cross-section-Z-inverse', 'comic_shader', 'background', 'theme'] | body='CARTILAGES OF EAR'
+TEXT  Laryngeal cartilages.g | type=FONT | parent=Skeletal system.g | loc=(0.1178, -0.0111, 1.4793) | props=['Cross-section-X', 'Cross-section-X-inverse', 'Cross-section-Y', 'Cross-section-Y-inverse', 'Cross-section-Z', 'Cross-section-Z-inverse', 'comic_shader', 'background', 'theme'] | body='LARYNGEAL CARTILAGES'
+TEXT  Cervical vertebrae.g | type=FONT | parent=Vertebral column.g | loc=(-0.0001, 0.1353, 1.4890) | props=['Cross-section-X', 'Cross-section-X-inverse', 'Cross-section-Y', 'Cross-section-Y-inverse', 'Cross-section-Z', 'Cross-section-Z-inverse', 'comic_shader', 'background', 'theme'] | body='CERVICAL VERTEBRAE'
+TEXT  Thoracic vertebrae.g | type=FONT | parent=Vertebral column.g | loc=(0.0002, 0.2158, 1.2406) | props=['Cross-section-X', 'Cross-section-X-inverse', 'Cross-section-Y', 'Cross-section-Y-inverse', 'Cross-section-Z', 'Cross-section-Z-inverse', 'comic_shader', 'background', 'theme'] | body='THORACIC VERTEBRAE'
+TEXT  Lumbar vertebrae.g | type=FONT | parent=Vertebral column.g | loc=(-0.0001, 0.1497, 1.0308) | props=['Cross-section-X', 'Cross-section-X-inverse', 'Cross-section-Y', 'Cross-section-Y-inverse', 'Cross-section-Z', 'Cross-section-Z-inverse', 'comic_shader', 'background', 'theme'] | body='LUMBAR VERTEBRAE'
+TEXT  Bones of vertebral column.g | type=FONT | parent=Vertebral column.g | loc=(0.0000, 0.2158, 1.2710) | props=['Cross-section-X', 'Cross-section-X-inverse', 'Cross-section-Y', 'Cross-section-Y-inverse', 'Cross-section-Z', 'Cross-section-Z-inverse', 'comic_shader', 'background', 'theme'] | body='BONES OF VERTEBRAL COLUMN'
+TEXT  Vertebral column.g | type=FONT | parent=Skeletal system.g | loc=(0.0005, 0.2174, 1.2970) | props=['Cross-section-X', 'Cross-section-X-inverse', 'Cross-section-Y', 'Cross-section-Y-inverse', 'Cross-section-Z', 'Cross-section-Z-inverse', 'comic_shader', 'background', 'theme'] | body='VERTEBRAL COLUMN'
+FLAT  Axial skeleton.j | type=MESH | parent=Axial skeleton.g | loc=(0.2963, -0.0090, 1.2262) | props=['Cross-section-X', 'Cross-section-X-inverse', 'Cross-section-Y', 'Cross-section-Y-inverse', 'Cross-section-Z', 'Cross-section-Z-inverse', 'muscle_color', 'comic_shader', 'key_color'] | verts=2 edges=1
+FLAT  Facial bones.j | type=MESH | parent=Facial bones.g | loc=(0.1043, -0.0617, 1.5633) | props=['Cross-section-X', 'Cross-section-X-inverse', 'Cross-section-Y', 'Cross-section-Y-inverse', 'Cross-section-Z', 'Cross-section-Z-inverse', 'muscle_color', 'comic_shader', 'key_color'] | verts=2 edges=1
+FLAT  Neurocranium.j | type=MESH | parent=Neurocranium.g | loc=(0.1281, 0.0109, 1.6519) | props=['Cross-section-X', 'Cross-section-X-inverse', 'Cross-section-Y', 'Cross-section-Y-inverse', 'Cross-section-Z', 'Cross-section-Z-inverse', 'muscle_color', 'comic_shader', 'key_color'] | verts=2 edges=1
+FLAT  Viscerocranium.j | type=MESH | parent=Viscerocranium.g | loc=(0.1052, -0.0710, 1.5503) | props=['Cross-section-X', 'Cross-section-X-inverse', 'Cross-section-Y', 'Cross-section-Y-inverse', 'Cross-section-Z', 'Cross-section-Z-inverse', 'muscle_color', 'comic_shader', 'key_color'] | verts=2 edges=1
+FLAT  Pectoral girdle.j | type=MESH | parent=Pectoral girdle.g | loc=(0.0931, -0.0075, 1.4478) | props=['Cross-section-X', 'Cross-section-X-inverse', 'Cross-section-Y', 'Cross-section-Y-inverse', 'Cross-section-Z', 'Cross-section-Z-inverse', 'muscle_color', 'comic_shader', 'key_color'] | verts=2 edges=1
+FLAT  Skeleton of upper limbs.j | type=MESH | parent=Skeleton of upper limbs.g | loc=(0.3232, 0.0491, 1.1758) | props=['Cross-section-X', 'Cross-section-X-inverse', 'Cross-section-Y', 'Cross-section-Y-inverse', 'Cross-section-Z', 'Cross-section-Z-inverse', 'muscle_color', 'comic_shader', 'key_color'] | verts=2 edges=1
+FLAT  Skeleton of free upper limb.j | type=MESH | parent=Skeleton of free upper limb.g | loc=(0.3252, 0.0493, 1.1522) | props=['Cross-section-X', 'Cross-section-X-inverse', 'Cross-section-Y', 'Cross-section-Y-inverse', 'Cross-section-Z', 'Cross-section-Z-inverse', 'muscle_color', 'comic_shader', 'key_color'] | verts=2 edges=1
+FLAT  Pelvic girdle.j | type=MESH | parent=Pelvic girdle.g | loc=(0.1747, 0.0190, 0.9303) | props=['Cross-section-X', 'Cross-section-X-inverse', 'Cross-section-Y', 'Cross-section-Y-inverse', 'Cross-section-Z', 'Cross-section-Z-inverse', 'muscle_color', 'comic_shader', 'key_color'] | verts=2 edges=1
+FLAT  Skeleton of free lower limb.j | type=MESH | parent=Skeleton of free lower limb.g | loc=(0.2297, 0.0184, 0.4941) | props=['Cross-section-X', 'Cross-section-X-inverse', 'Cross-section-Y', 'Cross-section-Y-inverse', 'Cross-section-Z', 'Cross-section-Z-inverse', 'muscle_color', 'comic_shader', 'key_color'] | verts=2 edges=1
+FLAT  Skeleton of lower limbs.j | type=MESH | parent=Skeleton of lower limbs.g | loc=(0.2527, 0.0112, 0.5374) | props=['Cross-section-X', 'Cross-section-X-inverse', 'Cross-section-Y', 'Cross-section-Y-inverse', 'Cross-section-Z', 'Cross-section-Z-inverse', 'muscle_color', 'comic_shader', 'key_color'] | verts=2 edges=1
+FLAT  Appendicular skeleton.j | type=MESH | parent=Appendicular skeleton.g | loc=(0.3088, 0.0282, 1.2601) | props=['Cross-section-X', 'Cross-section-X-inverse', 'Cross-section-Y', 'Cross-section-Y-inverse', 'Cross-section-Z', 'Cross-section-Z-inverse', 'muscle_color', 'comic_shader', 'key_color'] | verts=2 edges=1
+FLAT  Foramen magnum.j | type=MESH | parent=Foramen magnum.t | loc=(0.0007, 0.0289, 1.6057) | props=['Cross-section-X', 'Cross-section-Y', 'Cross-section-Z', 'Cross-section-X-inverse', 'Cross-section-Y-inverse', 'Cross-section-Z-inverse', 'muscle_color', 'comic_shader', 'key_color'] | verts=2 edges=1
+FLAT  Bones of cranium.j | type=MESH | parent=Bones of cranium.g | loc=(0.1367, 0.0051, 1.6251) | props=['Cross-section-X', 'Cross-section-X-inverse', 'Cross-section-Y', 'Cross-section-Y-inverse', 'Cross-section-Z', 'Cross-section-Z-inverse', 'muscle_color', 'comic_shader', 'key_color'] | verts=2 edges=1
+FLAT  Cranium.j | type=MESH | parent=Cranium.g | loc=(0.1256, 0.0068, 1.6745) | props=['Cross-section-X', 'Cross-section-X-inverse', 'Cross-section-Y', 'Cross-section-Y-inverse', 'Cross-section-Z', 'Cross-section-Z-inverse', 'muscle_color', 'comic_shader', 'key_color'] | verts=2 edges=1
+FLAT  Extracranial bones of head.j | type=MESH | parent=Extracranial bones of head.g | loc=(0.1277, -0.0412, 1.5140) | props=['Cross-section-X', 'Cross-section-X-inverse', 'Cross-section-Y', 'Cross-section-Y-inverse', 'Cross-section-Z', 'Cross-section-Z-inverse', 'muscle_color', 'comic_shader', 'key_color'] | verts=2 edges=1
+FLAT  Auditory ossicles.j | type=MESH | parent=Auditory ossicles.g | loc=(0.1319, 0.0048, 1.5867) | props=['Cross-section-X', 'Cross-section-X-inverse', 'Cross-section-Y', 'Cross-section-Y-inverse', 'Cross-section-Z', 'Cross-section-Z-inverse', 'muscle_color', 'comic_shader', 'key_color'] | verts=2 edges=1
+FLAT  Teeth.j | type=MESH | parent=Teeth.g | loc=(0.0000, -0.1360, 1.5326) | props=['Cross-section-X', 'Cross-section-X-inverse', 'Cross-section-Y', 'Cross-section-Y-inverse', 'Cross-section-Z', 'Cross-section-Z-inverse', 'muscle_color', 'comic_shader', 'key_color'] | verts=2 edges=1
+FLAT  Nasal cartilages.j | type=MESH | parent=Nasal cartilages.g | loc=(0.0002, -0.1526, 1.5746) | props=['Cross-section-X', 'Cross-section-X-inverse', 'Cross-section-Y', 'Cross-section-Y-inverse', 'Cross-section-Z', 'Cross-section-Z-inverse', 'muscle_color', 'comic_shader', 'key_color'] | verts=2 edges=1
+FLAT  Cartilages of ear.j | type=MESH | parent=Cartilages of ear.g | loc=(0.1414, 0.0129, 1.5967) | props=['Cross-section-X', 'Cross-section-X-inverse', 'Cross-section-Y', 'Cross-section-Y-inverse', 'Cross-section-Z', 'Cross-section-Z-inverse', 'muscle_color', 'comic_shader', 'key_color'] | verts=2 edges=1
+FLAT  Laryngeal cartilages.j | type=MESH | parent=Laryngeal cartilages.g | loc=(0.1178, -0.0111, 1.4793) | props=['Cross-section-X', 'Cross-section-X-inverse', 'Cross-section-Y', 'Cross-section-Y-inverse', 'Cross-section-Z', 'Cross-section-Z-inverse', 'muscle_color', 'comic_shader', 'key_color'] | verts=2 edges=1
+FLAT  Cervical vertebrae.j | type=MESH | parent=Cervical vertebrae.g | loc=(-0.0001, 0.1353, 1.4890) | props=['Cross-section-X', 'Cross-section-X-inverse', 'Cross-section-Y', 'Cross-section-Y-inverse', 'Cross-section-Z', 'Cross-section-Z-inverse', 'muscle_color', 'comic_shader', 'key_color'] | verts=2 edges=1
+FLAT  Thoracic vertebrae.j | type=MESH | parent=Thoracic vertebrae.g | loc=(-0.0001, 2.1450, 1.3904) | props=['Cross-section-X', 'Cross-section-X-inverse', 'Cross-section-Y', 'Cross-section-Y-inverse', 'Cross-section-Z', 'Cross-section-Z-inverse', 'muscle_color', 'comic_shader', 'key_color'] | verts=2 edges=1
+FLAT  Lumbar vertebrae.j | type=MESH | parent=Lumbar vertebrae.g | loc=(0.0003, 0.1067, 1.0283) | props=['Cross-section-X', 'Cross-section-X-inverse', 'Cross-section-Y', 'Cross-section-Y-inverse', 'Cross-section-Z', 'Cross-section-Z-inverse', 'muscle_color', 'comic_shader', 'key_color'] | verts=2 edges=1
+FLAT  Bones of vertebral column.j | type=MESH | parent=Bones of vertebral column.g | loc=(-0.0001, 5.4761, 1.6632) | props=['Cross-section-X', 'Cross-section-X-inverse', 'Cross-section-Y', 'Cross-section-Y-inverse', 'Cross-section-Z', 'Cross-section-Z-inverse', 'muscle_color', 'comic_shader', 'key_color'] | verts=2 edges=1
+FLAT  Vertebral column.j | type=MESH | parent=Vertebral column.g | loc=(-0.0021, 6.9156, 1.7965) | props=['Cross-section-X', 'Cross-section-X-inverse', 'Cross-section-Y', 'Cross-section-Y-inverse', 'Cross-section-Z', 'Cross-section-Z-inverse', 'muscle_color', 'comic_shader', 'key_color'] | verts=2 edges=1
+BONE  Femur.l | type=MESH | parent=Bones of free part of lower limb.g | loc=(0.0924, 0.0192, 0.6571) | props=['MeasureGenerator', 'M3', 'SheetGenerator', 'BIMObjectProperties', 'Cross-section-X', 'Cross-section-Y', 'Cross-section-Z', 'Cross-section-X-inverse', 'Cross-section-Y-inverse', 'Cross-section-Z-inverse', 'muscle_color', 'comic_shader', 'key_color']
+BONE  Atlas (C1) | type=MESH | parent=Cervical vertebrae.g | loc=(-0.0000, 0.0185, 1.5425) | props=['MeasureGenerator', 'M3', 'SheetGenerator', 'BIMObjectProperties', 'Cross-section-X', 'Cross-section-Y', 'Cross-section-Z', 'Cross-section-X-inverse', 'Cross-section-Y-inverse', 'Cross-section-Z-inverse', 'muscle_color', 'comic_shader', 'key_color']

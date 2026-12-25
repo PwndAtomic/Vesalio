@@ -1,0 +1,94 @@
+/* Alignment pass over the whole interface (site, Windows app, phone apps): one height for buttons, one look for headings, rows that line up, no layout jumps. Loaded last. */
+:root { --ctl-h: 34px; --row-h: 44px; }
+h1, h2, h3, h4 { line-height: 1.25; text-wrap: balance; }
+p, li, dd { text-wrap: pretty; }
+button { line-height: 1.25; }
+button > .icon, a > .icon, .icon { flex: none; vertical-align: -0.125em; }
+.zoom-badge, .stats-panel, .quiz-score, .count, .tl-level, .meter, .prof-tile b, .prof-head strong { font-variant-numeric: tabular-nums; }
+.tab-panel, .info-body, .quiz-body, .about-body, .sheet-body, .tools-panel, .palette-list { scrollbar-gutter: stable; }
+
+/* buttons: one height, text and icons centred */
+.chip, .primary, .start-btn, .study-test, .icon-btn, .segmented button, .tabs button { display: inline-flex; align-items: center; justify-content: center; gap: 6px; text-align: center; }
+.chip, .primary, .start-btn { min-height: var(--ctl-h); }
+.chip { padding-block: 4px; padding-inline: 14px; }
+.primary, .start-btn { padding-inline: 18px; }
+.icon-btn { min-width: var(--ctl-h); height: var(--ctl-h); }
+.mini { display: inline-grid; place-items: center; }
+.segmented { align-items: center; }
+.segmented button { min-height: 30px; }
+.tabs { align-items: stretch; }
+.tabs button { min-height: var(--ctl-h); }
+.btn-row { align-items: center; }
+
+/* title bar and notices */
+.titlebar-inner { gap: 8px; }
+.titlebar-inner > * { align-self: center; }
+.brand { min-height: var(--ctl-h); }
+.navbar, .notice, .toast { align-items: center; }
+.crumbs { align-items: center; row-gap: 2px; }
+
+/* headings: one eyebrow style for every small section title */
+.left-panel h2, .tools-panel > h2, .modal h4, .field h4, .pop-head, .kicker { font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); line-height: 1.3; }
+.left-panel h2 { margin: 16px 0 8px; }
+.modal h4 { margin: 18px 0 6px; }
+.field { margin: 14px 0; }
+.modal-head { align-items: center; gap: 12px; margin-bottom: 12px; }
+.modal-head h3, .info-head h3 { margin: 0; font-size: 18px; }
+.modal-foot { align-items: center; }
+
+/* rows: label on the left, control on the right, same height. Only the vertical padding is set here: the sides keep the padding the style sheets give them. */
+.form-row { min-height: var(--row-h); padding-block: 8px; gap: 12px; align-items: center; }
+.form-row > :first-child { flex: 1 1 auto; min-width: 0; }
+/* a label with a switch or checkbox: text left, switch right, always on one line (long texts wrap inside their own space) */
+label:has(> input[type="checkbox"]) { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: nowrap !important; }
+label:has(> input[type="checkbox"]) > :not(input) { flex: 1 1 0; min-width: 0; overflow-wrap: anywhere; }
+label:has(> input[type="checkbox"]) > input[type="checkbox"] { flex: none; margin-left: auto; }
+.form-row > input[type="range"] { flex: 1 1 140px; min-width: 0; }
+.shortcut-list > div { align-items: center; min-height: 36px; }
+.meta-grid { gap: 4px var(--s2); }
+.layer-head { align-items: center; gap: 8px; }
+.layer-title { min-width: 0; overflow-wrap: anywhere; }
+.tree-btn, .region-row { align-items: center; }
+.pop-row { align-items: center; min-height: 36px; }
+.pop-main { min-width: 0; overflow-wrap: anywhere; }
+.title-row { align-items: flex-start; gap: 12px; }
+.title-actions { align-items: center; }
+.chips-row, .preset-row { align-items: center; }
+
+/* quiz */
+.quiz-head, .quiz-top { align-items: center; }
+.choice { align-items: center; min-height: 44px; }
+.type-form { align-items: stretch; }
+.answer-input { min-height: 42px; }
+.resume-card { align-items: center; }
+
+/* about and tools */
+.modal.about .keys-card li { align-items: baseline; }
+.modal.about .about-rows > div { align-items: baseline; }
+.tools-panel .row { min-height: 40px; }
+
+/* phone */
+.app.phone .sheet-head { align-items: center; }
+.app.phone .peek-main { align-items: center; }
+.app.phone .pact { min-height: 56px; justify-content: center; }
+.app.phone .tab { justify-content: center; }
+.app.phone .dir { min-height: 58px; justify-content: center; }
+.app.phone .more-list button { min-height: 52px; }
+.app.phone .ptop { align-items: center; }
+.app.phone .ptop-model { min-height: 34px; }
+.app.phone .chip { min-height: 38px; }
+
+/* the right dock scrolls, which clipped the shadows of its cards: it now has room around the cards for the shadows and lets clicks through the empty margin */
+.app:not(.phone) ~ .web-right, .web-right { top: -6px !important; bottom: -30px !important; right: -18px !important; padding: 24px 36px 48px !important; pointer-events: none; }
+.web-right > * { pointer-events: auto; }
+
+/* accessibility: a clear keyboard focus, stronger edges for high contrast, no motion for people who ask for none */
+:focus-visible { outline: 2px solid #59d2e0; outline-offset: 2px; border-radius: 6px; }
+canvas:focus-visible { outline-offset: -2px; }
+@media (prefers-contrast: more) {
+  :root { --muted: currentColor; }
+  .chip, .primary, .icon-btn, .segmented, .modal, .glass { border: 1px solid currentColor; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}

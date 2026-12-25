@@ -1,0 +1,10 @@
+// Phones: a pinch must zoom the 3D window (the camera does that itself), never the whole page.
+// iOS Safari ignores user-scalable=no, so its gesture events are cancelled here; every browser gets touch-action rules, and a two-finger move on the page is cancelled.
+export function installGuards(): void {
+  const stop = (e: Event): void => { e.preventDefault(); };
+  for (const name of ['gesturestart', 'gesturechange', 'gestureend']) document.addEventListener(name, stop, { passive: false });
+  document.addEventListener('touchmove', (e: TouchEvent) => { if (e.touches.length > 1) e.preventDefault(); }, { passive: false });
+  const s = document.createElement('style');
+  s.textContent = 'html,body{touch-action:pan-x pan-y;overscroll-behavior:none}canvas.viewer-canvas{touch-action:none!important}';
+  document.head.appendChild(s);
+}

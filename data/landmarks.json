@@ -1,0 +1,6039 @@
+{
+ "schemaVersion": 1,
+ "verification": "UNVERIFIED",
+ "note": "Generated from the label objects of the Z-Anatomy file. The marker sits on the vertex of the structure that is nearest to the label pin; it can be moved in the app (Shift+click in landmark edit mode).",
+ "landmarks": [
+  {
+   "id": "acetabulum-os-coxae",
+   "latin": "Acetabulum",
+   "dutch": "Acetabulum",
+   "structureLatin": "Os coxae",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "acromion-scapula",
+   "latin": "Acromion",
+   "dutch": "Acromion",
+   "structureLatin": "Scapula",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "ala-major-os-sphenoideum",
+   "latin": "Ala major",
+   "dutch": "Ala major",
+   "structureLatin": "Os sphenoideum",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "ala-minor-os-sphenoideum",
+   "latin": "Ala minor",
+   "dutch": "Ala minor",
+   "structureLatin": "Os sphenoideum",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "ala-nasi-regio-nasalis",
+   "latin": "Ala nasi",
+   "dutch": "Ala nasi",
+   "structureLatin": "Regio nasalis",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "ala-ossis-ilium-os-coxae",
+   "latin": "Ala ossis ilium",
+   "dutch": "Ala ossis ilium",
+   "structureLatin": "Os coxae",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "ala-ossis-sacri-os-sacrum",
+   "latin": "Ala ossis sacri",
+   "dutch": "Ala ossis sacri",
+   "structureLatin": "Os sacrum",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "ampulla-ossea-anterior-vestibulum",
+   "latin": "Ampulla ossea anterior",
+   "dutch": "Ampulla ossea anterior",
+   "structureLatin": "Vestibulum",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "ampulla-ossea-lateralis-vestibulum",
+   "latin": "Ampulla ossea lateralis",
+   "dutch": "Ampulla ossea lateralis",
+   "structureLatin": "Vestibulum",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "ampulla-ossea-posterior-vestibulum",
+   "latin": "Ampulla ossea posterior",
+   "dutch": "Ampulla ossea posterior",
+   "structureLatin": "Vestibulum",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "angulus-acromii-scapula",
+   "latin": "Angulus acromii",
+   "dutch": "Angulus acromii",
+   "structureLatin": "Scapula",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "angulus-costae-sexta-costa",
+   "latin": "Angulus costae",
+   "dutch": "Angulus costae",
+   "structureLatin": "Sexta costa",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "angulus-frontalis-ossis-parietalis-os-parietale",
+   "latin": "Angulus frontalis ossis parietalis",
+   "dutch": "Angulus frontalis ossis parietalis",
+   "structureLatin": "Os parietale",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "angulus-inferior-scapulae-scapula",
+   "latin": "Angulus inferior scapulae",
+   "dutch": "Angulus inferior scapulae",
+   "structureLatin": "Scapula",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "angulus-lateralis-scapulae-scapula",
+   "latin": "Angulus lateralis scapulae",
+   "dutch": "Angulus lateralis scapulae",
+   "structureLatin": "Scapula",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "angulus-mastoideus-ossis-parietalis-os-parietale",
+   "latin": "Angulus mastoideus ossis parietalis",
+   "dutch": "Angulus mastoideus ossis parietalis",
+   "structureLatin": "Os parietale",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "angulus-occipitalis-ossis-parietalis-os-parietale",
+   "latin": "Angulus occipitalis ossis parietalis",
+   "dutch": "Angulus occipitalis ossis parietalis",
+   "structureLatin": "Os parietale",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "angulus-sphenoideus-ossis-parietalis-os-parietale",
+   "latin": "Angulus sphenoideus ossis parietalis",
+   "dutch": "Angulus sphenoideus ossis parietalis",
+   "structureLatin": "Os parietale",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "angulus-sterni-corpus-sterni",
+   "latin": "Angulus sterni",
+   "dutch": "Angulus sterni",
+   "structureLatin": "Corpus sterni",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "angulus-superior-scapulae-scapula",
+   "latin": "Angulus superior scapulae",
+   "dutch": "Angulus superior scapulae",
+   "structureLatin": "Scapula",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "antrum-pyloricum-gaster",
+   "latin": "Antrum pyloricum",
+   "dutch": "Antrum pyloricum",
+   "structureLatin": "Gaster",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "apertura-sinus-frontalis-os-frontale",
+   "latin": "Apertura sinus frontalis",
+   "dutch": "Apertura sinus frontalis",
+   "structureLatin": "Os frontale",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "apex-capitis-fibulae-fibula",
+   "latin": "Apex capitis fibulae",
+   "dutch": "Apex capitis fibulae",
+   "structureLatin": "Fibula",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "apex-cartilaginis-arytenoideae-cartilago-arytenoidea",
+   "latin": "Apex cartilaginis arytenoideae",
+   "dutch": "Apex cartilaginis arytenoideae",
+   "structureLatin": "Cartilago arytenoidea",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "apex-dentis-axis-axis-c2",
+   "latin": "Apex dentis axis",
+   "dutch": "Apex dentis axis",
+   "structureLatin": "Axis (C2)",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "apex-nasi-regio-nasalis",
+   "latin": "Apex nasi",
+   "dutch": "Apex nasi",
+   "structureLatin": "Regio nasalis",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "apex-ossis-coccygis-os-coccygis",
+   "latin": "Apex ossis coccygis",
+   "dutch": "Apex ossis coccygis",
+   "structureLatin": "Os coccygis",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "apex-ossis-sacri-os-sacrum",
+   "latin": "Apex ossis sacri",
+   "dutch": "Apex ossis sacri",
+   "structureLatin": "Os sacrum",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "apex-partis-petrosae-os-temporale",
+   "latin": "Apex partis petrosae",
+   "dutch": "Apex partis petrosae",
+   "structureLatin": "Os temporale",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "apex-pulmonis-lobus-superior-pulmonis-dextri",
+   "latin": "Apex pulmonis",
+   "dutch": "Apex pulmonis",
+   "structureLatin": "Lobus superior pulmonis dextri",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "apex-radicis-dentis-dens-molaris-primus-inferioris",
+   "latin": "Apex radicis dentis",
+   "dutch": "Apex radicis dentis",
+   "structureLatin": "Dens molaris primus inferioris",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "apex-vesicae-vesica-urinaria",
+   "latin": "Apex vesicae",
+   "dutch": "Apex vesicae",
+   "structureLatin": "Vesica urinaria",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "appendix-fibrosa-hepatis-hepar",
+   "latin": "Appendix fibrosa hepatis",
+   "dutch": "Appendix fibrosa hepatis",
+   "structureLatin": "Hepar",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "arcus-anterior-atlantis-atlas-c1",
+   "latin": "Arcus anterior atlantis",
+   "dutch": "Arcus anterior atlantis",
+   "structureLatin": "Atlas (C1)",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "arcus-cartilaginis-cricoideae-cartilago-cricoidea",
+   "latin": "Arcus cartilaginis cricoideae",
+   "dutch": "Arcus cartilaginis cricoideae",
+   "structureLatin": "Cartilago cricoidea",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "arcus-dentalis-mandibularis-mandibula",
+   "latin": "Arcus dentalis mandibularis",
+   "dutch": "Arcus dentalis mandibularis",
+   "structureLatin": "Mandibula",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "arcus-dentalis-maxillaris-maxilla",
+   "latin": "Arcus dentalis maxillaris",
+   "dutch": "Arcus dentalis maxillaris",
+   "structureLatin": "Maxilla",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "arcus-posterior-atlantis-atlas-c1",
+   "latin": "Arcus posterior atlantis",
+   "dutch": "Arcus posterior atlantis",
+   "structureLatin": "Atlas (C1)",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "arcus-superciliaris-os-frontale",
+   "latin": "Arcus superciliaris",
+   "dutch": "Arcus superciliaris",
+   "structureLatin": "Os frontale",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "arcus-vertebrae-vertebra-lumborum-iii",
+   "latin": "Arcus vertebrae",
+   "dutch": "Arcus vertebrae",
+   "structureLatin": "Vertebra lumborum III",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "area-intercondylaris-anterior-tibia",
+   "latin": "Area intercondylaris anterior",
+   "dutch": "Area intercondylaris anterior",
+   "structureLatin": "Tibia",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "area-intercondylaris-posterior-tibia",
+   "latin": "Area intercondylaris posterior",
+   "dutch": "Area intercondylaris posterior",
+   "structureLatin": "Tibia",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "area-intercondylaris-tibia",
+   "latin": "Area intercondylaris",
+   "dutch": "Area intercondylaris",
+   "structureLatin": "Tibia",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "area-nuda-hepatis-hepar",
+   "latin": "Area nuda hepatis",
+   "dutch": "Area nuda hepatis",
+   "structureLatin": "Hepar",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "basis-cartilaginis-arytenoideae-cartilago-arytenoidea",
+   "latin": "Basis cartilaginis arytenoideae",
+   "dutch": "Basis cartilaginis arytenoideae",
+   "structureLatin": "Cartilago arytenoidea",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "basis-cochleae-cochlea",
+   "latin": "Basis cochleae",
+   "dutch": "Basis cochleae",
+   "structureLatin": "Cochlea",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "basis-mandibulae-mandibula",
+   "latin": "Basis mandibulae",
+   "dutch": "Basis mandibulae",
+   "structureLatin": "Mandibula",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "basis-ossis-coccygis-os-coccygis",
+   "latin": "Basis ossis coccygis",
+   "dutch": "Basis ossis coccygis",
+   "structureLatin": "Os coccygis",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "basis-ossis-metacarpi-os-tertium-metacarpi",
+   "latin": "Basis ossis metacarpi",
+   "dutch": "Basis ossis metacarpi",
+   "structureLatin": "Os tertium metacarpi",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "basis-ossis-metatarsi-os-tertium-metatarsi",
+   "latin": "Basis ossis metatarsi",
+   "dutch": "Basis ossis metatarsi",
+   "structureLatin": "Os tertium metatarsi",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "basis-ossis-sacri-os-sacrum",
+   "latin": "Basis ossis sacri",
+   "dutch": "Basis ossis sacri",
+   "structureLatin": "Os sacrum",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "basis-phalangis-manus-phalanx-proximalis-tertium-digitorum-manus",
+   "latin": "Basis phalangis manus",
+   "dutch": "Basis phalangis manus",
+   "structureLatin": "Phalanx proximalis tertium digitorum manus",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "basis-phalangis-pedis-phalanx-proximalis-tertium-digitorum-pedis",
+   "latin": "Basis phalangis pedis",
+   "dutch": "Basis phalangis pedis",
+   "structureLatin": "Phalanx proximalis tertium digitorum pedis",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "basis-pulmonis-lobus-inferior-pulmonis-dextri",
+   "latin": "Basis pulmonis",
+   "dutch": "Basis pulmonis",
+   "structureLatin": "Lobus inferior pulmonis dextri",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "basis-stapedis-stapes",
+   "latin": "Basis stapedis",
+   "dutch": "Basis stapedis",
+   "structureLatin": "Stapes",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "bucca-regio-buccalis",
+   "latin": "Bucca",
+   "dutch": "Bucca",
+   "structureLatin": "Regio buccalis",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "bulbus-oculi-sclera",
+   "latin": "Bulbus oculi",
+   "dutch": "Bulbus oculi",
+   "structureLatin": "Sclera",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "canalis-arteriae-vertebralis-atlas-c1",
+   "latin": "(Canalis arteriae vertebralis)",
+   "dutch": "(Canalis arteriae vertebralis)",
+   "structureLatin": "Atlas (C1)",
+   "difficulty": "expert",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "canalis-condylaris-os-occipitale",
+   "latin": "Canalis condylaris",
+   "dutch": "Canalis condylaris",
+   "structureLatin": "Os occipitale",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "canalis-hypoglossus-os-occipitale",
+   "latin": "Canalis hypoglossus",
+   "dutch": "Canalis hypoglossus",
+   "structureLatin": "Os occipitale",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "canalis-opticus-os-sphenoideum",
+   "latin": "Canalis opticus",
+   "dutch": "Canalis opticus",
+   "structureLatin": "Os sphenoideum",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "canalis-pterygoideus-os-sphenoideum",
+   "latin": "Canalis pterygoideus",
+   "dutch": "Canalis pterygoideus",
+   "structureLatin": "Os sphenoideum",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "canalis-pyloricus-gaster",
+   "latin": "Canalis pyloricus",
+   "dutch": "Canalis pyloricus",
+   "structureLatin": "Gaster",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "canalis-sacralis-os-sacrum",
+   "latin": "Canalis sacralis",
+   "dutch": "Canalis sacralis",
+   "structureLatin": "Os sacrum",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "canalis-semicircularis-anterior-vestibulum",
+   "latin": "Canalis semicircularis anterior",
+   "dutch": "Canalis semicircularis anterior",
+   "structureLatin": "Vestibulum",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "canalis-semicircularis-lateralis-vestibulum",
+   "latin": "Canalis semicircularis lateralis",
+   "dutch": "Canalis semicircularis lateralis",
+   "structureLatin": "Vestibulum",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "canalis-semicircularis-posterior-vestibulum",
+   "latin": "Canalis semicircularis posterior",
+   "dutch": "Canalis semicircularis posterior",
+   "structureLatin": "Vestibulum",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "canalis-spiralis-cochleae-cochlea",
+   "latin": "Canalis spiralis cochleae",
+   "dutch": "Canalis spiralis cochleae",
+   "structureLatin": "Cochlea",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "capitulum-humeri-humerus",
+   "latin": "Capitulum humeri",
+   "dutch": "Capitulum humeri",
+   "structureLatin": "Humerus",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "caput-costae-sexta-costa",
+   "latin": "Caput costae",
+   "dutch": "Caput costae",
+   "structureLatin": "Sexta costa",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "caput-fibulae-fibula",
+   "latin": "Caput fibulae",
+   "dutch": "Caput fibulae",
+   "structureLatin": "Fibula",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "caput-humeri-humerus",
+   "latin": "Caput humeri",
+   "dutch": "Caput humeri",
+   "structureLatin": "Humerus",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "caput-mallei-malleus",
+   "latin": "Caput mallei",
+   "dutch": "Caput mallei",
+   "structureLatin": "Malleus",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "caput-ossis-femoris-os-femoris",
+   "latin": "Caput ossis femoris",
+   "dutch": "Caput ossis femoris",
+   "structureLatin": "Os femoris",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "caput-ossis-metacarpi-os-tertium-metacarpi",
+   "latin": "Caput ossis metacarpi",
+   "dutch": "Caput ossis metacarpi",
+   "structureLatin": "Os tertium metacarpi",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "caput-ossis-metatarsi-os-tertium-metatarsi",
+   "latin": "Caput ossis metatarsi",
+   "dutch": "Caput ossis metatarsi",
+   "structureLatin": "Os tertium metatarsi",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "caput-ossis-tali-os-tali",
+   "latin": "Caput ossis tali",
+   "dutch": "Caput ossis tali",
+   "structureLatin": "Os tali",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "caput-pancreatis-pancreas",
+   "latin": "Caput pancreatis",
+   "dutch": "Caput pancreatis",
+   "structureLatin": "Pancreas",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "caput-phalangis-manus-phalanx-proximalis-tertium-digitorum-manus",
+   "latin": "Caput phalangis manus",
+   "dutch": "Caput phalangis manus",
+   "structureLatin": "Phalanx proximalis tertium digitorum manus",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "caput-phalangis-pedis-phalanx-proximalis-tertium-digitorum-pedis",
+   "latin": "Caput phalangis pedis",
+   "dutch": "Caput phalangis pedis",
+   "structureLatin": "Phalanx proximalis tertium digitorum pedis",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "caput-radii-radius",
+   "latin": "Caput radii",
+   "dutch": "Caput radii",
+   "structureLatin": "Radius",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "caput-ulnae-ulna",
+   "latin": "Caput ulnae",
+   "dutch": "Caput ulnae",
+   "structureLatin": "Ulna",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "cardia-gaster",
+   "latin": "Cardia",
+   "dutch": "Cardia",
+   "structureLatin": "Gaster",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "cauda-pancreatis-pancreas",
+   "latin": "Cauda pancreatis",
+   "dutch": "Cauda pancreatis",
+   "structureLatin": "Pancreas",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "cervix-dentis-dens-molaris-primus-inferioris",
+   "latin": "Cervix dentis",
+   "dutch": "Cervix dentis",
+   "structureLatin": "Dens molaris primus inferioris",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "circumferentia-articularis-capitis-radii-radius",
+   "latin": "Circumferentia articularis capitis radii",
+   "dutch": "Circumferentia articularis capitis radii",
+   "structureLatin": "Radius",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "circumferentia-articularis-capitis-ulnae-ulna",
+   "latin": "Circumferentia articularis capitis ulnae",
+   "dutch": "Circumferentia articularis capitis ulnae",
+   "structureLatin": "Ulna",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "colliculus-cartilaginis-arytenoideae-cartilago-arytenoidea",
+   "latin": "Colliculus cartilaginis arytenoideae",
+   "dutch": "Colliculus cartilaginis arytenoideae",
+   "structureLatin": "Cartilago arytenoidea",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "collum-anatomicum-humeri-humerus",
+   "latin": "Collum anatomicum humeri",
+   "dutch": "Collum anatomicum humeri",
+   "structureLatin": "Humerus",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "collum-chirurgicum-humeri-humerus",
+   "latin": "Collum chirurgicum humeri",
+   "dutch": "Collum chirurgicum humeri",
+   "structureLatin": "Humerus",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "collum-costae-sexta-costa",
+   "latin": "Collum costae",
+   "dutch": "Collum costae",
+   "structureLatin": "Sexta costa",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "collum-fibulae-fibula",
+   "latin": "Collum fibulae",
+   "dutch": "Collum fibulae",
+   "structureLatin": "Fibula",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "collum-mallei-malleus",
+   "latin": "Collum mallei",
+   "dutch": "Collum mallei",
+   "structureLatin": "Malleus",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "collum-ossis-femoris-os-femoris",
+   "latin": "Collum ossis femoris",
+   "dutch": "Collum ossis femoris",
+   "structureLatin": "Os femoris",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "collum-ossis-tali-os-tali",
+   "latin": "Collum ossis tali",
+   "dutch": "Collum ossis tali",
+   "structureLatin": "Os tali",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "collum-pancreatis-pancreas",
+   "latin": "Collum pancreatis",
+   "dutch": "Collum pancreatis",
+   "structureLatin": "Pancreas",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "collum-radii-radius",
+   "latin": "Collum radii",
+   "dutch": "Collum radii",
+   "structureLatin": "Radius",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "collum-scapulae-scapula",
+   "latin": "Collum scapulae",
+   "dutch": "Collum scapulae",
+   "structureLatin": "Scapula",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "collum-vesicae-biliaris-vesica-biliaris",
+   "latin": "Collum vesicae biliaris",
+   "dutch": "Collum vesicae biliaris",
+   "structureLatin": "Vesica biliaris",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "condylus-humeri-humerus",
+   "latin": "Condylus humeri",
+   "dutch": "Condylus humeri",
+   "structureLatin": "Humerus",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "condylus-lateralis-femoris-os-femoris",
+   "latin": "Condylus lateralis femoris",
+   "dutch": "Condylus lateralis femoris",
+   "structureLatin": "Os femoris",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "condylus-lateralis-tibiae-tibia",
+   "latin": "Condylus lateralis tibiae",
+   "dutch": "Condylus lateralis tibiae",
+   "structureLatin": "Tibia",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "condylus-medialis-ossis-femoris-os-femoris",
+   "latin": "Condylus medialis ossis femoris",
+   "dutch": "Condylus medialis ossis femoris",
+   "structureLatin": "Os femoris",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "condylus-medialis-tibiae-tibia",
+   "latin": "Condylus medialis tibiae",
+   "dutch": "Condylus medialis tibiae",
+   "structureLatin": "Tibia",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "condylus-occipitalis-os-occipitale",
+   "latin": "Condylus occipitalis",
+   "dutch": "Condylus occipitalis",
+   "structureLatin": "Os occipitale",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "cornu-coccygeum-os-coccygis",
+   "latin": "Cornu coccygeum",
+   "dutch": "Cornu coccygeum",
+   "structureLatin": "Os coccygis",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "cornu-inferius-cartilaginis-thyreoideae-cartilago-thyreoidea",
+   "latin": "Cornu inferius cartilaginis thyreoideae",
+   "dutch": "Cornu inferius cartilaginis thyreoideae",
+   "structureLatin": "Cartilago thyreoidea",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "cornu-majus-ossis-hyoidei-os-hyoideum",
+   "latin": "Cornu majus ossis hyoidei",
+   "dutch": "Cornu majus ossis hyoidei",
+   "structureLatin": "Os hyoideum",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "cornu-minus-ossis-hyoidei-os-hyoideum",
+   "latin": "Cornu minus ossis hyoidei",
+   "dutch": "Cornu minus ossis hyoidei",
+   "structureLatin": "Os hyoideum",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "cornu-sacrale-os-sacrum",
+   "latin": "Cornu sacrale",
+   "dutch": "Cornu sacrale",
+   "structureLatin": "Os sacrum",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "cornu-superius-cartilaginis-thyreoideae-cartilago-thyreoidea",
+   "latin": "Cornu superius cartilaginis thyreoideae",
+   "dutch": "Cornu superius cartilaginis thyreoideae",
+   "structureLatin": "Cartilago thyreoidea",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "corona-dentis-dens-molaris-primus-inferioris",
+   "latin": "Corona dentis",
+   "dutch": "Corona dentis",
+   "structureLatin": "Dens molaris primus inferioris",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "corpus-claviculae-clavicula",
+   "latin": "Corpus claviculae",
+   "dutch": "Corpus claviculae",
+   "structureLatin": "Clavicula",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "corpus-costae-sexta-costa",
+   "latin": "Corpus costae",
+   "dutch": "Corpus costae",
+   "structureLatin": "Sexta costa",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "corpus-fibulae-fibula",
+   "latin": "Corpus fibulae",
+   "dutch": "Corpus fibulae",
+   "structureLatin": "Fibula",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "corpus-gastris-gaster",
+   "latin": "Corpus gastris",
+   "dutch": "Corpus gastris",
+   "structureLatin": "Gaster",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "corpus-humeri-humerus",
+   "latin": "Corpus humeri",
+   "dutch": "Corpus humeri",
+   "structureLatin": "Humerus",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "corpus-incudis-incus",
+   "latin": "Corpus incudis",
+   "dutch": "Corpus incudis",
+   "structureLatin": "Incus",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "corpus-mandibulae-mandibula",
+   "latin": "Corpus mandibulae",
+   "dutch": "Corpus mandibulae",
+   "structureLatin": "Mandibula",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "corpus-ossis-femoris-os-femoris",
+   "latin": "Corpus ossis femoris",
+   "dutch": "Corpus ossis femoris",
+   "structureLatin": "Os femoris",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "corpus-ossis-hyoidei-os-hyoideum",
+   "latin": "Corpus ossis hyoidei",
+   "dutch": "Corpus ossis hyoidei",
+   "structureLatin": "Os hyoideum",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "corpus-ossis-ilium-os-coxae",
+   "latin": "Corpus ossis ilium",
+   "dutch": "Corpus ossis ilium",
+   "structureLatin": "Os coxae",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "corpus-ossis-ischii-os-coxae",
+   "latin": "Corpus ossis ischii",
+   "dutch": "Corpus ossis ischii",
+   "structureLatin": "Os coxae",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "corpus-ossis-metacarpi-os-tertium-metacarpi",
+   "latin": "Corpus ossis metacarpi",
+   "dutch": "Corpus ossis metacarpi",
+   "structureLatin": "Os tertium metacarpi",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "corpus-ossis-metatarsi-os-tertium-metatarsi",
+   "latin": "Corpus ossis metatarsi",
+   "dutch": "Corpus ossis metatarsi",
+   "structureLatin": "Os tertium metatarsi",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "corpus-ossis-pubis-os-coxae",
+   "latin": "Corpus ossis pubis",
+   "dutch": "Corpus ossis pubis",
+   "structureLatin": "Os coxae",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "corpus-ossis-sphenoidei-os-sphenoideum",
+   "latin": "Corpus ossis sphenoidei",
+   "dutch": "Corpus ossis sphenoidei",
+   "structureLatin": "Os sphenoideum",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "corpus-ossis-tali-os-tali",
+   "latin": "Corpus ossis tali",
+   "dutch": "Corpus ossis tali",
+   "structureLatin": "Os tali",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "corpus-pancreatis-pancreas",
+   "latin": "Corpus pancreatis",
+   "dutch": "Corpus pancreatis",
+   "structureLatin": "Pancreas",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "corpus-phalangis-manus-phalanx-proximalis-tertium-digitorum-manus",
+   "latin": "Corpus phalangis manus",
+   "dutch": "Corpus phalangis manus",
+   "structureLatin": "Phalanx proximalis tertium digitorum manus",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "corpus-phalangis-pedis-phalanx-proximalis-tertium-digitorum-pedis",
+   "latin": "Corpus phalangis pedis",
+   "dutch": "Corpus phalangis pedis",
+   "structureLatin": "Phalanx proximalis tertium digitorum pedis",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "corpus-radii-radius",
+   "latin": "Corpus radii",
+   "dutch": "Corpus radii",
+   "structureLatin": "Radius",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "corpus-tibiae-tibia",
+   "latin": "Corpus tibiae",
+   "dutch": "Corpus tibiae",
+   "structureLatin": "Tibia",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "corpus-ulnae-ulna",
+   "latin": "Corpus ulnae",
+   "dutch": "Corpus ulnae",
+   "structureLatin": "Ulna",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "corpus-vertebrae-vertebra-lumborum-iii",
+   "latin": "Corpus vertebrae",
+   "dutch": "Corpus vertebrae",
+   "structureLatin": "Vertebra lumborum III",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "corpus-vesicae-biliaris-vesica-biliaris",
+   "latin": "Corpus vesicae biliaris",
+   "dutch": "Corpus vesicae biliaris",
+   "structureLatin": "Vesica biliaris",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "corpus-vesicae-vesica-urinaria",
+   "latin": "Corpus vesicae",
+   "dutch": "Corpus vesicae",
+   "structureLatin": "Vesica urinaria",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "costa-sexta-costa",
+   "latin": "Costa",
+   "dutch": "Costa",
+   "structureLatin": "Sexta costa",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "crista-arcuata-cartilago-arytenoidea",
+   "latin": "Crista arcuata",
+   "dutch": "Crista arcuata",
+   "structureLatin": "Cartilago arytenoidea",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "crista-capitis-costae-sexta-costa",
+   "latin": "Crista capitis costae",
+   "dutch": "Crista capitis costae",
+   "structureLatin": "Sexta costa",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "crista-colli-costae-sexta-costa",
+   "latin": "Crista colli costae",
+   "dutch": "Crista colli costae",
+   "structureLatin": "Sexta costa",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "crista-frontalis-os-frontale",
+   "latin": "Crista frontalis",
+   "dutch": "Crista frontalis",
+   "structureLatin": "Os frontale",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "crista-iliaca-os-coxae",
+   "latin": "Crista iliaca",
+   "dutch": "Crista iliaca",
+   "structureLatin": "Os coxae",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "crista-interossea-fibulae-fibula",
+   "latin": "Crista interossea fibulae",
+   "dutch": "Crista interossea fibulae",
+   "structureLatin": "Fibula",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "crista-intertrochanterica-os-femoris",
+   "latin": "Crista intertrochanterica",
+   "dutch": "Crista intertrochanterica",
+   "structureLatin": "Os femoris",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "crista-obturatoria-os-coxae",
+   "latin": "Crista obturatoria",
+   "dutch": "Crista obturatoria",
+   "structureLatin": "Os coxae",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "crista-occipitalis-externa-os-occipitale",
+   "latin": "(Crista occipitalis externa)",
+   "dutch": "(Crista occipitalis externa)",
+   "structureLatin": "Os occipitale",
+   "difficulty": "expert",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "crista-occipitalis-interna-os-occipitale",
+   "latin": "(Crista occipitalis interna)",
+   "dutch": "(Crista occipitalis interna)",
+   "structureLatin": "Os occipitale",
+   "difficulty": "expert",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "crista-pubica-os-coxae",
+   "latin": "Crista pubica",
+   "dutch": "Crista pubica",
+   "structureLatin": "Os coxae",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "crista-sacralis-lateralis-os-sacrum",
+   "latin": "Crista sacralis lateralis",
+   "dutch": "Crista sacralis lateralis",
+   "structureLatin": "Os sacrum",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "crista-sacralis-medialis-os-sacrum",
+   "latin": "Crista sacralis medialis",
+   "dutch": "Crista sacralis medialis",
+   "structureLatin": "Os sacrum",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "crista-sacralis-mediana-os-sacrum",
+   "latin": "Crista sacralis mediana",
+   "dutch": "Crista sacralis mediana",
+   "structureLatin": "Os sacrum",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "crista-sphenoidea-os-sphenoideum",
+   "latin": "Crista sphenoidea",
+   "dutch": "Crista sphenoidea",
+   "structureLatin": "Os sphenoideum",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "crista-supinatoria-ulna",
+   "latin": "Crista supinatoria",
+   "dutch": "Crista supinatoria",
+   "structureLatin": "Ulna",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "crista-supracondylaris-lateralis-crista-humerus",
+   "latin": "Crista supracondylaris lateralis crista",
+   "dutch": "Crista supracondylaris lateralis crista",
+   "structureLatin": "Humerus",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "crista-supracondylaris-medialis-crista-humerus",
+   "latin": "Crista supracondylaris medialis crista",
+   "dutch": "Crista supracondylaris medialis crista",
+   "structureLatin": "Humerus",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "crista-suprastyloidea-radius",
+   "latin": "Crista suprastyloidea",
+   "dutch": "Crista suprastyloidea",
+   "structureLatin": "Radius",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "crista-tuberculi-majoris-humerus",
+   "latin": "Crista tuberculi majoris",
+   "dutch": "Crista tuberculi majoris",
+   "structureLatin": "Humerus",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "crista-tuberculi-minoris-humerus",
+   "latin": "Crista tuberculi minoris",
+   "dutch": "Crista tuberculi minoris",
+   "structureLatin": "Humerus",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "crus-anterius-stapedis-stapes",
+   "latin": "Crus anterius stapedis",
+   "dutch": "Crus anterius stapedis",
+   "structureLatin": "Stapes",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "crus-longum-incudis-incus",
+   "latin": "Crus longum incudis",
+   "dutch": "Crus longum incudis",
+   "structureLatin": "Incus",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "crus-osseum-commune-vestibulum",
+   "latin": "Crus osseum commune",
+   "dutch": "Crus osseum commune",
+   "structureLatin": "Vestibulum",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "crus-osseum-simplex-vestibulum",
+   "latin": "Crus osseum simplex",
+   "dutch": "Crus osseum simplex",
+   "structureLatin": "Vestibulum",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "crus-posterius-stapedis-stapes",
+   "latin": "Crus posterius stapedis",
+   "dutch": "Crus posterius stapedis",
+   "structureLatin": "Stapes",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "cupula-cochleae-cochlea",
+   "latin": "Cupula cochleae",
+   "dutch": "Cupula cochleae",
+   "structureLatin": "Cochlea",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "curvatura-major-gastris-gaster",
+   "latin": "Curvatura major gastris",
+   "dutch": "Curvatura major gastris",
+   "structureLatin": "Gaster",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "curvatura-minor-gastris-gaster",
+   "latin": "Curvatura minor gastris",
+   "dutch": "Curvatura minor gastris",
+   "structureLatin": "Gaster",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "cuspis-dentis-dens-molaris-primus-inferioris",
+   "latin": "Cuspis dentis",
+   "dutch": "Cuspis dentis",
+   "structureLatin": "Dens molaris primus inferioris",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "dens-axis-axis-c2",
+   "latin": "Dens axis",
+   "dutch": "Dens axis",
+   "structureLatin": "Axis (C2)",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "dilatator-pupillae-iris",
+   "latin": "Dilatator pupillae",
+   "dutch": "Dilatator pupillae",
+   "structureLatin": "Iris",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "divisio-lateralis-dextra-hepatis-hepar",
+   "latin": "Divisio lateralis dextra hepatis",
+   "dutch": "Divisio lateralis dextra hepatis",
+   "structureLatin": "Hepar",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "divisio-lateralis-sinistra-hepatis-hepar",
+   "latin": "Divisio lateralis sinistra hepatis",
+   "dutch": "Divisio lateralis sinistra hepatis",
+   "structureLatin": "Hepar",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "divisio-medialis-dextra-hepatis-hepar",
+   "latin": "Divisio medialis dextra hepatis",
+   "dutch": "Divisio medialis dextra hepatis",
+   "structureLatin": "Hepar",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "divisio-medialis-sinistra-hepatis-hepar",
+   "latin": "Divisio medialis sinistra hepatis",
+   "dutch": "Divisio medialis sinistra hepatis",
+   "structureLatin": "Hepar",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "dorsum-sellae-os-sphenoideum",
+   "latin": "Dorsum sellae",
+   "dutch": "Dorsum sellae",
+   "structureLatin": "Os sphenoideum",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "eminentia-arcuata-os-temporale",
+   "latin": "Eminentia arcuata",
+   "dutch": "Eminentia arcuata",
+   "structureLatin": "Os temporale",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "eminentia-cruciformis-os-occipitale",
+   "latin": "Eminentia cruciformis",
+   "dutch": "Eminentia cruciformis",
+   "structureLatin": "Os occipitale",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "eminentia-frontalis-os-frontale",
+   "latin": "Eminentia frontalis",
+   "dutch": "Eminentia frontalis",
+   "structureLatin": "Os frontale",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "eminentia-iliopubica-os-coxae",
+   "latin": "Eminentia iliopubica",
+   "dutch": "Eminentia iliopubica",
+   "structureLatin": "Os coxae",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "eminentia-intercondylaris-tibia",
+   "latin": "Eminentia intercondylaris",
+   "dutch": "Eminentia intercondylaris",
+   "structureLatin": "Tibia",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "eminentia-parietalis-os-parietale",
+   "latin": "Eminentia parietalis",
+   "dutch": "Eminentia parietalis",
+   "structureLatin": "Os parietale",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "epicondylus-lateralis-humeri-humerus",
+   "latin": "Epicondylus lateralis humeri",
+   "dutch": "Epicondylus lateralis humeri",
+   "structureLatin": "Humerus",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "epicondylus-lateralis-ossis-femoris-os-femoris",
+   "latin": "Epicondylus lateralis ossis femoris",
+   "dutch": "Epicondylus lateralis ossis femoris",
+   "structureLatin": "Os femoris",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "epicondylus-medialis-humeri-humerus",
+   "latin": "Epicondylus medialis humeri",
+   "dutch": "Epicondylus medialis humeri",
+   "structureLatin": "Humerus",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "epicondylus-medialis-ossis-femoris-os-femoris",
+   "latin": "Epicondylus medialis ossis femoris",
+   "dutch": "Epicondylus medialis ossis femoris",
+   "structureLatin": "Os femoris",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "epiphysis-anularis-vertebra-lumborum-iii",
+   "latin": "Epiphysis anularis",
+   "dutch": "Epiphysis anularis",
+   "structureLatin": "Vertebra lumborum III",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "extremitas-acromialis-clavicula",
+   "latin": "Extremitas acromialis",
+   "dutch": "Extremitas acromialis",
+   "structureLatin": "Clavicula",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "extremitas-anterior-splenis-lien",
+   "latin": "Extremitas anterior splenis",
+   "dutch": "Extremitas anterior splenis",
+   "structureLatin": "Lien",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "extremitas-posterior-splenis-lien",
+   "latin": "Extremitas posterior splenis",
+   "dutch": "Extremitas posterior splenis",
+   "structureLatin": "Lien",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "extremitas-sternalis-clavicula",
+   "latin": "Extremitas sternalis",
+   "dutch": "Extremitas sternalis",
+   "structureLatin": "Clavicula",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "facies-anterior-corneae-cornea",
+   "latin": "Facies anterior corneae",
+   "dutch": "Facies anterior corneae",
+   "structureLatin": "Cornea",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "facies-anterior-glandulae-suprarenalis-glandula-suprarenalis",
+   "latin": "Facies anterior glandulae suprarenalis",
+   "dutch": "Facies anterior glandulae suprarenalis",
+   "structureLatin": "Glandula suprarenalis",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "facies-anterior-hepatis-hepar",
+   "latin": "Facies anterior hepatis",
+   "dutch": "Facies anterior hepatis",
+   "structureLatin": "Hepar",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "facies-anterior-iridis-iris",
+   "latin": "Facies anterior iridis",
+   "dutch": "Facies anterior iridis",
+   "structureLatin": "Iris",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "facies-anterior-partis-petrosae-os-temporale",
+   "latin": "Facies anterior partis petrosae",
+   "dutch": "Facies anterior partis petrosae",
+   "structureLatin": "Os temporale",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "facies-anterior-radii-radius",
+   "latin": "Facies anterior radii",
+   "dutch": "Facies anterior radii",
+   "structureLatin": "Radius",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "facies-anterior-renis-ren",
+   "latin": "Facies anterior renis",
+   "dutch": "Facies anterior renis",
+   "structureLatin": "Ren",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "facies-anteroinferior-pancreatis-pancreas",
+   "latin": "Facies anteroinferior pancreatis",
+   "dutch": "Facies anteroinferior pancreatis",
+   "structureLatin": "Pancreas",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "facies-anterolateralis-cartilaginis-arytenoideae-cartilago-arytenoidea",
+   "latin": "Facies anterolateralis cartilaginis arytenoideae",
+   "dutch": "Facies anterolateralis cartilaginis arytenoideae",
+   "structureLatin": "Cartilago arytenoidea",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "facies-anterolateralis-humeri-humerus",
+   "latin": "Facies anterolateralis humeri",
+   "dutch": "Facies anterolateralis humeri",
+   "structureLatin": "Humerus",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "facies-anteromedialis-fibulae-fibula",
+   "latin": "Facies anteromedialis fibulae",
+   "dutch": "Facies anteromedialis fibulae",
+   "structureLatin": "Fibula",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "facies-anteromedialis-humeri-humerus",
+   "latin": "Facies anteromedialis humeri",
+   "dutch": "Facies anteromedialis humeri",
+   "structureLatin": "Humerus",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "facies-anterosuperior-pancreatis-pancreas",
+   "latin": "Facies anterosuperior pancreatis",
+   "dutch": "Facies anterosuperior pancreatis",
+   "structureLatin": "Pancreas",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "facies-art-partis-calcaneonavicularis-ligamenti-bifurcati-os-tali",
+   "latin": "Facies art.. partis calcaneonavicularis ligamenti bifurcati",
+   "dutch": "Facies art.. partis calcaneonavicularis ligamenti bifurcati",
+   "structureLatin": "Os tali",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "facies-articulares-capitis-costae-sexta-costa",
+   "latin": "Facies articulares capitis costae",
+   "dutch": "Facies articulares capitis costae",
+   "structureLatin": "Sexta costa",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "facies-articulares-superiores-tibiae-tibia",
+   "latin": "Facies articulares superiores tibiae",
+   "dutch": "Facies articulares superiores tibiae",
+   "structureLatin": "Tibia",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "facies-articularis-acromialis-clavicula",
+   "latin": "Facies articularis acromialis",
+   "dutch": "Facies articularis acromialis",
+   "structureLatin": "Clavicula",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "facies-articularis-anterior-dentis-axis-axis-c2",
+   "latin": "Facies articularis anterior dentis axis",
+   "dutch": "Facies articularis anterior dentis axis",
+   "structureLatin": "Axis (C2)",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "facies-articularis-arytenoidea-cartilago-cricoidea",
+   "latin": "Facies articularis arytenoidea",
+   "dutch": "Facies articularis arytenoidea",
+   "structureLatin": "Cartilago cricoidea",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "facies-articularis-calcanea-media-os-tali",
+   "latin": "Facies articularis calcanea media",
+   "dutch": "Facies articularis calcanea media",
+   "structureLatin": "Os tali",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "facies-articularis-calcanea-posterior-os-tali",
+   "latin": "Facies articularis calcanea posterior",
+   "dutch": "Facies articularis calcanea posterior",
+   "structureLatin": "Os tali",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "facies-articularis-capitis-fibulae-fibula",
+   "latin": "Facies articularis capitis fibulae",
+   "dutch": "Facies articularis capitis fibulae",
+   "structureLatin": "Fibula",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "facies-articularis-capitis-mallei-malleus",
+   "latin": "Facies articularis capitis mallei",
+   "dutch": "Facies articularis capitis mallei",
+   "structureLatin": "Malleus",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "facies-articularis-capitis-stapedis-stapes",
+   "latin": "Facies articularis capitis stapedis",
+   "dutch": "Facies articularis capitis stapedis",
+   "structureLatin": "Stapes",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "facies-articularis-carpea-radius",
+   "latin": "Facies articularis carpea",
+   "dutch": "Facies articularis carpea",
+   "structureLatin": "Radius",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "facies-articularis-cartilaginis-arytenoideae-cartilago-arytenoidea",
+   "latin": "Facies articularis cartilaginis arytenoideae",
+   "dutch": "Facies articularis cartilaginis arytenoideae",
+   "structureLatin": "Cartilago arytenoidea",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "facies-articularis-clavicularis-scapula",
+   "latin": "Facies articularis clavicularis",
+   "dutch": "Facies articularis clavicularis",
+   "structureLatin": "Scapula",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "facies-articularis-condyli-medialis-tibia",
+   "latin": "Facies articularis condyli medialis",
+   "dutch": "Facies articularis condyli medialis",
+   "structureLatin": "Tibia",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "facies-articularis-cuboidea-calcaneus",
+   "latin": "Facies articularis cuboidea",
+   "dutch": "Facies articularis cuboidea",
+   "structureLatin": "Calcaneus",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "facies-articularis-fibularis-tibia",
+   "latin": "Facies articularis fibularis",
+   "dutch": "Facies articularis fibularis",
+   "structureLatin": "Tibia",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "facies-articularis-inferior-atlantis-atlas-c1",
+   "latin": "Facies articularis inferior atlantis",
+   "dutch": "Facies articularis inferior atlantis",
+   "structureLatin": "Atlas (C1)",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "facies-articularis-inferior-tibiae-tibia",
+   "latin": "Facies articularis inferior tibiae",
+   "dutch": "Facies articularis inferior tibiae",
+   "structureLatin": "Tibia",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "facies-articularis-inferior-vertebrae-vertebra-lumborum-iii",
+   "latin": "Facies articularis inferior vertebrae",
+   "dutch": "Facies articularis inferior vertebrae",
+   "structureLatin": "Vertebra lumborum III",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "facies-articularis-ligamenti-calcaneonavicularis-plantaris-os-tali",
+   "latin": "Facies articularis ligamenti calcaneonavicularis plantaris",
+   "dutch": "Facies articularis ligamenti calcaneonavicularis plantaris",
+   "structureLatin": "Os tali",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "facies-articularis-mallearis-incus",
+   "latin": "Facies articularis mallearis",
+   "dutch": "Facies articularis mallearis",
+   "structureLatin": "Incus",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "facies-articularis-malleoli-lateralis-fibula",
+   "latin": "Facies articularis malleoli lateralis",
+   "dutch": "Facies articularis malleoli lateralis",
+   "structureLatin": "Fibula",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "facies-articularis-malleoli-tibia",
+   "latin": "Facies articularis malleoli",
+   "dutch": "Facies articularis malleoli",
+   "structureLatin": "Tibia",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "facies-articularis-navicularis-os-tali",
+   "latin": "Facies articularis navicularis",
+   "dutch": "Facies articularis navicularis",
+   "structureLatin": "Os tali",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "facies-articularis-posterior-dentis-axis-axis-c2",
+   "latin": "Facies articularis posterior dentis axis",
+   "dutch": "Facies articularis posterior dentis axis",
+   "structureLatin": "Axis (C2)",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "facies-articularis-stapedialis-incus",
+   "latin": "Facies articularis stapedialis",
+   "dutch": "Facies articularis stapedialis",
+   "structureLatin": "Incus",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "facies-articularis-sternalis-clavicula",
+   "latin": "Facies articularis sternalis",
+   "dutch": "Facies articularis sternalis",
+   "structureLatin": "Clavicula",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "facies-articularis-superior-atlantis-atlas-c1",
+   "latin": "Facies articularis superior atlantis",
+   "dutch": "Facies articularis superior atlantis",
+   "structureLatin": "Atlas (C1)",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "facies-articularis-superior-condyli-lateralis-tibia",
+   "latin": "Facies articularis superior condyli lateralis",
+   "dutch": "Facies articularis superior condyli lateralis",
+   "structureLatin": "Tibia",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "facies-articularis-superior-vertebrae-vertebra-lumborum-iii",
+   "latin": "Facies articularis superior vertebrae",
+   "dutch": "Facies articularis superior vertebrae",
+   "structureLatin": "Vertebra lumborum III",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "facies-articularis-thyreoidea-cartilago-cricoidea",
+   "latin": "Facies articularis thyreoidea",
+   "dutch": "Facies articularis thyreoidea",
+   "structureLatin": "Cartilago cricoidea",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "facies-articularis-tuberculi-costae-sexta-costa",
+   "latin": "Facies articularis tuberculi costae",
+   "dutch": "Facies articularis tuberculi costae",
+   "structureLatin": "Sexta costa",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "facies-auricularis-ossis-ilium-os-coxae",
+   "latin": "Facies auricularis ossis ilium",
+   "dutch": "Facies auricularis ossis ilium",
+   "structureLatin": "Os coxae",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "facies-auricularis-ossis-sacri-os-sacrum",
+   "latin": "Facies auricularis ossis sacri",
+   "dutch": "Facies auricularis ossis sacri",
+   "structureLatin": "Os sacrum",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "facies-cerebralis-alae-majoris-os-sphenoideum",
+   "latin": "Facies cerebralis alae majoris",
+   "dutch": "Facies cerebralis alae majoris",
+   "structureLatin": "Os sphenoideum",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "facies-colica-splenis-lien",
+   "latin": "Facies colica splenis",
+   "dutch": "Facies colica splenis",
+   "structureLatin": "Lien",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "facies-costalis-pulmonis-lobus-superior-pulmonis-dextri",
+   "latin": "Facies costalis pulmonis",
+   "dutch": "Facies costalis pulmonis",
+   "structureLatin": "Lobus superior pulmonis dextri",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "facies-costalis-scapulae-scapula",
+   "latin": "Facies costalis scapulae",
+   "dutch": "Facies costalis scapulae",
+   "structureLatin": "Scapula",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "facies-dextra-hepatis-hepar",
+   "latin": "Facies dextra hepatis",
+   "dutch": "Facies dextra hepatis",
+   "structureLatin": "Hepar",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "facies-diaphragmatica-hepatis-hepar",
+   "latin": "Facies diaphragmatica hepatis",
+   "dutch": "Facies diaphragmatica hepatis",
+   "structureLatin": "Hepar",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "facies-diaphragmatica-pulmonis-lobus-inferior-pulmonis-dextri",
+   "latin": "Facies diaphragmatica pulmonis",
+   "dutch": "Facies diaphragmatica pulmonis",
+   "structureLatin": "Lobus inferior pulmonis dextri",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "facies-diaphragmatica-splenis-lien",
+   "latin": "Facies diaphragmatica splenis",
+   "dutch": "Facies diaphragmatica splenis",
+   "structureLatin": "Lien",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "facies-distalis-dentis-dens-molaris-primus-inferioris",
+   "latin": "Facies distalis dentis",
+   "dutch": "Facies distalis dentis",
+   "structureLatin": "Dens molaris primus inferioris",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "facies-dorsalis-ossis-sacri-os-sacrum",
+   "latin": "Facies dorsalis ossis sacri",
+   "dutch": "Facies dorsalis ossis sacri",
+   "structureLatin": "Os sacrum",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "facies-externa-ossis-parietalis-os-parietale",
+   "latin": "Facies externa ossis parietalis",
+   "dutch": "Facies externa ossis parietalis",
+   "structureLatin": "Os parietale",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "facies-externa-squamae-frontalis-os-frontale",
+   "latin": "Facies externa squamae frontalis",
+   "dutch": "Facies externa squamae frontalis",
+   "structureLatin": "Os frontale",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "facies-gastrica-splenis-lien",
+   "latin": "Facies gastrica splenis",
+   "dutch": "Facies gastrica splenis",
+   "structureLatin": "Lien",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "facies-glutea-ossis-ilium-os-coxae",
+   "latin": "Facies glutea ossis ilium",
+   "dutch": "Facies glutea ossis ilium",
+   "structureLatin": "Os coxae",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "facies-infratemporalis-alae-majoris-os-sphenoideum",
+   "latin": "Facies infratemporalis alae majoris",
+   "dutch": "Facies infratemporalis alae majoris",
+   "structureLatin": "Os sphenoideum",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "facies-interlobaris-pulmonis-lobus-medius-pulmonis-dextri",
+   "latin": "Facies interlobaris pulmonis",
+   "dutch": "Facies interlobaris pulmonis",
+   "structureLatin": "Lobus medius pulmonis dextri",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "facies-interna-ossis-parietalis-os-parietale",
+   "latin": "Facies interna ossis parietalis",
+   "dutch": "Facies interna ossis parietalis",
+   "structureLatin": "Os parietale",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "facies-interna-squamae-frontalis-os-frontale",
+   "latin": "Facies interna squamae frontalis",
+   "dutch": "Facies interna squamae frontalis",
+   "structureLatin": "Os frontale",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "facies-intervertebralis-vertebra-lumborum-iii",
+   "latin": "Facies intervertebralis",
+   "dutch": "Facies intervertebralis",
+   "structureLatin": "Vertebra lumborum III",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "facies-lateralis-fibulae-fibula",
+   "latin": "Facies lateralis fibulae",
+   "dutch": "Facies lateralis fibulae",
+   "structureLatin": "Fibula",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "facies-lateralis-radii-radius",
+   "latin": "Facies lateralis radii",
+   "dutch": "Facies lateralis radii",
+   "structureLatin": "Radius",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "facies-lateralis-testis-testis",
+   "latin": "Facies lateralis testis",
+   "dutch": "Facies lateralis testis",
+   "structureLatin": "Testis",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "facies-lateralis-tibiae-tibia",
+   "latin": "Facies lateralis tibiae",
+   "dutch": "Facies lateralis tibiae",
+   "structureLatin": "Tibia",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "facies-lingualis-dentis-dens-molaris-primus-inferioris",
+   "latin": "Facies lingualis dentis",
+   "dutch": "Facies lingualis dentis",
+   "structureLatin": "Dens molaris primus inferioris",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "facies-lunata-os-coxae",
+   "latin": "Facies lunata",
+   "dutch": "Facies lunata",
+   "structureLatin": "Os coxae",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "facies-malleolaris-lateralis-os-tali",
+   "latin": "Facies malleolaris lateralis",
+   "dutch": "Facies malleolaris lateralis",
+   "structureLatin": "Os tali",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "facies-malleolaris-medialis-os-tali",
+   "latin": "Facies malleolaris medialis",
+   "dutch": "Facies malleolaris medialis",
+   "structureLatin": "Os tali",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "facies-maxillaris-alae-majoris-os-sphenoideum",
+   "latin": "Facies maxillaris alae majoris",
+   "dutch": "Facies maxillaris alae majoris",
+   "structureLatin": "Os sphenoideum",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "facies-medialis-cartilaginis-arytenoideae-cartilago-arytenoidea",
+   "latin": "Facies medialis cartilaginis arytenoideae",
+   "dutch": "Facies medialis cartilaginis arytenoideae",
+   "structureLatin": "Cartilago arytenoidea",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "facies-medialis-fibulae-fibula",
+   "latin": "Facies medialis fibulae",
+   "dutch": "Facies medialis fibulae",
+   "structureLatin": "Fibula",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "facies-medialis-pulmonis-lobus-inferior-pulmonis-dextri",
+   "latin": "Facies medialis pulmonis",
+   "dutch": "Facies medialis pulmonis",
+   "structureLatin": "Lobus inferior pulmonis dextri",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "facies-medialis-testis-testis",
+   "latin": "Facies medialis testis",
+   "dutch": "Facies medialis testis",
+   "structureLatin": "Testis",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "facies-medialis-tibiae-tibia",
+   "latin": "Facies medialis tibiae",
+   "dutch": "Facies medialis tibiae",
+   "structureLatin": "Tibia",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "facies-medialis-ulnae-ulna",
+   "latin": "Facies medialis ulnae",
+   "dutch": "Facies medialis ulnae",
+   "structureLatin": "Ulna",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "facies-mediastinalis-pulmonis-lobus-superior-pulmonis-dextri",
+   "latin": "Facies mediastinalis pulmonis",
+   "dutch": "Facies mediastinalis pulmonis",
+   "structureLatin": "Lobus superior pulmonis dextri",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "facies-mesialis-dentis-dens-molaris-primus-inferioris",
+   "latin": "Facies mesialis dentis",
+   "dutch": "Facies mesialis dentis",
+   "structureLatin": "Dens molaris primus inferioris",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "facies-occlusalis-dentis-dens-molaris-primus-inferioris",
+   "latin": "Facies occlusalis dentis",
+   "dutch": "Facies occlusalis dentis",
+   "structureLatin": "Dens molaris primus inferioris",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "facies-orbitalis-alae-majoris-os-sphenoideum",
+   "latin": "Facies orbitalis alae majoris",
+   "dutch": "Facies orbitalis alae majoris",
+   "structureLatin": "Os sphenoideum",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "facies-orbitalis-ossis-frontalis-os-frontale",
+   "latin": "Facies orbitalis ossis frontalis",
+   "dutch": "Facies orbitalis ossis frontalis",
+   "structureLatin": "Os frontale",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "facies-pancreatica-splenis-lien",
+   "latin": "(Facies pancreatica splenis)",
+   "dutch": "(Facies pancreatica splenis)",
+   "structureLatin": "Lien",
+   "difficulty": "expert",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "facies-patellaris-ossis-femoris-os-femoris",
+   "latin": "Facies patellaris ossis femoris",
+   "dutch": "Facies patellaris ossis femoris",
+   "structureLatin": "Os femoris",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "facies-pelvica-ossis-sacri-os-sacrum",
+   "latin": "Facies pelvica ossis sacri",
+   "dutch": "Facies pelvica ossis sacri",
+   "structureLatin": "Os sacrum",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "facies-poplitea-ossis-femoris-os-femoris",
+   "latin": "Facies poplitea ossis femoris",
+   "dutch": "Facies poplitea ossis femoris",
+   "structureLatin": "Os femoris",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "facies-posterior-cartilaginis-arytenoideae-cartilago-arytenoidea",
+   "latin": "Facies posterior cartilaginis arytenoideae",
+   "dutch": "Facies posterior cartilaginis arytenoideae",
+   "structureLatin": "Cartilago arytenoidea",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "facies-posterior-corneae-cornea",
+   "latin": "Facies posterior corneae",
+   "dutch": "Facies posterior corneae",
+   "structureLatin": "Cornea",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "facies-posterior-fibulae-fibula",
+   "latin": "Facies posterior fibulae",
+   "dutch": "Facies posterior fibulae",
+   "structureLatin": "Fibula",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "facies-posterior-glandulae-suprarenalis-glandula-suprarenalis",
+   "latin": "Facies posterior glandulae suprarenalis",
+   "dutch": "Facies posterior glandulae suprarenalis",
+   "structureLatin": "Glandula suprarenalis",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "facies-posterior-hepatis-hepar",
+   "latin": "Facies posterior hepatis",
+   "dutch": "Facies posterior hepatis",
+   "structureLatin": "Hepar",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "facies-posterior-humeri-humerus",
+   "latin": "Facies posterior humeri",
+   "dutch": "Facies posterior humeri",
+   "structureLatin": "Humerus",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "facies-posterior-iridis-iris",
+   "latin": "Facies posterior iridis",
+   "dutch": "Facies posterior iridis",
+   "structureLatin": "Iris",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "facies-posterior-pancreatis-pancreas",
+   "latin": "Facies posterior pancreatis",
+   "dutch": "Facies posterior pancreatis",
+   "structureLatin": "Pancreas",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "facies-posterior-partis-petrosae-os-temporale",
+   "latin": "Facies posterior partis petrosae",
+   "dutch": "Facies posterior partis petrosae",
+   "structureLatin": "Os temporale",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "facies-posterior-radii-radius",
+   "latin": "Facies posterior radii",
+   "dutch": "Facies posterior radii",
+   "structureLatin": "Radius",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "facies-posterior-renis-ren",
+   "latin": "Facies posterior renis",
+   "dutch": "Facies posterior renis",
+   "structureLatin": "Ren",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "facies-posterior-scapulae-scapula",
+   "latin": "Facies posterior scapulae",
+   "dutch": "Facies posterior scapulae",
+   "structureLatin": "Scapula",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "facies-posterior-tibiae-tibia",
+   "latin": "Facies posterior tibiae",
+   "dutch": "Facies posterior tibiae",
+   "structureLatin": "Tibia",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "facies-posterior-ulnae-ulna",
+   "latin": "Facies posterior ulnae",
+   "dutch": "Facies posterior ulnae",
+   "structureLatin": "Ulna",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "facies-posteromedialis-fibulae-fibula",
+   "latin": "Facies posteromedialis fibulae",
+   "dutch": "Facies posteromedialis fibulae",
+   "structureLatin": "Fibula",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "facies-renalis-glandulae-suprarenalis-glandula-suprarenalis",
+   "latin": "Facies renalis glandulae suprarenalis",
+   "dutch": "Facies renalis glandulae suprarenalis",
+   "structureLatin": "Glandula suprarenalis",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "facies-renalis-splenis-lien",
+   "latin": "Facies renalis splenis",
+   "dutch": "Facies renalis splenis",
+   "structureLatin": "Lien",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "facies-sacropelvica-ossis-ilium-os-coxae",
+   "latin": "Facies sacropelvica ossis ilium",
+   "dutch": "Facies sacropelvica ossis ilium",
+   "structureLatin": "Os coxae",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "facies-superior-hepatis-hepar",
+   "latin": "Facies superior hepatis",
+   "dutch": "Facies superior hepatis",
+   "structureLatin": "Hepar",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "facies-superior-ossis-tali-os-tali",
+   "latin": "Facies superior ossis tali",
+   "dutch": "Facies superior ossis tali",
+   "structureLatin": "Os tali",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "facies-temporalis-alae-majoris-os-sphenoideum",
+   "latin": "Facies temporalis alae majoris",
+   "dutch": "Facies temporalis alae majoris",
+   "structureLatin": "Os sphenoideum",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "facies-temporalis-ossis-frontalis-os-frontale",
+   "latin": "Facies temporalis ossis frontalis",
+   "dutch": "Facies temporalis ossis frontalis",
+   "structureLatin": "Os frontale",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "facies-vestibularis-dentis-dens-molaris-primus-inferioris",
+   "latin": "Facies vestibularis dentis",
+   "dutch": "Facies vestibularis dentis",
+   "structureLatin": "Dens molaris primus inferioris",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "facies-visceralis-hepatis-hepar",
+   "latin": "Facies visceralis hepatis",
+   "dutch": "Facies visceralis hepatis",
+   "structureLatin": "Hepar",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "facies-visceralis-splenis-lien",
+   "latin": "Facies visceralis splenis",
+   "dutch": "Facies visceralis splenis",
+   "structureLatin": "Lien",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "fissura-horizontalis-pulmonis-dextri-lobus-medius-pulmonis-dextri",
+   "latin": "Fissura horizontalis pulmonis dextri",
+   "dutch": "Fissura horizontalis pulmonis dextri",
+   "structureLatin": "Lobus medius pulmonis dextri",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "fissura-ligamenti-teretis-hepar",
+   "latin": "Fissura ligamenti teretis",
+   "dutch": "Fissura ligamenti teretis",
+   "structureLatin": "Hepar",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "fissura-ligamenti-venosi-hepar",
+   "latin": "Fissura ligamenti venosi",
+   "dutch": "Fissura ligamenti venosi",
+   "structureLatin": "Hepar",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "fissura-mediana-anterior-medullae-oblongatae-medulla-oblongata",
+   "latin": "Fissura mediana anterior medullae oblongatae",
+   "dutch": "Fissura mediana anterior medullae oblongatae",
+   "structureLatin": "Medulla oblongata",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "fissura-obliqua-pulmonis-dextri-lobus-inferior-pulmonis-dextri",
+   "latin": "Fissura obliqua pulmonis dextri",
+   "dutch": "Fissura obliqua pulmonis dextri",
+   "structureLatin": "Lobus inferior pulmonis dextri",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "fissura-obliqua-pulmonis-sinistri-lobus-inferior-pulmonis-sinistri",
+   "latin": "Fissura obliqua pulmonis sinistri",
+   "dutch": "Fissura obliqua pulmonis sinistri",
+   "structureLatin": "Lobus inferior pulmonis sinistri",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "fissura-portalis-dextra-hepar",
+   "latin": "Fissura portalis dextra",
+   "dutch": "Fissura portalis dextra",
+   "structureLatin": "Hepar",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "fissura-portalis-principalis-hepar",
+   "latin": "Fissura portalis principalis",
+   "dutch": "Fissura portalis principalis",
+   "structureLatin": "Hepar",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "fissura-umbilicalis-hepar",
+   "latin": "Fissura umbilicalis",
+   "dutch": "Fissura umbilicalis",
+   "structureLatin": "Hepar",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "foramen-caecum-ossis-frontalis-os-frontale",
+   "latin": "Foramen caecum ossis frontalis",
+   "dutch": "Foramen caecum ossis frontalis",
+   "structureLatin": "Os frontale",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "foramen-intervertebrale-vertebra-lumborum-iii",
+   "latin": "Foramen intervertebrale",
+   "dutch": "Foramen intervertebrale",
+   "structureLatin": "Vertebra lumborum III",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "foramen-ischiadicum-majus-os-coxae",
+   "latin": "Foramen ischiadicum majus",
+   "dutch": "Foramen ischiadicum majus",
+   "structureLatin": "Os coxae",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "foramen-ischiadicum-minus-os-coxae",
+   "latin": "Foramen ischiadicum minus",
+   "dutch": "Foramen ischiadicum minus",
+   "structureLatin": "Os coxae",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "foramen-magnum-os-occipitale",
+   "latin": "Foramen magnum",
+   "dutch": "Foramen magnum",
+   "structureLatin": "Os occipitale",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "foramen-mentale-mandibula",
+   "latin": "Foramen mentale",
+   "dutch": "Foramen mentale",
+   "structureLatin": "Mandibula",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "foramen-obturatum-os-coxae",
+   "latin": "Foramen obturatum",
+   "dutch": "Foramen obturatum",
+   "structureLatin": "Os coxae",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "foramen-ovale-os-sphenoideum",
+   "latin": "Foramen ovale",
+   "dutch": "Foramen ovale",
+   "structureLatin": "Os sphenoideum",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "foramen-parietale-os-parietale",
+   "latin": "Foramen parietale",
+   "dutch": "Foramen parietale",
+   "structureLatin": "Os parietale",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "foramen-rotundum-os-sphenoideum",
+   "latin": "Foramen rotundum",
+   "dutch": "Foramen rotundum",
+   "structureLatin": "Os sphenoideum",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "foramen-spinosum-os-sphenoideum",
+   "latin": "Foramen spinosum",
+   "dutch": "Foramen spinosum",
+   "structureLatin": "Os sphenoideum",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "foramen-transversarium-vertebra-cervicalis-iv",
+   "latin": "Foramen transversarium",
+   "dutch": "Foramen transversarium",
+   "structureLatin": "Vertebra cervicalis IV",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "foramen-vertebrale-vertebra-lumborum-iii",
+   "latin": "Foramen vertebrale",
+   "dutch": "Foramen vertebrale",
+   "structureLatin": "Vertebra lumborum III",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "foramina-intervertebralia-os-sacrum",
+   "latin": "Foramina intervertebralia",
+   "dutch": "Foramina intervertebralia",
+   "structureLatin": "Os sacrum",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "foramina-sacralia-anteriora-os-sacrum",
+   "latin": "Foramina sacralia anteriora",
+   "dutch": "Foramina sacralia anteriora",
+   "structureLatin": "Os sacrum",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "foramina-sacralia-posteriora-os-sacrum",
+   "latin": "Foramina sacralia posteriora",
+   "dutch": "Foramina sacralia posteriora",
+   "structureLatin": "Os sacrum",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "fornix-gastris-gaster",
+   "latin": "Fornix gastris",
+   "dutch": "Fornix gastris",
+   "structureLatin": "Gaster",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "fossa-acetabuli-os-coxae",
+   "latin": "Fossa acetabuli",
+   "dutch": "Fossa acetabuli",
+   "structureLatin": "Os coxae",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "fossa-cerebellaris-os-occipitale",
+   "latin": "Fossa cerebellaris",
+   "dutch": "Fossa cerebellaris",
+   "structureLatin": "Os occipitale",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "fossa-cerebralis-os-occipitale",
+   "latin": "Fossa cerebralis",
+   "dutch": "Fossa cerebralis",
+   "structureLatin": "Os occipitale",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "fossa-condylaris-os-occipitale",
+   "latin": "Fossa condylaris",
+   "dutch": "Fossa condylaris",
+   "structureLatin": "Os occipitale",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "fossa-coronoidea-humerus",
+   "latin": "Fossa coronoidea",
+   "dutch": "Fossa coronoidea",
+   "structureLatin": "Humerus",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "fossa-digastrica-mandibula",
+   "latin": "Fossa digastrica",
+   "dutch": "Fossa digastrica",
+   "structureLatin": "Mandibula",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "fossa-glandulae-lacrimalis-os-frontale",
+   "latin": "Fossa glandulae lacrimalis",
+   "dutch": "Fossa glandulae lacrimalis",
+   "structureLatin": "Os frontale",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "fossa-glenoidea-scapula",
+   "latin": "Fossa glenoidea",
+   "dutch": "Fossa glenoidea",
+   "structureLatin": "Scapula",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "fossa-hypophysialis-os-sphenoideum",
+   "latin": "Fossa hypophysialis",
+   "dutch": "Fossa hypophysialis",
+   "structureLatin": "Os sphenoideum",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "fossa-iliaca-os-coxae",
+   "latin": "Fossa iliaca",
+   "dutch": "Fossa iliaca",
+   "structureLatin": "Os coxae",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "fossa-infraspinata-scapula",
+   "latin": "Fossa infraspinata",
+   "dutch": "Fossa infraspinata",
+   "structureLatin": "Scapula",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "fossa-intercondylaris-os-femoris",
+   "latin": "Fossa intercondylaris",
+   "dutch": "Fossa intercondylaris",
+   "structureLatin": "Os femoris",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "fossa-malleoli-lateralis-fibula",
+   "latin": "Fossa malleoli lateralis",
+   "dutch": "Fossa malleoli lateralis",
+   "structureLatin": "Fibula",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "fossa-olecrani-humerus",
+   "latin": "Fossa olecrani",
+   "dutch": "Fossa olecrani",
+   "structureLatin": "Humerus",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "fossa-pterygoidea-os-sphenoideum",
+   "latin": "Fossa pterygoidea",
+   "dutch": "Fossa pterygoidea",
+   "structureLatin": "Os sphenoideum",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "fossa-radialis-humerus",
+   "latin": "Fossa radialis",
+   "dutch": "Fossa radialis",
+   "structureLatin": "Humerus",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "fossa-scaphoidea-os-sphenoideum",
+   "latin": "Fossa scaphoidea",
+   "dutch": "Fossa scaphoidea",
+   "structureLatin": "Os sphenoideum",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "fossa-subscapularis-scapula",
+   "latin": "Fossa subscapularis",
+   "dutch": "Fossa subscapularis",
+   "structureLatin": "Scapula",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "fossa-supraspinata-scapula",
+   "latin": "Fossa supraspinata",
+   "dutch": "Fossa supraspinata",
+   "structureLatin": "Scapula",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "fossa-trochanterica-os-femoris",
+   "latin": "Fossa trochanterica",
+   "dutch": "Fossa trochanterica",
+   "structureLatin": "Os femoris",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "fossa-vermiana-os-occipitale",
+   "latin": "(Fossa vermiana)",
+   "dutch": "(Fossa vermiana)",
+   "structureLatin": "Os occipitale",
+   "difficulty": "expert",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "fossa-vesicae-biliaris-hepar",
+   "latin": "Fossa vesicae biliaris",
+   "dutch": "Fossa vesicae biliaris",
+   "structureLatin": "Hepar",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "fovea-articularis-capitis-radii-radius",
+   "latin": "Fovea articularis capitis radii",
+   "dutch": "Fovea articularis capitis radii",
+   "structureLatin": "Radius",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "fovea-capitis-ossis-femoris-os-femoris",
+   "latin": "Fovea capitis ossis femoris",
+   "dutch": "Fovea capitis ossis femoris",
+   "structureLatin": "Os femoris",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "fovea-costalis-inferior-vertebra-thoracis-viii",
+   "latin": "Fovea costalis inferior",
+   "dutch": "Fovea costalis inferior",
+   "structureLatin": "Vertebra thoracis VIII",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "fovea-costalis-processus-transversi-vertebra-thoracis-viii",
+   "latin": "Fovea costalis processus transversi",
+   "dutch": "Fovea costalis processus transversi",
+   "structureLatin": "Vertebra thoracis VIII",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "fovea-costalis-superior-vertebra-thoracis-viii",
+   "latin": "Fovea costalis superior",
+   "dutch": "Fovea costalis superior",
+   "structureLatin": "Vertebra thoracis VIII",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "fovea-dentis-atlas-c1",
+   "latin": "Fovea dentis",
+   "dutch": "Fovea dentis",
+   "structureLatin": "Atlas (C1)",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "fovea-oblonga-cartilago-arytenoidea",
+   "latin": "Fovea oblonga",
+   "dutch": "Fovea oblonga",
+   "structureLatin": "Cartilago arytenoidea",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "fovea-sublingualis-mandibula",
+   "latin": "Fovea sublingualis",
+   "dutch": "Fovea sublingualis",
+   "structureLatin": "Mandibula",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "fovea-triangularis-cartilago-arytenoidea",
+   "latin": "Fovea triangularis",
+   "dutch": "Fovea triangularis",
+   "structureLatin": "Cartilago arytenoidea",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "fovea-trochlearis-os-frontale",
+   "latin": "Fovea trochlearis",
+   "dutch": "Fovea trochlearis",
+   "structureLatin": "Os frontale",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "fundus-gastris-gaster",
+   "latin": "Fundus gastris",
+   "dutch": "Fundus gastris",
+   "structureLatin": "Gaster",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "fundus-vesicae-biliaris-vesica-biliaris",
+   "latin": "Fundus vesicae biliaris",
+   "dutch": "Fundus vesicae biliaris",
+   "structureLatin": "Vesica biliaris",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "fundus-vesicae-vesica-urinaria",
+   "latin": "Fundus vesicae",
+   "dutch": "Fundus vesicae",
+   "structureLatin": "Vesica urinaria",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "funiculus-lateralis-medullae-oblongatae-medulla-oblongata",
+   "latin": "Funiculus lateralis medullae oblongatae",
+   "dutch": "Funiculus lateralis medullae oblongatae",
+   "structureLatin": "Medulla oblongata",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "genion-mandibula",
+   "latin": "Genion",
+   "dutch": "Genion",
+   "structureLatin": "Mandibula",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "glabella-os-frontale",
+   "latin": "Glabella",
+   "dutch": "Glabella",
+   "structureLatin": "Os frontale",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "gnathion-mandibula",
+   "latin": "Gnathion",
+   "dutch": "Gnathion",
+   "structureLatin": "Mandibula",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "hamulus-ossis-hamati-os-hamatum",
+   "latin": "Hamulus ossis hamati",
+   "dutch": "Hamulus ossis hamati",
+   "structureLatin": "Os hamatum",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "hamulus-pterygoideus-os-sphenoideum",
+   "latin": "Hamulus pterygoideus",
+   "dutch": "Hamulus pterygoideus",
+   "structureLatin": "Os sphenoideum",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "hiatus-sacralis-os-sacrum",
+   "latin": "Hiatus sacralis",
+   "dutch": "Hiatus sacralis",
+   "structureLatin": "Os sacrum",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "hilum-glandulae-suprarenalis-glandula-suprarenalis",
+   "latin": "Hilum glandulae suprarenalis",
+   "dutch": "Hilum glandulae suprarenalis",
+   "structureLatin": "Glandula suprarenalis",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "hilum-pulmonis-lobus-superior-pulmonis-dextri",
+   "latin": "Hilum pulmonis",
+   "dutch": "Hilum pulmonis",
+   "structureLatin": "Lobus superior pulmonis dextri",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "hilum-renis-ren",
+   "latin": "Hilum renis",
+   "dutch": "Hilum renis",
+   "structureLatin": "Ren",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "hilum-splenis-lien",
+   "latin": "Hilum splenis",
+   "dutch": "Hilum splenis",
+   "structureLatin": "Lien",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "impressio-cardiaca-hepatis-hepar",
+   "latin": "Impressio cardiaca hepatis",
+   "dutch": "Impressio cardiaca hepatis",
+   "structureLatin": "Hepar",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "impressio-cardiaca-pulmonis-lobus-superior-pulmonis-dextri",
+   "latin": "Impressio cardiaca pulmonis",
+   "dutch": "Impressio cardiaca pulmonis",
+   "structureLatin": "Lobus superior pulmonis dextri",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "impressio-colica-hepatis-hepar",
+   "latin": "Impressio colica hepatis",
+   "dutch": "Impressio colica hepatis",
+   "structureLatin": "Hepar",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "impressio-duodenalis-hepatis-hepar",
+   "latin": "Impressio duodenalis hepatis",
+   "dutch": "Impressio duodenalis hepatis",
+   "structureLatin": "Hepar",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "impressio-gastrica-hepatis-hepar",
+   "latin": "Impressio gastrica hepatis",
+   "dutch": "Impressio gastrica hepatis",
+   "structureLatin": "Hepar",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "impressio-ligamenti-costoclavicularis-clavicula",
+   "latin": "Impressio ligamenti costoclavicularis",
+   "dutch": "Impressio ligamenti costoclavicularis",
+   "structureLatin": "Clavicula",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "impressio-oesophagea-hepatis-hepar",
+   "latin": "Impressio oesophagea hepatis",
+   "dutch": "Impressio oesophagea hepatis",
+   "structureLatin": "Hepar",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "impressio-renalis-hepatis-hepar",
+   "latin": "Impressio renalis hepatis",
+   "dutch": "Impressio renalis hepatis",
+   "structureLatin": "Hepar",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "impressio-suprarenalis-hepatis-hepar",
+   "latin": "Impressio suprarenalis hepatis",
+   "dutch": "Impressio suprarenalis hepatis",
+   "structureLatin": "Hepar",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "incisura-acetabuli-os-coxae",
+   "latin": "Incisura acetabuli",
+   "dutch": "Incisura acetabuli",
+   "structureLatin": "Os coxae",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "incisura-angularis-gaster",
+   "latin": "Incisura angularis",
+   "dutch": "Incisura angularis",
+   "structureLatin": "Gaster",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "incisura-cardiaca-pulmonis-sinistri-lobus-superior-pulmonis-sinistri",
+   "latin": "Incisura cardiaca pulmonis sinistri",
+   "dutch": "Incisura cardiaca pulmonis sinistri",
+   "structureLatin": "Lobus superior pulmonis sinistri",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "incisura-cardialis-gaster",
+   "latin": "Incisura cardialis",
+   "dutch": "Incisura cardialis",
+   "structureLatin": "Gaster",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "incisura-clavicularis-manubrium-sterni",
+   "latin": "Incisura clavicularis",
+   "dutch": "Incisura clavicularis",
+   "structureLatin": "Manubrium sterni",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "incisura-ethmoidea-os-frontale",
+   "latin": "Incisura ethmoidea",
+   "dutch": "Incisura ethmoidea",
+   "structureLatin": "Os frontale",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "incisura-fibularis-tibia",
+   "latin": "Incisura fibularis",
+   "dutch": "Incisura fibularis",
+   "structureLatin": "Tibia",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "incisura-inferior-vertebrae-vertebra-lumborum-iii",
+   "latin": "Incisura inferior vertebrae",
+   "dutch": "Incisura inferior vertebrae",
+   "structureLatin": "Vertebra lumborum III",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "incisura-ischiadica-major-os-coxae",
+   "latin": "Incisura ischiadica major",
+   "dutch": "Incisura ischiadica major",
+   "structureLatin": "Os coxae",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "incisura-ischiadica-minor-os-coxae",
+   "latin": "Incisura ischiadica minor",
+   "dutch": "Incisura ischiadica minor",
+   "structureLatin": "Os coxae",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "incisura-jugularis-ossis-occipitalis-os-occipitale",
+   "latin": "Incisura jugularis ossis occipitalis",
+   "dutch": "Incisura jugularis ossis occipitalis",
+   "structureLatin": "Os occipitale",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "incisura-ligamenti-teretis-hepar",
+   "latin": "Incisura ligamenti teretis",
+   "dutch": "Incisura ligamenti teretis",
+   "structureLatin": "Hepar",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "incisura-mastoidea-os-temporale",
+   "latin": "Incisura mastoidea",
+   "dutch": "Incisura mastoidea",
+   "structureLatin": "Os temporale",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "incisura-pancreatis-pancreas",
+   "latin": "Incisura pancreatis",
+   "dutch": "Incisura pancreatis",
+   "structureLatin": "Pancreas",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "incisura-pterygoidea-os-sphenoideum",
+   "latin": "Incisura pterygoidea",
+   "dutch": "Incisura pterygoidea",
+   "structureLatin": "Os sphenoideum",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "incisura-radialis-ulna",
+   "latin": "Incisura radialis",
+   "dutch": "Incisura radialis",
+   "structureLatin": "Ulna",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "incisura-scapulae-scapula",
+   "latin": "Incisura scapulae",
+   "dutch": "Incisura scapulae",
+   "structureLatin": "Scapula",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "incisura-spinoglenoidea-scapula",
+   "latin": "Incisura spinoglenoidea",
+   "dutch": "Incisura spinoglenoidea",
+   "structureLatin": "Scapula",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "incisura-superior-vertebrae-vertebra-lumborum-iii",
+   "latin": "Incisura superior vertebrae",
+   "dutch": "Incisura superior vertebrae",
+   "structureLatin": "Vertebra lumborum III",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "incisura-supraorbitalis-os-frontale",
+   "latin": "(Incisura supraorbitalis)",
+   "dutch": "(Incisura supraorbitalis)",
+   "structureLatin": "Os frontale",
+   "difficulty": "expert",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "incisura-thyreoidea-inferior-cartilago-thyreoidea",
+   "latin": "Incisura thyreoidea inferior",
+   "dutch": "Incisura thyreoidea inferior",
+   "structureLatin": "Cartilago thyreoidea",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "incisura-thyreoidea-superior-cartilago-thyreoidea",
+   "latin": "Incisura thyreoidea superior",
+   "dutch": "Incisura thyreoidea superior",
+   "structureLatin": "Cartilago thyreoidea",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "incisura-trochlearis-ulna",
+   "latin": "Incisura trochlearis",
+   "dutch": "Incisura trochlearis",
+   "structureLatin": "Ulna",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "incisura-ulnaris-radius",
+   "latin": "Incisura ulnaris",
+   "dutch": "Incisura ulnaris",
+   "structureLatin": "Radius",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "incisurae-costales-corpus-sterni",
+   "latin": "Incisurae costales",
+   "dutch": "Incisurae costales",
+   "structureLatin": "Corpus sterni",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "infundibulum-vesicae-biliaris-vesica-biliaris",
+   "latin": "Infundibulum vesicae biliaris",
+   "dutch": "Infundibulum vesicae biliaris",
+   "structureLatin": "Vesica biliaris",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "isthmus-glandulae-thyreoideae-glandula-thyreoidea",
+   "latin": "Isthmus glandulae thyreoideae",
+   "dutch": "Isthmus glandulae thyreoideae",
+   "structureLatin": "Glandula thyreoidea",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "jugum-sphenoideum-os-sphenoideum",
+   "latin": "Jugum sphenoideum",
+   "dutch": "Jugum sphenoideum",
+   "structureLatin": "Os sphenoideum",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "labium-externum-cristae-iliacae-os-coxae",
+   "latin": "Labium externum cristae iliacae",
+   "dutch": "Labium externum cristae iliacae",
+   "structureLatin": "Os coxae",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "labium-internum-cristae-iliacae-os-coxae",
+   "latin": "Labium internum cristae iliacae",
+   "dutch": "Labium internum cristae iliacae",
+   "structureLatin": "Os coxae",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "labium-laterale-lineae-asperae-os-femoris",
+   "latin": "Labium laterale lineae asperae",
+   "dutch": "Labium laterale lineae asperae",
+   "structureLatin": "Os femoris",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "labium-mediale-lineae-asperae-os-femoris",
+   "latin": "Labium mediale lineae asperae",
+   "dutch": "Labium mediale lineae asperae",
+   "structureLatin": "Os femoris",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "labium-superius-oris-regio-oralis",
+   "latin": "Labium superius oris",
+   "dutch": "Labium superius oris",
+   "structureLatin": "Regio oralis",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "lamina-arcus-vertebrae-vertebra-lumborum-iii",
+   "latin": "Lamina arcus vertebrae",
+   "dutch": "Lamina arcus vertebrae",
+   "structureLatin": "Vertebra lumborum III",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "lamina-cartilaginis-cricoideae-cartilago-cricoidea",
+   "latin": "Lamina cartilaginis cricoideae",
+   "dutch": "Lamina cartilaginis cricoideae",
+   "structureLatin": "Cartilago cricoidea",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "lamina-cartilaginis-thryeoideae-cartilago-thyreoidea",
+   "latin": "Lamina cartilaginis thryeoideae",
+   "dutch": "Lamina cartilaginis thryeoideae",
+   "structureLatin": "Cartilago thyreoidea",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "lamina-lateralis-processus-pterygoidei-os-sphenoideum",
+   "latin": "Lamina lateralis processus pterygoidei",
+   "dutch": "Lamina lateralis processus pterygoidei",
+   "structureLatin": "Os sphenoideum",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "lamina-medialis-processus-pterygoidei-os-sphenoideum",
+   "latin": "Lamina medialis processus pterygoidei",
+   "dutch": "Lamina medialis processus pterygoidei",
+   "structureLatin": "Os sphenoideum",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "lamina-orbitalis-ossis-frontalis-os-frontale",
+   "latin": "Lamina orbitalis ossis frontalis",
+   "dutch": "Lamina orbitalis ossis frontalis",
+   "structureLatin": "Os frontale",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "limbus-corneae-cornea",
+   "latin": "Limbus corneae",
+   "dutch": "Limbus corneae",
+   "structureLatin": "Cornea",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "limbus-sphenoideus-os-sphenoideum",
+   "latin": "Limbus sphenoideus",
+   "dutch": "Limbus sphenoideus",
+   "structureLatin": "Os sphenoideum",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "linea-arcuata-ossis-ilium-os-coxae",
+   "latin": "Linea arcuata ossis ilium",
+   "dutch": "Linea arcuata ossis ilium",
+   "structureLatin": "Os coxae",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "linea-aspera-os-femoris",
+   "latin": "Linea aspera",
+   "dutch": "Linea aspera",
+   "structureLatin": "Os femoris",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "linea-glutea-anterior-os-coxae",
+   "latin": "Linea glutea anterior",
+   "dutch": "Linea glutea anterior",
+   "structureLatin": "Os coxae",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "linea-glutea-inferior-os-coxae",
+   "latin": "Linea glutea inferior",
+   "dutch": "Linea glutea inferior",
+   "structureLatin": "Os coxae",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "linea-glutea-posterior-os-coxae",
+   "latin": "Linea glutea posterior",
+   "dutch": "Linea glutea posterior",
+   "structureLatin": "Os coxae",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "linea-intercondylaris-os-femoris",
+   "latin": "Linea intercondylaris",
+   "dutch": "Linea intercondylaris",
+   "structureLatin": "Os femoris",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "linea-intermedia-os-coxae",
+   "latin": "Linea intermedia",
+   "dutch": "Linea intermedia",
+   "structureLatin": "Os coxae",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "linea-intertrochanterica-os-femoris",
+   "latin": "Linea intertrochanterica",
+   "dutch": "Linea intertrochanterica",
+   "structureLatin": "Os femoris",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "linea-musculi-solei-tibia",
+   "latin": "Linea musculi solei",
+   "dutch": "Linea musculi solei",
+   "structureLatin": "Tibia",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "linea-mylohyoidea-mandibula",
+   "latin": "Linea mylohyoidea",
+   "dutch": "Linea mylohyoidea",
+   "structureLatin": "Mandibula",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "linea-nuchalis-inferior-os-occipitale",
+   "latin": "Linea nuchalis inferior",
+   "dutch": "Linea nuchalis inferior",
+   "structureLatin": "Os occipitale",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "linea-nuchalis-superior-os-occipitale",
+   "latin": "Linea nuchalis superior",
+   "dutch": "Linea nuchalis superior",
+   "structureLatin": "Os occipitale",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "linea-nuchalis-suprema-os-occipitale",
+   "latin": "Linea nuchalis suprema",
+   "dutch": "Linea nuchalis suprema",
+   "structureLatin": "Os occipitale",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "linea-obliqua-cartilaginis-thyreoideae-cartilago-thyreoidea",
+   "latin": "Linea obliqua cartilaginis thyreoideae",
+   "dutch": "Linea obliqua cartilaginis thyreoideae",
+   "structureLatin": "Cartilago thyreoidea",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "linea-obliqua-mandibulae-mandibula",
+   "latin": "Linea obliqua mandibulae",
+   "dutch": "Linea obliqua mandibulae",
+   "structureLatin": "Mandibula",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "linea-pectinea-os-femoris",
+   "latin": "Linea pectinea",
+   "dutch": "Linea pectinea",
+   "structureLatin": "Os femoris",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "linea-supracondylaris-lateralis-os-femoris",
+   "latin": "Linea supracondylaris lateralis",
+   "dutch": "Linea supracondylaris lateralis",
+   "structureLatin": "Os femoris",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "linea-supracondylaris-medialis-os-femoris",
+   "latin": "Linea supracondylaris medialis",
+   "dutch": "Linea supracondylaris medialis",
+   "structureLatin": "Os femoris",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "linea-temporalis-inferior-os-parietale",
+   "latin": "Linea temporalis inferior",
+   "dutch": "Linea temporalis inferior",
+   "structureLatin": "Os parietale",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "linea-temporalis-os-frontale",
+   "latin": "Linea temporalis",
+   "dutch": "Linea temporalis",
+   "structureLatin": "Os frontale",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "linea-temporalis-superior-os-parietale",
+   "latin": "Linea temporalis superior",
+   "dutch": "Linea temporalis superior",
+   "structureLatin": "Os parietale",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "linea-trapezoidea-clavicula",
+   "latin": "Linea trapezoidea",
+   "dutch": "Linea trapezoidea",
+   "structureLatin": "Clavicula",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "lineae-transversae-os-sacrum",
+   "latin": "Lineae transversae",
+   "dutch": "Lineae transversae",
+   "structureLatin": "Os sacrum",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "lingula-pulmonis-sinistri-lobus-superior-pulmonis-sinistri",
+   "latin": "Lingula pulmonis sinistri",
+   "dutch": "Lingula pulmonis sinistri",
+   "structureLatin": "Lobus superior pulmonis sinistri",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "lingula-sphenoidea-os-sphenoideum",
+   "latin": "Lingula sphenoidea",
+   "dutch": "Lingula sphenoidea",
+   "structureLatin": "Os sphenoideum",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "lobus-caudatus-hepar",
+   "latin": "Lobus caudatus",
+   "dutch": "Lobus caudatus",
+   "structureLatin": "Hepar",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "lobus-dexter-hepatis-hepar",
+   "latin": "Lobus dexter hepatis",
+   "dutch": "Lobus dexter hepatis",
+   "structureLatin": "Hepar",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "lobus-glandulae-thyreoideae-glandula-thyreoidea",
+   "latin": "Lobus glandulae thyreoideae",
+   "dutch": "Lobus glandulae thyreoideae",
+   "structureLatin": "Glandula thyreoidea",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "lobus-pulmonis-lobus-inferior-pulmonis-dextri",
+   "latin": "Lobus pulmonis",
+   "dutch": "Lobus pulmonis",
+   "structureLatin": "Lobus inferior pulmonis dextri",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "lobus-pyramidalis-glandula-thyreoidea",
+   "latin": "(Lobus pyramidalis)",
+   "dutch": "(Lobus pyramidalis)",
+   "structureLatin": "Glandula thyreoidea",
+   "difficulty": "expert",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "lobus-quadratus-hepar",
+   "latin": "Lobus quadratus",
+   "dutch": "Lobus quadratus",
+   "structureLatin": "Hepar",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "lobus-sinister-hepatis-hepar",
+   "latin": "Lobus sinister hepatis",
+   "dutch": "Lobus sinister hepatis",
+   "structureLatin": "Hepar",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "malleolus-lateralis-fibula",
+   "latin": "Malleolus lateralis",
+   "dutch": "Malleolus lateralis",
+   "structureLatin": "Fibula",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "malleolus-medialis-tibia",
+   "latin": "Malleolus medialis",
+   "dutch": "Malleolus medialis",
+   "structureLatin": "Tibia",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "malleolus-posterior-tibia",
+   "latin": "Malleolus posterior",
+   "dutch": "Malleolus posterior",
+   "structureLatin": "Tibia",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "manubrium-mallei-malleus",
+   "latin": "Manubrium mallei",
+   "dutch": "Manubrium mallei",
+   "structureLatin": "Malleus",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "margo-acetabuli-os-coxae",
+   "latin": "Margo acetabuli",
+   "dutch": "Margo acetabuli",
+   "structureLatin": "Os coxae",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "margo-anterior-fibulae-fibula",
+   "latin": "Margo anterior fibulae",
+   "dutch": "Margo anterior fibulae",
+   "structureLatin": "Fibula",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "margo-anterior-humeri-humerus",
+   "latin": "Margo anterior humeri",
+   "dutch": "Margo anterior humeri",
+   "structureLatin": "Humerus",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "margo-anterior-pancreatis-pancreas",
+   "latin": "Margo anterior pancreatis",
+   "dutch": "Margo anterior pancreatis",
+   "structureLatin": "Pancreas",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "margo-anterior-pulmonis-lobus-superior-pulmonis-dextri",
+   "latin": "Margo anterior pulmonis",
+   "dutch": "Margo anterior pulmonis",
+   "structureLatin": "Lobus superior pulmonis dextri",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "margo-anterior-radii-radius",
+   "latin": "Margo anterior radii",
+   "dutch": "Margo anterior radii",
+   "structureLatin": "Radius",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "margo-anterior-testis-testis",
+   "latin": "Margo anterior testis",
+   "dutch": "Margo anterior testis",
+   "structureLatin": "Testis",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "margo-anterior-tibiae-tibia",
+   "latin": "Margo anterior tibiae",
+   "dutch": "Margo anterior tibiae",
+   "structureLatin": "Tibia",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "margo-anterior-ulnae-ulna",
+   "latin": "Margo anterior ulnae",
+   "dutch": "Margo anterior ulnae",
+   "structureLatin": "Ulna",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "margo-frontalis-alae-majoris-os-sphenoideum",
+   "latin": "Margo frontalis alae majoris",
+   "dutch": "Margo frontalis alae majoris",
+   "structureLatin": "Os sphenoideum",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "margo-frontalis-ossis-parietalis-os-parietale",
+   "latin": "Margo frontalis ossis parietalis",
+   "dutch": "Margo frontalis ossis parietalis",
+   "structureLatin": "Os parietale",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "margo-inferior-hepatis-hepar",
+   "latin": "Margo inferior hepatis",
+   "dutch": "Margo inferior hepatis",
+   "structureLatin": "Hepar",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "margo-inferior-pancreatis-pancreas",
+   "latin": "Margo inferior pancreatis",
+   "dutch": "Margo inferior pancreatis",
+   "structureLatin": "Pancreas",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "margo-inferior-pulmonis-lobus-medius-pulmonis-dextri",
+   "latin": "Margo inferior pulmonis",
+   "dutch": "Margo inferior pulmonis",
+   "structureLatin": "Lobus medius pulmonis dextri",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "margo-inferior-splenis-lien",
+   "latin": "Margo inferior splenis",
+   "dutch": "Margo inferior splenis",
+   "structureLatin": "Lien",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "margo-interosseus-radii-radius",
+   "latin": "Margo interosseus radii",
+   "dutch": "Margo interosseus radii",
+   "structureLatin": "Radius",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "margo-interosseus-tibiae-tibia",
+   "latin": "Margo interosseus tibiae",
+   "dutch": "Margo interosseus tibiae",
+   "structureLatin": "Tibia",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "margo-interosseus-ulnae-ulna",
+   "latin": "Margo interosseus ulnae",
+   "dutch": "Margo interosseus ulnae",
+   "structureLatin": "Ulna",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "margo-lateralis-humeri-humerus",
+   "latin": "Margo lateralis humeri",
+   "dutch": "Margo lateralis humeri",
+   "structureLatin": "Humerus",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "margo-lateralis-renis-ren",
+   "latin": "Margo lateralis renis",
+   "dutch": "Margo lateralis renis",
+   "structureLatin": "Ren",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "margo-lateralis-scapulae-scapula",
+   "latin": "Margo lateralis scapulae",
+   "dutch": "Margo lateralis scapulae",
+   "structureLatin": "Scapula",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "margo-mastoideus-ossis-occipitalis-os-occipitale",
+   "latin": "Margo mastoideus ossis occipitalis",
+   "dutch": "Margo mastoideus ossis occipitalis",
+   "structureLatin": "Os occipitale",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "margo-medialis-fibulae-fibula",
+   "latin": "Margo medialis fibulae",
+   "dutch": "Margo medialis fibulae",
+   "structureLatin": "Fibula",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "margo-medialis-glandulae-suprarenalis-glandula-suprarenalis",
+   "latin": "Margo medialis glandulae suprarenalis",
+   "dutch": "Margo medialis glandulae suprarenalis",
+   "structureLatin": "Glandula suprarenalis",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "margo-medialis-humeri-humerus",
+   "latin": "Margo medialis humeri",
+   "dutch": "Margo medialis humeri",
+   "structureLatin": "Humerus",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "margo-medialis-renis-ren",
+   "latin": "Margo medialis renis",
+   "dutch": "Margo medialis renis",
+   "structureLatin": "Ren",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "margo-medialis-scapulae-scapula",
+   "latin": "Margo medialis scapulae",
+   "dutch": "Margo medialis scapulae",
+   "structureLatin": "Scapula",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "margo-medialis-tibiae-tibia",
+   "latin": "Margo medialis tibiae",
+   "dutch": "Margo medialis tibiae",
+   "structureLatin": "Tibia",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "margo-nasalis-ossis-frontalis-os-frontale",
+   "latin": "Margo nasalis ossis frontalis",
+   "dutch": "Margo nasalis ossis frontalis",
+   "structureLatin": "Os frontale",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "margo-occipitalis-ossis-parietalis-os-parietale",
+   "latin": "Margo occipitalis ossis parietalis",
+   "dutch": "Margo occipitalis ossis parietalis",
+   "structureLatin": "Os parietale",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "margo-occipitalis-ossis-temporalis-os-temporale",
+   "latin": "Margo occipitalis ossis temporalis",
+   "dutch": "Margo occipitalis ossis temporalis",
+   "structureLatin": "Os temporale",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "margo-parietalis-alae-majoris-os-sphenoideum",
+   "latin": "Margo parietalis alae majoris",
+   "dutch": "Margo parietalis alae majoris",
+   "structureLatin": "Os sphenoideum",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "margo-parietalis-ossis-frontalis-os-frontale",
+   "latin": "Margo parietalis ossis frontalis",
+   "dutch": "Margo parietalis ossis frontalis",
+   "structureLatin": "Os frontale",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "margo-posterior-fibulae-fibula",
+   "latin": "Margo posterior fibulae",
+   "dutch": "Margo posterior fibulae",
+   "structureLatin": "Fibula",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "margo-posterior-radii-radius",
+   "latin": "Margo posterior radii",
+   "dutch": "Margo posterior radii",
+   "structureLatin": "Radius",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "margo-posterior-testis-testis",
+   "latin": "Margo posterior testis",
+   "dutch": "Margo posterior testis",
+   "structureLatin": "Testis",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "margo-posterior-ulnae-ulna",
+   "latin": "Margo posterior ulnae",
+   "dutch": "Margo posterior ulnae",
+   "structureLatin": "Ulna",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "margo-pupillaris-iridis-iris",
+   "latin": "Margo pupillaris iridis",
+   "dutch": "Margo pupillaris iridis",
+   "structureLatin": "Iris",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "margo-sagittalis-ossis-parietalis-os-parietale",
+   "latin": "Margo sagittalis ossis parietalis",
+   "dutch": "Margo sagittalis ossis parietalis",
+   "structureLatin": "Os parietale",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "margo-sphenoideus-ossis-frontalis-os-frontale",
+   "latin": "Margo sphenoideus ossis frontalis",
+   "dutch": "Margo sphenoideus ossis frontalis",
+   "structureLatin": "Os frontale",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "margo-squamosus-alae-majoris-os-sphenoideum",
+   "latin": "Margo squamosus alae majoris",
+   "dutch": "Margo squamosus alae majoris",
+   "structureLatin": "Os sphenoideum",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "margo-squamosus-ossis-parietalis-os-parietale",
+   "latin": "Margo squamosus ossis parietalis",
+   "dutch": "Margo squamosus ossis parietalis",
+   "structureLatin": "Os parietale",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "margo-superior-glandulae-suprarenalis-glandula-suprarenalis",
+   "latin": "Margo superior glandulae suprarenalis",
+   "dutch": "Margo superior glandulae suprarenalis",
+   "structureLatin": "Glandula suprarenalis",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "margo-superior-pancreatis-pancreas",
+   "latin": "Margo superior pancreatis",
+   "dutch": "Margo superior pancreatis",
+   "structureLatin": "Pancreas",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "margo-superior-scapulae-scapula",
+   "latin": "Margo superior scapulae",
+   "dutch": "Margo superior scapulae",
+   "structureLatin": "Scapula",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "margo-superior-splenis-lien",
+   "latin": "Margo superior splenis",
+   "dutch": "Margo superior splenis",
+   "structureLatin": "Lien",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "margo-zygomaticus-alae-majoris-os-sphenoideum",
+   "latin": "Margo zygomaticus alae majoris",
+   "dutch": "Margo zygomaticus alae majoris",
+   "structureLatin": "Os sphenoideum",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "massa-lateralis-atlantis-atlas-c1",
+   "latin": "Massa lateralis atlantis",
+   "dutch": "Massa lateralis atlantis",
+   "structureLatin": "Atlas (C1)",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "mentum-regio-mentalis",
+   "latin": "Mentum",
+   "dutch": "Mentum",
+   "structureLatin": "Regio mentalis",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "musculus-sphincter-pupillae-iris",
+   "latin": "Musculus sphincter pupillae",
+   "dutch": "Musculus sphincter pupillae",
+   "structureLatin": "Iris",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "nasus-externus-regio-nasalis",
+   "latin": "Nasus externus",
+   "dutch": "Nasus externus",
+   "structureLatin": "Regio nasalis",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "olecranon-ulna",
+   "latin": "Olecranon",
+   "dutch": "Olecranon",
+   "structureLatin": "Ulna",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "oliva-medulla-oblongata",
+   "latin": "Oliva",
+   "dutch": "Oliva",
+   "structureLatin": "Medulla oblongata",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "os-ilium-os-coxae",
+   "latin": "Os ilium",
+   "dutch": "Os ilium",
+   "structureLatin": "Os coxae",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "os-ischii-os-coxae",
+   "latin": "Os ischii",
+   "dutch": "Os ischii",
+   "structureLatin": "Os coxae",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "os-pubis-os-coxae",
+   "latin": "Os pubis",
+   "dutch": "Os pubis",
+   "structureLatin": "Os coxae",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "palpebra-inferior-regio-orbitalis",
+   "latin": "Palpebra inferior",
+   "dutch": "Palpebra inferior",
+   "structureLatin": "Regio orbitalis",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "palpebra-superior-regio-orbitalis",
+   "latin": "Palpebra superior",
+   "dutch": "Palpebra superior",
+   "structureLatin": "Regio orbitalis",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "palpebrae-regio-orbitalis",
+   "latin": "Palpebrae",
+   "dutch": "Palpebrae",
+   "structureLatin": "Regio orbitalis",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "paries-anterior-gastris-gaster",
+   "latin": "Paries anterior gastris",
+   "dutch": "Paries anterior gastris",
+   "structureLatin": "Gaster",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "paries-posterior-gastris-gaster",
+   "latin": "Paries posterior gastris",
+   "dutch": "Paries posterior gastris",
+   "structureLatin": "Gaster",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "pars-basilaris-ossis-occipitalis-os-occipitale",
+   "latin": "Pars basilaris ossis occipitalis",
+   "dutch": "Pars basilaris ossis occipitalis",
+   "structureLatin": "Os occipitale",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "pars-costalis-processus-transversi-vertebra-lumborum-iii",
+   "latin": "Pars costalis processus transversi",
+   "dutch": "Pars costalis processus transversi",
+   "structureLatin": "Vertebra lumborum III",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "pars-dextra-hepatis-hepar",
+   "latin": "Pars dextra hepatis",
+   "dutch": "Pars dextra hepatis",
+   "structureLatin": "Hepar",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "pars-distalis-hypophysis-adenohypophysis",
+   "latin": "Pars distalis hypophysis",
+   "dutch": "Pars distalis hypophysis",
+   "structureLatin": "Adenohypophysis",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "pars-frontalis-marginis-orbitalis-os-frontale",
+   "latin": "Pars frontalis marginis orbitalis",
+   "dutch": "Pars frontalis marginis orbitalis",
+   "structureLatin": "Os frontale",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "pars-inferior-medullae-oblongatae-medulla-oblongata",
+   "latin": "Pars inferior medullae oblongatae",
+   "dutch": "Pars inferior medullae oblongatae",
+   "structureLatin": "Medulla oblongata",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "pars-interarticularis-arcus-vertebrae-vertebra-lumborum-iii",
+   "latin": "Pars interarticularis arcus vertebrae",
+   "dutch": "Pars interarticularis arcus vertebrae",
+   "structureLatin": "Vertebra lumborum III",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "pars-intermedia-hypophysis-adenohypophysis",
+   "latin": "Pars intermedia hypophysis",
+   "dutch": "Pars intermedia hypophysis",
+   "structureLatin": "Adenohypophysis",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "pars-lateralis-ossis-occipitalis-os-occipitale",
+   "latin": "Pars lateralis ossis occipitalis",
+   "dutch": "Pars lateralis ossis occipitalis",
+   "structureLatin": "Os occipitale",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "pars-lateralis-ossis-sacri-os-sacrum",
+   "latin": "Pars lateralis ossis sacri",
+   "dutch": "Pars lateralis ossis sacri",
+   "structureLatin": "Os sacrum",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "pars-lateralis-processus-transversi-vertebra-lumborum-iii",
+   "latin": "Pars lateralis processus transversi",
+   "dutch": "Pars lateralis processus transversi",
+   "structureLatin": "Vertebra lumborum III",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "pars-nasalis-ossis-frontalis-os-frontale",
+   "latin": "Pars nasalis ossis frontalis",
+   "dutch": "Pars nasalis ossis frontalis",
+   "structureLatin": "Os frontale",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "pars-nervosa-hypophysis-neurohypophysis",
+   "latin": "Pars nervosa hypophysis",
+   "dutch": "Pars nervosa hypophysis",
+   "structureLatin": "Neurohypophysis",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "pars-orbitalis-ossis-frontalis-os-frontale",
+   "latin": "Pars orbitalis ossis frontalis",
+   "dutch": "Pars orbitalis ossis frontalis",
+   "structureLatin": "Os frontale",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "pars-petrosa-ossis-temporalis-os-temporale",
+   "latin": "Pars petrosa ossis temporalis",
+   "dutch": "Pars petrosa ossis temporalis",
+   "structureLatin": "Os temporale",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "pars-posterior-hepatis-hepar",
+   "latin": "Pars posterior hepatis",
+   "dutch": "Pars posterior hepatis",
+   "structureLatin": "Hepar",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "pars-pylorica-gaster",
+   "latin": "Pars pylorica",
+   "dutch": "Pars pylorica",
+   "structureLatin": "Gaster",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "pars-sinistra-hepatis-hepar",
+   "latin": "Pars sinistra hepatis",
+   "dutch": "Pars sinistra hepatis",
+   "structureLatin": "Hepar",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "pars-squamosa-ossis-temporalis-os-temporale",
+   "latin": "Pars squamosa ossis temporalis",
+   "dutch": "Pars squamosa ossis temporalis",
+   "structureLatin": "Os temporale",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "pars-superior-medullae-oblongatae-medulla-oblongata",
+   "latin": "Pars superior medullae oblongatae",
+   "dutch": "Pars superior medullae oblongatae",
+   "structureLatin": "Medulla oblongata",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "pars-tuberalis-hypophysis-adenohypophysis",
+   "latin": "Pars tuberalis hypophysis",
+   "dutch": "Pars tuberalis hypophysis",
+   "structureLatin": "Adenohypophysis",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "pars-tympanica-ossis-temporalis-os-temporale",
+   "latin": "Pars tympanica ossis temporalis",
+   "dutch": "Pars tympanica ossis temporalis",
+   "structureLatin": "Os temporale",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "pecten-ossis-pubis-os-coxae",
+   "latin": "Pecten ossis pubis",
+   "dutch": "Pecten ossis pubis",
+   "structureLatin": "Os coxae",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "pediculus-arcus-vertebrae-vertebra-lumborum-iii",
+   "latin": "Pediculus arcus vertebrae",
+   "dutch": "Pediculus arcus vertebrae",
+   "structureLatin": "Vertebra lumborum III",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "planum-occipitale-os-occipitale",
+   "latin": "Planum occipitale",
+   "dutch": "Planum occipitale",
+   "structureLatin": "Os occipitale",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "planum-tibiae-tibia",
+   "latin": "Planum tibiae",
+   "dutch": "Planum tibiae",
+   "structureLatin": "Tibia",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "plicae-iridis-iris",
+   "latin": "Plicae iridis",
+   "dutch": "Plicae iridis",
+   "structureLatin": "Iris",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "polus-anterior-bulbi-oculi-cornea",
+   "latin": "Polus anterior bulbi oculi",
+   "dutch": "Polus anterior bulbi oculi",
+   "structureLatin": "Cornea",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "polus-inferior-renis-ren",
+   "latin": "Polus inferior renis",
+   "dutch": "Polus inferior renis",
+   "structureLatin": "Ren",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "polus-inferior-testis-testis",
+   "latin": "Polus inferior testis",
+   "dutch": "Polus inferior testis",
+   "structureLatin": "Testis",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "polus-posterior-bulbi-oculi-sclera",
+   "latin": "Polus posterior bulbi oculi",
+   "dutch": "Polus posterior bulbi oculi",
+   "structureLatin": "Sclera",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "polus-superior-renis-ren",
+   "latin": "Polus superior renis",
+   "dutch": "Polus superior renis",
+   "structureLatin": "Ren",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "polus-superior-testis-testis",
+   "latin": "Polus superior testis",
+   "dutch": "Polus superior testis",
+   "structureLatin": "Testis",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "porta-hepatis-hepar",
+   "latin": "Porta hepatis",
+   "dutch": "Porta hepatis",
+   "structureLatin": "Hepar",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "processus-anterior-calcanei-calcaneus",
+   "latin": "Processus anterior calcanei",
+   "dutch": "Processus anterior calcanei",
+   "structureLatin": "Calcaneus",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "processus-anterior-mallei-malleus",
+   "latin": "Processus anterior mallei",
+   "dutch": "Processus anterior mallei",
+   "structureLatin": "Malleus",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "processus-articularis-superior-ossis-sacri-os-sacrum",
+   "latin": "Processus articularis superior ossis sacri",
+   "dutch": "Processus articularis superior ossis sacri",
+   "structureLatin": "Os sacrum",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "processus-articularis-superior-vertebrae-vertebra-lumborum-iii",
+   "latin": "Processus articularis superior vertebrae",
+   "dutch": "Processus articularis superior vertebrae",
+   "structureLatin": "Vertebra lumborum III",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "processus-caudatus-hepar",
+   "latin": "Processus caudatus",
+   "dutch": "Processus caudatus",
+   "structureLatin": "Hepar",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "processus-clinoideus-anterior-os-sphenoideum",
+   "latin": "Processus clinoideus anterior",
+   "dutch": "Processus clinoideus anterior",
+   "structureLatin": "Os sphenoideum",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "processus-clinoideus-medius-os-sphenoideum",
+   "latin": "(Processus clinoideus medius)",
+   "dutch": "(Processus clinoideus medius)",
+   "structureLatin": "Os sphenoideum",
+   "difficulty": "expert",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "processus-clinoideus-posterior-os-sphenoideum",
+   "latin": "Processus clinoideus posterior",
+   "dutch": "Processus clinoideus posterior",
+   "structureLatin": "Os sphenoideum",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "processus-coracoideus-scapula",
+   "latin": "Processus coracoideus",
+   "dutch": "Processus coracoideus",
+   "structureLatin": "Scapula",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "processus-coronoideus-ulnae-ulna",
+   "latin": "Processus coronoideus ulnae",
+   "dutch": "Processus coronoideus ulnae",
+   "structureLatin": "Ulna",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "processus-glenoideus-scapulae-scapula",
+   "latin": "Processus glenoideus scapulae",
+   "dutch": "Processus glenoideus scapulae",
+   "structureLatin": "Scapula",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "processus-intrajugularis-ossis-occipitalis-os-occipitale",
+   "latin": "Processus intrajugularis ossis occipitalis",
+   "dutch": "Processus intrajugularis ossis occipitalis",
+   "structureLatin": "Os occipitale",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "processus-jugularis-os-occipitale",
+   "latin": "Processus jugularis",
+   "dutch": "Processus jugularis",
+   "structureLatin": "Os occipitale",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "processus-lateralis-mallei-malleus",
+   "latin": "Processus lateralis mallei",
+   "dutch": "Processus lateralis mallei",
+   "structureLatin": "Malleus",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "processus-lateralis-ossis-tali-os-tali",
+   "latin": "Processus lateralis ossis tali",
+   "dutch": "Processus lateralis ossis tali",
+   "structureLatin": "Os tali",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "processus-lateralis-tuberis-calcanei-calcaneus",
+   "latin": "Processus lateralis tuberis calcanei",
+   "dutch": "Processus lateralis tuberis calcanei",
+   "structureLatin": "Calcaneus",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "processus-lenticularis-incudis-incus",
+   "latin": "Processus lenticularis incudis",
+   "dutch": "Processus lenticularis incudis",
+   "structureLatin": "Incus",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "processus-mastoideus-os-temporale",
+   "latin": "Processus mastoideus",
+   "dutch": "Processus mastoideus",
+   "structureLatin": "Os temporale",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "processus-medialis-tuberis-calcanei-calcaneus",
+   "latin": "Processus medialis tuberis calcanei",
+   "dutch": "Processus medialis tuberis calcanei",
+   "structureLatin": "Calcaneus",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "processus-muscularis-cartilago-arytenoidea",
+   "latin": "Processus muscularis",
+   "dutch": "Processus muscularis",
+   "structureLatin": "Cartilago arytenoidea",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "processus-papillaris-hepar",
+   "latin": "Processus papillaris",
+   "dutch": "Processus papillaris",
+   "structureLatin": "Hepar",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "processus-posterior-ossis-tali-os-tali",
+   "latin": "Processus posterior ossis tali",
+   "dutch": "Processus posterior ossis tali",
+   "structureLatin": "Os tali",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "processus-pterygoideus-os-sphenoideum",
+   "latin": "Processus pterygoideus",
+   "dutch": "Processus pterygoideus",
+   "structureLatin": "Os sphenoideum",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "processus-pterygospinosus-os-sphenoideum",
+   "latin": "Processus pterygospinosus",
+   "dutch": "Processus pterygospinosus",
+   "structureLatin": "Os sphenoideum",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "processus-spinosus-vertebra-lumborum-iii",
+   "latin": "Processus spinosus",
+   "dutch": "Processus spinosus",
+   "structureLatin": "Vertebra lumborum III",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "processus-styloideus-ossis-temporalis-os-temporale",
+   "latin": "Processus styloideus ossis temporalis",
+   "dutch": "Processus styloideus ossis temporalis",
+   "structureLatin": "Os temporale",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "processus-styloideus-ossis-tertii-metacarpi-os-tertium-metacarpi",
+   "latin": "Processus styloideus ossis tertii metacarpi",
+   "dutch": "Processus styloideus ossis tertii metacarpi",
+   "structureLatin": "Os tertium metacarpi",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "processus-styloideus-radii-radius",
+   "latin": "Processus styloideus radii",
+   "dutch": "Processus styloideus radii",
+   "structureLatin": "Radius",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "processus-styloideus-ulnae-ulna",
+   "latin": "Processus styloideus ulnae",
+   "dutch": "Processus styloideus ulnae",
+   "structureLatin": "Ulna",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "processus-transversus-vertebra-lumborum-iii",
+   "latin": "Processus transversus",
+   "dutch": "Processus transversus",
+   "structureLatin": "Vertebra lumborum III",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "processus-uncinatus-pancreatis-pancreas",
+   "latin": "Processus uncinatus pancreatis",
+   "dutch": "Processus uncinatus pancreatis",
+   "structureLatin": "Pancreas",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "processus-uncinatus-vertebrae-thoracicae-primae-vertebra-thoracis-i",
+   "latin": "(Processus uncinatus vertebrae thoracicae primae)",
+   "dutch": "(Processus uncinatus vertebrae thoracicae primae)",
+   "structureLatin": "Vertebra thoracis I",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "processus-uncinatus-vertebrae-vertebra-cervicalis-iv",
+   "latin": "Processus uncinatus vertebrae",
+   "dutch": "Processus uncinatus vertebrae",
+   "structureLatin": "Vertebra cervicalis IV",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "processus-vaginalis-ossis-sphenoidei-os-sphenoideum",
+   "latin": "Processus vaginalis ossis sphenoidei",
+   "dutch": "Processus vaginalis ossis sphenoidei",
+   "structureLatin": "Os sphenoideum",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "processus-vocalis-cartilago-arytenoidea",
+   "latin": "Processus vocalis",
+   "dutch": "Processus vocalis",
+   "structureLatin": "Cartilago arytenoidea",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "processus-zygomaticus-ossis-frontalis-os-frontale",
+   "latin": "Processus zygomaticus ossis frontalis",
+   "dutch": "Processus zygomaticus ossis frontalis",
+   "structureLatin": "Os frontale",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "prominentia-laryngea-cartilago-thyreoidea",
+   "latin": "Prominentia laryngea",
+   "dutch": "Prominentia laryngea",
+   "structureLatin": "Cartilago thyreoidea",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "promontorium-os-sacrum",
+   "latin": "Promontorium",
+   "dutch": "Promontorium",
+   "structureLatin": "Os sacrum",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "protuberantia-mentalis-mandibula",
+   "latin": "Protuberantia mentalis",
+   "dutch": "Protuberantia mentalis",
+   "structureLatin": "Mandibula",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "protuberantia-occipitalis-externa-os-occipitale",
+   "latin": "Protuberantia occipitalis externa",
+   "dutch": "Protuberantia occipitalis externa",
+   "structureLatin": "Os occipitale",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "protuberantia-occipitalis-interna-os-occipitale",
+   "latin": "Protuberantia occipitalis interna",
+   "dutch": "Protuberantia occipitalis interna",
+   "structureLatin": "Os occipitale",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "pupilla-iris",
+   "latin": "Pupilla",
+   "dutch": "Pupilla",
+   "structureLatin": "Iris",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "pyramis-medullae-oblongatae-medulla-oblongata",
+   "latin": "Pyramis medullae oblongatae",
+   "dutch": "Pyramis medullae oblongatae",
+   "structureLatin": "Medulla oblongata",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "radix-dentis-dens-molaris-primus-inferioris",
+   "latin": "Radix dentis",
+   "dutch": "Radix dentis",
+   "structureLatin": "Dens molaris primus inferioris",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "radix-nasi-regio-nasalis",
+   "latin": "Radix nasi",
+   "dutch": "Radix nasi",
+   "structureLatin": "Regio nasalis",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "radix-pulmonis-lobus-superior-pulmonis-dextri",
+   "latin": "Radix pulmonis",
+   "dutch": "Radix pulmonis",
+   "structureLatin": "Lobus superior pulmonis dextri",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "ramus-inferior-ossis-pubis-os-coxae",
+   "latin": "Ramus inferior ossis pubis",
+   "dutch": "Ramus inferior ossis pubis",
+   "structureLatin": "Os coxae",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "ramus-ischiopubicus-os-coxae",
+   "latin": "Ramus ischiopubicus",
+   "dutch": "Ramus ischiopubicus",
+   "structureLatin": "Os coxae",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "ramus-ossis-ischii-os-coxae",
+   "latin": "Ramus ossis ischii",
+   "dutch": "Ramus ossis ischii",
+   "structureLatin": "Os coxae",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "ramus-superior-ossis-pubis-os-coxae",
+   "latin": "Ramus superior ossis pubis",
+   "dutch": "Ramus superior ossis pubis",
+   "structureLatin": "Os coxae",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "segmentum-anterius-laterale-dextrum-hepatis-vi-hepar",
+   "latin": "Segmentum anterius laterale dextrum hepatis (VI)",
+   "dutch": "Segmentum anterius laterale dextrum hepatis (VI)",
+   "structureLatin": "Hepar",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "segmentum-anterius-laterale-sinistrum-hepatis-iii-hepar",
+   "latin": "Segmentum anterius laterale sinistrum hepatis (III)",
+   "dutch": "Segmentum anterius laterale sinistrum hepatis (III)",
+   "structureLatin": "Hepar",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "segmentum-anterius-mediale-dextrum-hepatis-v-hepar",
+   "latin": "Segmentum anterius mediale dextrum hepatis (V)",
+   "dutch": "Segmentum anterius mediale dextrum hepatis (V)",
+   "structureLatin": "Hepar",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "segmentum-anterius-pulmonis-dextri-siii-lobus-superior-pulmonis-dextri",
+   "latin": "Segmentum anterius pulmonis dextri (SIII)",
+   "dutch": "Segmentum anterius pulmonis dextri (SIII)",
+   "structureLatin": "Lobus superior pulmonis dextri",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "segmentum-anterius-pulmonis-sinistri-siii-lobus-superior-pulmonis-sinistri",
+   "latin": "Segmentum anterius pulmonis sinistri (SIII)",
+   "dutch": "Segmentum anterius pulmonis sinistri (SIII)",
+   "structureLatin": "Lobus superior pulmonis sinistri",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "segmentum-apicale-pulmonis-dextri-si-lobus-superior-pulmonis-dextri",
+   "latin": "Segmentum apicale pulmonis dextri (SI)",
+   "dutch": "Segmentum apicale pulmonis dextri (SI)",
+   "structureLatin": "Lobus superior pulmonis dextri",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "segmentum-apicoposterius-pulmonis-sinistri-si-sii-lobus-superior-pulmonis-sinistri",
+   "latin": "Segmentum apicoposterius pulmonis sinistri (SI+SII)",
+   "dutch": "Segmentum apicoposterius pulmonis sinistri (SI+SII)",
+   "structureLatin": "Lobus superior pulmonis sinistri",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "segmentum-basale-anterius-pulmonis-dextri-sviii-lobus-inferior-pulmonis-dextri",
+   "latin": "Segmentum basale anterius pulmonis dextri (SVIII)",
+   "dutch": "Segmentum basale anterius pulmonis dextri (SVIII)",
+   "structureLatin": "Lobus inferior pulmonis dextri",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "segmentum-basale-anterius-pulmonis-sinistri-sviii-lobus-inferior-pulmonis-sinistri",
+   "latin": "Segmentum basale anterius pulmonis sinistri (SVIII)",
+   "dutch": "Segmentum basale anterius pulmonis sinistri (SVIII)",
+   "structureLatin": "Lobus inferior pulmonis sinistri",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "segmentum-basale-laterale-pulmonis-dextri-six-lobus-inferior-pulmonis-dextri",
+   "latin": "Segmentum basale laterale pulmonis dextri (SIX)",
+   "dutch": "Segmentum basale laterale pulmonis dextri (SIX)",
+   "structureLatin": "Lobus inferior pulmonis dextri",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "segmentum-basale-laterale-pulmonis-sinistri-six-lobus-inferior-pulmonis-sinistri",
+   "latin": "Segmentum basale laterale pulmonis sinistri (SIX)",
+   "dutch": "Segmentum basale laterale pulmonis sinistri (SIX)",
+   "structureLatin": "Lobus inferior pulmonis sinistri",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "segmentum-basale-mediale-pulmonis-dextri-svii-lobus-inferior-pulmonis-dextri",
+   "latin": "Segmentum basale mediale pulmonis dextri (SVII)",
+   "dutch": "Segmentum basale mediale pulmonis dextri (SVII)",
+   "structureLatin": "Lobus inferior pulmonis dextri",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "segmentum-basale-mediale-pulmonis-sinistri-svii-lobus-inferior-pulmonis-sinistri",
+   "latin": "Segmentum basale mediale pulmonis sinistri (SVII)",
+   "dutch": "Segmentum basale mediale pulmonis sinistri (SVII)",
+   "structureLatin": "Lobus inferior pulmonis sinistri",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "segmentum-basale-posterius-pulmonis-dextri-sx-lobus-inferior-pulmonis-dextri",
+   "latin": "Segmentum basale posterius pulmonis dextri (SX)",
+   "dutch": "Segmentum basale posterius pulmonis dextri (SX)",
+   "structureLatin": "Lobus inferior pulmonis dextri",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "segmentum-basale-posterius-pulmonis-sinistri-sx-lobus-inferior-pulmonis-sinistri",
+   "latin": "Segmentum basale posterius pulmonis sinistri (SX)",
+   "dutch": "Segmentum basale posterius pulmonis sinistri (SX)",
+   "structureLatin": "Lobus inferior pulmonis sinistri",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "segmentum-laterale-pulmonis-dextri-siv-lobus-medius-pulmonis-dextri",
+   "latin": "Segmentum laterale pulmonis dextri (SIV)",
+   "dutch": "Segmentum laterale pulmonis dextri (SIV)",
+   "structureLatin": "Lobus medius pulmonis dextri",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "segmentum-lingulare-inferius-pulmonis-sinistri-sv-lobus-superior-pulmonis-sinistri",
+   "latin": "Segmentum lingulare inferius pulmonis sinistri (SV)",
+   "dutch": "Segmentum lingulare inferius pulmonis sinistri (SV)",
+   "structureLatin": "Lobus superior pulmonis sinistri",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "segmentum-lingulare-superius-pulmonis-sinistri-siv-lobus-superior-pulmonis-sinistri",
+   "latin": "Segmentum lingulare superius pulmonis sinistri (SIV)",
+   "dutch": "Segmentum lingulare superius pulmonis sinistri (SIV)",
+   "structureLatin": "Lobus superior pulmonis sinistri",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "segmentum-mediale-pulmonis-dextri-sv-lobus-medius-pulmonis-dextri",
+   "latin": "Segmentum mediale pulmonis dextri (SV)",
+   "dutch": "Segmentum mediale pulmonis dextri (SV)",
+   "structureLatin": "Lobus medius pulmonis dextri",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "segmentum-mediale-sinistrum-hepatis-iv-hepar",
+   "latin": "Segmentum mediale sinistrum hepatis (IV)",
+   "dutch": "Segmentum mediale sinistrum hepatis (IV)",
+   "structureLatin": "Hepar",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "segmentum-posterius-hepatis-i-hepar",
+   "latin": "Segmentum posterius hepatis (I)",
+   "dutch": "Segmentum posterius hepatis (I)",
+   "structureLatin": "Hepar",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "segmentum-posterius-laterale-sinistrum-hepatis-ii-hepar",
+   "latin": "Segmentum posterius laterale sinistrum hepatis (II)",
+   "dutch": "Segmentum posterius laterale sinistrum hepatis (II)",
+   "structureLatin": "Hepar",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "segmentum-posterius-mediale-dextrum-hepatis-viii-hepar",
+   "latin": "Segmentum posterius mediale dextrum hepatis (VIII)",
+   "dutch": "Segmentum posterius mediale dextrum hepatis (VIII)",
+   "structureLatin": "Hepar",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "segmentum-posterius-pulmonis-dextri-sii-lobus-superior-pulmonis-dextri",
+   "latin": "Segmentum posterius pulmonis dextri (SII)",
+   "dutch": "Segmentum posterius pulmonis dextri (SII)",
+   "structureLatin": "Lobus superior pulmonis dextri",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "segmentum-superius-pulmonis-dextri-svi-lobus-inferior-pulmonis-dextri",
+   "latin": "Segmentum superius pulmonis dextri (SVI)",
+   "dutch": "Segmentum superius pulmonis dextri (SVI)",
+   "structureLatin": "Lobus inferior pulmonis dextri",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "segmentum-superius-pulmonis-sinistri-svi-lobus-inferior-pulmonis-sinistri",
+   "latin": "Segmentum superius pulmonis sinistri (SVI)",
+   "dutch": "Segmentum superius pulmonis sinistri (SVI)",
+   "structureLatin": "Lobus inferior pulmonis sinistri",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "sella-turcica-os-sphenoideum",
+   "latin": "Sella turcica",
+   "dutch": "Sella turcica",
+   "structureLatin": "Os sphenoideum",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "septum-sinuum-frontalium-sinus-ossis-frontalis",
+   "latin": "Septum sinuum frontalium",
+   "dutch": "Septum sinuum frontalium",
+   "structureLatin": "Sinus ossis frontalis",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "septum-sinuum-sphenoideorum-sinus-ossis-sphenoidei",
+   "latin": "Septum sinuum sphenoideorum",
+   "dutch": "Septum sinuum sphenoideorum",
+   "structureLatin": "Sinus ossis sphenoidei",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "sinus-renalis-ren",
+   "latin": "Sinus renalis",
+   "dutch": "Sinus renalis",
+   "structureLatin": "Ren",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "sinus-tarsi-calcaneus",
+   "latin": "Sinus tarsi",
+   "dutch": "Sinus tarsi",
+   "structureLatin": "Calcaneus",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "spina-iliaca-anterior-inferior-os-coxae",
+   "latin": "Spina iliaca anterior inferior",
+   "dutch": "Spina iliaca anterior inferior",
+   "structureLatin": "Os coxae",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "spina-iliaca-anterior-superior-os-coxae",
+   "latin": "Spina iliaca anterior superior",
+   "dutch": "Spina iliaca anterior superior",
+   "structureLatin": "Os coxae",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "spina-iliaca-posterior-inferior-os-coxae",
+   "latin": "Spina iliaca posterior inferior",
+   "dutch": "Spina iliaca posterior inferior",
+   "structureLatin": "Os coxae",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "spina-iliaca-posterior-superior-os-coxae",
+   "latin": "Spina iliaca posterior superior",
+   "dutch": "Spina iliaca posterior superior",
+   "structureLatin": "Os coxae",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "spina-ischiadica-os-coxae",
+   "latin": "Spina ischiadica",
+   "dutch": "Spina ischiadica",
+   "structureLatin": "Os coxae",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "spina-mentalis-inferior-mandibula",
+   "latin": "Spina mentalis inferior",
+   "dutch": "Spina mentalis inferior",
+   "structureLatin": "Mandibula",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "spina-mentalis-superior-mandibula",
+   "latin": "Spina mentalis superior",
+   "dutch": "Spina mentalis superior",
+   "structureLatin": "Mandibula",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "spina-nasalis-ossis-frontalis-os-frontale",
+   "latin": "Spina nasalis ossis frontalis",
+   "dutch": "Spina nasalis ossis frontalis",
+   "structureLatin": "Os frontale",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "spina-ossis-sphenoidei-os-sphenoideum",
+   "latin": "Spina ossis sphenoidei",
+   "dutch": "Spina ossis sphenoidei",
+   "structureLatin": "Os sphenoideum",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "spina-scapulae-scapula",
+   "latin": "Spina scapulae",
+   "dutch": "Spina scapulae",
+   "structureLatin": "Scapula",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "spina-trochlearis-os-frontale",
+   "latin": "(Spina trochlearis)",
+   "dutch": "(Spina trochlearis)",
+   "structureLatin": "Os frontale",
+   "difficulty": "expert",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "squama-frontalis-os-frontale",
+   "latin": "Squama frontalis",
+   "dutch": "Squama frontalis",
+   "structureLatin": "Os frontale",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "squama-occipitalis-os-occipitale",
+   "latin": "Squama occipitalis",
+   "dutch": "Squama occipitalis",
+   "structureLatin": "Os occipitale",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "sternum-corpus-sterni",
+   "latin": "Sternum",
+   "dutch": "Sternum",
+   "structureLatin": "Corpus sterni",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "sulci-tendinum-extensorum-radius",
+   "latin": "Sulci tendinum extensorum",
+   "dutch": "Sulci tendinum extensorum",
+   "structureLatin": "Radius",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "sulcus-anterolateralis-medullae-oblongatae-medulla-oblongata",
+   "latin": "Sulcus anterolateralis medullae oblongatae",
+   "dutch": "Sulcus anterolateralis medullae oblongatae",
+   "structureLatin": "Medulla oblongata",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "sulcus-arteriae-meningeae-mediae-os-parietale",
+   "latin": "Sulcus arteriae meningeae mediae",
+   "dutch": "Sulcus arteriae meningeae mediae",
+   "structureLatin": "Os parietale",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "sulcus-arteriae-vertebralis-atlas-c1",
+   "latin": "Sulcus arteriae vertebralis",
+   "dutch": "Sulcus arteriae vertebralis",
+   "structureLatin": "Atlas (C1)",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "sulcus-calcanei-calcaneus",
+   "latin": "Sulcus calcanei",
+   "dutch": "Sulcus calcanei",
+   "structureLatin": "Calcaneus",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "sulcus-carotidis-os-sphenoideum",
+   "latin": "Sulcus carotidis",
+   "dutch": "Sulcus carotidis",
+   "structureLatin": "Os sphenoideum",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "sulcus-chiasmaticus-os-sphenoideum",
+   "latin": "Sulcus chiasmaticus",
+   "dutch": "Sulcus chiasmaticus",
+   "structureLatin": "Os sphenoideum",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "sulcus-costae-sexta-costa",
+   "latin": "Sulcus costae",
+   "dutch": "Sulcus costae",
+   "structureLatin": "Sexta costa",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "sulcus-hamuli-pterygoidei-os-sphenoideum",
+   "latin": "Sulcus hamuli pterygoidei",
+   "dutch": "Sulcus hamuli pterygoidei",
+   "structureLatin": "Os sphenoideum",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "sulcus-intertubercularis-humerus",
+   "latin": "Sulcus intertubercularis",
+   "dutch": "Sulcus intertubercularis",
+   "structureLatin": "Humerus",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "sulcus-malleolaris-fibulae-fibula",
+   "latin": "Sulcus malleolaris fibulae",
+   "dutch": "Sulcus malleolaris fibulae",
+   "structureLatin": "Fibula",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "sulcus-malleolaris-tibiae-tibia",
+   "latin": "Sulcus malleolaris tibiae",
+   "dutch": "Sulcus malleolaris tibiae",
+   "structureLatin": "Tibia",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "sulcus-medianus-posterior-medullae-oblongatae-medulla-oblongata",
+   "latin": "Sulcus medianus posterior medullae oblongatae",
+   "dutch": "Sulcus medianus posterior medullae oblongatae",
+   "structureLatin": "Medulla oblongata",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "sulcus-musculi-subclavii-clavicula",
+   "latin": "Sulcus musculi subclavii",
+   "dutch": "Sulcus musculi subclavii",
+   "structureLatin": "Clavicula",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "sulcus-nervi-radialis-humerus",
+   "latin": "Sulcus nervi radialis",
+   "dutch": "Sulcus nervi radialis",
+   "structureLatin": "Humerus",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "sulcus-nervi-spinalis-vertebra-cervicalis-iv",
+   "latin": "Sulcus nervi spinalis",
+   "dutch": "Sulcus nervi spinalis",
+   "structureLatin": "Vertebra cervicalis IV",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "sulcus-nervi-ulnaris-humerus",
+   "latin": "Sulcus nervi ulnaris",
+   "dutch": "Sulcus nervi ulnaris",
+   "structureLatin": "Humerus",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "sulcus-obturatorius-os-coxae",
+   "latin": "Sulcus obturatorius",
+   "dutch": "Sulcus obturatorius",
+   "structureLatin": "Os coxae",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "sulcus-ossis-tali-os-tali",
+   "latin": "Sulcus ossis tali",
+   "dutch": "Sulcus ossis tali",
+   "structureLatin": "Os tali",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "sulcus-popliteus-os-femoris",
+   "latin": "Sulcus popliteus",
+   "dutch": "Sulcus popliteus",
+   "structureLatin": "Os femoris",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "sulcus-posterolateralis-medullae-oblongatae-medulla-oblongata",
+   "latin": "Sulcus posterolateralis medullae oblongatae",
+   "dutch": "Sulcus posterolateralis medullae oblongatae",
+   "structureLatin": "Medulla oblongata",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "sulcus-retroolivaris-medulla-oblongata",
+   "latin": "Sulcus retroolivaris",
+   "dutch": "Sulcus retroolivaris",
+   "structureLatin": "Medulla oblongata",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "sulcus-sclerae-cornea",
+   "latin": "Sulcus sclerae",
+   "dutch": "Sulcus sclerae",
+   "structureLatin": "Cornea",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "sulcus-sinus-marginalis-os-occipitale",
+   "latin": "Sulcus sinus marginalis",
+   "dutch": "Sulcus sinus marginalis",
+   "structureLatin": "Os occipitale",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "sulcus-sinus-occipitalis-os-occipitale",
+   "latin": "Sulcus sinus occipitalis",
+   "dutch": "Sulcus sinus occipitalis",
+   "structureLatin": "Os occipitale",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "sulcus-sinus-transversi-os-occipitale",
+   "latin": "Sulcus sinus transversi",
+   "dutch": "Sulcus sinus transversi",
+   "structureLatin": "Os occipitale",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "sulcus-tendinis-flexoris-longi-hallucis-calcanei-calcaneus",
+   "latin": "Sulcus tendinis flexoris longi hallucis calcanei",
+   "dutch": "Sulcus tendinis flexoris longi hallucis calcanei",
+   "structureLatin": "Calcaneus",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "sulcus-tendinis-flexoris-longi-hallucis-ossis-tali-os-tali",
+   "latin": "Sulcus tendinis flexoris longi hallucis ossis tali",
+   "dutch": "Sulcus tendinis flexoris longi hallucis ossis tali",
+   "structureLatin": "Os tali",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "sulcus-tendinis-musculi-fibularis-longi-ossis-cuboidei-os-cuboideum",
+   "latin": "Sulcus tendinis musculi fibularis longi ossis cuboidei",
+   "dutch": "Sulcus tendinis musculi fibularis longi ossis cuboidei",
+   "structureLatin": "Os cuboideum",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "sulcus-tubae-auditivae-os-sphenoideum",
+   "latin": "Sulcus tubae auditivae",
+   "dutch": "Sulcus tubae auditivae",
+   "structureLatin": "Os sphenoideum",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "supra-acetabular-groove-os-coxae",
+   "latin": "Supra-acetabular groove",
+   "dutch": "Supra-acetabular groove",
+   "structureLatin": "Os coxae",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "sustentaculum-tali-calcaneus",
+   "latin": "Sustentaculum tali",
+   "dutch": "Sustentaculum tali",
+   "structureLatin": "Calcaneus",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "symphysial-surface-of-pubis-os-coxae",
+   "latin": "Symphysial surface of pubis",
+   "dutch": "Symphysial surface of pubis",
+   "structureLatin": "Os coxae",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "symphysis-mandibulae-mandibula",
+   "latin": "(Symphysis mandibulae)",
+   "dutch": "(Symphysis mandibulae)",
+   "structureLatin": "Mandibula",
+   "difficulty": "expert",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "tegmen-tympani-os-temporale",
+   "latin": "Tegmen tympani",
+   "dutch": "Tegmen tympani",
+   "structureLatin": "Os temporale",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "trochanter-major-os-femoris",
+   "latin": "Trochanter major",
+   "dutch": "Trochanter major",
+   "structureLatin": "Os femoris",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "trochanter-minor-os-femoris",
+   "latin": "Trochanter minor",
+   "dutch": "Trochanter minor",
+   "structureLatin": "Os femoris",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "trochanter-tertius-os-femoris",
+   "latin": "(Trochanter tertius)",
+   "dutch": "(Trochanter tertius)",
+   "structureLatin": "Os femoris",
+   "difficulty": "expert",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "trochlea-humeri-humerus",
+   "latin": "Trochlea humeri",
+   "dutch": "Trochlea humeri",
+   "structureLatin": "Humerus",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "trochlea-ossis-tali-os-tali",
+   "latin": "Trochlea ossis tali",
+   "dutch": "Trochlea ossis tali",
+   "structureLatin": "Os tali",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "trochlea-phalangis-manus-phalanx-proximalis-tertium-digitorum-manus",
+   "latin": "Trochlea phalangis manus",
+   "dutch": "Trochlea phalangis manus",
+   "structureLatin": "Phalanx proximalis tertium digitorum manus",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "trochlea-phalangis-pedis-phalanx-proximalis-tertium-digitorum-pedis",
+   "latin": "Trochlea phalangis pedis",
+   "dutch": "Trochlea phalangis pedis",
+   "structureLatin": "Phalanx proximalis tertium digitorum pedis",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "truncus-infundibularis-neurohypophysis",
+   "latin": "Truncus infundibularis",
+   "dutch": "Truncus infundibularis",
+   "structureLatin": "Neurohypophysis",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "tuber-calcanei-calcaneus",
+   "latin": "Tuber calcanei",
+   "dutch": "Tuber calcanei",
+   "structureLatin": "Calcaneus",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "tuber-ischiadicum-os-coxae",
+   "latin": "Tuber ischiadicum",
+   "dutch": "Tuber ischiadicum",
+   "structureLatin": "Os coxae",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "tuber-omentale-hepatis-hepar",
+   "latin": "Tuber omentale hepatis",
+   "dutch": "Tuber omentale hepatis",
+   "structureLatin": "Hepar",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "tuber-omentale-pancreatis-pancreas",
+   "latin": "Tuber omentale pancreatis",
+   "dutch": "Tuber omentale pancreatis",
+   "structureLatin": "Pancreas",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "tuberculum-adductorium-os-femoris",
+   "latin": "Tuberculum adductorium",
+   "dutch": "Tuberculum adductorium",
+   "structureLatin": "Os femoris",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "tuberculum-anterius-atlantis-atlas-c1",
+   "latin": "Tuberculum anterius atlantis",
+   "dutch": "Tuberculum anterius atlantis",
+   "structureLatin": "Atlas (C1)",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "tuberculum-anterius-processus-transversi-vertebra-cervicalis-iv",
+   "latin": "Tuberculum anterius processus transversi",
+   "dutch": "Tuberculum anterius processus transversi",
+   "structureLatin": "Vertebra cervicalis IV",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "tuberculum-calcanei-calcaneus",
+   "latin": "Tuberculum calcanei",
+   "dutch": "Tuberculum calcanei",
+   "structureLatin": "Calcaneus",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "tuberculum-conoideum-clavicula",
+   "latin": "Tuberculum conoideum",
+   "dutch": "Tuberculum conoideum",
+   "structureLatin": "Clavicula",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "tuberculum-costae-sexta-costa",
+   "latin": "Tuberculum costae",
+   "dutch": "Tuberculum costae",
+   "structureLatin": "Sexta costa",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "tuberculum-cuneatum-medulla-oblongata",
+   "latin": "Tuberculum cuneatum",
+   "dutch": "Tuberculum cuneatum",
+   "structureLatin": "Medulla oblongata",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "tuberculum-deltoideum-scapula",
+   "latin": "Tuberculum deltoideum",
+   "dutch": "Tuberculum deltoideum",
+   "structureLatin": "Scapula",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "tuberculum-dorsale-radii-radius",
+   "latin": "Tuberculum dorsale radii",
+   "dutch": "Tuberculum dorsale radii",
+   "structureLatin": "Radius",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "tuberculum-gracile-medulla-oblongata",
+   "latin": "Tuberculum gracile",
+   "dutch": "Tuberculum gracile",
+   "structureLatin": "Medulla oblongata",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "tuberculum-iliacum-os-coxae",
+   "latin": "Tuberculum iliacum",
+   "dutch": "Tuberculum iliacum",
+   "structureLatin": "Os coxae",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "tuberculum-infraglenoideum-scapula",
+   "latin": "Tuberculum infraglenoideum",
+   "dutch": "Tuberculum infraglenoideum",
+   "structureLatin": "Scapula",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "tuberculum-intercondylare-laterale-tibia",
+   "latin": "Tuberculum intercondylare laterale",
+   "dutch": "Tuberculum intercondylare laterale",
+   "structureLatin": "Tibia",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "tuberculum-intercondylare-mediale-tibia",
+   "latin": "Tuberculum intercondylare mediale",
+   "dutch": "Tuberculum intercondylare mediale",
+   "structureLatin": "Tibia",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "tuberculum-laterale-os-tali",
+   "latin": "Tuberculum laterale",
+   "dutch": "Tuberculum laterale",
+   "structureLatin": "Os tali",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "tuberculum-ligamenti-transversi-atlas-c1",
+   "latin": "Tuberculum ligamenti transversi",
+   "dutch": "Tuberculum ligamenti transversi",
+   "structureLatin": "Atlas (C1)",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "tuberculum-majus-humerus",
+   "latin": "Tuberculum majus",
+   "dutch": "Tuberculum majus",
+   "structureLatin": "Humerus",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "tuberculum-mediale-os-tali",
+   "latin": "Tuberculum mediale",
+   "dutch": "Tuberculum mediale",
+   "structureLatin": "Os tali",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "tuberculum-mentale-mandibula",
+   "latin": "Tuberculum mentale",
+   "dutch": "Tuberculum mentale",
+   "structureLatin": "Mandibula",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "tuberculum-minus-humerus",
+   "latin": "Tuberculum minus",
+   "dutch": "Tuberculum minus",
+   "structureLatin": "Humerus",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "tuberculum-obturatorium-anterius-os-coxae",
+   "latin": "Tuberculum obturatorium anterius",
+   "dutch": "Tuberculum obturatorium anterius",
+   "structureLatin": "Os coxae",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "tuberculum-obturatorium-posterius-os-coxae",
+   "latin": "(Tuberculum obturatorium posterius)",
+   "dutch": "(Tuberculum obturatorium posterius)",
+   "structureLatin": "Os coxae",
+   "difficulty": "expert",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "tuberculum-ossis-scaphoidei-os-scaphoideum",
+   "latin": "Tuberculum ossis scaphoidei",
+   "dutch": "Tuberculum ossis scaphoidei",
+   "structureLatin": "Os scaphoideum",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "tuberculum-ossis-trapezii-os-trapezium",
+   "latin": "Tuberculum ossis trapezii",
+   "dutch": "Tuberculum ossis trapezii",
+   "structureLatin": "Os trapezium",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "tuberculum-pharyngeum-os-occipitale",
+   "latin": "Tuberculum pharyngeum",
+   "dutch": "Tuberculum pharyngeum",
+   "structureLatin": "Os occipitale",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "tuberculum-posterius-atlantis-atlas-c1",
+   "latin": "Tuberculum posterius atlantis",
+   "dutch": "Tuberculum posterius atlantis",
+   "structureLatin": "Atlas (C1)",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "tuberculum-posterius-processus-transversi-vertebra-cervicalis-iv",
+   "latin": "Tuberculum posterius processus transversi",
+   "dutch": "Tuberculum posterius processus transversi",
+   "structureLatin": "Vertebra cervicalis IV",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "tuberculum-pubicum-os-coxae",
+   "latin": "Tuberculum pubicum",
+   "dutch": "Tuberculum pubicum",
+   "structureLatin": "Os coxae",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "tuberculum-quadratum-os-femoris",
+   "latin": "Tuberculum quadratum",
+   "dutch": "Tuberculum quadratum",
+   "structureLatin": "Os femoris",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "tuberculum-sellae-os-sphenoideum",
+   "latin": "Tuberculum sellae",
+   "dutch": "Tuberculum sellae",
+   "structureLatin": "Os sphenoideum",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "tuberculum-sublime-ulna",
+   "latin": "Tuberculum sublime",
+   "dutch": "Tuberculum sublime",
+   "structureLatin": "Ulna",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "tuberculum-supraglenoideum-scapula",
+   "latin": "Tuberculum supraglenoideum",
+   "dutch": "Tuberculum supraglenoideum",
+   "structureLatin": "Scapula",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "tuberculum-thyreoideum-inferius-cartilago-thyreoidea",
+   "latin": "Tuberculum thyreoideum inferius",
+   "dutch": "Tuberculum thyreoideum inferius",
+   "structureLatin": "Cartilago thyreoidea",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "tuberculum-thyreoideum-superius-cartilago-thyreoidea",
+   "latin": "Tuberculum thyreoideum superius",
+   "dutch": "Tuberculum thyreoideum superius",
+   "structureLatin": "Cartilago thyreoidea",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "tuberculum-tractus-iliotibialis-tibia",
+   "latin": "Tuberculum tractus iliotibialis",
+   "dutch": "Tuberculum tractus iliotibialis",
+   "structureLatin": "Tibia",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "tuberculum-trigeminale-medulla-oblongata",
+   "latin": "Tuberculum trigeminale",
+   "dutch": "Tuberculum trigeminale",
+   "structureLatin": "Medulla oblongata",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "tuberositas-deltoidea-humerus",
+   "latin": "Tuberositas deltoidea",
+   "dutch": "Tuberositas deltoidea",
+   "structureLatin": "Humerus",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "tuberositas-glutea-os-femoris",
+   "latin": "Tuberositas glutea",
+   "dutch": "Tuberositas glutea",
+   "structureLatin": "Os femoris",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "tuberositas-iliaca-os-coxae",
+   "latin": "Tuberositas iliaca",
+   "dutch": "Tuberositas iliaca",
+   "structureLatin": "Os coxae",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "tuberositas-ligamenti-coracoclavicularis-clavicula",
+   "latin": "Tuberositas ligamenti coracoclavicularis",
+   "dutch": "Tuberositas ligamenti coracoclavicularis",
+   "structureLatin": "Clavicula",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "tuberositas-ossis-cuboidei-os-cuboideum",
+   "latin": "Tuberositas ossis cuboidei",
+   "dutch": "Tuberositas ossis cuboidei",
+   "structureLatin": "Os cuboideum",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "tuberositas-ossis-navicularis-os-naviculare",
+   "latin": "Tuberositas ossis navicularis",
+   "dutch": "Tuberositas ossis navicularis",
+   "structureLatin": "Os naviculare",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "tuberositas-ossis-sacri-os-sacrum",
+   "latin": "Tuberositas ossis sacri",
+   "dutch": "Tuberositas ossis sacri",
+   "structureLatin": "Os sacrum",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "tuberositas-phalangis-distalis-manus-phalanx-distalis-tertium-digitorum-manus",
+   "latin": "Tuberositas phalangis distalis manus",
+   "dutch": "Tuberositas phalangis distalis manus",
+   "structureLatin": "Phalanx distalis tertium digitorum manus",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "tuberositas-phalangis-distalis-pedis-phalanx-distalis-tertium-digitorum-pedis",
+   "latin": "Tuberositas phalangis distalis pedis",
+   "dutch": "Tuberositas phalangis distalis pedis",
+   "structureLatin": "Phalanx distalis tertium digitorum pedis",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "tuberositas-pronatoria-radius",
+   "latin": "Tuberositas pronatoria",
+   "dutch": "Tuberositas pronatoria",
+   "structureLatin": "Radius",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "tuberositas-radii-radius",
+   "latin": "Tuberositas radii",
+   "dutch": "Tuberositas radii",
+   "structureLatin": "Radius",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "tuberositas-tibiae-tibia",
+   "latin": "Tuberositas tibiae",
+   "dutch": "Tuberositas tibiae",
+   "structureLatin": "Tibia",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "tuberositas-ulnae-ulna",
+   "latin": "Tuberositas ulnae",
+   "dutch": "Tuberositas ulnae",
+   "structureLatin": "Ulna",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "vertebra-cervicalis-vertebra-cervicalis-iv",
+   "latin": "Vertebra cervicalis",
+   "dutch": "Vertebra cervicalis",
+   "structureLatin": "Vertebra cervicalis IV",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "vertebra-thoracica-vertebra-thoracis-viii",
+   "latin": "Vertebra thoracica",
+   "dutch": "Vertebra thoracica",
+   "structureLatin": "Vertebra thoracis VIII",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "vertebra-vertebra-lumborum-iii",
+   "latin": "Vertebra",
+   "dutch": "Vertebra",
+   "structureLatin": "Vertebra lumborum III",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  },
+  {
+   "id": "vertex-corneae-cornea",
+   "latin": "Vertex corneae",
+   "dutch": "Vertex corneae",
+   "structureLatin": "Cornea",
+   "difficulty": "intermediate",
+   "verification": "UNVERIFIED"
+  }
+ ]
+}

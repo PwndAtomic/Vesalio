@@ -1,0 +1,1945 @@
+Scene Collection: 15 objects, 2 meshes, 1 with faces
+  1: Skeletal system: 2218 objects, 1244 meshes, 278 with faces
+  2: Muscular insertions: 705 objects, 705 meshes, 705 with faces
+  3: Joints: 593 objects, 480 meshes, 410 with faces
+  4: Muscular system: 894 objects, 789 meshes, 670 with faces
+  5: Cardiovascular system: 757 objects, 60 meshes, 22 with faces
+  6: Lymphoid organs: 276 objects, 220 meshes, 159 with faces
+  7: Nervous system & Sense organs: 842 objects, 460 meshes, 334 with faces
+  8: Visceral systems: 479 objects, 254 meshes, 76 with faces
+  9: Regions of human body: 343 objects, 299 meshes, 257 with faces
+  Reference lines, reference planes, movements: 54 objects, 52 meshes, 51 with faces
+  Cross section planes: 3 objects, 3 meshes, 0 with faces
+  Bonus collection: 1604 objects, 918 meshes, 230 with faces
+    Skeletal system: 0 objects, 0 meshes, 0 with faces
+      Axial skeleton: 294 objects, 216 meshes, 143 with faces
+      Appendicular skeleton: 134 objects, 129 meshes, 128 with faces
+        Skeleton of upper limbs: 0 objects, 0 meshes, 0 with faces
+        Skeleton of lower limbs: 0 objects, 0 meshes, 0 with faces
+      Cranium: 48 objects, 48 meshes, 48 with faces
+        Fontanelles: 0 objects, 0 meshes, 0 with faces
+        Calvaria: 0 objects, 0 meshes, 0 with faces
+          Diploe: 0 objects, 0 meshes, 0 with faces
+          Internal table of calvaria: 0 objects, 0 meshes, 0 with faces
+        Cranial base: 0 objects, 0 meshes, 0 with faces
+          Internal surface of cranial base: 0 objects, 0 meshes, 0 with faces
+            Posterior cranial fossa: 0 objects, 0 meshes, 0 with faces
+          External surface of cranial base: 0 objects, 0 meshes, 0 with faces
+            Bony palate: 0 objects, 0 meshes, 0 with faces
+        Orbit: 0 objects, 0 meshes, 0 with faces
+          Orbital cavity: 0 objects, 0 meshes, 0 with faces
+            Orbital margin: 0 objects, 0 meshes, 0 with faces
+          Lateral wall of orbit: 0 objects, 0 meshes, 0 with faces
+          Medial wall of orbit: 0 objects, 0 meshes, 0 with faces
+        Nasal cavity of cranium: 0 objects, 0 meshes, 0 with faces
+          Inferior nasal meatus of cranium: 0 objects, 0 meshes, 0 with faces
+        Bones of cranium: 0 objects, 0 meshes, 0 with faces
+          Parietal bone: 0 objects, 0 meshes, 0 with faces
+            Internal surface of parietal bone: 0 objects, 0 meshes, 0 with faces
+            External surface of parietal bone: 0 objects, 0 meshes, 0 with faces
+          Frontal bone: 17 objects, 14 meshes, 0 with faces
+            Squamous part of frontal bone: 2 objects, 1 meshes, 0 with faces
+              External surface of squamous part of frontal bone: 6 objects, 2 meshes, 0 with faces
+                Frontal part of orbital margin: 0 objects, 0 meshes, 0 with faces
+              Temporal surface of frontal bone: 6 objects, 2 meshes, 0 with faces
+              Internal surface of frontal bone: 5 objects, 2 meshes, 0 with faces
+            Nasal part of frontal bone: 5 objects, 2 meshes, 0 with faces
+            Orbital part of frontal bone: 4 objects, 1 meshes, 0 with faces
+              Orbital surface of frontal bone: 5 objects, 1 meshes, 0 with faces
+            Sinus of frontal bone: 4 objects, 2 meshes, 0 with faces
+          Occipital bone: 0 objects, 0 meshes, 0 with faces
+            Basilar part of occipital bone: 4 objects, 2 meshes, 0 with faces
+            Lateral part of occipital bone: 16 objects, 8 meshes, 0 with faces
+            Squamous part of occipital bone: 47 objects, 22 meshes, 0 with faces
+          Sphenoid bone: 10 objects, 5 meshes, 0 with faces
+            Body of sphenoid bone: 14 objects, 7 meshes, 0 with faces
+              Sella turcica: 12 objects, 6 meshes, 0 with faces
+              Sinus of sphenoid bone: 2 objects, 1 meshes, 0 with faces
+            Lesser wing: 6 objects, 3 meshes, 0 with faces
+              Anterior clinoid process: 0 objects, 0 meshes, 0 with faces
+            Greater wing: 30 objects, 15 meshes, 0 with faces
+            Pterygoid process: 6 objects, 3 meshes, 0 with faces
+            Vaginal process of sphenoid bone: 2 objects, 1 meshes, 0 with faces
+            Pterygoid hamulus: 4 objects, 2 meshes, 0 with faces
+          Temporal bone: 0 objects, 0 meshes, 0 with faces
+            Petrous part of temporal bone: 22 objects, 11 meshes, 0 with faces
+              Mastoid antrum: 0 objects, 0 meshes, 0 with faces
+              Apex of petrous part: 0 objects, 0 meshes, 0 with faces
+                Carotid canal: 0 objects, 0 meshes, 0 with faces
+                Musculotubal canal: 0 objects, 0 meshes, 0 with faces
+              Anterior surface of petrous part: 0 objects, 0 meshes, 0 with faces
+              Petrous ridge: 0 objects, 0 meshes, 0 with faces
+              Posterior surface of petrous part: 0 objects, 0 meshes, 0 with faces
+              Posterior border of petrous part: 0 objects, 0 meshes, 0 with faces
+              Inferior surface of petrous part: 0 objects, 0 meshes, 0 with faces
+                Jugular fossa: 0 objects, 0 meshes, 0 with faces
+              Facial canal: 0 objects, 0 meshes, 0 with faces
+            Tympanic part of temporal bone: 0 objects, 0 meshes, 0 with faces
+            Squamous part of temporal bone: 0 objects, 0 meshes, 0 with faces
+              Zygomatic process of temporal bone: 0 objects, 0 meshes, 0 with faces
+              Mandibular fossa: 0 objects, 0 meshes, 0 with faces
+              Articular tubercle: 0 objects, 0 meshes, 0 with faces
+          Ethmoid bone: 0 objects, 0 meshes, 0 with faces
+            Cribriform plate: 0 objects, 0 meshes, 0 with faces
+            Crista galli: 0 objects, 0 meshes, 0 with faces
+            Ethmoid labyrinth: 0 objects, 0 meshes, 0 with faces
+              Cells of ethmoid bone: 0 objects, 0 meshes, 0 with faces
+          Inferior nasal concha bone: 0 objects, 0 meshes, 0 with faces
+          Lacrimal bone: 0 objects, 0 meshes, 0 with faces
+          Nasal bone: 0 objects, 0 meshes, 0 with faces
+          Vomer: 0 objects, 0 meshes, 0 with faces
+          Maxilla: 4 objects, 2 meshes, 0 with faces
+            Body of maxilla: 0 objects, 0 meshes, 0 with faces
+              Orbital surface of maxilla: 0 objects, 0 meshes, 0 with faces
+              Anterior surface of maxilla: 0 objects, 0 meshes, 0 with faces
+              Infratemporal surface of maxilla: 0 objects, 0 meshes, 0 with faces
+                Alveolar foramina: 0 objects, 0 meshes, 0 with faces
+              Nasal surface of maxilla: 0 objects, 0 meshes, 0 with faces
+                Lacrimal groove of maxilla: 0 objects, 0 meshes, 0 with faces
+            Frontal process of maxilla: 0 objects, 0 meshes, 0 with faces
+            Palatine process: 0 objects, 0 meshes, 0 with faces
+            Alveolar process: 0 objects, 0 meshes, 0 with faces
+            Right maxilla: 16 objects, 16 meshes, 16 with faces
+            Left maxilla: 0 objects, 0 meshes, 0 with faces
+          Palatine bone: 0 objects, 0 meshes, 0 with faces
+            Perpendicular plate of palatine bone: 0 objects, 0 meshes, 0 with faces
+            Horizontal plate of palatine bone: 0 objects, 0 meshes, 0 with faces
+          Zygomatic bone: 0 objects, 0 meshes, 0 with faces
+          Accessory bones of cranium: 0 objects, 0 meshes, 0 with faces
+      Extracranial bones of head: 3 objects, 2 meshes, 2 with faces
+        Mandible: 45 objects, 30 meshes, 15 with faces
+          Body of mandible: 0 objects, 0 meshes, 0 with faces
+            Base of mandible: 0 objects, 0 meshes, 0 with faces
+            Alveolar part of mandible: 0 objects, 0 meshes, 0 with faces
+          Ramus of mandible: 0 objects, 0 meshes, 0 with faces
+            Angle of mandible: 0 objects, 0 meshes, 0 with faces
+            Inferior alveolar foramen: 0 objects, 0 meshes, 0 with faces
+            Condylar process: 0 objects, 0 meshes, 0 with faces
+        Hyoid bone: 6 objects, 3 meshes, 0 with faces
+      Auditory ossicles: 7 objects, 6 meshes, 6 with faces
+        Malleus: 24 objects, 12 meshes, 0 with faces
+          Head of malleus: 0 objects, 0 meshes, 0 with faces
+        Incus: 20 objects, 10 meshes, 0 with faces
+          Body of incus: 0 objects, 0 meshes, 0 with faces
+          Long limb of incus: 0 objects, 0 meshes, 0 with faces
+            Lenticular process of incus: 0 objects, 0 meshes, 0 with faces
+        Stapes: 20 objects, 10 meshes, 0 with faces
+          Head of stapes: 0 objects, 0 meshes, 0 with faces
+      Teeth: 31 objects, 28 meshes, 28 with faces
+        Anterior teeth: 12 objects, 12 meshes, 12 with faces
+        Posterior teeth: 55 objects, 36 meshes, 16 with faces
+          Molar tooth: 0 objects, 0 meshes, 0 with faces
+        Tooth: 0 objects, 0 meshes, 0 with faces
+          Crown of tooth: 0 objects, 0 meshes, 0 with faces
+            Vestibular surface of tooth: 0 objects, 0 meshes, 0 with faces
+            Approximal surface of tooth: 0 objects, 0 meshes, 0 with faces
+          Root of tooth: 0 objects, 0 meshes, 0 with faces
+          Pulp cavity: 0 objects, 0 meshes, 0 with faces
+            Root canal: 0 objects, 0 meshes, 0 with faces
+          Dental pulp: 0 objects, 0 meshes, 0 with faces
+        Superior teeth: 14 objects, 14 meshes, 14 with faces
+        Inferior teeth: 14 objects, 14 meshes, 14 with faces
+      Nasal cartilages: 0 objects, 0 meshes, 0 with faces
+        Major alar cartilage: 0 objects, 0 meshes, 0 with faces
+          Medial crus of major alar cartilage: 0 objects, 0 meshes, 0 with faces
+        Nasal septal cartilage: 0 objects, 0 meshes, 0 with faces
+      Cartilages of ear: 0 objects, 0 meshes, 0 with faces
+        Auricular cartilage: 0 objects, 0 meshes, 0 with faces
+        Cartilage of external acoustic meatus: 0 objects, 0 meshes, 0 with faces
+        Cartilage of auditory tube: 0 objects, 0 meshes, 0 with faces
+      Laryngeal cartilages: 0 objects, 0 meshes, 0 with faces
+        Epiglottic cartilage: 0 objects, 0 meshes, 0 with faces
+        Thyroid cartilage: 6 objects, 3 meshes, 0 with faces
+          Lamina of thyroid cartilage: 12 objects, 6 meshes, 0 with faces
+        Cricoid cartilage: 2 objects, 1 meshes, 0 with faces
+          Lamina of cricoid cartilage: 6 objects, 3 meshes, 0 with faces
+        Arytenoid cartilage: 12 objects, 6 meshes, 0 with faces
+          Base of arythenoid cartilage: 14 objects, 7 meshes, 0 with faces
+          Anterolateral surface of arytenoid cartilage: 20 objects, 10 meshes, 0 with faces
+        Minor laryngeal cartilage: 0 objects, 0 meshes, 0 with faces
+      Vertebral column: 98 objects, 89 meshes, 82 with faces
+        Primary curvatures: 0 objects, 0 meshes, 0 with faces
+        Secondary curvatures: 0 objects, 0 meshes, 0 with faces
+        Bones of vertebral column: 0 objects, 0 meshes, 0 with faces
+          Vertebra: 0 objects, 0 meshes, 0 with faces
+            Vertebral body: 6 objects, 3 meshes, 0 with faces
+            Vertebral arch: 4 objects, 2 meshes, 0 with faces
+              Lamina of vertebral arch: 4 objects, 2 meshes, 0 with faces
+            Transverse process: 6 objects, 3 meshes, 0 with faces
+            Superior articular process of vertebra: 4 objects, 2 meshes, 0 with faces
+            Inferior articular process of vertebra: 4 objects, 2 meshes, 0 with faces
+          Cervical vertebrae: 10 objects, 8 meshes, 7 with faces
+            Cervical vertebra: 12 objects, 6 meshes, 0 with faces
+            Atlas: 14 objects, 7 meshes, 0 with faces
+              Lateral mass: 8 objects, 4 meshes, 0 with faces
+            Axis: 0 objects, 0 meshes, 0 with faces
+              Dens axis: 0 objects, 0 meshes, 0 with faces
+            Vertebra C6: 0 objects, 0 meshes, 0 with faces
+          Thoracic vertebrae: 23 objects, 17 meshes, 12 with faces
+            Thoracic vertebra: 0 objects, 0 meshes, 0 with faces
+            Lower thoracic vertebra: 0 objects, 0 meshes, 0 with faces
+          Lumbar vertebrae: 16 objects, 10 meshes, 5 with faces
+            Lumbar vertebra: 0 objects, 0 meshes, 0 with faces
+          Sacrum: 0 objects, 0 meshes, 0 with faces
+            Base of sacrum: 0 objects, 0 meshes, 0 with faces
+            Lateral part of sacrum: 0 objects, 0 meshes, 0 with faces
+            Pelvic surface of sacrum: 0 objects, 0 meshes, 0 with faces
+            Dorsal surface of sacrum: 0 objects, 0 meshes, 0 with faces
+              Sacral canal: 0 objects, 0 meshes, 0 with faces
+          Coccyx: 8 objects, 4 meshes, 0 with faces
+      Thoracic skeleton: 91 objects, 73 meshes, 59 with faces
+        Bones of thorax: 0 objects, 0 meshes, 0 with faces
+          Ribs: 28 objects, 24 meshes, 24 with faces
+            True ribs: 0 objects, 0 meshes, 0 with faces
+              First rib: 0 objects, 0 meshes, 0 with faces
+              Second rib: 0 objects, 0 meshes, 0 with faces
+            False ribs: 12 objects, 10 meshes, 10 with faces
+              Floating ribs: 5 objects, 4 meshes, 4 with faces
+            Supernumerary ribs: 0 objects, 0 meshes, 0 with faces
+            Rib: 4 objects, 2 meshes, 0 with faces
+              Head of rib: 12 objects, 6 meshes, 0 with faces
+              Neck of rib: 8 objects, 4 meshes, 0 with faces
+              Body of rib: 12 objects, 6 meshes, 0 with faces
+                Tubercle of rib: 8 objects, 4 meshes, 0 with faces
+          Sternum: 15 objects, 8 meshes, 3 with faces
+            Manubrium of sternum: 4 objects, 2 meshes, 0 with faces
+          Accessory bones of thorax: 0 objects, 0 meshes, 0 with faces
+        Costal cartilages: 21 objects, 20 meshes, 20 with faces
+      Bones of upper limb: 24 objects, 17 meshes, 10 with faces
+        Bones of pectoral girdle: 7 objects, 5 meshes, 5 with faces
+          Scapula: 0 objects, 0 meshes, 0 with faces
+            Costal surface of scapula: 0 objects, 0 meshes, 0 with faces
+            Posterior surface of scapula: 0 objects, 0 meshes, 0 with faces
+              Spine of scapula: 0 objects, 0 meshes, 0 with faces
+            Acromion: 0 objects, 0 meshes, 0 with faces
+            Superior border of scapula: 0 objects, 0 meshes, 0 with faces
+            Lateral angle of scapula: 0 objects, 0 meshes, 0 with faces
+              Glenoid process of scapula: 0 objects, 0 meshes, 0 with faces
+          Clavicle: 0 objects, 0 meshes, 0 with faces
+            Sternal end: 12 objects, 6 meshes, 0 with faces
+            Body of clavicle: 8 objects, 4 meshes, 0 with faces
+            Acromial end: 8 objects, 4 meshes, 0 with faces
+              Tuberosity for coracoclavicular ligament: 12 objects, 6 meshes, 0 with faces
+        Bones of free part of upper limb: 0 objects, 0 meshes, 0 with faces
+          Humerus: 0 objects, 0 meshes, 0 with faces
+            Intertubercular sulcus: 0 objects, 0 meshes, 0 with faces
+            Body of humerus: 0 objects, 0 meshes, 0 with faces
+              Anterolateral surface of humerus: 0 objects, 0 meshes, 0 with faces
+              Lateral border of humerus: 0 objects, 0 meshes, 0 with faces
+              Posterior surface of humerus: 0 objects, 0 meshes, 0 with faces
+              Medial border of humerus: 0 objects, 0 meshes, 0 with faces
+            Condyle of humerus: 0 objects, 0 meshes, 0 with faces
+            Medial epicondyle of humerus: 0 objects, 0 meshes, 0 with faces
+          Radius: 0 objects, 0 meshes, 0 with faces
+            Head of radius: 0 objects, 0 meshes, 0 with faces
+            Body of radius: 0 objects, 0 meshes, 0 with faces
+              Lateral surface of radius: 0 objects, 0 meshes, 0 with faces
+              Anterior border of radius: 0 objects, 0 meshes, 0 with faces
+          Ulna: 0 objects, 0 meshes, 0 with faces
+            Coronoid proces of ulna: 0 objects, 0 meshes, 0 with faces
+            Body of ulna: 0 objects, 0 meshes, 0 with faces
+            Head of ulna: 0 objects, 0 meshes, 0 with faces
+          Bones of hand: 0 objects, 0 meshes, 0 with faces
+            Carpal bones: 0 objects, 0 meshes, 0 with faces
+              Scaphoid bone: 0 objects, 0 meshes, 0 with faces
+              Trapezium bone: 0 objects, 0 meshes, 0 with faces
+              Hamate bone: 0 objects, 0 meshes, 0 with faces
+              Accessory carpal bones: 0 objects, 0 meshes, 0 with faces
+            Metacarpal bones: 0 objects, 0 meshes, 0 with faces
+              Metacarpal bone: 0 objects, 0 meshes, 0 with faces
+              Third metacarpal bone: 0 objects, 0 meshes, 0 with faces
+            Phalanges of hand: 0 objects, 0 meshes, 0 with faces
+              Phalanx of hand: 0 objects, 0 meshes, 0 with faces
+                Head of phalanx of hand: 0 objects, 0 meshes, 0 with faces
+              Distal phalanx of hand: 0 objects, 0 meshes, 0 with faces
+      Bony pelvis: 15 objects, 4 meshes, 4 with faces
+        Conjugate diameters: 0 objects, 0 meshes, 0 with faces
+      Bones of lower limb: 89 objects, 73 meshes, 64 with faces
+        Bones of pelvic girdle: 0 objects, 0 meshes, 0 with faces
+          Hip bone: 0 objects, 0 meshes, 0 with faces
+            Acetabulum: 0 objects, 0 meshes, 0 with faces
+            Ilium: 0 objects, 0 meshes, 0 with faces
+              Body of ilium: 0 objects, 0 meshes, 0 with faces
+              Ala of ilium: 0 objects, 0 meshes, 0 with faces
+                Iliac crest: 0 objects, 0 meshes, 0 with faces
+                  Outer lip of iliac crest: 0 objects, 0 meshes, 0 with faces
+              Gluteal surface of ilium: 0 objects, 0 meshes, 0 with faces
+              Sacropelvic surface of ilium: 0 objects, 0 meshes, 0 with faces
+            Ischium: 0 objects, 0 meshes, 0 with faces
+              Ramus of ischium: 0 objects, 0 meshes, 0 with faces
+            Pubis: 0 objects, 0 meshes, 0 with faces
+              Body of pubis: 0 objects, 0 meshes, 0 with faces
+              Superior pubic ramus: 0 objects, 0 meshes, 0 with faces
+        Bones of free lower limb: 72 objects, 67 meshes, 62 with faces
+          Femur: 0 objects, 0 meshes, 0 with faces
+            Head of femur: 0 objects, 0 meshes, 0 with faces
+            Greater trochanter: 0 objects, 0 meshes, 0 with faces
+            Intertrochanteric crest: 0 objects, 0 meshes, 0 with faces
+            Body of femur: 0 objects, 0 meshes, 0 with faces
+              Linea aspera: 0 objects, 0 meshes, 0 with faces
+            Medial condyle of femur: 0 objects, 0 meshes, 0 with faces
+            Lateral condyle of femur: 0 objects, 0 meshes, 0 with faces
+          Sesamoid bones of knee: 0 objects, 0 meshes, 0 with faces
+            Patella: 0 objects, 0 meshes, 0 with faces
+          Tibia: 0 objects, 0 meshes, 0 with faces
+            Tibial plateau: 0 objects, 0 meshes, 0 with faces
+              Superior articular surfaces of tibia: 0 objects, 0 meshes, 0 with faces
+              Intercondylar surfaces of tibia: 0 objects, 0 meshes, 0 with faces
+                Intercondylar eminence: 0 objects, 0 meshes, 0 with faces
+            Lateral condyle of tibia: 0 objects, 0 meshes, 0 with faces
+            Body of tibia: 0 objects, 0 meshes, 0 with faces
+              Posterior surface of tibia: 0 objects, 0 meshes, 0 with faces
+            Medial malleolus: 0 objects, 0 meshes, 0 with faces
+          Fibula: 0 objects, 0 meshes, 0 with faces
+            Head of fibula: 0 objects, 0 meshes, 0 with faces
+            Body of fibula: 0 objects, 0 meshes, 0 with faces
+              Medial surface of fibula: 0 objects, 0 meshes, 0 with faces
+            Lateral malleolus: 0 objects, 0 meshes, 0 with faces
+          Bones of foot: 0 objects, 0 meshes, 0 with faces
+            Tarsal bones: 0 objects, 0 meshes, 0 with faces
+              Talus: 16 objects, 8 meshes, 0 with faces
+                Head of talus: 16 objects, 8 meshes, 0 with faces
+                Neck of talus: 8 objects, 4 meshes, 0 with faces
+                Body of talus: 0 objects, 0 meshes, 0 with faces
+                  Trochlea of talus: 8 objects, 4 meshes, 0 with faces
+                  Lateral malleolar facet: 8 objects, 4 meshes, 0 with faces
+                  Posterior process of talus: 16 objects, 8 meshes, 0 with faces
+              Calcaneus: 20 objects, 10 meshes, 0 with faces
+                Calcaneal tuberosity: 12 objects, 6 meshes, 0 with faces
+                Sustentaculum tali: 8 objects, 4 meshes, 0 with faces
+              Navicular bone: 4 objects, 2 meshes, 0 with faces
+              Cuboid bone: 8 objects, 4 meshes, 0 with faces
+              Accessory tarsal bone: 0 objects, 0 meshes, 0 with faces
+            Metatarsal bones: 0 objects, 0 meshes, 0 with faces
+              Metatarsal bone: 12 objects, 6 meshes, 0 with faces
+              First metatarsal bone: 4 objects, 2 meshes, 0 with faces
+              Fifth metatarsal bone: 4 objects, 2 meshes, 0 with faces
+            Phalanges of foot: 4 objects, 2 meshes, 0 with faces
+              Phalanx of foot: 8 objects, 4 meshes, 0 with faces
+                Head of phalanx of foot: 8 objects, 4 meshes, 0 with faces
+              Distal phalanx of foot: 0 objects, 0 meshes, 0 with faces
+      Cartilages: 31 objects, 31 meshes, 31 with faces
+    Muscular insertions: 0 objects, 0 meshes, 0 with faces
+      Axial insertions: 0 objects, 0 meshes, 0 with faces
+        Insertions of scalene anterior: 0 objects, 0 meshes, 0 with faces
+        Insertions of Scalenus medius and posterior: 0 objects, 0 meshes, 0 with faces
+        Insertions of diaphragm: 0 objects, 0 meshes, 0 with faces
+        Insertions of internal abdominal oblique: 0 objects, 0 meshes, 0 with faces
+        Insertions of levatores longi costarum: 0 objects, 0 meshes, 0 with faces
+        Insertions of longissimus thoracis: 0 objects, 0 meshes, 0 with faces
+        Insertions of pectoralis major: 0 objects, 0 meshes, 0 with faces
+        Insertions of sternocleidomastoid: 0 objects, 0 meshes, 0 with faces
+        Insertions of temporalis muscle: 0 objects, 0 meshes, 0 with faces
+        Insertions of masseter: 0 objects, 0 meshes, 0 with faces
+        Insertions of buccinator muscle: 0 objects, 0 meshes, 0 with faces
+        Insertions of procerus muscle: 0 objects, 0 meshes, 0 with faces
+        Insertions of pectoralis minor muscle: 0 objects, 0 meshes, 0 with faces
+        Insertions of rectus abdominis muscle: 0 objects, 0 meshes, 0 with faces
+        Insertions of external abdominal oblique muscle: 0 objects, 0 meshes, 0 with faces
+        Insertions of serratus posterior inferior muscle: 0 objects, 0 meshes, 0 with faces
+        Insertions of serratus posterior superior muscle: 0 objects, 0 meshes, 0 with faces
+        Insertions of Sternohyoid muscle: 0 objects, 0 meshes, 0 with faces
+        Insertions of internal abdominal oblique muscle: 0 objects, 0 meshes, 0 with faces
+        Insertions of transverse abdominal muscle: 0 objects, 0 meshes, 0 with faces
+        Insertions of pterygoid muscles: 0 objects, 0 meshes, 0 with faces
+        Insertions of thyrohyoid muscle: 0 objects, 0 meshes, 0 with faces
+        Insertions of geniohyoid muscle: 0 objects, 0 meshes, 0 with faces
+        Insertions of rectus anterior capitis: 0 objects, 0 meshes, 0 with faces
+        Insertions of rectus posterior minor muscle: 0 objects, 0 meshes, 0 with faces
+        Insertions of rectus posterior major muscle: 0 objects, 0 meshes, 0 with faces
+        Insertions of facial muscles: 0 objects, 0 meshes, 0 with faces
+        Insertions of obliquus inferior capitis: 0 objects, 0 meshes, 0 with faces
+        Insertions of serratus posterior: 0 objects, 0 meshes, 0 with faces
+      Appendicular insertions: 0 objects, 0 meshes, 0 with faces
+        Insertions of upper limbs: 0 objects, 0 meshes, 0 with faces
+          Insertions of brachialis mucle: 0 objects, 0 meshes, 0 with faces
+          Insertions of deltoid muscle: 0 objects, 0 meshes, 0 with faces
+          Insertions of teres minor muscle: 0 objects, 0 meshes, 0 with faces
+          Insertions of infraspinatus muscle: 0 objects, 0 meshes, 0 with faces
+          Insertions of supraspinatus muscle: 0 objects, 0 meshes, 0 with faces
+          Insertions of trapezius muscle: 0 objects, 0 meshes, 0 with faces
+          Insertions of triceps brachii: 0 objects, 0 meshes, 0 with faces
+          Insertions of teres major muscle: 0 objects, 0 meshes, 0 with faces
+          Insertions of subscapularis muscle: 0 objects, 0 meshes, 0 with faces
+          Insertions of serratus anterior muscle: 0 objects, 0 meshes, 0 with faces
+          Insertions of omohyoid muscle: 0 objects, 0 meshes, 0 with faces
+          Insertions of pronator teres muscle: 0 objects, 0 meshes, 0 with faces
+          Insertions of coracoradialis muscle: 0 objects, 0 meshes, 0 with faces
+          Insertions of biceps brachii muscle: 0 objects, 0 meshes, 0 with faces
+          Insertions of pronator quadratus muscle: 0 objects, 0 meshes, 0 with faces
+          Insertions of anconeus muscle: 0 objects, 0 meshes, 0 with faces
+          Insertions of brachioradialis muscle: 0 objects, 0 meshes, 0 with faces
+          Insertions of flexor pollicis longus muscle: 0 objects, 0 meshes, 0 with faces
+          Insertions of flexor carpi ulnaris muscle: 0 objects, 0 meshes, 0 with faces
+          Insertions of extensor carpi ulnaris: 0 objects, 0 meshes, 0 with faces
+          Insertions of supinator muscle: 0 objects, 0 meshes, 0 with faces
+          Insertions of extensor pollicis brevis: 0 objects, 0 meshes, 0 with faces
+          Insertions of extensor pollicis longus: 0 objects, 0 meshes, 0 with faces
+          Insertions of abductor pollicis longus: 0 objects, 0 meshes, 0 with faces
+          Insertions of extensor digitorum indicis: 0 objects, 0 meshes, 0 with faces
+          Insertions of extensor radialis longus: 0 objects, 0 meshes, 0 with faces
+          Insertions of rhomboid muscles: 0 objects, 0 meshes, 0 with faces
+          Insertions of latissimus dorsi mucle: 0 objects, 0 meshes, 0 with faces
+        Insertions of lower limbs: 0 objects, 0 meshes, 0 with faces
+          Insertions of Iliopsoas muscle: 0 objects, 0 meshes, 0 with faces
+          Insertions of gluteus medius muscle: 0 objects, 0 meshes, 0 with faces
+          Insertions of quadratus femoris muscle: 0 objects, 0 meshes, 0 with faces
+          Insertions of biceps femoris muscle: 0 objects, 0 meshes, 0 with faces
+          Insertions of adductor muscles of hip: 0 objects, 0 meshes, 0 with faces
+          Insertions of semimenbranosus muscle: 0 objects, 0 meshes, 0 with faces
+          Insertions of gluteus maximus muscle: 0 objects, 0 meshes, 0 with faces
+          Insertions of semitendinosus muscle: 0 objects, 0 meshes, 0 with faces
+          Insertions of obturator internus muscle: 0 objects, 0 meshes, 0 with faces
+          Insertions of obturator externus muscle: 0 objects, 0 meshes, 0 with faces
+          Insertions of gemellus muscles: 0 objects, 0 meshes, 0 with faces
+          Insertions of tibialis anterior muscle: 0 objects, 0 meshes, 0 with faces
+          Insertions of triceps surae: 0 objects, 0 meshes, 0 with faces
+          Insertions of popliteus muscle: 0 objects, 0 meshes, 0 with faces
+          Insertions of sartorius muscle: 0 objects, 0 meshes, 0 with faces
+          Insertions of gracilis muscle: 0 objects, 0 meshes, 0 with faces
+          Insertions of extensor digitorum longus of foot: 0 objects, 0 meshes, 0 with faces
+          Insertions of extensor hallucis brevis: 0 objects, 0 meshes, 0 with faces
+          Insertions of flexor digitorum brevis: 0 objects, 0 meshes, 0 with faces
+          Insertions of flexor digitorum longus: 0 objects, 0 meshes, 0 with faces
+          Insertions of flexor hallucis longus: 0 objects, 0 meshes, 0 with faces
+          Insertions of adductor hallucis brevis: 0 objects, 0 meshes, 0 with faces
+          Insertions of plantar interossei muscle: 0 objects, 0 meshes, 0 with faces
+          Insertions of fibularis brevis muscle: 0 objects, 0 meshes, 0 with faces
+          Insertions of gluteal muscles: 0 objects, 0 meshes, 0 with faces
+          Insertions of tibialis posterior muscle: 0 objects, 0 meshes, 0 with faces
+          Insertions of extensor hallucis longus muscle: 0 objects, 0 meshes, 0 with faces
+          Insertions of fibularis tertius muscle: 0 objects, 0 meshes, 0 with faces
+          Insertions of long plantar ligament: 0 objects, 0 meshes, 0 with faces
+    Arthrology: 0 objects, 0 meshes, 0 with faces
+      Joints: 0 objects, 0 meshes, 0 with faces
+        Fibrous joints: 13 objects, 1 meshes, 0 with faces
+          Syndesmoses: 4 objects, 2 meshes, 0 with faces
+          Sutures: 8 objects, 4 meshes, 0 with faces
+        Cartilaginous joints: 0 objects, 0 meshes, 0 with faces
+          Synchondroses: 0 objects, 0 meshes, 0 with faces
+        Synovial joint: 0 objects, 0 meshes, 0 with faces
+          Articular cavity: 0 objects, 0 meshes, 0 with faces
+          Articular capsule: 0 objects, 0 meshes, 0 with faces
+            Synovial membrane of articular capsule: 0 objects, 0 meshes, 0 with faces
+          Articular fibrocartilage: 0 objects, 0 meshes, 0 with faces
+          Accessory ligaments: 0 objects, 0 meshes, 0 with faces
+        Diarthrosis: 0 objects, 0 meshes, 0 with faces
+          Cylindrical joints: 0 objects, 0 meshes, 0 with faces
+      Joints of skull: 0 objects, 0 meshes, 0 with faces
+        Cranial fibrous joints: 0 objects, 0 meshes, 0 with faces
+          Cranial syndesmosis: 8 objects, 8 meshes, 8 with faces
+            Ligaments of auricle: 0 objects, 0 meshes, 0 with faces
+          Cranial sutures: 0 objects, 0 meshes, 0 with faces
+          Dento-alveolar syndesmosis: 0 objects, 0 meshes, 0 with faces
+        Cranial cartilaginous joints: 0 objects, 0 meshes, 0 with faces
+          Cranial synchondroses: 0 objects, 0 meshes, 0 with faces
+        Cranial synovial joints: 0 objects, 0 meshes, 0 with faces
+          Temporomandibular joint: 6 objects, 6 meshes, 6 with faces
+          Atlanto-occipital joint: 0 objects, 0 meshes, 0 with faces
+      Joints of auditory ossicles: 0 objects, 0 meshes, 0 with faces
+        Fibrous joints of auditory ossicles: 0 objects, 0 meshes, 0 with faces
+          Ligaments of auditory ossicles: 0 objects, 0 meshes, 0 with faces
+        Articulations of auditory ossicles: 0 objects, 0 meshes, 0 with faces
+      Laryngeal joints: 0 objects, 0 meshes, 0 with faces
+        Fibrous joints of larynx: 1 objects, 1 meshes, 1 with faces
+          Thyrohyoid membrane: 3 objects, 3 meshes, 3 with faces
+          Ligaments of epiglottis: 0 objects, 0 meshes, 0 with faces
+          Fibro-elastic membrane of larynx: 0 objects, 0 meshes, 0 with faces
+            Quadrangular membrane: 2 objects, 2 meshes, 2 with faces
+            Conus elasticus: 0 objects, 0 meshes, 0 with faces
+        Synovial joints of larynx: 0 objects, 0 meshes, 0 with faces
+          Cricothyroid joint: 0 objects, 0 meshes, 0 with faces
+          Crico-arythenoid joint: 2 objects, 2 meshes, 2 with faces
+      Joints of vertebral column: 0 objects, 0 meshes, 0 with faces
+        Fibrous joints of vertebral column: 10 objects, 10 meshes, 8 with faces
+        Cartilaginous joints of vertebral column: 0 objects, 0 meshes, 0 with faces
+          Intervertebral symphysis: 0 objects, 0 meshes, 0 with faces
+            Intervertebral disc: 47 objects, 47 meshes, 47 with faces
+          Sacrococcygeal joint: 0 objects, 0 meshes, 0 with faces
+        Synovial joints of vertebral column: 0 objects, 0 meshes, 0 with faces
+          Median atlanto-axial joint: 0 objects, 0 meshes, 0 with faces
+            Cruciform ligament: 0 objects, 0 meshes, 0 with faces
+              Longitudinal bands of cruciform ligament: 0 objects, 0 meshes, 0 with faces
+      Thoracic joints: 0 objects, 0 meshes, 0 with faces
+        Fibrous joints of thorax: 4 objects, 4 meshes, 4 with faces
+        Cartilaginous joints of thorax: 0 objects, 0 meshes, 0 with faces
+          Cartilaginous joints of sternum: 0 objects, 0 meshes, 0 with faces
+        Synovial joints of thorax: 0 objects, 0 meshes, 0 with faces
+          Costovertebral joints: 0 objects, 0 meshes, 0 with faces
+            Joint of head of rib: 4 objects, 4 meshes, 4 with faces
+            Costotransverse joint: 2 objects, 2 meshes, 2 with faces
+          Sternochondral joints: 0 objects, 0 meshes, 0 with faces
+          Interchondral joints: 0 objects, 0 meshes, 0 with faces
+      Joints of upper limb: 0 objects, 0 meshes, 0 with faces
+        Joints of pectoral girdle: 0 objects, 0 meshes, 0 with faces
+          Fibrous joints of pectoral girdle: 6 objects, 6 meshes, 6 with faces
+          Synovial joints of pectoral girdle: 0 objects, 0 meshes, 0 with faces
+            Acromioclavicular joint: 6 objects, 6 meshes, 6 with faces
+              Coracoclavicular ligament: 4 objects, 4 meshes, 4 with faces
+            Sternoclavicular joint: 12 objects, 12 meshes, 12 with faces
+        Joints of free upper limb: 0 objects, 0 meshes, 0 with faces
+          Fibrous joints of free upper limb: 0 objects, 0 meshes, 0 with faces
+            Radio-ulnar syndesmoses: 2 objects, 2 meshes, 2 with faces
+          Synovial joints of free upper limb: 0 objects, 0 meshes, 0 with faces
+            Glenohumeral joint: 8 objects, 8 meshes, 8 with faces
+              Glenohumeral ligaments: 6 objects, 6 meshes, 6 with faces
+            Elbow joint: 10 objects, 10 meshes, 10 with faces
+            Distal radio-ulnar joint: 8 objects, 8 meshes, 8 with faces
+            Radiocarpal joint: 8 objects, 8 meshes, 8 with faces
+              Palmar radiocarpal ligament: 4 objects, 4 meshes, 4 with faces
+              Palmar ulnocarpal ligament: 8 objects, 8 meshes, 8 with faces
+            Joints of hand: 24 objects, 24 meshes, 24 with faces
+              Intercarpal joints: 2 objects, 2 meshes, 2 with faces
+                Dorsal intercarpal ligaments: 4 objects, 4 meshes, 4 with faces
+                Palmar intercarpal ligaments: 18 objects, 18 meshes, 18 with faces
+                Interosseus intercarpal ligaments: 10 objects, 10 meshes, 10 with faces
+                Pisiform joint: 4 objects, 4 meshes, 4 with faces
+              Carpometacarpal joints: 4 objects, 4 meshes, 4 with faces
+              Intermetacarpal joints: 6 objects, 6 meshes, 6 with faces
+              Metacarpophalangeal joints: 6 objects, 6 meshes, 6 with faces
+              Interphalangeal joints of hand: 8 objects, 8 meshes, 8 with faces
+      Joints of lower limb: 0 objects, 0 meshes, 0 with faces
+        Joints of pelvic girdle: 0 objects, 0 meshes, 0 with faces
+          Fibrous joints of pelvic girdle: 4 objects, 4 meshes, 4 with faces
+            Obturator membrane: 2 objects, 2 meshes, 2 with faces
+            Sacrotuberous ligament: 2 objects, 2 meshes, 2 with faces
+          Cartilaginous joints of pelvic girdle: 2 objects, 2 meshes, 2 with faces
+            Pubic symphysis: 4 objects, 4 meshes, 4 with faces
+          Synovial joints of pelvic girdle: 0 objects, 0 meshes, 0 with faces
+            Sacro-iliac joint: 6 objects, 6 meshes, 6 with faces
+        Joints of free lower limb: 0 objects, 0 meshes, 0 with faces
+          Fibrous joints of free lower limb: 2 objects, 2 meshes, 2 with faces
+            Tibiofibular syndesmosis: 6 objects, 6 meshes, 6 with faces
+          Synovial joints of free lower limb: 0 objects, 0 meshes, 0 with faces
+            Hip joint: 16 objects, 16 meshes, 14 with faces
+              Iliofemoral ligament: 4 objects, 4 meshes, 4 with faces
+            Knee joint: 24 objects, 24 meshes, 24 with faces
+              Medial meniscus: 4 objects, 4 meshes, 4 with faces
+              Lateral meniscus: 6 objects, 6 meshes, 6 with faces
+              Infrapatellar synovial fold: 0 objects, 0 meshes, 0 with faces
+              Tibial collateral ligament: 4 objects, 4 meshes, 4 with faces
+            Superior tibiofibular joint: 6 objects, 6 meshes, 6 with faces
+            Ankle joint: 0 objects, 0 meshes, 0 with faces
+              Medial collateral ligament: 6 objects, 6 meshes, 6 with faces
+              Lateral collateral ligament: 6 objects, 6 meshes, 6 with faces
+            Joints of foot: 0 objects, 0 meshes, 0 with faces
+              Intertarsal joints: 0 objects, 0 meshes, 0 with faces
+                Subtalar joint: 10 objects, 10 meshes, 10 with faces
+                Transverse tarsal joint: 2 objects, 2 meshes, 2 with faces
+                  Bifurcate ligament: 4 objects, 4 meshes, 4 with faces
+                  Talocalcaneonavicular joint: 4 objects, 4 meshes, 4 with faces
+                  Calcaneocuboid joint: 4 objects, 4 meshes, 4 with faces
+                Cuneonavicular joint: 4 objects, 4 meshes, 4 with faces
+                Cuneocuboid joint: 6 objects, 6 meshes, 6 with faces
+                Cuboidonavicular joint: 4 objects, 4 meshes, 4 with faces
+                Intercuneiform joints: 6 objects, 6 meshes, 6 with faces
+              Tarsometatarsal joints: 6 objects, 6 meshes, 6 with faces
+              Intermetatarsal joints: 8 objects, 8 meshes, 8 with faces
+              Metatarsophalangeal joints: 8 objects, 8 meshes, 8 with faces
+              Interphalangeal joints of foot: 10 objects, 10 meshes, 10 with faces
+    Muscular system: 0 objects, 0 meshes, 0 with faces
+      Superficial muscles: 120 objects, 120 meshes, 120 with faces
+      Muscles: 509 objects, 509 meshes, 509 with faces
+        Muscle: 0 objects, 0 meshes, 0 with faces
+          Attachment: 0 objects, 0 meshes, 0 with faces
+        Tendon: 0 objects, 0 meshes, 0 with faces
+      Fascia: 57 objects, 56 meshes, 56 with faces
+        Fascia of muscles: 0 objects, 0 meshes, 0 with faces
+        Fascia of body cavities: 0 objects, 0 meshes, 0 with faces
+          Extraperitoneal fascia: 0 objects, 0 meshes, 0 with faces
+      Synovial bursae: 0 objects, 0 meshes, 0 with faces
+        Synovial bursa: 0 objects, 0 meshes, 0 with faces
+      Tendon sheaths: 41 objects, 38 meshes, 24 with faces
+      Cranial part of muscular system: 0 objects, 0 meshes, 0 with faces
+        Muscles of head: 102 objects, 91 meshes, 80 with faces
+          Extra-ocular muscles: 0 objects, 0 meshes, 0 with faces
+            Lateral rectus muscle: 0 objects, 0 meshes, 0 with faces
+            Superior oblique muscle: 0 objects, 0 meshes, 0 with faces
+          Superficial muscles of head: 0 objects, 0 meshes, 0 with faces
+            Epicranius muscle: 0 objects, 0 meshes, 0 with faces
+              Occipitofrontalis muscle: 0 objects, 0 meshes, 0 with faces
+            Facial muscles: 36 objects, 35 meshes, 34 with faces
+              Nasalis muscle: 0 objects, 0 meshes, 0 with faces
+              Orbicularis oculi muscle: 0 objects, 0 meshes, 0 with faces
+                Palpebral part of orbicularis ocule: 0 objects, 0 meshes, 0 with faces
+              Orbiculari oris muscle: 0 objects, 0 meshes, 0 with faces
+            Extrinsic auricular muscles: 0 objects, 0 meshes, 0 with faces
+          Intrinsic auricular muscles: 0 objects, 0 meshes, 0 with faces
+          Muscles of auditory ossicles: 0 objects, 0 meshes, 0 with faces
+          Masticatory muscles: 0 objects, 0 meshes, 0 with faces
+            Masseter: 0 objects, 0 meshes, 0 with faces
+            Medial pterygoid muscle: 0 objects, 0 meshes, 0 with faces
+            Lateral pterygoid muscle: 0 objects, 0 meshes, 0 with faces
+          Muscles of tongue: 0 objects, 0 meshes, 0 with faces
+            Hyoglossus muscle: 0 objects, 0 meshes, 0 with faces
+          Muscles of soft palate: 0 objects, 0 meshes, 0 with faces
+            Palatopharyngeus muscle: 0 objects, 0 meshes, 0 with faces
+        Fascia of head: 0 objects, 0 meshes, 0 with faces
+          Temporal fascia: 0 objects, 0 meshes, 0 with faces
+            Deep layer of temporal fascia: 0 objects, 0 meshes, 0 with faces
+        Bursae of head: 0 objects, 0 meshes, 0 with faces
+      Cervical part of muscular system: 0 objects, 0 meshes, 0 with faces
+        Muscles of neck: 69 objects, 63 meshes, 63 with faces
+          Sternocleidomastoid muscle: 0 objects, 0 meshes, 0 with faces
+          Suprahyoid muscles: 0 objects, 0 meshes, 0 with faces
+            Digastric muscle: 0 objects, 0 meshes, 0 with faces
+          Infrahyoid muscles: 0 objects, 0 meshes, 0 with faces
+            Omohyoid muscle: 0 objects, 0 meshes, 0 with faces
+          Pharyngeal muscles: 11 objects, 10 meshes, 10 with faces
+            Superior pharyngeal constrictor: 0 objects, 0 meshes, 0 with faces
+            Middle pharyngeal constrictor: 0 objects, 0 meshes, 0 with faces
+            Inferior pharyngeal constrictor: 0 objects, 0 meshes, 0 with faces
+          Laryngeal muscles: 16 objects, 15 meshes, 15 with faces
+            Cricothyroid muscle: 0 objects, 0 meshes, 0 with faces
+            Thyro-arythenoid muscle: 0 objects, 0 meshes, 0 with faces
+            Oblique arythenoid muscle: 0 objects, 0 meshes, 0 with faces
+        Cervical fascia: 0 objects, 0 meshes, 0 with faces
+          Superficial investing cervical fascia: 0 objects, 0 meshes, 0 with faces
+          Visceral cervical fascia: 0 objects, 0 meshes, 0 with faces
+          Deep investing cervical fascia: 0 objects, 0 meshes, 0 with faces
+        Cervical bursae: 0 objects, 0 meshes, 0 with faces
+      Dorsal part of muscular system: 0 objects, 0 meshes, 0 with faces
+        Thoracolumbar fascia: 0 objects, 0 meshes, 0 with faces
+          Posterior layer of thoracolumbar fascia: 0 objects, 0 meshes, 0 with faces
+        Epaxial muscles: 0 objects, 0 meshes, 0 with faces
+          Suboccipital muscles: 9 objects, 8 meshes, 8 with faces
+          Erector spinae: 22 objects, 18 meshes, 18 with faces
+            Iliocostalis muscles: 0 objects, 0 meshes, 0 with faces
+              Tendon sheath of upper limb: 0 objects, 0 meshes, 0 with faces
+                Carpal tendon sheath: 0 objects, 0 meshes, 0 with faces
+                  Palmar carpal tendon sheaths: 0 objects, 0 meshes, 0 with faces
+                  Dorsal carpal tendon sheaths: 0 objects, 0 meshes, 0 with faces
+                Tendon sheaths of digits of hand: 0 objects, 0 meshes, 0 with faces
+                  Fibrous sheaths of digits of hand: 0 objects, 0 meshes, 0 with faces
+                  Synovial sheaths of digits of hand: 0 objects, 0 meshes, 0 with faces
+                    Vincula tendinum of hand: 0 objects, 0 meshes, 0 with faces
+            Longissimus muscles: 0 objects, 0 meshes, 0 with faces
+              Longissimus thoracis muscle: 0 objects, 0 meshes, 0 with faces
+              Erector spinae aponeurosis: 0 objects, 0 meshes, 0 with faces
+            Spinalis muscles: 0 objects, 0 meshes, 0 with faces
+          Spinotransversales muscles: 0 objects, 0 meshes, 0 with faces
+            Splenius muscles: 0 objects, 0 meshes, 0 with faces
+          Transversospinal muscles: 16 objects, 12 meshes, 12 with faces
+            Multifidus muscles: 0 objects, 0 meshes, 0 with faces
+            Semispinalis muscles: 0 objects, 0 meshes, 0 with faces
+            Rotatores: 2 objects, 2 meshes, 2 with faces
+              Rotatores thoracis: 0 objects, 0 meshes, 0 with faces
+          Interspinales muscles: 0 objects, 0 meshes, 0 with faces
+          Intertransversarii muscles: 0 objects, 0 meshes, 0 with faces
+        Hypaxial muscles of back: 26 objects, 23 meshes, 22 with faces
+          Trapezius muscle: 7 objects, 6 meshes, 6 with faces
+          Lateral intertransversarii lumborum muscles: 0 objects, 0 meshes, 0 with faces
+      Thoracic part of muscular system: 0 objects, 0 meshes, 0 with faces
+        Pectoralis major muscle: 6 objects, 6 meshes, 6 with faces
+      Abdominal part of muscular system: 25 objects, 21 meshes, 21 with faces
+        Muscles of abdomen: 16 objects, 15 meshes, 15 with faces
+          Rectus abdominis muscle: 0 objects, 0 meshes, 0 with faces
+            Rectus sheath: 0 objects, 0 meshes, 0 with faces
+          External abdominal oblique muscle: 0 objects, 0 meshes, 0 with faces
+            Inguinal ligament: 0 objects, 0 meshes, 0 with faces
+          Superficial inguinal ring: 0 objects, 0 meshes, 0 with faces
+          Internal abdominal oblique muscle: 0 objects, 0 meshes, 0 with faces
+          Transversus abdominis muscle: 0 objects, 0 meshes, 0 with faces
+          Linea alba: 0 objects, 0 meshes, 0 with faces
+        Fascia of abdomen: 0 objects, 0 meshes, 0 with faces
+          Endo-abdominal fascia: 0 objects, 0 meshes, 0 with faces
+            Iliopsoas fascia: 0 objects, 0 meshes, 0 with faces
+            Transversalis fascia: 0 objects, 0 meshes, 0 with faces
+            Diaphragmatic fascia: 0 objects, 0 meshes, 0 with faces
+      Pelvic part of muscular system: 0 objects, 0 meshes, 0 with faces
+        Muscles of pelvis: 0 objects, 0 meshes, 0 with faces
+          Postnatal septum: 0 objects, 0 meshes, 0 with faces
+          Pelvic diaphragm: 0 objects, 0 meshes, 0 with faces
+            Levator ani: 0 objects, 0 meshes, 0 with faces
+          Perineal muscles: 0 objects, 0 meshes, 0 with faces
+            Muscles of urogenital triangle: 0 objects, 0 meshes, 0 with faces
+              Superficial perineal space: 0 objects, 0 meshes, 0 with faces
+              Deep perineal space: 0 objects, 0 meshes, 0 with faces
+            Muscle of anal triangle: 0 objects, 0 meshes, 0 with faces
+              External anal sphincter: 0 objects, 0 meshes, 0 with faces
+        Pelvic fasciae: 0 objects, 0 meshes, 0 with faces
+          Parietal pelvic fascia: 0 objects, 0 meshes, 0 with faces
+            Obturator fascia: 0 objects, 0 meshes, 0 with faces
+            Superior fascia of pelvic diaphragm: 0 objects, 0 meshes, 0 with faces
+          Perineal membrane: 0 objects, 0 meshes, 0 with faces
+          Ischio-anal fossa: 0 objects, 0 meshes, 0 with faces
+      Muscular system of upper limb: 0 objects, 0 meshes, 0 with faces
+        Muscles of upper limb: 131 objects, 116 meshes, 101 with faces
+          Scapulohumeral muscles: 0 objects, 0 meshes, 0 with faces
+            Deltoid muscle: 6 objects, 6 meshes, 6 with faces
+            Rotator cuff muscles: 9 objects, 8 meshes, 8 with faces
+          Anterior compartment of arm: 10 objects, 8 meshes, 8 with faces
+            Biceps brachii muscle: 0 objects, 0 meshes, 0 with faces
+          Posterior compartment of arm: 8 objects, 6 meshes, 6 with faces
+            Triceps brachii muscle: 0 objects, 0 meshes, 0 with faces
+          Anterior compartment of forearm: 25 objects, 22 meshes, 22 with faces
+            Superficial part of anterior compartment of forearm: 0 objects, 0 meshes, 0 with faces
+              Pronator teres: 0 objects, 0 meshes, 0 with faces
+              Flexor carpi ulnaris: 0 objects, 0 meshes, 0 with faces
+              Flexor digitorum superficialis: 0 objects, 0 meshes, 0 with faces
+            Deep part of anterior compartment of forearm: 0 objects, 0 meshes, 0 with faces
+          Posterior compartment of forearm: 29 objects, 26 meshes, 26 with faces
+            Superficial part of posterior compartment of forearm: 0 objects, 0 meshes, 0 with faces
+              Extensor digitorum: 0 objects, 0 meshes, 0 with faces
+                Extensor expansion of hand: 0 objects, 0 meshes, 0 with faces
+              Extensor carpi ulnaris: 0 objects, 0 meshes, 0 with faces
+            Deep part of posterior compartment of forearm: 0 objects, 0 meshes, 0 with faces
+              Supinator: 0 objects, 0 meshes, 0 with faces
+          Muscles of hand: 25 objects, 24 meshes, 24 with faces
+            Flexor pollicis brevis: 0 objects, 0 meshes, 0 with faces
+            Adductor pollicis: 0 objects, 0 meshes, 0 with faces
+        Fascia of upper limb: 6 objects, 6 meshes, 6 with faces
+          Antebrachial fascia: 0 objects, 0 meshes, 0 with faces
+        Bursae of upper limb: 0 objects, 0 meshes, 0 with faces
+      Muscular system of lower limb: 0 objects, 0 meshes, 0 with faces
+        Muscles of lower limb: 182 objects, 159 meshes, 136 with faces
+          Iliopsoas muscle: 0 objects, 0 meshes, 0 with faces
+          Superficial gluteal muscles: 9 objects, 8 meshes, 8 with faces
+          Deep gluteal muscles: 12 objects, 11 meshes, 11 with faces
+          Anterior compartment of thigh: 15 objects, 14 meshes, 14 with faces
+            Sartorius muscle: 0 objects, 0 meshes, 0 with faces
+            Quadriceps femoris muscle: 0 objects, 0 meshes, 0 with faces
+              Retcus femoris muscle: 0 objects, 0 meshes, 0 with faces
+              Tendon of quadriceps femoris muscle: 0 objects, 0 meshes, 0 with faces
+          Medial compartment of thigh: 13 objects, 12 meshes, 12 with faces
+          Posterior compartment of thigh: 10 objects, 9 meshes, 9 with faces
+            Biceps femoris muscle: 0 objects, 0 meshes, 0 with faces
+          Anterior compartment of leg: 11 objects, 10 meshes, 10 with faces
+            Extensor digitorum longus: 0 objects, 0 meshes, 0 with faces
+              Extensor expansion of foot: 0 objects, 0 meshes, 0 with faces
+          Lateral compartment of leg: 5 objects, 4 meshes, 4 with faces
+          Posterior compartment of leg: 21 objects, 18 meshes, 18 with faces
+            Superficial part of posterior compartment of leg: 0 objects, 0 meshes, 0 with faces
+              Triceps surae muscle: 0 objects, 0 meshes, 0 with faces
+                Gastrocnemius muscle: 0 objects, 0 meshes, 0 with faces
+                Soleus muscle: 0 objects, 0 meshes, 0 with faces
+            Deep part of posterior compartment of leg: 0 objects, 0 meshes, 0 with faces
+          Muscles of foot: 33 objects, 30 meshes, 30 with faces
+            Flexor hallucis brevis: 0 objects, 0 meshes, 0 with faces
+            Adductor hallucis: 0 objects, 0 meshes, 0 with faces
+            Abductor digiti minimi of foot: 0 objects, 0 meshes, 0 with faces
+        Fascia of lower limb: 0 objects, 0 meshes, 0 with faces
+          Fascia lata: 0 objects, 0 meshes, 0 with faces
+          Femoral sheath: 0 objects, 0 meshes, 0 with faces
+          Saphenous hiatus: 0 objects, 0 meshes, 0 with faces
+            Falciform margin of saphenous hiatus: 0 objects, 0 meshes, 0 with faces
+          Plantar aponeurosis: 0 objects, 0 meshes, 0 with faces
+        Bursae of lower limb: 0 objects, 0 meshes, 0 with faces
+        Tendon sheaths of lower limb: 0 objects, 0 meshes, 0 with faces
+          Anterior tarsal tendon sheaths: 0 objects, 0 meshes, 0 with faces
+          Tibial tarsal tendon sheaths: 0 objects, 0 meshes, 0 with faces
+          Fibular tarsal tendon sheaths: 0 objects, 0 meshes, 0 with faces
+          Tendon sheaths of toes: 0 objects, 0 meshes, 0 with faces
+            Fibrous sheaths of toes: 0 objects, 0 meshes, 0 with faces
+            Synovial sheaths of toes: 0 objects, 0 meshes, 0 with faces
+      Bursae: 78 objects, 78 meshes, 78 with faces
+    Cardiovascular system: 0 objects, 0 meshes, 0 with faces
+      Vessels: 0 objects, 0 meshes, 0 with faces
+        Blood vessels': 0 objects, 0 meshes, 0 with faces
+          Arteries': 0 objects, 0 meshes, 0 with faces
+          Veins': 0 objects, 0 meshes, 0 with faces
+        Lymphatic vessels': 0 objects, 0 meshes, 0 with faces
+        Vessel': 0 objects, 0 meshes, 0 with faces
+      Vascular plexuses: 0 objects, 0 meshes, 0 with faces
+      Pulmonary vessels: 0 objects, 0 meshes, 0 with faces
+        Pulmonary arteries: 30 objects, 1 meshes, 1 with faces
+          Pulmonary trunk': 0 objects, 0 meshes, 0 with faces
+          Right pulonary artery': 14 objects, 0 meshes, 0 with faces
+          Left pulmonary artery': 13 objects, 0 meshes, 0 with faces
+            Superior lobar artery of left lung': 0 objects, 0 meshes, 0 with faces
+            Inferior lobar artery of left lung': 0 objects, 0 meshes, 0 with faces
+        Pulmonary veins: 21 objects, 0 meshes, 0 with faces
+          Right superior pulmonary vein': 6 objects, 0 meshes, 0 with faces
+          Right inferior pulmonary vein': 4 objects, 0 meshes, 0 with faces
+          Left superior pulmonary vein': 12 objects, 0 meshes, 0 with faces
+            Lingular vein of left lung': 0 objects, 0 meshes, 0 with faces
+          Left inferior pulmonary vein': 4 objects, 0 meshes, 0 with faces
+      Cardiac vessels: 0 objects, 0 meshes, 0 with faces
+        Arteries of heart: 7 objects, 0 meshes, 0 with faces
+          Right coronary artery: 0 objects, 0 meshes, 0 with faces
+          Left coronary artery: 0 objects, 0 meshes, 0 with faces
+        Cardiac veins: 7 objects, 0 meshes, 0 with faces
+      Systemic arteries: 405 objects, 1 meshes, 1 with faces
+        Aorta: 208 objects, 0 meshes, 0 with faces
+          Aortic arch: 0 objects, 0 meshes, 0 with faces
+            Brachiocephalic trunk': 0 objects, 0 meshes, 0 with faces
+          Descending aorta: 0 objects, 0 meshes, 0 with faces
+            Thoracic aorta': 0 objects, 0 meshes, 0 with faces
+            Abdominal aorta': 0 objects, 0 meshes, 0 with faces
+              Inferior phrenic artery': 0 objects, 0 meshes, 0 with faces
+              Lumbar arteries': 0 objects, 0 meshes, 0 with faces
+              Coeliac trunk': 0 objects, 0 meshes, 0 with faces
+                Left gastric artery': 0 objects, 0 meshes, 0 with faces
+                Common hepatic artery': 0 objects, 0 meshes, 0 with faces
+                  Gastroduodenal artery': 0 objects, 0 meshes, 0 with faces
+                    Posterior superior pancreaticoduodenal artery': 0 objects, 0 meshes, 0 with faces
+                    Right gastro-omental artery': 0 objects, 0 meshes, 0 with faces
+                    Anterior superior pancreaticoduodenal artery': 0 objects, 0 meshes, 0 with faces
+                  Proper hepatic artery': 0 objects, 0 meshes, 0 with faces
+                    Right hepatic artery': 0 objects, 0 meshes, 0 with faces
+                    Left hepatic artery': 0 objects, 0 meshes, 0 with faces
+                Splenic artery': 0 objects, 0 meshes, 0 with faces
+                  Pancreatic branches of splenic artery': 0 objects, 0 meshes, 0 with faces
+                    Dorsal pancreatic artery': 0 objects, 0 meshes, 0 with faces
+                  Splenic branches of splenic artery': 0 objects, 0 meshes, 0 with faces
+                    Left gastro-omental artery': 0 objects, 0 meshes, 0 with faces
+              Superior mesenteric artery': 0 objects, 0 meshes, 0 with faces
+                Inferior pancreaticoduodenal artery': 0 objects, 0 meshes, 0 with faces
+                Ileocolic artery': 0 objects, 0 meshes, 0 with faces
+              Renal artery': 0 objects, 0 meshes, 0 with faces
+                Anterior branch of renal artery': 0 objects, 0 meshes, 0 with faces
+                Posterior branch of renal artery': 0 objects, 0 meshes, 0 with faces
+                Intrarenal arteries': 0 objects, 0 meshes, 0 with faces
+              Ovarian artery': 0 objects, 0 meshes, 0 with faces
+              Testicular artery': 0 objects, 0 meshes, 0 with faces
+              Inferior mesenteric artery': 0 objects, 0 meshes, 0 with faces
+                Left colic artery': 0 objects, 0 meshes, 0 with faces
+          Aortic bifurcation: 0 objects, 0 meshes, 0 with faces
+            Median sacral artery': 0 objects, 0 meshes, 0 with faces
+            Common iliac artery': 0 objects, 0 meshes, 0 with faces
+              Internal iliac artery': 0 objects, 0 meshes, 0 with faces
+                Posterior division of internal iliac artery': 0 objects, 0 meshes, 0 with faces
+                  Iliolumbar artery': 0 objects, 0 meshes, 0 with faces
+                  Lateral sacral arteries': 0 objects, 0 meshes, 0 with faces
+                  Superior gluteal artery': 0 objects, 0 meshes, 0 with faces
+                Anterior division of internal iliac artery': 0 objects, 0 meshes, 0 with faces
+                  Umbilical artery': 0 objects, 0 meshes, 0 with faces
+                  Obturator artery': 0 objects, 0 meshes, 0 with faces
+                  Inferior vesical artery': 0 objects, 0 meshes, 0 with faces
+                  Uterine artery': 0 objects, 0 meshes, 0 with faces
+                  Vaginal artery': 0 objects, 0 meshes, 0 with faces
+                  Middle anorectal artery': 0 objects, 0 meshes, 0 with faces
+                  Internal pudendal artery': 0 objects, 0 meshes, 0 with faces
+                  Inferior gluteal artery': 0 objects, 0 meshes, 0 with faces
+              External iliac artery': 0 objects, 0 meshes, 0 with faces
+                Inferior epigastric artery': 0 objects, 0 meshes, 0 with faces
+                  Pubic branch of inferior epigastric artery': 0 objects, 0 meshes, 0 with faces
+                Deep circumflex iliac artery': 0 objects, 0 meshes, 0 with faces
+        Common carotid artery: 126 objects, 0 meshes, 0 with faces
+          External carotid artery: 0 objects, 0 meshes, 0 with faces
+            Superior thyroid artery: 0 objects, 0 meshes, 0 with faces
+            Ascending pharyngeal artery: 0 objects, 0 meshes, 0 with faces
+            Lingual artery: 0 objects, 0 meshes, 0 with faces
+            Facial artery: 0 objects, 0 meshes, 0 with faces
+              Superior labial artery': 0 objects, 0 meshes, 0 with faces
+            Occipital artery: 0 objects, 0 meshes, 0 with faces
+            Posterior auricular artery: 0 objects, 0 meshes, 0 with faces
+              Posterior tympanic artery: 0 objects, 0 meshes, 0 with faces
+            Superficial temporal artery: 0 objects, 0 meshes, 0 with faces
+            Maxillary artery: 0 objects, 0 meshes, 0 with faces
+              Infra-orbital artery': 0 objects, 0 meshes, 0 with faces
+                Middle superior alveolar artery': 0 objects, 0 meshes, 0 with faces
+                Anterior superior alveolar artery': 0 objects, 0 meshes, 0 with faces
+          Internal carotid artery: 0 objects, 0 meshes, 0 with faces
+            Ophtalmic artery': 0 objects, 0 meshes, 0 with faces
+              Central retinal artery': 0 objects, 0 meshes, 0 with faces
+              Lacrimal artery': 0 objects, 0 meshes, 0 with faces
+              Short posterior ciliary arteries': 0 objects, 0 meshes, 0 with faces
+              Long posterior ciliary arteries': 0 objects, 0 meshes, 0 with faces
+              Muscular arteries': 0 objects, 0 meshes, 0 with faces
+              Anterior ethmoidal artery': 0 objects, 0 meshes, 0 with faces
+              Posterior ethmoidal artery': 0 objects, 0 meshes, 0 with faces
+              Medial palpebral arteries': 0 objects, 0 meshes, 0 with faces
+            Anterior cerebral artery': 0 objects, 0 meshes, 0 with faces
+              Callosomarginal artery': 0 objects, 0 meshes, 0 with faces
+              Pericallosal artery': 0 objects, 0 meshes, 0 with faces
+            Middle cerebral artery': 0 objects, 0 meshes, 0 with faces
+        Cerebral arterial circle: 0 objects, 0 meshes, 0 with faces
+          Anterior communicating artery': 0 objects, 0 meshes, 0 with faces
+          Posterior communicating artery': 0 objects, 0 meshes, 0 with faces
+        Arteries of spinal cord: 0 objects, 0 meshes, 0 with faces
+          Anterior spinal artery': 0 objects, 0 meshes, 0 with faces
+          Spinal arterial branches': 0 objects, 0 meshes, 0 with faces
+            Spinal arterial branch': 0 objects, 0 meshes, 0 with faces
+              Radicular arteries': 0 objects, 0 meshes, 0 with faces
+                Segmental medullary artery': 0 objects, 0 meshes, 0 with faces
+        Subclavian artery: 0 objects, 0 meshes, 0 with faces
+          Vertebral artery': 21 objects, 0 meshes, 0 with faces
+            Basilar artery': 0 objects, 0 meshes, 0 with faces
+              Anterior inferior cerebellar artery': 0 objects, 0 meshes, 0 with faces
+                Labyrinthine artery': 0 objects, 0 meshes, 0 with faces
+                  Common cochlear artery': 0 objects, 0 meshes, 0 with faces
+              Posterior cerebellar artery': 0 objects, 0 meshes, 0 with faces
+          Internal thoracic artery': 0 objects, 0 meshes, 0 with faces
+            Perforating branches of internal thoracic artery': 0 objects, 0 meshes, 0 with faces
+          Thyrocervical trunk': 0 objects, 0 meshes, 0 with faces
+          Costocervical trunk': 0 objects, 0 meshes, 0 with faces
+            Supreme intercostal artery': 0 objects, 0 meshes, 0 with faces
+              First posterior intercostal artery': 0 objects, 0 meshes, 0 with faces
+              Second posterior intercostal artery': 0 objects, 0 meshes, 0 with faces
+          Axillary artery': 0 objects, 0 meshes, 0 with faces
+            Thoraco-acromial artery': 0 objects, 0 meshes, 0 with faces
+            Lateral thoracic artery': 0 objects, 0 meshes, 0 with faces
+            Subscapular artery': 0 objects, 0 meshes, 0 with faces
+            Brachial artery': 0 objects, 0 meshes, 0 with faces
+              Deep brachial artery': 0 objects, 0 meshes, 0 with faces
+              Radial artery': 0 objects, 0 meshes, 0 with faces
+                Dorsal carpal branch of radial artery': 0 objects, 0 meshes, 0 with faces
+                  Dorsal carpal anastomosis': 0 objects, 0 meshes, 0 with faces
+                    Dorsal metacarpal arteries': 0 objects, 0 meshes, 0 with faces
+                Deep palmar arch': 0 objects, 0 meshes, 0 with faces
+                  Palmar metacarpal arteries': 0 objects, 0 meshes, 0 with faces
+              Ulnar artery': 0 objects, 0 meshes, 0 with faces
+                Ulnar recurrent artery': 0 objects, 0 meshes, 0 with faces
+                Common interosseus artery': 0 objects, 0 meshes, 0 with faces
+                Superficial palmar arch': 0 objects, 0 meshes, 0 with faces
+        Femoral artery: 0 objects, 0 meshes, 0 with faces
+          Deep external pudendal artery': 0 objects, 0 meshes, 0 with faces
+          Descending genicular artery': 0 objects, 0 meshes, 0 with faces
+          Deep femoral artery': 0 objects, 0 meshes, 0 with faces
+            Medial circumflex femoral artery': 0 objects, 0 meshes, 0 with faces
+            Lateral circumflex femoral artery': 0 objects, 0 meshes, 0 with faces
+            Perforating femoral arteries': 0 objects, 0 meshes, 0 with faces
+          Popliteal artery': 0 objects, 0 meshes, 0 with faces
+            Anterior tibial artery': 0 objects, 0 meshes, 0 with faces
+              Dorsalis pedis artery': 0 objects, 0 meshes, 0 with faces
+                Arcuate artery': 0 objects, 0 meshes, 0 with faces
+                  Dorsal metatarsal artery': 0 objects, 0 meshes, 0 with faces
+            Posterior tibial artery': 0 objects, 0 meshes, 0 with faces
+              Fibular artery': 0 objects, 0 meshes, 0 with faces
+                Lateral malleolar branch of fibular artery': 0 objects, 0 meshes, 0 with faces
+              Medial plantar artery': 0 objects, 0 meshes, 0 with faces
+              Lateral plantar artery': 0 objects, 0 meshes, 0 with faces
+                Plantar arch': 0 objects, 0 meshes, 0 with faces
+                  Plantar metatarsal arteries': 0 objects, 0 meshes, 0 with faces
+                    Common plantar digital arteries': 0 objects, 0 meshes, 0 with faces
+      Systemic veins: 221 objects, 3 meshes, 3 with faces
+        Superior vena cava': 0 objects, 0 meshes, 0 with faces
+          Azygos vein': 0 objects, 0 meshes, 0 with faces
+            Arch of azygos vein': 0 objects, 0 meshes, 0 with faces
+            Accessory hemi-azygos vein': 0 objects, 0 meshes, 0 with faces
+            Hemi-azygos vein': 0 objects, 0 meshes, 0 with faces
+          Brachiocephalic vein': 0 objects, 0 meshes, 0 with faces
+            Vertebral vein': 0 objects, 0 meshes, 0 with faces
+            Internal thoracic veins': 0 objects, 0 meshes, 0 with faces
+            Right brachiocephalic vein': 0 objects, 0 meshes, 0 with faces
+            Left brachiocephalic vein': 0 objects, 0 meshes, 0 with faces
+              Inferior thyroid vein': 0 objects, 0 meshes, 0 with faces
+                Unpaired thyroid venous plexus': 0 objects, 0 meshes, 0 with faces
+              Left superior intercostal vein': 0 objects, 0 meshes, 0 with faces
+        Internal jugular vein': 0 objects, 0 meshes, 0 with faces
+          Pharyngeal venous plexus': 0 objects, 0 meshes, 0 with faces
+          Lingual vein': 0 objects, 0 meshes, 0 with faces
+            Vena comitans of hypoglossal nerve': 0 objects, 0 meshes, 0 with faces
+          Superior thyroid vein': 0 objects, 0 meshes, 0 with faces
+          Common facial vein': 0 objects, 0 meshes, 0 with faces
+            Facial vein': 0 objects, 0 meshes, 0 with faces
+            Anterior division of retromandibular vein': 0 objects, 0 meshes, 0 with faces
+              Retromandibular vein': 0 objects, 0 meshes, 0 with faces
+                Maxillary veins': 0 objects, 0 meshes, 0 with faces
+                  Pterygoid venous plexus': 0 objects, 0 meshes, 0 with faces
+        Cranial veins': 0 objects, 0 meshes, 0 with faces
+          Dural venous sinuses': 0 objects, 0 meshes, 0 with faces
+            Sigmoid sinus': 0 objects, 0 meshes, 0 with faces
+              Transverse sinus': 0 objects, 0 meshes, 0 with faces
+                Confluence of sinuses': 0 objects, 0 meshes, 0 with faces
+            Inferior petrosal sinus': 0 objects, 0 meshes, 0 with faces
+              Cavernous sinus': 0 objects, 0 meshes, 0 with faces
+                Intercavernous sinus': 0 objects, 0 meshes, 0 with faces
+          Diploic veins': 0 objects, 0 meshes, 0 with faces
+          Emissary veins': 0 objects, 0 meshes, 0 with faces
+          Orbital veins': 0 objects, 0 meshes, 0 with faces
+            Superior ophtalmic vein': 0 objects, 0 meshes, 0 with faces
+              Central retinal vein': 0 objects, 0 meshes, 0 with faces
+              Episcleral vein': 0 objects, 0 meshes, 0 with faces
+          Veins of brain': 0 objects, 0 meshes, 0 with faces
+        Veins of cerebral column': 0 objects, 0 meshes, 0 with faces
+          Intervertebral veins': 0 objects, 0 meshes, 0 with faces
+            Radicular veins': 0 objects, 0 meshes, 0 with faces
+            Anterior internal vertebral venous plexus': 0 objects, 0 meshes, 0 with faces
+          External vertebral venous plexuses': 0 objects, 0 meshes, 0 with faces
+        Subclavian vein': 0 objects, 0 meshes, 0 with faces
+          External jugular vein': 0 objects, 0 meshes, 0 with faces
+            Anterior jugular vein': 0 objects, 0 meshes, 0 with faces
+          Axillary vein': 0 objects, 0 meshes, 0 with faces
+            Cephalic vein': 0 objects, 0 meshes, 0 with faces
+              Dorsal venous network of hand': 0 objects, 0 meshes, 0 with faces
+            Subscapular vein': 0 objects, 0 meshes, 0 with faces
+            Thoraco-epigastric vein': 0 objects, 0 meshes, 0 with faces
+            Basilic vein': 0 objects, 0 meshes, 0 with faces
+            Brachial veins': 0 objects, 0 meshes, 0 with faces
+              Ulnar veins': 0 objects, 0 meshes, 0 with faces
+              Radial veins': 0 objects, 0 meshes, 0 with faces
+        Inferior vena cava': 0 objects, 0 meshes, 0 with faces
+          Hepatic veins': 0 objects, 0 meshes, 0 with faces
+          Right suprarenal vein': 0 objects, 0 meshes, 0 with faces
+          Right renal vein': 0 objects, 0 meshes, 0 with faces
+            Inrarenal veins of kidney': 0 objects, 0 meshes, 0 with faces
+          Left renal vein': 0 objects, 0 meshes, 0 with faces
+            Intrarenal veins of left kidney': 0 objects, 0 meshes, 0 with faces
+            Left suprarenal vein': 0 objects, 0 meshes, 0 with faces
+            Left testicular vein': 0 objects, 0 meshes, 0 with faces
+          Right testicular vein': 0 objects, 0 meshes, 0 with faces
+          Common iliac vein': 0 objects, 0 meshes, 0 with faces
+            Internal iliac vein': 0 objects, 0 meshes, 0 with faces
+              Vesical veins': 0 objects, 0 meshes, 0 with faces
+              Veins of prostate': 0 objects, 0 meshes, 0 with faces
+            External iliac vein': 0 objects, 0 meshes, 0 with faces
+              Inferior epigastric vein': 0 objects, 0 meshes, 0 with faces
+        Femoral vein': 0 objects, 0 meshes, 0 with faces
+          Great saphenous vein': 0 objects, 0 meshes, 0 with faces
+            External pudendal veins': 0 objects, 0 meshes, 0 with faces
+          Deep femoral vein': 0 objects, 0 meshes, 0 with faces
+          Popliteal vein': 0 objects, 0 meshes, 0 with faces
+            Anterior tibial veins': 0 objects, 0 meshes, 0 with faces
+            Posterior tibial veins': 0 objects, 0 meshes, 0 with faces
+              Lateral plantar veins': 0 objects, 0 meshes, 0 with faces
+                Plantar venous arch': 0 objects, 0 meshes, 0 with faces
+            Small saphenous vein': 0 objects, 0 meshes, 0 with faces
+              Dorsal venous arch of foot': 0 objects, 0 meshes, 0 with faces
+                Dorsal metatarsal veins of foot': 0 objects, 0 meshes, 0 with faces
+        Hepatic portal vein': 0 objects, 0 meshes, 0 with faces
+          Branches of hepatic portal vein': 0 objects, 0 meshes, 0 with faces
+            Right branch of hepatic portal vein': 0 objects, 0 meshes, 0 with faces
+            Left branch of hepatic partal vein': 0 objects, 0 meshes, 0 with faces
+              Transverse part of left branch of hepatic portal vein': 0 objects, 0 meshes, 0 with faces
+              Umbilical part of left branch of hepatic poratl vein': 0 objects, 0 meshes, 0 with faces
+          Tributaries of hepatic portal vein': 0 objects, 0 meshes, 0 with faces
+      Great lymphatic vessels: 0 objects, 0 meshes, 0 with faces
+        Right lymphatic duct': 0 objects, 0 meshes, 0 with faces
+        Thoracic duct': 0 objects, 0 meshes, 0 with faces
+          Cervical part of thoracic duct': 0 objects, 0 meshes, 0 with faces
+          Thoracic part of thoracic duct': 0 objects, 0 meshes, 0 with faces
+          Abdominal part of thoracic duct': 0 objects, 0 meshes, 0 with faces
+      Heart: 18 objects, 17 meshes, 17 with faces
+        Apex of heart: 0 objects, 0 meshes, 0 with faces
+        Epicardium: 0 objects, 0 meshes, 0 with faces
+        Myocardium: 0 objects, 0 meshes, 0 with faces
+          Conducting system of heart: 0 objects, 0 meshes, 0 with faces
+            Atrioventricular bundle: 0 objects, 0 meshes, 0 with faces
+              Left bundle branch: 0 objects, 0 meshes, 0 with faces
+        Cardiac septa: 0 objects, 0 meshes, 0 with faces
+          Interatrial septum: 0 objects, 0 meshes, 0 with faces
+          Interventricular septum: 0 objects, 0 meshes, 0 with faces
+        Valvular complex of heart: 0 objects, 0 meshes, 0 with faces
+          Fibrous skeleton of heart: 0 objects, 0 meshes, 0 with faces
+            Central fibrous body of heart: 0 objects, 0 meshes, 0 with faces
+            Inferior pyramid space: 0 objects, 0 meshes, 0 with faces
+          Right atrioventricular valve: 0 objects, 0 meshes, 0 with faces
+          Left atrioventricular valve: 0 objects, 0 meshes, 0 with faces
+          Root of aorta: 0 objects, 0 meshes, 0 with faces
+            Aortic valve: 0 objects, 0 meshes, 0 with faces
+            Aortic sinuses: 0 objects, 0 meshes, 0 with faces
+          Root pulmonary trunk: 0 objects, 0 meshes, 0 with faces
+            Pulmonary valve: 0 objects, 0 meshes, 0 with faces
+            Sinuses of pulmonary trunk: 0 objects, 0 meshes, 0 with faces
+        Right atrium: 0 objects, 0 meshes, 0 with faces
+          Right auricle of heart: 0 objects, 0 meshes, 0 with faces
+          Smoot part of riht atrium: 0 objects, 0 meshes, 0 with faces
+            Sinus of venae cavea: 0 objects, 0 meshes, 0 with faces
+            Vestibule of right atrioventricular valve: 0 objects, 0 meshes, 0 with faces
+        Right ventricle: 0 objects, 0 meshes, 0 with faces
+          Trabecular part of right ventricle: 0 objects, 0 meshes, 0 with faces
+            Papillary muscles of right ventricle: 0 objects, 0 meshes, 0 with faces
+            Trabecular carnae of right ventricle: 0 objects, 0 meshes, 0 with faces
+              Septomarginal trabecula: 0 objects, 0 meshes, 0 with faces
+        Left atrium: 0 objects, 0 meshes, 0 with faces
+          Left auricle of heart: 0 objects, 0 meshes, 0 with faces
+          Smooth part of left atrium: 0 objects, 0 meshes, 0 with faces
+            Sinus of pulmonary veins: 0 objects, 0 meshes, 0 with faces
+        Left ventricle: 0 objects, 0 meshes, 0 with faces
+          Trabecular part of left ventricle: 0 objects, 0 meshes, 0 with faces
+            Papillary muscles of left ventricle: 0 objects, 0 meshes, 0 with faces
+            Trabeculae carnae of left ventricle: 0 objects, 0 meshes, 0 with faces
+    Nervous system: 1 objects, 0 meshes, 0 with faces
+      Central nervous system: 213 objects, 152 meshes, 147 with faces
+        Meninges: 21 objects, 7 meshes, 6 with faces
+          Dura: 2 objects, 0 meshes, 0 with faces
+            Cranial dura: 5 objects, 1 meshes, 1 with faces
+              Tentorium cerebelli: 2 objects, 2 meshes, 2 with faces
+            Spinal dura: 8 objects, 1 meshes, 1 with faces
+          Leptomeninges: 0 objects, 0 meshes, 0 with faces
+            Arachnoid: 0 objects, 0 meshes, 0 with faces
+              Cranial arachnoid: 0 objects, 0 meshes, 0 with faces
+                Cranial subarachnoid cisterns: 0 objects, 0 meshes, 0 with faces
+              Spinal arachnoid: 0 objects, 0 meshes, 0 with faces
+            Pia: 0 objects, 0 meshes, 0 with faces
+              Cranial pia: 2 objects, 2 meshes, 2 with faces
+              Spinal pia: 0 objects, 0 meshes, 0 with faces
+        Brain: 172 objects, 140 meshes, 139 with faces
+          Cerebrum: 124 objects, 106 meshes, 105 with faces
+            Cerebral hemisphere: 4 objects, 3 meshes, 2 with faces
+            Telencephalon: 166 objects, 152 meshes, 151 with faces
+              Cerebral lobes: 0 objects, 0 meshes, 0 with faces
+              Interlobular sulci: 20 objects, 19 meshes, 18 with faces
+              Frontal lobe: 44 objects, 43 meshes, 42 with faces
+                Inferior frontal gyrus: 6 objects, 6 meshes, 6 with faces
+              Parietal lobe: 16 objects, 15 meshes, 14 with faces
+                Inferior parietal lobe: 4 objects, 4 meshes, 4 with faces
+              Occipital lobe: 20 objects, 19 meshes, 18 with faces
+              Temporal lobe: 24 objects, 23 meshes, 22 with faces
+                Superior temporal gyrus: 6 objects, 6 meshes, 6 with faces
+                Occipitotemporal gyri: 4 objects, 4 meshes, 4 with faces
+              Insula: 4 objects, 3 meshes, 2 with faces
+              Limbic lobe: 12 objects, 11 meshes, 10 with faces
+                Limbic gyrus: 0 objects, 0 meshes, 0 with faces
+                  Subcallosal area: 0 objects, 0 meshes, 0 with faces
+                  Fornicate gyrus: 8 objects, 8 meshes, 8 with faces
+                Hippocampus: 2 objects, 2 meshes, 2 with faces
+              Pallium: 0 objects, 0 meshes, 0 with faces
+                Cerebral cortex: 0 objects, 0 meshes, 0 with faces
+                  Allocortex: 0 objects, 0 meshes, 0 with faces
+                  Neocortex: 0 objects, 0 meshes, 0 with faces
+              Basal forebrain: 1 objects, 1 meshes, 1 with faces
+                Olfactory structures: 0 objects, 0 meshes, 0 with faces
+                Magnocellular nuclei of basal forebrain: 0 objects, 0 meshes, 0 with faces
+                Amygdaloid body: 2 objects, 2 meshes, 2 with faces
+                Ventral striatum: 0 objects, 0 meshes, 0 with faces
+              Corpus striatum: 2 objects, 1 meshes, 0 with faces
+                Dorsal striatum: 4 objects, 3 meshes, 2 with faces
+                  Caudate nucleus: 2 objects, 2 meshes, 2 with faces
+                Lentiform nucleus: 0 objects, 0 meshes, 0 with faces
+                Globus pallidus: 2 objects, 2 meshes, 2 with faces
+              White matter of telencephalon: 6 objects, 5 meshes, 4 with faces
+                Internal capsule: 2 objects, 2 meshes, 2 with faces
+                  Anterior limb of internal capsule: 0 objects, 0 meshes, 0 with faces
+                  Posterior limb of internal capsule: 0 objects, 0 meshes, 0 with faces
+                  Retrolentiform limb of internal capsule: 0 objects, 0 meshes, 0 with faces
+                  Sublentiform limb of internal capsule: 0 objects, 0 meshes, 0 with faces
+                Association fibres of telencephalon: 0 objects, 0 meshes, 0 with faces
+                  Short association fibres: 0 objects, 0 meshes, 0 with faces
+                  Long association fibres: 0 objects, 0 meshes, 0 with faces
+                Commissural fibres of telencephalon: 3 objects, 2 meshes, 1 with faces
+                  Corpus callosum: 1 objects, 1 meshes, 1 with faces
+                    Radiation of corpus callosum: 0 objects, 0 meshes, 0 with faces
+                  Anterior commissure: 1 objects, 1 meshes, 1 with faces
+                Projection fibers of telencephalon: 0 objects, 0 meshes, 0 with faces
+                  Corticopontine fibres: 0 objects, 0 meshes, 0 with faces
+                  Corticonuclear fibres: 0 objects, 0 meshes, 0 with faces
+                  Corticomesencephalic fibres: 0 objects, 0 meshes, 0 with faces
+                  Fornix: 2 objects, 2 meshes, 2 with faces
+                    Column of fornix: 0 objects, 0 meshes, 0 with faces
+              Lateral ventricle: 2 objects, 2 meshes, 2 with faces
+              Walls of lateral ventricle: 2 objects, 1 meshes, 0 with faces
+                Septum pellucidum: 1 objects, 1 meshes, 1 with faces
+                Choroid plexus of lateral ventricle: 0 objects, 0 meshes, 0 with faces
+            Diencephalon: 21 objects, 19 meshes, 18 with faces
+              Habenula: 1 objects, 1 meshes, 1 with faces
+              Optic tract: 2 objects, 2 meshes, 2 with faces
+              Infundibulum of hypothalamus: 0 objects, 0 meshes, 0 with faces
+              Epithalamus: 0 objects, 0 meshes, 0 with faces
+              Thalamus: 2 objects, 2 meshes, 2 with faces
+                Medial nuclei of thalamus: 0 objects, 0 meshes, 0 with faces
+                Thalamic medullary laminae: 0 objects, 0 meshes, 0 with faces
+                Lateral nuclei of thalamus: 0 objects, 0 meshes, 0 with faces
+                  Ventral nuclei of thalamus: 0 objects, 0 meshes, 0 with faces
+                    Ventroposterior complex: 0 objects, 0 meshes, 0 with faces
+                  Dorsal nuclei of thalamus: 0 objects, 0 meshes, 0 with faces
+                Nuclei of geniculate bodies: 0 objects, 0 meshes, 0 with faces
+              Prethalamus: 0 objects, 0 meshes, 0 with faces
+              Subthalamus: 0 objects, 0 meshes, 0 with faces
+              Preoptic area: 0 objects, 0 meshes, 0 with faces
+              Hypothalamus: 1 objects, 1 meshes, 1 with faces
+                Anterior hypothalamic zone: 0 objects, 0 meshes, 0 with faces
+                Intermediate hypothalamic area: 0 objects, 0 meshes, 0 with faces
+                Posterior hypothalamic area: 0 objects, 0 meshes, 0 with faces
+              Pretectum: 0 objects, 0 meshes, 0 with faces
+              Prerubral tegmentum: 0 objects, 0 meshes, 0 with faces
+              White matter of diencephalon: 5 objects, 4 meshes, 3 with faces
+                Supra-optic commissures: 0 objects, 0 meshes, 0 with faces
+                Hypothalamohypophysial tract: 0 objects, 0 meshes, 0 with faces
+              Third ventricle: 1 objects, 1 meshes, 1 with faces
+              Walls of third ventricle: 0 objects, 0 meshes, 0 with faces
+                Periventricular organs of third ventricle: 0 objects, 0 meshes, 0 with faces
+            Left cerebral hemisphere: 73 objects, 73 meshes, 73 with faces
+            Right cerebal hemisphere: 73 objects, 73 meshes, 73 with faces
+          Cerebellum: 39 objects, 34 meshes, 33 with faces
+            Body of cerebellum: 0 objects, 0 meshes, 0 with faces
+              Posterior lobe of cerebellum: 0 objects, 0 meshes, 0 with faces
+            Hemisphere of cerebellum: 0 objects, 0 meshes, 0 with faces
+              Wing of central lobule: 0 objects, 0 meshes, 0 with faces
+              Anterior quadrangular lobule: 0 objects, 0 meshes, 0 with faces
+              Semlunar lobules: 0 objects, 0 meshes, 0 with faces
+            Vermis of cerebellum: 0 objects, 0 meshes, 0 with faces
+              Central lobule: 0 objects, 0 meshes, 0 with faces
+              Culmen: 0 objects, 0 meshes, 0 with faces
+            Grey matter of cerebellum: 0 objects, 0 meshes, 0 with faces
+              Cerebellar nuclei: 0 objects, 0 meshes, 0 with faces
+                Dentate nucleus: 0 objects, 0 meshes, 0 with faces
+            White matter of cerebellum: 0 objects, 0 meshes, 0 with faces
+            Cerebellar peduncles: 2 objects, 1 meshes, 0 with faces
+              Superior cerebellar peduncle: 2 objects, 2 meshes, 2 with faces
+              Middle cerebellar peduncle: 0 objects, 0 meshes, 0 with faces
+              Inferior cerebellar peduncle: 0 objects, 0 meshes, 0 with faces
+                Restiform body: 0 objects, 0 meshes, 0 with faces
+          Brainstem: 44 objects, 33 meshes, 32 with faces
+            Nuclei of cranial nerve: 0 objects, 0 meshes, 0 with faces
+            White matter of brainstem: 0 objects, 0 meshes, 0 with faces
+              Trigeminal lemniscus: 0 objects, 0 meshes, 0 with faces
+              Central tegmental tract: 0 objects, 0 meshes, 0 with faces
+            Midbrain: 4 objects, 4 meshes, 4 with faces
+              Cerebral peduncle: 0 objects, 0 meshes, 0 with faces
+                Base of peduncle: 0 objects, 0 meshes, 0 with faces
+                  Substancia nigra: 0 objects, 0 meshes, 0 with faces
+                Tegmentum of midbrain: 0 objects, 0 meshes, 0 with faces
+                  Grey matter of tegmentum of midbrain: 2 objects, 2 meshes, 2 with faces
+                    Oculomotor complex: 4 objects, 4 meshes, 4 with faces
+                  Reticular formation of midbrain: 0 objects, 0 meshes, 0 with faces
+                  White matter of tegmentum of midbrain: 0 objects, 0 meshes, 0 with faces
+                    Tegmental decussations: 0 objects, 0 meshes, 0 with faces
+              Central mesencephalic structures: 1 objects, 1 meshes, 1 with faces
+              Tectum of midbrain: 0 objects, 0 meshes, 0 with faces
+                Superior colliculus: 2 objects, 2 meshes, 2 with faces
+                Inferior colliculus: 2 objects, 2 meshes, 2 with faces
+            Pons: 2 objects, 2 meshes, 2 with faces
+              Basilar part of pons: 0 objects, 0 meshes, 0 with faces
+              Tegmentum of pons: 0 objects, 0 meshes, 0 with faces
+                Grey matter of pontine tegmentum: 6 objects, 6 meshes, 6 with faces
+                  Vestibular nuclei: 2 objects, 2 meshes, 2 with faces
+                  Pontine central grey matter: 0 objects, 0 meshes, 0 with faces
+                Pontine reticular formation: 0 objects, 0 meshes, 0 with faces
+                White matter of pontine tectum: 0 objects, 0 meshes, 0 with faces
+                  Raphe of pons: 0 objects, 0 meshes, 0 with faces
+                    Pontine raphe nuclei: 0 objects, 0 meshes, 0 with faces
+            Fourth ventricle: 1 objects, 1 meshes, 1 with faces
+            Rhomboid fossa: 0 objects, 0 meshes, 0 with faces
+            Roof of fourth ventricle: 0 objects, 0 meshes, 0 with faces
+              Superior medullary velum: 0 objects, 0 meshes, 0 with faces
+            Medulla oblongata: 9 objects, 7 meshes, 5 with faces
+              Grey matter of medulla oblongata: 1 objects, 1 meshes, 1 with faces
+                Spinal nucleus of trigeminal nerve: 0 objects, 0 meshes, 0 with faces
+                Perihypoglossal nuclei: 0 objects, 0 meshes, 0 with faces
+                Inferior olivary complex: 0 objects, 0 meshes, 0 with faces
+                  Principal inferior olivary nucleus: 0 objects, 0 meshes, 0 with faces
+              Medullary reticular formation: 0 objects, 0 meshes, 0 with faces
+              White matter of medulla oblongata: 0 objects, 0 meshes, 0 with faces
+                Raphe of medulla oblongata: 0 objects, 0 meshes, 0 with faces
+                  Raphe nuclei of medulla oblongata: 0 objects, 0 meshes, 0 with faces
+                Pyramidal tract: 0 objects, 0 meshes, 0 with faces
+        Spinal cord: 0 objects, 0 meshes, 0 with faces
+          Grey matter of spinal cord: 0 objects, 0 meshes, 0 with faces
+            Posterior horn of spinal cord: 0 objects, 0 meshes, 0 with faces
+              Head of posterior horn: 0 objects, 0 meshes, 0 with faces
+            Intermediate zone of spinal cord: 0 objects, 0 meshes, 0 with faces
+              Central intermediate substance: 0 objects, 0 meshes, 0 with faces
+              Lateral intermediate substance: 0 objects, 0 meshes, 0 with faces
+              Lateral horn of spinal cord: 0 objects, 0 meshes, 0 with faces
+            Anterior horn of spinal cord: 2 objects, 2 meshes, 2 with faces
+          White matter of spinal cord: 0 objects, 0 meshes, 0 with faces
+            Posterior funiculus: 0 objects, 0 meshes, 0 with faces
+            Lateral funiculus: 0 objects, 0 meshes, 0 with faces
+            Anterolateral fasciculus: 0 objects, 0 meshes, 0 with faces
+              Spinothalamic tracts: 0 objects, 0 meshes, 0 with faces
+              Spinomesencephalic tracts: 0 objects, 0 meshes, 0 with faces
+            Anterior funiculus: 0 objects, 0 meshes, 0 with faces
+          Central structures of spinal cord: 1 objects, 0 meshes, 0 with faces
+            Spinal area X: 0 objects, 0 meshes, 0 with faces
+        Neo-cortex: 126 objects, 126 meshes, 126 with faces
+      Peripheral nervous system: 273 objects, 10 meshes, 7 with faces
+        Nerves: 249 objects, 3 meshes, 3 with faces
+          Sensory nerve: 0 objects, 0 meshes, 0 with faces
+          Mixed nerve: 0 objects, 0 meshes, 0 with faces
+          Spinal nerve: 0 objects, 0 meshes, 0 with faces
+            Trunk of spinal nerve: 0 objects, 0 meshes, 0 with faces
+              Anterior ramus of spinal nerve: 0 objects, 0 meshes, 0 with faces
+              Posterior ramus of spinal nerve: 0 objects, 0 meshes, 0 with faces
+          Nerve: 0 objects, 0 meshes, 0 with faces
+            Nerve fascicle: 0 objects, 0 meshes, 0 with faces
+        Root of nerves: 0 objects, 0 meshes, 0 with faces
+          Root of nerve: 0 objects, 0 meshes, 0 with faces
+        Ganglia: 0 objects, 0 meshes, 0 with faces
+          Sensory ganglia: 0 objects, 0 meshes, 0 with faces
+          Autonomic ganglia: 0 objects, 0 meshes, 0 with faces
+        Nervus plexuses: 0 objects, 0 meshes, 0 with faces
+          Autonomic plexus: 0 objects, 0 meshes, 0 with faces
+            Perivascular plexus: 0 objects, 0 meshes, 0 with faces
+        Cranial nerves: 56 objects, 5 meshes, 5 with faces
+          Terminal nerve: 0 objects, 0 meshes, 0 with faces
+          Olfactory nerve (I): 2 objects, 0 meshes, 0 with faces
+          Optic nerve (II): 2 objects, 0 meshes, 0 with faces
+            Inner sheath of optic nerve: 0 objects, 0 meshes, 0 with faces
+          Oculomotor nerve (III): 18 objects, 16 meshes, 16 with faces
+            Inferior branch of oculomotor nerve: 0 objects, 0 meshes, 0 with faces
+          Trigeminal nerve (V): 42 objects, 20 meshes, 20 with faces
+            Sensory root of trigeminal nerve: 2 objects, 2 meshes, 2 with faces
+            Ophtalmic nerve: 0 objects, 0 meshes, 0 with faces
+              Frontal nerve: 0 objects, 0 meshes, 0 with faces
+                Supra-orbital nerve: 0 objects, 0 meshes, 0 with faces
+              Nasociliary nerve: 0 objects, 0 meshes, 0 with faces
+                Anterior ethmoidal nerve: 0 objects, 0 meshes, 0 with faces
+                  Internal nasal branches of anterior ethmoidal nerve: 0 objects, 0 meshes, 0 with faces
+                Infratrochlear nerve: 0 objects, 0 meshes, 0 with faces
+            Maxillary nerve: 0 objects, 0 meshes, 0 with faces
+              Nasopalatine nerve: 0 objects, 0 meshes, 0 with faces
+              Greater palatine nerve: 0 objects, 0 meshes, 0 with faces
+              Lesser palatine nerve: 0 objects, 0 meshes, 0 with faces
+              Zygomatic nerve: 0 objects, 0 meshes, 0 with faces
+                Zygomaticotemporal nerve: 0 objects, 0 meshes, 0 with faces
+              Superior dental plexus: 0 objects, 0 meshes, 0 with faces
+              Infra-orbital nerve: 0 objects, 0 meshes, 0 with faces
+            Mandibular nerve: 0 objects, 0 meshes, 0 with faces
+              Anterior division of mandibular nerve: 0 objects, 0 meshes, 0 with faces
+                Deep temporal nerves: 0 objects, 0 meshes, 0 with faces
+                Buccal nerve: 0 objects, 0 meshes, 0 with faces
+              Posterior division of mandibular nerve: 0 objects, 0 meshes, 0 with faces
+                Auriculotemporal nerve: 0 objects, 0 meshes, 0 with faces
+                Lingual nerve: 0 objects, 0 meshes, 0 with faces
+                Inferior alveolar nerve: 0 objects, 0 meshes, 0 with faces
+                  Inferior dental plexus: 0 objects, 0 meshes, 0 with faces
+                  Mental nerve: 0 objects, 0 meshes, 0 with faces
+          Facial nerve (VII): 57 objects, 46 meshes, 46 with faces
+            Sensory root of facial nerve: 0 objects, 0 meshes, 0 with faces
+            Greater petrosal nerve: 0 objects, 0 meshes, 0 with faces
+            Chorda tympani: 2 objects, 0 meshes, 0 with faces
+            Facial nerve proper: 0 objects, 0 meshes, 0 with faces
+              Posterior auricular nerve: 0 objects, 0 meshes, 0 with faces
+              Parotid plexus: 0 objects, 0 meshes, 0 with faces
+          Vestibulocochlear nerve (VIII): 4 objects, 0 meshes, 0 with faces
+            Vestibular nerve: 1 objects, 0 meshes, 0 with faces
+              Superior branch of vestibular nerve: 0 objects, 0 meshes, 0 with faces
+              Inferior branch of vestibular nerve: 0 objects, 0 meshes, 0 with faces
+            Cochlear nerve: 1 objects, 1 meshes, 1 with faces
+          Glossopharyngeal nerve (IX): 2 objects, 0 meshes, 0 with faces
+            Tympanic nerve: 0 objects, 0 meshes, 0 with faces
+              Tympanic plexus: 0 objects, 0 meshes, 0 with faces
+          Vagus nerve (X): 2 objects, 0 meshes, 0 with faces
+            Pharyngeal branch of vagus nerve: 0 objects, 0 meshes, 0 with faces
+            Superior laryngeal nerve: 0 objects, 0 meshes, 0 with faces
+            Recurrent laryngeal nerve: 0 objects, 0 meshes, 0 with faces
+          Accessory nerve (XI): 10 objects, 8 meshes, 8 with faces
+          Hypoglossal nerve (XII): 15 objects, 4 meshes, 4 with faces
+        Spinal nerves: 2 objects, 1 meshes, 0 with faces
+          Cervical nerves: 4 objects, 1 meshes, 0 with faces
+            Posterior rami of cervical nerves: 0 objects, 0 meshes, 0 with faces
+            Anterior rami of cervical nerves: 0 objects, 0 meshes, 0 with faces
+          Cervical plexus: 2 objects, 1 meshes, 0 with faces
+            Deep branches of cervical plexus: 0 objects, 0 meshes, 0 with faces
+              Ansa cervicalis: 0 objects, 0 meshes, 0 with faces
+              Phrenic nerve: 0 objects, 0 meshes, 0 with faces
+            Superficial branches of cervical plexus: 0 objects, 0 meshes, 0 with faces
+          Brachial plexus: 2 objects, 1 meshes, 0 with faces
+            Supraclavicular part of brachial plexus: 5 objects, 1 meshes, 0 with faces
+              Superior trunk of brachial plexus: 6 objects, 0 meshes, 0 with faces
+              Middle trunk of brachial plexus: 6 objects, 0 meshes, 0 with faces
+              Inferior trunk of brachial plexus: 8 objects, 0 meshes, 0 with faces
+            Supraclavicular branches of brachial plexus: 8 objects, 0 meshes, 0 with faces
+              Long thoracic nerve: 4 objects, 2 meshes, 2 with faces
+              Dorsal scapular nerve: 8 objects, 6 meshes, 6 with faces
+              Suprascapular nerve: 6 objects, 4 meshes, 4 with faces
+              Subclavian nerve: 4 objects, 2 meshes, 2 with faces
+            Infraclavicular part of brachial plexus: 12 objects, 1 meshes, 0 with faces
+            Branches of lateral cord of brachial plexus: 2 objects, 1 meshes, 0 with faces
+              Lateral pectoral nerve: 8 objects, 6 meshes, 6 with faces
+              Musculocutaneous nerve: 12 objects, 8 meshes, 8 with faces
+            Branches of posterior cord of brachial plexus: 2 objects, 1 meshes, 0 with faces
+              Subscapular nerves: 0 objects, 0 meshes, 0 with faces
+              Radial nerve: 30 objects, 14 meshes, 14 with faces
+                Deep branch of radial nerve: 4 objects, 0 meshes, 0 with faces
+                Superficial branch of radial nerve: 4 objects, 0 meshes, 0 with faces
+              Axillary nerve: 14 objects, 8 meshes, 8 with faces
+            Branches of medial cord of brachial plexus: 4 objects, 1 meshes, 0 with faces
+              Medial antebrachial cutaneous nerve: 6 objects, 0 meshes, 0 with faces
+              Ulnar nerve: 40 objects, 22 meshes, 22 with faces
+                Dorsal branch of ulnar nerve: 4 objects, 0 meshes, 0 with faces
+                Superficial branch of ulnar nerve: 4 objects, 0 meshes, 0 with faces
+                  Common palmar digital branches of ulnar nerve: 2 objects, 0 meshes, 0 with faces
+            Median nerve: 44 objects, 30 meshes, 30 with faces
+              Common palmar digital branches of median nerve: 2 objects, 0 meshes, 0 with faces
+          Thoracic nerves: 2 objects, 1 meshes, 0 with faces
+            Posterior rami of thoracic nerves: 0 objects, 0 meshes, 0 with faces
+            Anterior rami of thoracic nerves: 0 objects, 0 meshes, 0 with faces
+              Intercostal nerves: 2 objects, 0 meshes, 0 with faces
+                Intercostal nerve: 0 objects, 0 meshes, 0 with faces
+                  Lateral cuaneous branch of intercostal nerve: 0 objects, 0 meshes, 0 with faces
+                    Lateral pectoral cutaneous branch of intercostal nerve: 0 objects, 0 meshes, 0 with faces
+                  Anterior cutaneous branch of intercostal nerve: 0 objects, 0 meshes, 0 with faces
+                    Anterior pectoral cutaneous branch of intercostal nerve: 0 objects, 0 meshes, 0 with faces
+              Subcostal nerve: 0 objects, 0 meshes, 0 with faces
+          Lumbar nerves: 2 objects, 1 meshes, 0 with faces
+            Posterior rami of lumbar nerves: 2 objects, 1 meshes, 0 with faces
+            Anterior rami of lumbar nerves: 2 objects, 1 meshes, 0 with faces
+              Iliohypogastric nerve: 2 objects, 0 meshes, 0 with faces
+              Ilio-inguinal nerve: 2 objects, 0 meshes, 0 with faces
+              Lumbosacral trunk: 0 objects, 0 meshes, 0 with faces
+          Sacral nerves: 0 objects, 0 meshes, 0 with faces
+            Posterior rami of sacral nerves: 0 objects, 0 meshes, 0 with faces
+            Anterior rami of sacral nerves: 0 objects, 0 meshes, 0 with faces
+          Coccygeal nerve: 0 objects, 0 meshes, 0 with faces
+          Lumbosacral plexus: 76 objects, 1 meshes, 0 with faces
+            Lumbar plexus: 28 objects, 1 meshes, 0 with faces
+              Branches of posterior part of lumbar plexus: 6 objects, 1 meshes, 0 with faces
+                Femoral nerve: 18 objects, 14 meshes, 14 with faces
+                  Saphenous nerve: 12 objects, 0 meshes, 0 with faces
+              Branches of anterior part of lumbar plexus: 8 objects, 1 meshes, 0 with faces
+                Genitofemoral nerve: 0 objects, 0 meshes, 0 with faces
+                Obturator nerve: 16 objects, 10 meshes, 10 with faces
+                  Anterior branch of obturator nerve: 2 objects, 0 meshes, 0 with faces
+                  Posterior branch of obturator nerve: 2 objects, 0 meshes, 0 with faces
+            Sacral plexus: 2 objects, 1 meshes, 0 with faces
+              Branches of posterior part of sacral plexus: 0 objects, 0 meshes, 0 with faces
+              Branches of anterior part of sacral plexus: 0 objects, 0 meshes, 0 with faces
+                Pudendal nerve: 0 objects, 0 meshes, 0 with faces
+                  Perineal nerve: 0 objects, 0 meshes, 0 with faces
+                    Superficial branch of perineal nerve: 0 objects, 0 meshes, 0 with faces
+                    Deep branch of perineal nerve: 0 objects, 0 meshes, 0 with faces
+              Posterior femoral cutaneous nerve: 0 objects, 0 meshes, 0 with faces
+              Sciatic nerve: 112 objects, 70 meshes, 70 with faces
+                Common fibular nerve: 6 objects, 4 meshes, 4 with faces
+                  Superficial fibular nerve: 12 objects, 4 meshes, 4 with faces
+                  Deep fibular nerve: 20 objects, 14 meshes, 14 with faces
+                Tibial nerve: 28 objects, 26 meshes, 26 with faces
+                  Medial sural cutaneous nerve: 0 objects, 0 meshes, 0 with faces
+                    Sural nerve: 0 objects, 0 meshes, 0 with faces
+                  Medial plantar nerve: 14 objects, 8 meshes, 8 with faces
+                    Common plantar digital branches of medial plantar nerve: 0 objects, 0 meshes, 0 with faces
+                  Lateral plantar nerve: 22 objects, 16 meshes, 16 with faces
+                    Superficial branch of lateral plantar nerve: 0 objects, 0 meshes, 0 with faces
+                      Common plantar digital branches of lateral plantar nerve: 0 objects, 0 meshes, 0 with faces
+            Coccygeal plexus: 0 objects, 0 meshes, 0 with faces
+        Automatic division of peripheral nervous system: 0 objects, 0 meshes, 0 with faces
+          Thoracolumbar part of autonomic division: 0 objects, 0 meshes, 0 with faces
+            Sympathetic trunk: 6 objects, 2 meshes, 2 with faces
+              Paravertebral ganglia: 0 objects, 0 meshes, 0 with faces
+                Ganglia of sympathetic trunk: 0 objects, 0 meshes, 0 with faces
+                  Cervical ganglia: 0 objects, 0 meshes, 0 with faces
+            Sympathetic nerves: 0 objects, 0 meshes, 0 with faces
+              Thoracic visceral nerves: 0 objects, 0 meshes, 0 with faces
+              Lesser thoracic splanchnic nerve: 0 objects, 0 meshes, 0 with faces
+            Prevertebral ganglia: 0 objects, 0 meshes, 0 with faces
+            Perivascular plexuses: 0 objects, 0 meshes, 0 with faces
+              Internal carotid plexus: 0 objects, 0 meshes, 0 with faces
+              External carotid plexus: 0 objects, 0 meshes, 0 with faces
+          Craniosacral part of autonomic division: 0 objects, 0 meshes, 0 with faces
+            Cranial part: 0 objects, 0 meshes, 0 with faces
+              Ciliary ganglion: 0 objects, 0 meshes, 0 with faces
+              Pterygopalatine ganglion: 0 objects, 0 meshes, 0 with faces
+              Submandibular ganglion: 0 objects, 0 meshes, 0 with faces
+              Otic ganglion: 0 objects, 0 meshes, 0 with faces
+            Vagal part of autonomic division: 0 objects, 0 meshes, 0 with faces
+              Anterior vagal trunk: 0 objects, 0 meshes, 0 with faces
+                Anterior gastric branches: 0 objects, 0 meshes, 0 with faces
+                Hepatic branches: 0 objects, 0 meshes, 0 with faces
+              Posterior vagal trunk: 0 objects, 0 meshes, 0 with faces
+                Posterior gastric branches: 0 objects, 0 meshes, 0 with faces
+            Sacral part of autonomic division: 0 objects, 0 meshes, 0 with faces
+          Visceral part of autonomic division: 0 objects, 0 meshes, 0 with faces
+            Thoracic plexuses: 0 objects, 0 meshes, 0 with faces
+              Cardiac plexus: 0 objects, 0 meshes, 0 with faces
+            Abdominal plexuses: 0 objects, 0 meshes, 0 with faces
+              Phrenic plexus: 0 objects, 0 meshes, 0 with faces
+              Coeliac plexus: 0 objects, 0 meshes, 0 with faces
+              Renal plexus: 0 objects, 0 meshes, 0 with faces
+              Inferior mesenteric plexus: 0 objects, 0 meshes, 0 with faces
+            Pelvic plexuses: 0 objects, 0 meshes, 0 with faces
+              Inferior hypogastric plexus: 0 objects, 0 meshes, 0 with faces
+                Rectal plexus: 0 objects, 0 meshes, 0 with faces
+                Uterovaginal plexus: 0 objects, 0 meshes, 0 with faces
+                Prostatic plexus: 0 objects, 0 meshes, 0 with faces
+            Enteric plexus: 0 objects, 0 meshes, 0 with faces
+      Sense organs: 27 objects, 18 meshes, 18 with faces
+        Olfactory organ: 0 objects, 0 meshes, 0 with faces
+          Olfactory part of nasal mucosa: 0 objects, 0 meshes, 0 with faces
+        Eye*: 16 objects, 12 meshes, 12 with faces
+          Eyeball: 0 objects, 0 meshes, 0 with faces
+            Fibrous layer of eyeball: 0 objects, 0 meshes, 0 with faces
+              Cornea: 0 objects, 0 meshes, 0 with faces
+              Sclera: 0 objects, 0 meshes, 0 with faces
+            Vascular layer of eyeball: 0 objects, 0 meshes, 0 with faces
+              Iris: 0 objects, 0 meshes, 0 with faces
+                Inner zone of iris: 0 objects, 0 meshes, 0 with faces
+              Ciliary body: 1 objects, 0 meshes, 0 with faces
+                Corona ciliaris: 0 objects, 0 meshes, 0 with faces
+                Ciliary muscle: 0 objects, 0 meshes, 0 with faces
+            Inner layer of eyeball: 0 objects, 0 meshes, 0 with faces
+              Retina: 0 objects, 0 meshes, 0 with faces
+                Nonvisual retina: 0 objects, 0 meshes, 0 with faces
+                Optic part of retina: 0 objects, 0 meshes, 0 with faces
+                  Neural layer of optical retina: 0 objects, 0 meshes, 0 with faces
+                    Macula: 0 objects, 0 meshes, 0 with faces
+                      Fovea centralis: 0 objects, 0 meshes, 0 with faces
+              Intraocular part of optic nerve: 0 objects, 0 meshes, 0 with faces
+                Optic disc: 0 objects, 0 meshes, 0 with faces
+            Anterior segment of eyeball: 0 objects, 0 meshes, 0 with faces
+              Anterior chamber of eyeball: 0 objects, 0 meshes, 0 with faces
+              Ciliary zonule: 1 objects, 0 meshes, 0 with faces
+              Lens: 0 objects, 0 meshes, 0 with faces
+                Anterior surface of lens: 0 objects, 0 meshes, 0 with faces
+                Posterior surface of lens: 0 objects, 0 meshes, 0 with faces
+            Posterior segment of eyeball: 0 objects, 0 meshes, 0 with faces
+              Postremal chamber of eyeball: 0 objects, 0 meshes, 0 with faces
+              Vitreous body: 0 objects, 0 meshes, 0 with faces
+          Accessory visual structures: 2 objects, 2 meshes, 2 with faces
+            Eyelids: 0 objects, 0 meshes, 0 with faces
+            Conjunctiva: 0 objects, 0 meshes, 0 with faces
+            Lacrimal apparatus: 11 objects, 10 meshes, 10 with faces
+              Lacrimal gland: 2 objects, 2 meshes, 2 with faces
+              Lacrimal papilla: 0 objects, 0 meshes, 0 with faces
+              Lacrimal canliculus: 4 objects, 4 meshes, 4 with faces
+              Lacrimal sac: 2 objects, 2 meshes, 2 with faces
+              Nasolacrimal duct: 2 objects, 2 meshes, 2 with faces
+        Ear: 0 objects, 0 meshes, 0 with faces
+          External ear: 0 objects, 0 meshes, 0 with faces
+            Auricle: 0 objects, 0 meshes, 0 with faces
+            External acoustic meatus: 0 objects, 0 meshes, 0 with faces
+            Tympanic membrane: 2 objects, 2 meshes, 2 with faces
+          Middle ear: 0 objects, 0 meshes, 0 with faces
+            Tympanic cavity: 0 objects, 0 meshes, 0 with faces
+              Epitympanic recess: 0 objects, 0 meshes, 0 with faces
+              Tympanic cavity proper: 0 objects, 0 meshes, 0 with faces
+              Recesses of tympanic membrane: 0 objects, 0 meshes, 0 with faces
+            Walls of tympanic cavity: 0 objects, 0 meshes, 0 with faces
+              Jugular wall of tympanic cavity: 0 objects, 0 meshes, 0 with faces
+              Carotid wall of tympanic cavity: 0 objects, 0 meshes, 0 with faces
+              Labyrinthine wall of tympanic cavity: 0 objects, 0 meshes, 0 with faces
+                Promontory of tympanic cavity: 0 objects, 0 meshes, 0 with faces
+                Cochlear window: 0 objects, 0 meshes, 0 with faces
+              Mastoid wall of tympanic cavity: 0 objects, 0 meshes, 0 with faces
+                Aditus to mastoid antrum: 0 objects, 0 meshes, 0 with faces
+              Membranous wall of tympanic cavity: 0 objects, 0 meshes, 0 with faces
+            Auditory tube: 0 objects, 0 meshes, 0 with faces
+              Bony part of auditory tube: 0 objects, 0 meshes, 0 with faces
+              Cartilaginous part of auditory tube: 0 objects, 0 meshes, 0 with faces
+              Mucosa of auditory tube: 0 objects, 0 meshes, 0 with faces
+          Internal ear: 0 objects, 0 meshes, 0 with faces
+            Bony labyrinth: 0 objects, 0 meshes, 0 with faces
+              Perilymphatic space: 0 objects, 0 meshes, 0 with faces
+                Perilymphatic duct: 0 objects, 0 meshes, 0 with faces
+              Vestibule: 18 objects, 10 meshes, 2 with faces
+                Elliptical recess: 0 objects, 0 meshes, 0 with faces
+              Walls of vestibule: 0 objects, 0 meshes, 0 with faces
+                Maculae cribrosae: 0 objects, 0 meshes, 0 with faces
+              Semicircular canals: 0 objects, 0 meshes, 0 with faces
+                Anterior semicircular canal: 0 objects, 0 meshes, 0 with faces
+                Posterior semicircular canal: 0 objects, 0 meshes, 0 with faces
+                Common bony limb: 0 objects, 0 meshes, 0 with faces
+                Lateral semicircular canal: 0 objects, 0 meshes, 0 with faces
+              Cochlea: 8 objects, 5 meshes, 2 with faces
+              Walls of cochlea: 0 objects, 0 meshes, 0 with faces
+                Osseus spiral lamina: 0 objects, 0 meshes, 0 with faces
+                  Tympanic lamella: 0 objects, 0 meshes, 0 with faces
+                Modiolous of cochlea: 0 objects, 0 meshes, 0 with faces
+              Internal acoustic meatus: 0 objects, 0 meshes, 0 with faces
+                Fundus of internal acoustic meatus: 0 objects, 0 meshes, 0 with faces
+                  Inferior vestibular area: 0 objects, 0 meshes, 0 with faces
+                  Cochlear area: 0 objects, 0 meshes, 0 with faces
+            Membranous labyrinth: 0 objects, 0 meshes, 0 with faces
+              Endolymphatic space: 0 objects, 0 meshes, 0 with faces
+              Vestibular labyrinth: 0 objects, 0 meshes, 0 with faces
+                Utricule: 0 objects, 0 meshes, 0 with faces
+                Saccule: 0 objects, 0 meshes, 0 with faces
+                Utriculosaccural duct: 0 objects, 0 meshes, 0 with faces
+                Semicircular duct: 0 objects, 0 meshes, 0 with faces
+                  Anterior semicircular duct: 0 objects, 0 meshes, 0 with faces
+                    Anterior membranous ampulla: 0 objects, 0 meshes, 0 with faces
+                  Posterior semicircular duct: 0 objects, 0 meshes, 0 with faces
+                    Posterior membranous ampulla: 0 objects, 0 meshes, 0 with faces
+                  Common membranous limb: 0 objects, 0 meshes, 0 with faces
+                  Lateral semicircular duct: 0 objects, 0 meshes, 0 with faces
+                    Lateral membranous ampulla: 0 objects, 0 meshes, 0 with faces
+              Cochlear duct: 0 objects, 0 meshes, 0 with faces
+                External wall of cochlear duct: 0 objects, 0 meshes, 0 with faces
+                Spiral membrane: 0 objects, 0 meshes, 0 with faces
+        Gustatory organ: 0 objects, 0 meshes, 0 with faces
+    Visceral systems: 0 objects, 0 meshes, 0 with faces
+      Digestive system: 87 objects, 78 meshes, 65 with faces
+        Mouth: 14 objects, 10 meshes, 10 with faces
+          Internal surface of cheek: 0 objects, 0 meshes, 0 with faces
+          Palate: 0 objects, 0 meshes, 0 with faces
+            Soft palate: 0 objects, 0 meshes, 0 with faces
+          Mucosa of mouth: 0 objects, 0 meshes, 0 with faces
+          Gingiva: 0 objects, 0 meshes, 0 with faces
+          Oral cavity: 0 objects, 0 meshes, 0 with faces
+          Salivary glands: 0 objects, 0 meshes, 0 with faces
+            Major salivary glands: 0 objects, 0 meshes, 0 with faces
+              Parotid gland: 0 objects, 0 meshes, 0 with faces
+              Sublingual gland: 0 objects, 0 meshes, 0 with faces
+              Submandibular gland: 0 objects, 0 meshes, 0 with faces
+            Minor salivary glands: 0 objects, 0 meshes, 0 with faces
+          Tongue: 0 objects, 0 meshes, 0 with faces
+            Dorsum of tongue: 0 objects, 0 meshes, 0 with faces
+              Posterior part of tongue: 0 objects, 0 meshes, 0 with faces
+                Foramen caecum of tongue: 0 objects, 0 meshes, 0 with faces
+            Inferior surface of tongue: 0 objects, 0 meshes, 0 with faces
+            Mucosa of tongue: 0 objects, 0 meshes, 0 with faces
+            Lingual papillae: 0 objects, 0 meshes, 0 with faces
+        Fauces: 0 objects, 0 meshes, 0 with faces
+          Palatoglossal arch: 0 objects, 0 meshes, 0 with faces
+          Palatopharyngeal arch: 0 objects, 0 meshes, 0 with faces
+          Tonsillar fossa: 0 objects, 0 meshes, 0 with faces
+        Pharynx: 0 objects, 0 meshes, 0 with faces
+          Submucosa of pharynx: 0 objects, 0 meshes, 0 with faces
+          Nasopharynx: 0 objects, 0 meshes, 0 with faces
+            Vault of pharynx: 0 objects, 0 meshes, 0 with faces
+            Torus tubaris: 0 objects, 0 meshes, 0 with faces
+          Oropharynx: 0 objects, 0 meshes, 0 with faces
+          Laryngopharynx: 0 objects, 0 meshes, 0 with faces
+          Peripharyngeal space: 0 objects, 0 meshes, 0 with faces
+        Digestive canal: 11 objects, 9 meshes, 9 with faces
+          Oesophagus: 1 objects, 0 meshes, 0 with faces
+            Muscular layer of oesophagus: 0 objects, 0 meshes, 0 with faces
+            Thoracic part of oesophagus: 0 objects, 0 meshes, 0 with faces
+            Abdominal part of oesophagus: 0 objects, 0 meshes, 0 with faces
+          Stomach: 0 objects, 0 meshes, 0 with faces
+            Lesser curvature of stomach: 0 objects, 0 meshes, 0 with faces
+            Muscular layer of stomach: 0 objects, 0 meshes, 0 with faces
+            Mucosa of stomach: 0 objects, 0 meshes, 0 with faces
+            Cardia: 0 objects, 0 meshes, 0 with faces
+            Fundus of stomach: 0 objects, 0 meshes, 0 with faces
+              Fornix of stomach: 0 objects, 0 meshes, 0 with faces
+            Body of stomach: 0 objects, 0 meshes, 0 with faces
+            Pyloric part: 0 objects, 0 meshes, 0 with faces
+              Pylorus: 0 objects, 0 meshes, 0 with faces
+          Small intestine: 0 objects, 0 meshes, 0 with faces
+            Muscular layer of small intestine: 0 objects, 0 meshes, 0 with faces
+            Mucosa of small intestine: 0 objects, 0 meshes, 0 with faces
+            Duodenum: 0 objects, 0 meshes, 0 with faces
+              Superior part of duodenum: 0 objects, 0 meshes, 0 with faces
+            Ileum: 0 objects, 0 meshes, 0 with faces
+          Large intestine: 0 objects, 0 meshes, 0 with faces
+            Mucosa of large intestine: 0 objects, 0 meshes, 0 with faces
+            Caecum: 0 objects, 0 meshes, 0 with faces
+              Ileal orifice: 0 objects, 0 meshes, 0 with faces
+              Vermiform appendix: 0 objects, 0 meshes, 0 with faces
+            Colon: 0 objects, 0 meshes, 0 with faces
+              Muscular layer of colon: 0 objects, 0 meshes, 0 with faces
+                Longitudinal muscular layer of colon: 0 objects, 0 meshes, 0 with faces
+                  Taeniae coli: 0 objects, 0 meshes, 0 with faces
+            Rectum: 0 objects, 0 meshes, 0 with faces
+              Lateral flexures of rectum: 0 objects, 0 meshes, 0 with faces
+              Muscular layer of rectum: 0 objects, 0 meshes, 0 with faces
+          Anal canal: 0 objects, 0 meshes, 0 with faces
+        Liver: 8 objects, 8 meshes, 8 with faces
+          Diaphragmatic surface of liver: 0 objects, 0 meshes, 0 with faces
+            Superior surface of liver: 0 objects, 0 meshes, 0 with faces
+            Bare area of liver: 0 objects, 0 meshes, 0 with faces
+          Visceral surface of liver: 0 objects, 0 meshes, 0 with faces
+            Main portal fissure: 0 objects, 0 meshes, 0 with faces
+            Umbilical fissure: 0 objects, 0 meshes, 0 with faces
+          Inferior border of liver: 0 objects, 0 meshes, 0 with faces
+          Left lobe of liver: 0 objects, 0 meshes, 0 with faces
+          Caudate lobe: 0 objects, 0 meshes, 0 with faces
+          Portal tract: 0 objects, 0 meshes, 0 with faces
+          Left part of liver: 0 objects, 0 meshes, 0 with faces
+            Left lateral division of liver: 0 objects, 0 meshes, 0 with faces
+            Left medial division of liver: 0 objects, 0 meshes, 0 with faces
+          Posterior part of liver: 0 objects, 0 meshes, 0 with faces
+          Right part of liver: 0 objects, 0 meshes, 0 with faces
+            Right medial division of liver: 0 objects, 0 meshes, 0 with faces
+            Right lateral division of liver: 0 objects, 0 meshes, 0 with faces
+        Gallbladder: 0 objects, 0 meshes, 0 with faces
+          Mucosa of gallblader: 0 objects, 0 meshes, 0 with faces
+        Extrahepatic bile ducts: 0 objects, 0 meshes, 0 with faces
+          Common hepatic duct: 0 objects, 0 meshes, 0 with faces
+            Right hepatic duct: 0 objects, 0 meshes, 0 with faces
+            Left hepatic duct: 0 objects, 0 meshes, 0 with faces
+          Cystic duct: 0 objects, 0 meshes, 0 with faces
+          Bile duct: 0 objects, 0 meshes, 0 with faces
+            Pancreatic part of bile duct: 0 objects, 0 meshes, 0 with faces
+              Sphincter of bile duct: 0 objects, 0 meshes, 0 with faces
+            Intramural part of bile duct: 0 objects, 0 meshes, 0 with faces
+              Hepatopancreatic ampulla: 0 objects, 0 meshes, 0 with faces
+        Pancreas: 0 objects, 0 meshes, 0 with faces
+          Head of pancreas: 0 objects, 0 meshes, 0 with faces
+          Body of pancreas: 0 objects, 0 meshes, 0 with faces
+          Pancreatic duct: 0 objects, 0 meshes, 0 with faces
+      Respiratory system: 41 objects, 13 meshes, 7 with faces
+        Nose: 0 objects, 0 meshes, 0 with faces
+          Nasal septum: 0 objects, 0 meshes, 0 with faces
+          Lateral wall of nasal cavity: 0 objects, 0 meshes, 0 with faces
+            Semilunar hiatus: 0 objects, 0 meshes, 0 with faces
+            Mucosa of nasal cavity: 0 objects, 0 meshes, 0 with faces
+          Roof of nasal cavity: 0 objects, 0 meshes, 0 with faces
+          Nasal cavity: 0 objects, 0 meshes, 0 with faces
+            Middle nasal meatus: 0 objects, 0 meshes, 0 with faces
+        Paranasal sinuses: 0 objects, 0 meshes, 0 with faces
+          Ethmoid cells: 0 objects, 0 meshes, 0 with faces
+        Larynx: 0 objects, 0 meshes, 0 with faces
+          Epiglottis: 0 objects, 0 meshes, 0 with faces
+          Ary-epiglottic fold: 0 objects, 0 meshes, 0 with faces
+          Glottis: 0 objects, 0 meshes, 0 with faces
+          Laryngeal cavity: 0 objects, 0 meshes, 0 with faces
+            Laryngeal inlet: 0 objects, 0 meshes, 0 with faces
+            Laryngeal ventricle: 0 objects, 0 meshes, 0 with faces
+            Rima glottidis: 0 objects, 0 meshes, 0 with faces
+        Tracheobronchial tree: 0 objects, 0 meshes, 0 with faces
+          Trachea: 0 objects, 0 meshes, 0 with faces
+            Fibromusculocartilaginous layer of trachea: 0 objects, 0 meshes, 0 with faces
+          Bronchi: 29 objects, 1 meshes, 1 with faces
+            Intrapulmonary bronchi: 0 objects, 0 meshes, 0 with faces
+            Bronchus: 0 objects, 0 meshes, 0 with faces
+            Right main bronchus: 0 objects, 0 meshes, 0 with faces
+              Right superior lobar bronchus: 0 objects, 0 meshes, 0 with faces
+              Intermediate bronchus: 0 objects, 0 meshes, 0 with faces
+                Middle lobar bronchus: 0 objects, 0 meshes, 0 with faces
+                Right inferior lobar bronchus: 0 objects, 0 meshes, 0 with faces
+            Left main bronchus: 0 objects, 0 meshes, 0 with faces
+              Left superior lobar bronchus: 0 objects, 0 meshes, 0 with faces
+              Left inferior lobar bronchus: 0 objects, 0 meshes, 0 with faces
+        Lungs: 5 objects, 5 meshes, 5 with faces
+          Medial surface of lung: 0 objects, 0 meshes, 0 with faces
+          Lobe of lung: 0 objects, 0 meshes, 0 with faces
+            Bronchopulmonary segment: 0 objects, 0 meshes, 0 with faces
+          Right lung: 0 objects, 0 meshes, 0 with faces
+            Superior lobe of right lung: 0 objects, 0 meshes, 0 with faces
+            Middle lobe of right lung: 0 objects, 0 meshes, 0 with faces
+            Inferior lobe of right lung: 0 objects, 0 meshes, 0 with faces
+          Left lung: 0 objects, 0 meshes, 0 with faces
+            Superior lobe of left lung: 0 objects, 0 meshes, 0 with faces
+              Lingula of left lung: 0 objects, 0 meshes, 0 with faces
+            Inferior lobe of left lung: 0 objects, 0 meshes, 0 with faces
+      Thoracic cavity: 0 objects, 0 meshes, 0 with faces
+        Pleural cavity: 0 objects, 0 meshes, 0 with faces
+          Pleural recesses: 0 objects, 0 meshes, 0 with faces
+        Pleura: 0 objects, 0 meshes, 0 with faces
+          Parietal pleura: 0 objects, 0 meshes, 0 with faces
+        Mediastinum: 0 objects, 0 meshes, 0 with faces
+          Inferior mediastinum: 0 objects, 0 meshes, 0 with faces
+            Anterior mediastinum: 0 objects, 0 meshes, 0 with faces
+              Sternopericardial ligaments: 0 objects, 0 meshes, 0 with faces
+            Middle mediastinum: 0 objects, 0 meshes, 0 with faces
+              Pericardium: 0 objects, 0 meshes, 0 with faces
+                Serous pericardium: 0 objects, 0 meshes, 0 with faces
+                Pericardial sac: 0 objects, 0 meshes, 0 with faces
+                Pericardial cavity: 0 objects, 0 meshes, 0 with faces
+            Posterior mediastinum: 0 objects, 0 meshes, 0 with faces
+      Urinary system: 9 objects, 6 meshes, 5 with faces
+        Kidney: 0 objects, 0 meshes, 0 with faces
+          Medial border of kidney: 0 objects, 0 meshes, 0 with faces
+          Kidney lobe: 0 objects, 0 meshes, 0 with faces
+            Cortex of kidney lobe: 0 objects, 0 meshes, 0 with faces
+            Renal pyramid: 0 objects, 0 meshes, 0 with faces
+              Renal papilla: 0 objects, 0 meshes, 0 with faces
+                Cribriform area: 0 objects, 0 meshes, 0 with faces
+          Renal pelvis: 0 objects, 0 meshes, 0 with faces
+            Major calices: 0 objects, 0 meshes, 0 with faces
+        Ureter: 0 objects, 0 meshes, 0 with faces
+        Urinary bladder: 0 objects, 0 meshes, 0 with faces
+          Muscular layer of bladder: 0 objects, 0 meshes, 0 with faces
+            Trigonal muscles: 0 objects, 0 meshes, 0 with faces
+            Detrusor vesicae: 0 objects, 0 meshes, 0 with faces
+              Bladder neck part of detrusor vesicae: 0 objects, 0 meshes, 0 with faces
+          Mucosa of bladder: 0 objects, 0 meshes, 0 with faces
+            Trigone of bladder: 0 objects, 0 meshes, 0 with faces
+        Urethra: 0 objects, 0 meshes, 0 with faces
+          Female urethra: 0 objects, 0 meshes, 0 with faces
+            Intramural part of female urethra: 0 objects, 0 meshes, 0 with faces
+            Membranous part of female urethra: 0 objects, 0 meshes, 0 with faces
+            Muscular layer of female urethra: 0 objects, 0 meshes, 0 with faces
+            Mucosa of female urethra: 0 objects, 0 meshes, 0 with faces
+            Para-urethral glands of female urethra: 0 objects, 0 meshes, 0 with faces
+          Male urethra: 0 objects, 0 meshes, 0 with faces
+            Intramural part of male urethra: 0 objects, 0 meshes, 0 with faces
+            Prostatic urethra: 0 objects, 0 meshes, 0 with faces
+              Seminal colliculus: 0 objects, 0 meshes, 0 with faces
+            Membranous part of male urthra: 0 objects, 0 meshes, 0 with faces
+            Spongy urethra: 0 objects, 0 meshes, 0 with faces
+            Muscular layer of male urethra: 0 objects, 0 meshes, 0 with faces
+            Mucosa of male urethra: 0 objects, 0 meshes, 0 with faces
+            Para-urthral glands of male urethra: 0 objects, 0 meshes, 0 with faces
+      Genital systems': 19 objects, 15 meshes, 10 with faces
+        Female genital system': 0 objects, 0 meshes, 0 with faces
+          Female internal genitalia': 0 objects, 0 meshes, 0 with faces
+            Ovary': 0 objects, 0 meshes, 0 with faces
+            Uterine tube': 0 objects, 0 meshes, 0 with faces
+            Uterus': 0 objects, 0 meshes, 0 with faces
+            Vagina': 0 objects, 0 meshes, 0 with faces
+            Epoophoron': 0 objects, 0 meshes, 0 with faces
+              Longitudinal duct of epoophoron': 0 objects, 0 meshes, 0 with faces
+            Paroophoron': 0 objects, 0 meshes, 0 with faces
+          Female external genitalia': 0 objects, 0 meshes, 0 with faces
+            Vulva': 0 objects, 0 meshes, 0 with faces
+            Clitoris': 0 objects, 0 meshes, 0 with faces
+        Male genital system': 0 objects, 0 meshes, 0 with faces
+          Male internal genitalia': 0 objects, 0 meshes, 0 with faces
+          Male external genitalia': 0 objects, 0 meshes, 0 with faces
+            Penis': 0 objects, 0 meshes, 0 with faces
+            Scrotum': 0 objects, 0 meshes, 0 with faces
+      Abdominopelvic cavity: 0 objects, 0 meshes, 0 with faces
+        Peritoneal cavity: 0 objects, 0 meshes, 0 with faces
+          Omental bursa: 0 objects, 0 meshes, 0 with faces
+          Abdominal recesses of peritoneal cavity: 0 objects, 0 meshes, 0 with faces
+            Subhepatic space: 0 objects, 0 meshes, 0 with faces
+          Pelvic recesses of peritoneal cavity: 0 objects, 0 meshes, 0 with faces
+        Peritoneum: 0 objects, 0 meshes, 0 with faces
+          Parietal peritoneum: 0 objects, 0 meshes, 0 with faces
+        Peritoneal structures: 3 objects, 3 meshes, 3 with faces
+          Mesentery: 0 objects, 0 meshes, 0 with faces
+          Mesocolon: 0 objects, 0 meshes, 0 with faces
+          Lesser omentum: 0 objects, 0 meshes, 0 with faces
+          Greater omentum: 0 objects, 0 meshes, 0 with faces
+          Peritoneal ligaments of liver: 0 objects, 0 meshes, 0 with faces
+            Coronary ligament: 0 objects, 0 meshes, 0 with faces
+          Posterior parietal peritoneal structures: 0 objects, 0 meshes, 0 with faces
+            Suspensory muscle of duodenum: 0 objects, 0 meshes, 0 with faces
+          Anterior parietal peritoneal structures: 0 objects, 0 meshes, 0 with faces
+          Pelvic peritoneal structures: 0 objects, 0 meshes, 0 with faces
+            Broad ligament of uterus: 0 objects, 0 meshes, 0 with faces
+        Visceral fascia of abdominopelvic cavity: 0 objects, 0 meshes, 0 with faces
+          Abdominal visceral fascia: 0 objects, 0 meshes, 0 with faces
+          Pelvic visceral fascia: 0 objects, 0 meshes, 0 with faces
+        Extraperitoneal space: 0 objects, 0 meshes, 0 with faces
+          Retroperitoneal space: 0 objects, 0 meshes, 0 with faces
+            Retroperitoneal fascia: 0 objects, 0 meshes, 0 with faces
+              Renal fascia: 0 objects, 0 meshes, 0 with faces
+          Infraperitoneal space: 0 objects, 0 meshes, 0 with faces
+            Pelvic extraperitoneal fascia: 0 objects, 0 meshes, 0 with faces
+              Parametrium: 0 objects, 0 meshes, 0 with faces
+            Smooth muscles of infraperitoneal space: 0 objects, 0 meshes, 0 with faces
+              Recto-urethral muscles: 0 objects, 0 meshes, 0 with faces
+      Lymphoid system: 54 objects, 54 meshes, 54 with faces
+        Primary lymphoid organs: 0 objects, 0 meshes, 0 with faces
+          Thymus: 0 objects, 0 meshes, 0 with faces
+            Lobe of thymus: 0 objects, 0 meshes, 0 with faces
+              Lobules of thymus: 0 objects, 0 meshes, 0 with faces
+        Secondary lymphoid organs: 0 objects, 0 meshes, 0 with faces
+          Spleen: 0 objects, 0 meshes, 0 with faces
+            Visceral surface of spleen: 0 objects, 0 meshes, 0 with faces
+            Splenic pulp: 0 objects, 0 meshes, 0 with faces
+          Pharyngeal lymphoid ring: 0 objects, 0 meshes, 0 with faces
+            Lingual tonsil: 0 objects, 0 meshes, 0 with faces
+            Palatine tonsil: 0 objects, 0 meshes, 0 with faces
+            Pharyngeal tonsil: 0 objects, 0 meshes, 0 with faces
+            Tubal tonsil: 0 objects, 0 meshes, 0 with faces
+          Lymph nodes: 0 objects, 0 meshes, 0 with faces
+            Lymph node: 0 objects, 0 meshes, 0 with faces
+            Lymph nodes of head: 0 objects, 0 meshes, 0 with faces
+              Deep parotid nodes: 0 objects, 0 meshes, 0 with faces
+              Facial nodes: 0 objects, 0 meshes, 0 with faces
+            Lymph nodes of neck: 0 objects, 0 meshes, 0 with faces
+              Anterior cervical nodes: 0 objects, 0 meshes, 0 with faces
+                Deep anterior cervical nodes: 0 objects, 0 meshes, 0 with faces
+                  Infrahyoid nodes: 0 objects, 0 meshes, 0 with faces
+              Lateral cervical nodes: 0 objects, 0 meshes, 0 with faces
+                Superior deep lateral cervical nodes: 0 objects, 0 meshes, 0 with faces
+                Inferior deep lateral cervical nodes: 0 objects, 0 meshes, 0 with faces
+            Lymph nodes of upper limb: 0 objects, 0 meshes, 0 with faces
+              Axillary nodes: 0 objects, 0 meshes, 0 with faces
+              Cubital nodes: 0 objects, 0 meshes, 0 with faces
+            Thoracic lymph nodes: 0 objects, 0 meshes, 0 with faces
+              Parietal thoracic lymph nodes: 0 objects, 0 meshes, 0 with faces
+              Mediastinal lymph nodes: 0 objects, 0 meshes, 0 with faces
+                Tracheobronchial nodes: 0 objects, 0 meshes, 0 with faces
+              Pulmonary lymph nodes: 0 objects, 0 meshes, 0 with faces
+            Abdominal lymph nodes: 0 objects, 0 meshes, 0 with faces
+              Parietal lymph nodes: 0 objects, 0 meshes, 0 with faces
+                Left lumbar nodes: 0 objects, 0 meshes, 0 with faces
+                Right lumbar nodes: 0 objects, 0 meshes, 0 with faces
+              Visceral lymph nodes: 0 objects, 0 meshes, 0 with faces
+                Pyloric nodes: 0 objects, 0 meshes, 0 with faces
+                Pancreatic nodes: 0 objects, 0 meshes, 0 with faces
+                Pancreaticoduodenal nodes: 0 objects, 0 meshes, 0 with faces
+                Hepatic nodes: 0 objects, 0 meshes, 0 with faces
+                Superior mesenteric nodes: 0 objects, 0 meshes, 0 with faces
+                Inferior mesenteric nodes: 0 objects, 0 meshes, 0 with faces
+            Pelvic lymph nodes: 0 objects, 0 meshes, 0 with faces
+              Parietal pelvic lymph nodes: 0 objects, 0 meshes, 0 with faces
+                Common iliac nodes: 0 objects, 0 meshes, 0 with faces
+                External iliac nodes: 0 objects, 0 meshes, 0 with faces
+                Internal iliac nodes: 0 objects, 0 meshes, 0 with faces
+                  Gluteal nodes: 0 objects, 0 meshes, 0 with faces
+              Visceral pelvic lymph nodes: 0 objects, 0 meshes, 0 with faces
+                Paravesical nodes: 0 objects, 0 meshes, 0 with faces
+            Lymph nodes of lower limb: 0 objects, 0 meshes, 0 with faces
+              Inguinal lymph nodes: 0 objects, 0 meshes, 0 with faces
+                Superficial inguinal nodes: 0 objects, 0 meshes, 0 with faces
+                Deep inguinal nodes: 0 objects, 0 meshes, 0 with faces
+              Popliteal lymph nodes: 0 objects, 0 meshes, 0 with faces
+      Endocrine glands: 8 objects, 8 meshes, 6 with faces
+        Hypophysis: 0 objects, 0 meshes, 0 with faces
+          Adenohypophysis: 0 objects, 0 meshes, 0 with faces
+          Neurohypophysis: 0 objects, 0 meshes, 0 with faces
+        Thyroid gland: 0 objects, 0 meshes, 0 with faces
+          Lobe of thyroid gland: 0 objects, 0 meshes, 0 with faces
+        Parathyroid glands: 0 objects, 0 meshes, 0 with faces
+        Suprarenal gland: 0 objects, 0 meshes, 0 with faces
+        Paraganglia: 0 objects, 0 meshes, 0 with faces
+    Regions of human body: 0 objects, 0 meshes, 0 with faces
+      Regions of head: 2 objects, 1 meshes, 0 with faces
+        Regions of epicranium: 8 objects, 8 meshes, 8 with faces
+          Frontal region: 4 objects, 4 meshes, 4 with faces
+        Auricular region: 44 objects, 43 meshes, 42 with faces
+          Concha of auricle: 6 objects, 6 meshes, 6 with faces
+        Regions of face: 20 objects, 17 meshes, 14 with faces
+          Orbital region: 8 objects, 5 meshes, 2 with faces
+          Nasal region: 9 objects, 5 meshes, 2 with faces
+          Oral region: 12 objects, 11 meshes, 10 with faces
+      Regions of neck: 4 objects, 3 meshes, 2 with faces
+        Anterior region of neck: 2 objects, 1 meshes, 0 with faces
+          Suprahyoid region: 6 objects, 5 meshes, 4 with faces
+          Infrahyoid region: 6 objects, 5 meshes, 4 with faces
+        Sternocleidomastoid region: 6 objects, 5 meshes, 4 with faces
+        Lateral region of neck: 4 objects, 4 meshes, 4 with faces
+      Regions of thorax: 6 objects, 4 meshes, 2 with faces
+        Anterior region of thorax: 6 objects, 6 meshes, 6 with faces
+          Pectoral region: 6 objects, 6 meshes, 6 with faces
+      Regions of abdomen: 10 objects, 9 meshes, 8 with faces
+        Epigastric region: 2 objects, 2 meshes, 2 with faces
+        Umbilical region: 4 objects, 4 meshes, 4 with faces
+      Regions of perineum: 4 objects, 3 meshes, 2 with faces
+        Anal region: 2 objects, 2 meshes, 2 with faces
+      Regions of upper limb: 4 objects, 3 meshes, 2 with faces
+        Axillary region: 0 objects, 0 meshes, 0 with faces
+        Brachial region: 2 objects, 2 meshes, 2 with faces
+          Anterior region of arm: 6 objects, 6 meshes, 6 with faces
+        Cubital region: 4 objects, 3 meshes, 2 with faces
+          Anterior region of elbow: 4 objects, 4 meshes, 4 with faces
+        Antebrachial region: 10 objects, 9 meshes, 8 with faces
+        Carpal region: 8 objects, 7 meshes, 6 with faces
+        Region of hand: 2 objects, 2 meshes, 2 with faces
+          Palm: 2 objects, 2 meshes, 2 with faces
+          Region of digits of hand: 4 objects, 4 meshes, 4 with faces
+      Regions of lower limb: 4 objects, 3 meshes, 2 with faces
+        Gluteal region: 4 objects, 4 meshes, 4 with faces
+        Femoral region: 2 objects, 2 meshes, 2 with faces
+          Anterior region of thigh: 4 objects, 4 meshes, 4 with faces
+        Knee region: 2 objects, 2 meshes, 2 with faces
+          Posterior region of knee: 4 objects, 4 meshes, 4 with faces
+        Leg region: 4 objects, 3 meshes, 2 with faces
+          Posterior region of leg: 2 objects, 2 meshes, 2 with faces
+        Talocrural region: 2 objects, 2 meshes, 2 with faces
+          Posterior region of ankle: 8 objects, 8 meshes, 8 with faces
+        Regions of foot: 8 objects, 8 meshes, 8 with faces
+          Sole: 6 objects, 6 meshes, 6 with faces
+            Longitudinal arch of foot: 4 objects, 4 meshes, 4 with faces
+          Metatarsal region: 4 objects, 4 meshes, 4 with faces
+          Region of digits of foot: 4 objects, 4 meshes, 4 with faces
+      Integument: 0 objects, 0 meshes, 0 with faces
+        Skin: 0 objects, 0 meshes, 0 with faces
+          Dermis: 0 objects, 0 meshes, 0 with faces
+            Papillary layer: 0 objects, 0 meshes, 0 with faces
+            Reticular layer: 0 objects, 0 meshes, 0 with faces
+        Skin appendages: 0 objects, 0 meshes, 0 with faces
+          Hairs: 7 objects, 6 meshes, 6 with faces
+          Nail: 4 objects, 4 meshes, 4 with faces
+            Nail plate: 4 objects, 4 meshes, 4 with faces
+          Skin glands: 0 objects, 0 meshes, 0 with faces
+            Sweat glands: 0 objects, 0 meshes, 0 with faces
+        Subcutaneous tissue: 0 objects, 0 meshes, 0 with faces
+          Fatty layer of subcutaneous tissue: 0 objects, 0 meshes, 0 with faces
+          Subcutaneous tissue of abdomen: 0 objects, 0 meshes, 0 with faces
+          Subcutaneous tissue of peritoneum: 0 objects, 0 meshes, 0 with faces
+      Main divisions: 0 objects, 0 meshes, 0 with faces
+        Head: 1434 objects, 877 meshes, 576 with faces
+          Neurocranial part of head: 0 objects, 0 meshes, 0 with faces
+            Helix: 0 objects, 0 meshes, 0 with faces
+            Antihelix: 0 objects, 0 meshes, 0 with faces
+          Face: 0 objects, 0 meshes, 0 with faces
+            External nose: 0 objects, 0 meshes, 0 with faces
+            Mouth': 0 objects, 0 meshes, 0 with faces
+        Neck: 257 objects, 189 meshes, 165 with faces
+        Trunk: 1159 objects, 692 meshes, 583 with faces
+          Thorax: 209 objects, 135 meshes, 94 with faces
+          Abdomen: 92 objects, 81 meshes, 76 with faces
+          Pelvis: 22 objects, 15 meshes, 15 with faces
+          Anterior trunk: 0 objects, 0 meshes, 0 with faces
+          Back: 200 objects, 178 meshes, 154 with faces
+          Regions of trunk: 42 objects, 42 meshes, 42 with faces
+        Left lower limb: 448 objects, 311 meshes, 268 with faces
+        Right lower limb: 509 objects, 341 meshes, 267 with faces
+        Left upper limb: 322 objects, 219 meshes, 203 with faces
+        Right upper limb: 381 objects, 249 meshes, 203 with faces
+        Left hand: 42 objects, 42 meshes, 42 with faces
+          Metacarpal bones of left hand: 0 objects, 0 meshes, 0 with faces
+        Right hand: 96 objects, 96 meshes, 96 with faces
+          Metacarpal bones of right hand: 0 objects, 0 meshes, 0 with faces
+        Left foot: 96 objects, 56 meshes, 47 with faces
+        Right foot: 304 objects, 187 meshes, 101 with faces
+    Reference lines, planes & movements': 0 objects, 0 meshes, 0 with faces
+      General terms: 14 objects, 14 meshes, 14 with faces
+      Reference planes: 0 objects, 0 meshes, 0 with faces
+        Longitudinal planes: 0 objects, 0 meshes, 0 with faces
+          Sagittal planes: 3 objects, 3 meshes, 3 with faces
+        Transverse planes: 1 objects, 1 meshes, 1 with faces
+      Reference lines: 8 objects, 8 meshes, 8 with faces
+      Movements: 11 objects, 11 meshes, 11 with faces
+      Orientations: 14 objects, 14 meshes, 14 with faces

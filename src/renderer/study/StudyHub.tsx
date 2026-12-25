@@ -1,0 +1,381 @@
+// Study+: spaced repetition (SM-2), weak spots, streak and daily goal, exam mode and personal notes.
+// Cards are made from the data the app already has: Latin to Dutch (or English) names, and for muscles origin, insertion, action and innervation.
+// English names come from the Anatomy Standard term lists (Latin and English side by side); where a term is not listed there, the Dutch name is used.
+// Everything is kept on the device (localStorage 'osteo.study'); the backup button saves it to a file. Opens from the Extra menu or with Ctrl+Shift+L.
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { createRoot } from 'react-dom/client';
+import type { Bootstrap, LayerId } from '../../shared/types';
+import { useDialog } from '../ui/useDialog';
+import './study.css';
+
+type Kind = 'name' | 'origin' | 'insertion' | 'action' | 'nerve';
+interface Card { id: string; sid: string; kind: Kind; layer: LayerId; latin: string; back: string; nameLang?: 'nl' | 'en' }
+interface CardState { ef: number; int: number; reps: number; due: number; lapses: number; seen: number; ok: number }
+interface ExamRun { at: string; score: number; total: number; layer: string }
+interface Store { cards: Record<string, CardState>; days: Record<string, number>; goal: number; notes: Record<string, string>; exams: ExamRun[] }
+type TFn = (nl: string, en: string) => string;
+
+const KEY = 'osteo.study';
+const EMPTY: Store = { cards: {}, days: {}, goal: 20, notes: {}, exams: [] };
+
+function loadStore(): Store {
+  try {
+    const raw = JSON.parse(localStorage.getItem(KEY) || 'null') as Partial<Store> | null;
+    if (!raw) return { ...EMPTY };
+    return { cards: raw.cards ?? {}, days: raw.days ?? {}, goal: Math.min(200, Math.max(5, Number(raw.goal) || 20)), notes: raw.notes ?? {}, exams: Array.isArray(raw.exams) ? raw.exams.slice(-30) : [] };
+  } catch { return { ...EMPTY }; }
+}
+function saveStore(s: Store): void { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch { /* storage full */ } }
+
+const today = (): number => { const d = new Date(); return Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 86400000); };
+const dayKey = (n: number): string => new Date(n * 86400000).toISOString().slice(0, 10);
+function shuffle<T>(a: T[]): T[] { const r = [...a]; for (let i = r.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [r[i], r[j]] = [r[j]!, r[i]!]; } return r; }
+const clean = (s: string | null | undefined): string => (s ?? '').replace(/\s+/g, ' ').trim();
+
+/** Latin (lower case) to English, from the Anatomy Standard term lists. */
+function englishMap(boot: Bootstrap): Map<string, string> {
+  const m = new Map<string, string>();
+  for (const p of boot.anatomyStandard?.pages ?? []) for (const s of p.sections) for (const t of s.terms) {
+    const k = clean(t.latin).toLowerCase(), v = clean(t.english);
+    if (k && v && !m.has(k)) m.set(k, v);
+  }
+  return m;
+}
+
+function buildCards(boot: Bootstrap, nl: boolean): Card[] {
+  const out: Card[] = [];
+  const en = nl ? new Map<string, string>() : englishMap(boot);
+  for (const layer of boot.layers) {
+    for (const s of layer.structures) {
+      if (s.members && s.members.length > 0) continue;
+      const latin = clean(s.latin);
+      if (!latin) continue;
+      const dutch = clean(s.dutch);
+      const add = (kind: Kind, back: string, nameLang?: 'nl' | 'en'): void => { if (back) out.push({ id: kind + ':' + s.id, sid: s.id, kind, layer: layer.id, latin, back, nameLang }); };
+      const english = en.get(latin.toLowerCase());
+      if (!nl && english && english.toLowerCase() !== latin.toLowerCase()) add('name', english, 'en');
+      else if (dutch && dutch.toLowerCase() !== latin.toLowerCase()) add('name', dutch, 'nl');
+      if (s.attachments) { add('origin', clean(s.attachments.origin)); add('insertion', clean(s.attachments.insertion)); add('action', clean(s.attachments.action)); }
+      add('nerve', clean(s.innervation));
+    }
+  }
+  return out;
+}
+
+const kindLabel = (c: { kind: Kind; nameLang?: 'nl' | 'en' }, T: TFn): string => {
+  if (c.kind === 'name') return c.nameLang === 'en' ? T('Engelse naam van', 'English name of') : T('Nederlandse naam van', 'Dutch name of');
+  return ({ origin: T('Oorsprong van', 'Origin of'), insertion: T('Aanhechting van', 'Insertion of'), action: T('Werking van', 'Action of'), nerve: T('Innervatie van', 'Innervation of') })[c.kind];
+};
+
+function download(text: string, name: string): void {
+  const url = URL.createObjectURL(new Blob([text], { type: 'application/json' }));
+  const a = document.createElement('a');
+  a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove();
+  window.setTimeout(() => URL.revokeObjectURL(url), 30000);
+}
+function pickFile(): Promise<string | null> {
+  return new Promise((resolve) => {
+    const i = document.createElement('input');
+    i.type = 'file'; i.accept = '.json,application/json';
+    i.onchange = () => { const f = i.files?.[0]; if (!f) { resolve(null); return; } void f.text().then(resolve, () => resolve(null)); };
+    i.addEventListener('cancel', () => resolve(null));
+    i.click();
+  });
+}
+
+function Practice({ cards, store, update, layers, label, T }: { cards: Card[]; store: Store; update: (f: (s: Store) => Store) => void; layers: LayerId[]; label: (l: LayerId) => string; T: TFn }) {
+  const [layer, setLayer] = useState<string>('all');
+  const [kind, setKind] = useState<string>('all');
+  const [mode, setMode] = useState<'smart' | 'weak'>('smart');
+  const [queue, setQueue] = useState<Card[] | null>(null);
+  const [i, setI] = useState(0);
+  const [shown, setShown] = useState(false);
+  const again = useRef(new Set<string>());
+  const day = today();
+  const pool = useMemo(() => cards.filter((c) => (layer === 'all' || c.layer === layer) && (kind === 'all' || c.kind === kind)), [cards, layer, kind]);
+  const due = pool.filter((c) => { const s = store.cards[c.id]; return !!s && s.due <= day; }).length;
+  const fresh = pool.filter((c) => !store.cards[c.id]).length;
+  const weak = pool.filter((c) => (store.cards[c.id]?.lapses ?? 0) > 0).length;
+
+  const start = (): void => {
+    again.current = new Set();
+    let q: Card[];
+    if (mode === 'weak') q = pool.filter((c) => (store.cards[c.id]?.lapses ?? 0) > 0).sort((a, b) => (store.cards[b.id]!.lapses - store.cards[a.id]!.lapses)).slice(0, 25);
+    else {
+      const dueCards = pool.filter((c) => { const s = store.cards[c.id]; return !!s && s.due <= day; }).sort((a, b) => store.cards[a.id]!.due - store.cards[b.id]!.due).slice(0, 30);
+      q = [...dueCards, ...shuffle(pool.filter((c) => !store.cards[c.id])).slice(0, 10)];
+    }
+    setQueue(q); setI(0); setShown(false);
+  };
+
+  const grade = (q: 1 | 3 | 4 | 5): void => {
+    if (!queue) return;
+    const c = queue[i]!;
+    update((s) => {
+      const cur = s.cards[c.id] ?? { ef: 2.5, int: 0, reps: 0, due: day, lapses: 0, seen: 0, ok: 0 };
+      const n: CardState = { ...cur, seen: cur.seen + 1 };
+      if (q < 3) { n.reps = 0; n.int = 1; n.lapses = cur.lapses + 1; n.due = day; }
+      else {
+        n.ok = cur.ok + 1; n.reps = cur.reps + 1;
+        n.int = Math.max(1, n.reps === 1 ? 1 : n.reps === 2 ? 4 : Math.round(cur.int * cur.ef * (q === 3 ? 0.8 : q === 5 ? 1.3 : 1)));
+        n.due = day + n.int;
+      }
+      n.ef = Math.max(1.3, cur.ef + 0.1 - (5 - q) * (0.08 + (5 - q) * 0.02));
+      const k = dayKey(day);
+      return { ...s, cards: { ...s.cards, [c.id]: n }, days: { ...s.days, [k]: (s.days[k] ?? 0) + 1 } };
+    });
+    if (q < 3 && !again.current.has(c.id)) { again.current.add(c.id); setQueue([...queue, c]); }
+    setI(i + 1); setShown(false);
+  };
+
+  if (queue && i < queue.length) {
+    const c = queue[i]!;
+    return (
+      <div className="sh-card-wrap">
+        <div className="sh-progress">{i + 1} / {queue.length}<span>{label(c.layer)}</span></div>
+        <div className="sh-card">
+          <div className="sh-prompt">{kindLabel(c, T)}</div>
+          <div className="sh-latin">{c.latin}</div>
+          {shown ? <div className="sh-back">{c.back}</div> : <button className="primary" onClick={() => setShown(true)}>{T('Toon antwoord', 'Show answer')}</button>}
+        </div>
+        {shown && (
+          <div className="sh-grades">
+            <button className="chip sh-bad" onClick={() => grade(1)}>{T('Opnieuw', 'Again')}</button>
+            <button className="chip" onClick={() => grade(3)}>{T('Moeilijk', 'Hard')}</button>
+            <button className="chip" onClick={() => grade(4)}>{T('Goed', 'Good')}</button>
+            <button className="chip sh-good" onClick={() => grade(5)}>{T('Makkelijk', 'Easy')}</button>
+          </div>
+        )}
+      </div>
+    );
+  }
+  return (
+    <div className="sh-pane">
+      {queue && <p className="sh-done">{queue.length === 0 ? T('Niets te oefenen met deze keuze.', 'Nothing to practise with this choice.') : T('Klaar! ' + queue.length + ' kaarten gedaan.', 'Done! ' + queue.length + ' cards finished.')}</p>}
+      <div className="sh-row">
+        <label>{T('Laag', 'Layer')}<select value={layer} onChange={(e) => setLayer(e.target.value)}><option value="all">{T('Alles', 'All')}</option>{layers.map((l) => <option key={l} value={l}>{label(l)}</option>)}</select></label>
+        <label>{T('Soort', 'Type')}<select value={kind} onChange={(e) => setKind(e.target.value)}>
+          <option value="all">{T('Alles', 'All')}</option><option value="name">{T('Namen', 'Names')}</option><option value="origin">{T('Oorsprong', 'Origin')}</option>
+          <option value="insertion">{T('Aanhechting', 'Insertion')}</option><option value="action">{T('Werking', 'Action')}</option><option value="nerve">{T('Innervatie', 'Innervation')}</option></select></label>
+        <label>{T('Wat', 'Mode')}<select value={mode} onChange={(e) => setMode(e.target.value as 'smart' | 'weak')}><option value="smart">{T('Slim herhalen', 'Smart review')}</option><option value="weak">{T('Zwakke plekken', 'Weak spots')}</option></select></label>
+      </div>
+      <p className="sh-stats"><b>{due}</b> {T('te herhalen', 'due')} · <b>{fresh}</b> {T('nieuw', 'new')} · <b>{weak}</b> {T('zwak', 'weak')}</p>
+      <button className="primary" onClick={start}>{T('Start', 'Start')}</button>
+    </div>
+  );
+}
+
+function Overview({ cards, store, update, label, T, onBackup }: { cards: Card[]; store: Store; update: (f: (s: Store) => Store) => void; label: (l: LayerId) => string; T: TFn; onBackup: () => void }) {
+  const day = today();
+  let d = day;
+  if (!store.days[dayKey(d)]) d--;
+  let streak = 0;
+  while ((store.days[dayKey(d)] ?? 0) > 0) { streak++; d--; }
+  const doneToday = store.days[dayKey(day)] ?? 0;
+  const byId = useMemo(() => new Map(cards.map((c) => [c.id, c])), [cards]);
+  let seen = 0, ok = 0;
+  const per = new Map<LayerId, { seen: number; ok: number }>();
+  for (const [id, s] of Object.entries(store.cards)) {
+    seen += s.seen; ok += s.ok;
+    const c = byId.get(id);
+    if (!c) continue;
+    const p = per.get(c.layer) ?? { seen: 0, ok: 0 };
+    p.seen += s.seen; p.ok += s.ok; per.set(c.layer, p);
+  }
+  const weakest = Object.entries(store.cards).filter(([, s]) => s.lapses > 0).sort((a, b) => b[1].lapses - a[1].lapses).slice(0, 10).map(([id, s]) => ({ c: byId.get(id), s })).filter((x) => !!x.c);
+  const pct = (a: number, b: number): number => (b ? Math.round((a / b) * 100) : 0);
+  return (
+    <div className="sh-pane">
+      <div className="sh-tiles">
+        <div><b>{streak}</b><span>{T('dagen op rij', 'day streak')}</span></div>
+        <div><b>{doneToday}/{store.goal}</b><span>{T('vandaag', 'today')}</span></div>
+        <div><b>{pct(ok, seen)}%</b><span>{T('goed', 'correct')}</span></div>
+        <div><b>{Object.keys(store.cards).length}</b><span>{T('kaarten geleerd', 'cards learned')}</span></div>
+      </div>
+      <div className="sh-bar"><i style={{ width: Math.min(100, pct(doneToday, store.goal)) + '%' }} /></div>
+      <label className="sh-goal">{T('Dagdoel (kaarten)', 'Daily goal (cards)')}<input type="number" min={5} max={200} value={store.goal} onChange={(e) => update((s) => ({ ...s, goal: Math.min(200, Math.max(5, Number(e.target.value) || 20)) }))} /></label>
+      <h4>{T('Per laag', 'By layer')}</h4>
+      <ul className="sh-list">{[...per.entries()].map(([l, p]) => <li key={l}><span>{label(l)}</span><b>{pct(p.ok, p.seen)}%</b></li>)}{per.size === 0 && <li><span>{T('Nog geen oefeningen.', 'No practice yet.')}</span></li>}</ul>
+      <h4>{T('Zwakste kaarten', 'Weakest cards')}</h4>
+      <ul className="sh-list">{weakest.map(({ c, s }) => <li key={c!.id}><span>{c!.latin} <em>{kindLabel(c!, T)}</em></span><b>{s.lapses}×</b></li>)}{weakest.length === 0 && <li><span>{T('Geen fouten tot nu toe.', 'No mistakes so far.')}</span></li>}</ul>
+      {store.exams.length > 0 && (<><h4>{T('Laatste toetsen', 'Recent exams')}</h4><ul className="sh-list">{store.exams.slice(-5).reverse().map((x, k) => <li key={k}><span>{x.at.slice(0, 10)} · {x.layer}</span><b>{x.score}/{x.total}</b></li>)}</ul></>)}
+      <button className="chip" onClick={onBackup}>{T('Back-up opslaan / terugzetten', 'Save / restore backup')}</button>
+    </div>
+  );
+}
+
+interface Q { card: Card; options: string[]; answer: number; picked: number | null }
+function Exam({ cards, update, layers, label, T }: { cards: Card[]; update: (f: (s: Store) => Store) => void; layers: LayerId[]; label: (l: LayerId) => string; T: TFn }) {
+  const [layer, setLayer] = useState<string>('all');
+  const [n, setN] = useState(20);
+  const [qs, setQs] = useState<Q[] | null>(null);
+  const [i, setI] = useState(0);
+  const [left, setLeft] = useState(0);
+  const [finished, setFinished] = useState(false);
+  const finish = (list: Q[], layerName: string): void => {
+    setFinished(true);
+    const score = list.filter((q) => q.picked === q.answer).length;
+    update((s) => ({ ...s, exams: [...s.exams, { at: new Date().toISOString(), score, total: list.length, layer: layerName }].slice(-30) }));
+  };
+  useEffect(() => {
+    if (!qs || finished) return;
+    const t = window.setInterval(() => setLeft((v) => v - 1), 1000);
+    return () => window.clearInterval(t);
+  }, [qs, finished]);
+  useEffect(() => { if (qs && !finished && left <= 0) finish(qs, layer === 'all' ? T('alles', 'all') : label(layer as LayerId)); }, [left]); // eslint-disable-line react-hooks/exhaustive-deps
+  const start = (): void => {
+    const pool = cards.filter((c) => layer === 'all' || c.layer === layer);
+    const list: Q[] = [];
+    for (const card of shuffle(pool)) {
+      if (list.length >= n) break;
+      const same = shuffle(pool.filter((c) => c.kind === card.kind && c.back !== card.back && c.id !== card.id));
+      const wrong: string[] = [];
+      for (const c of same) if (wrong.length < 3 && !wrong.includes(c.back)) wrong.push(c.back);
+      if (wrong.length < 2) continue;
+      const options = shuffle([card.back, ...wrong]);
+      list.push({ card, options, answer: options.indexOf(card.back), picked: null });
+    }
+    setQs(list); setI(0); setFinished(false); setLeft(list.length * 30);
+  };
+  const pick = (k: number): void => {
+    if (!qs || finished) return;
+    const next = qs.map((q, j) => (j === i ? { ...q, picked: k } : q));
+    setQs(next);
+    if (i + 1 >= next.length) finish(next, layer === 'all' ? T('alles', 'all') : label(layer as LayerId)); else setI(i + 1);
+  };
+  if (qs && !finished) {
+    const q = qs[i]!;
+    return (
+      <div className="sh-card-wrap">
+        <div className="sh-progress">{i + 1} / {qs.length}<span>{Math.floor(Math.max(0, left) / 60)}:{String(Math.max(0, left) % 60).padStart(2, '0')}</span></div>
+        <div className="sh-card"><div className="sh-prompt">{kindLabel(q.card, T)}</div><div className="sh-latin">{q.card.latin}</div></div>
+        <div className="sh-options">{q.options.map((o, k) => <button key={k} className="chip" onClick={() => pick(k)}>{o}</button>)}</div>
+      </div>
+    );
+  }
+  if (qs && finished) {
+    const score = qs.filter((q) => q.picked === q.answer).length;
+    return (
+      <div className="sh-pane">
+        <p className="sh-done">{T('Score', 'Score')}: {score} / {qs.length} ({qs.length ? Math.round((score / qs.length) * 100) : 0}%)</p>
+        <h4>{T('Fout of niet beantwoord', 'Wrong or unanswered')}</h4>
+        <ul className="sh-list">{qs.filter((q) => q.picked !== q.answer).map((q) => <li key={q.card.id}><span>{q.card.latin} <em>{kindLabel(q.card, T)}</em></span><b>{q.card.back}</b></li>)}</ul>
+        <button className="primary" onClick={() => setQs(null)}>{T('Opnieuw', 'Again')}</button>
+      </div>
+    );
+  }
+  return (
+    <div className="sh-pane">
+      <p className="sh-note">{T('Meerkeuzetoets zonder hints, 30 seconden per vraag.', 'Multiple-choice test without hints, 30 seconds per question.')}</p>
+      <div className="sh-row">
+        <label>{T('Laag', 'Layer')}<select value={layer} onChange={(e) => setLayer(e.target.value)}><option value="all">{T('Alles', 'All')}</option>{layers.map((l) => <option key={l} value={l}>{label(l)}</option>)}</select></label>
+        <label>{T('Vragen', 'Questions')}<select value={n} onChange={(e) => setN(Number(e.target.value))}><option value={10}>10</option><option value={20}>20</option><option value={40}>40</option></select></label>
+      </div>
+      <button className="primary" onClick={start}>{T('Start toets', 'Start exam')}</button>
+    </div>
+  );
+}
+
+function Notes({ boot, store, update, T }: { boot: Bootstrap; store: Store; update: (f: (s: Store) => Store) => void; T: TFn }) {
+  const all = useMemo(() => boot.layers.flatMap((l) => l.structures.filter((s) => !(s.members && s.members.length)).map((s) => ({ id: s.id, latin: s.latin, dutch: s.dutch }))), [boot]);
+  const [q, setQ] = useState('');
+  const [sel, setSel] = useState<string | null>(null);
+  const [text, setText] = useState('');
+  const hits = useMemo(() => {
+    const k = q.trim().toLowerCase();
+    if (!k) return all.filter((s) => store.notes[s.id]).slice(0, 30);
+    return all.filter((s) => (s.latin + ' ' + s.dutch).toLowerCase().includes(k)).slice(0, 30);
+  }, [q, all, store.notes]);
+  const choose = (id: string): void => { setSel(id); setText(store.notes[id] ?? ''); };
+  const save = (): void => { if (!sel) return; update((s) => { const notes = { ...s.notes }; if (text.trim()) notes[sel] = text.trim().slice(0, 2000); else delete notes[sel]; return { ...s, notes }; }); };
+  const name = all.find((s) => s.id === sel);
+  return (
+    <div className="sh-pane">
+      <input className="sh-search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={T('Zoek een structuur…', 'Search a structure…')} />
+      <ul className="sh-list sh-pick">{hits.map((s) => <li key={s.id}><button className={'chip' + (sel === s.id ? ' selected' : '')} onClick={() => choose(s.id)}>{s.latin}{s.dutch && s.dutch.toLowerCase() !== s.latin.toLowerCase() ? ' · ' + s.dutch : ''}{store.notes[s.id] ? ' ✎' : ''}</button></li>)}{hits.length === 0 && <li><span>{q ? T('Niets gevonden.', 'Nothing found.') : T('Nog geen notities. Zoek een structuur.', 'No notes yet. Search a structure.')}</span></li>}</ul>
+      {name && (<>
+        <h4>{name.latin}</h4>
+        <textarea className="sh-text" rows={5} value={text} onChange={(e) => setText(e.target.value)} placeholder={T('Jouw notitie…', 'Your note…')} />
+        <button className="primary" onClick={save}>{T('Opslaan', 'Save')}</button>
+      </>)}
+    </div>
+  );
+}
+
+function StudyHub({ onClose }: { onClose: () => void }) {
+  const ref = useRef<HTMLDivElement>(null);
+  useDialog(ref, onClose);
+  const nl = (document.documentElement.lang || navigator.language || 'en').toLowerCase().startsWith('nl');
+  const T: TFn = (a, b) => (nl ? a : b);
+  const [boot, setBoot] = useState<Bootstrap | null>(null);
+  const [failed, setFailed] = useState(false);
+  const [tab, setTab] = useState<'practice' | 'overview' | 'exam' | 'notes'>('practice');
+  const [store, setStore] = useState<Store>(loadStore);
+  const [msg, setMsg] = useState('');
+  useEffect(() => { void window.osteo.bootstrap().then(setBoot).catch(() => setFailed(true)); }, []);
+  const cards = useMemo(() => (boot ? buildCards(boot, nl) : []), [boot, nl]);
+  const layers = useMemo(() => [...new Set(cards.map((c) => c.layer))], [cards]);
+  const label = (l: LayerId): string => { const x = boot?.layers.find((y) => y.id === l); return x ? (nl ? x.dutch : x.english) : l; };
+  const update = (f: (s: Store) => Store): void => setStore((s) => { const n = f(s); saveStore(n); return n; });
+
+  const backup = async (): Promise<void> => {
+    if (window.confirm(T('OK = back-up opslaan als bestand. Annuleren = een back-up terugzetten.', 'OK = save a backup file. Cancel = restore a backup.'))) {
+      download(JSON.stringify({ app: 'Vesalio-study', v: 1, store }, null, 1), 'Vesalio-studie-' + dayKey(today()) + '.json');
+      setMsg(T('Back-up opgeslagen.', 'Backup saved.'));
+      return;
+    }
+    const text = await pickFile();
+    if (!text) return;
+    try {
+      const p = (JSON.parse(text) as { app?: string; store?: Partial<Store> }).store;
+      if (!p) throw new Error('no store');
+      update((s) => {
+        const cardsM = { ...s.cards };
+        for (const [id, c] of Object.entries(p.cards ?? {})) if (!cardsM[id] || c.seen > cardsM[id]!.seen) cardsM[id] = c;
+        const days = { ...s.days };
+        for (const [k, v] of Object.entries(p.days ?? {})) days[k] = Math.max(days[k] ?? 0, v);
+        return { ...s, cards: cardsM, days, notes: { ...(p.notes ?? {}), ...s.notes }, exams: [...s.exams, ...(p.exams ?? [])].slice(-30) };
+      });
+      setMsg(T('Back-up teruggezet.', 'Backup restored.'));
+    } catch { setMsg(T('Dit is geen geldig back-upbestand.', 'This is not a valid backup file.')); }
+  };
+
+  const tabs: ['practice' | 'overview' | 'exam' | 'notes', string][] = [['practice', T('Oefenen', 'Practise')], ['overview', T('Overzicht', 'Progress')], ['exam', T('Toets', 'Exam')], ['notes', T('Notities', 'Notes')]];
+  return (
+    <div className="modal-backdrop" onMouseDown={onClose}>
+      <div ref={ref} className="modal glass wide sh-modal" role="dialog" aria-modal="true" aria-labelledby="sh-title" onMouseDown={(e) => e.stopPropagation()}>
+        <header className="modal-head"><h3 id="sh-title">Study+</h3><button className="icon-btn" onClick={onClose} aria-label={T('Sluiten', 'Close')}>×</button></header>
+        <div className="tabs" role="tablist">{tabs.map(([id, text]) => <button key={id} role="tab" aria-selected={tab === id} className={tab === id ? 'selected' : ''} onClick={() => setTab(id)}>{text}</button>)}</div>
+        <div className="sh-body">
+          {failed && <p className="sh-note">{T('De gegevens konden niet worden geladen.', 'The data could not be loaded.')}</p>}
+          {!boot && !failed && <p className="sh-note">{T('Laden…', 'Loading…')}</p>}
+          {boot && tab === 'practice' && <Practice cards={cards} store={store} update={update} layers={layers} label={label} T={T} />}
+          {boot && tab === 'overview' && <Overview cards={cards} store={store} update={update} label={label} T={T} onBackup={() => { void backup(); }} />}
+          {boot && tab === 'exam' && <Exam cards={cards} update={update} layers={layers} label={label} T={T} />}
+          {boot && tab === 'notes' && <Notes boot={boot} store={store} update={update} T={T} />}
+          {msg && <p className="sh-note" role="status">{msg}</p>}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function Host() {
+  const [open, setOpen] = useState(false);
+  useEffect(() => {
+    const on = (): void => setOpen(true);
+    const key = (e: KeyboardEvent): void => { if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === 'l') { e.preventDefault(); setOpen(true); } };
+    window.addEventListener('vesalio:study', on);
+    window.addEventListener('keydown', key);
+    return () => { window.removeEventListener('vesalio:study', on); window.removeEventListener('keydown', key); };
+  }, []);
+  return open ? <StudyHub onClose={() => setOpen(false)} /> : null;
+}
+
+/** Study+ has no button of its own: it opens from the Extra menu (extras/extras.tsx) and with Ctrl+Shift+L. */
+export function mountStudyHub(): void {
+  const el = document.createElement('div');
+  el.id = 'study-root';
+  document.body.appendChild(el);
+  createRoot(el).render(<Host />);
+}

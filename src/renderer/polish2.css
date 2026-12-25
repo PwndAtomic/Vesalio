@@ -1,0 +1,75 @@
+/* Polish pass 2 over every screen (site, Windows app, phone apps). Loaded last, after align.css. Conservative: it refines, it does not re-layout. */
+
+/* native controls, scrollbars and text follow the theme */
+:root[data-theme="light"] { color-scheme: light; }
+:root:not([data-theme="light"]) { color-scheme: dark; }
+html { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; text-rendering: optimizeLegibility; -webkit-tap-highlight-color: transparent; }
+::selection { background: color-mix(in srgb, var(--accent, #59d2e0) 35%, transparent); }
+input[type="checkbox"], input[type="radio"], input[type="range"], progress { accent-color: var(--accent, #59d2e0); }
+* { scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--text, #888) 28%, transparent) transparent; }
+*::-webkit-scrollbar { width: 8px; height: 8px; }
+*::-webkit-scrollbar-thumb { background: color-mix(in srgb, var(--text, #888) 28%, transparent); border-radius: 8px; border: 2px solid transparent; background-clip: content-box; }
+*::-webkit-scrollbar-thumb:hover { background: color-mix(in srgb, var(--text, #888) 45%, transparent); background-clip: content-box; }
+
+/* buttons: the same feedback everywhere */
+button:not(:disabled) { cursor: pointer; }
+button:disabled { cursor: default; }
+.chip:disabled, .primary:disabled, .icon-btn:disabled { opacity: .45; }
+.icon-btn:hover:not(:disabled) { background: color-mix(in srgb, var(--text, #fff) 9%, transparent); }
+.chip:active:not(:disabled), .primary:active:not(:disabled), .icon-btn:active:not(:disabled) { transform: scale(.97); }
+
+/* dialogs and messages: soft entrance, blurred backdrop, scroll inside the dialog (dvh = the part of the screen that is really visible on a phone) */
+@keyframes shFade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes shPop { from { opacity: 0; transform: translateY(8px) scale(.98); } to { opacity: 1; transform: none; } }
+.modal-backdrop { -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); animation: shFade .18s ease both; }
+.modal { max-height: min(92vh, 920px); overflow-y: auto; overscroll-behavior: contain; animation: shPop .22s cubic-bezier(.2, .9, .3, 1.1) both; }
+@supports (height: 100dvh) { .modal { max-height: min(calc(100dvh - 24px), 920px); } }
+.toast { animation: shPop .22s ease both; }
+
+/* form fields and small parts */
+input[type="text"], input[type="search"], input[type="number"], textarea, select { border-radius: 10px; }
+input:focus-visible, textarea:focus-visible, select:focus-visible { outline: 2px solid var(--accent, #59d2e0); outline-offset: 1px; }
+kbd { font: 600 11px/1 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; padding: 3px 6px; border-radius: 6px; border: 1px solid var(--line, rgba(127, 127, 127, .35)); border-bottom-width: 2px; background: color-mix(in srgb, var(--text, #fff) 6%, transparent); }
+.tag { border-radius: 999px; }
+
+/* touch screens: bigger targets for the main buttons (switches keep the size their own style gives them) */
+@media (pointer: coarse) {
+  .primary, .icon-btn, .segmented button, .tabs button { min-height: 44px; }
+  .icon-btn { min-width: 44px; }
+}
+
+/* people who ask for less transparency or forced colours */
+@media (prefers-reduced-transparency: reduce) {
+  .glass, .web-card, .web-rail, .web-dock, .web-bar, .web-tools, .web-pop, .web-fly, .modal, .modal-backdrop { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+  .glass, .web-card, .web-rail, .web-dock, .web-bar, .web-tools, .web-pop, .web-fly, .modal { background: var(--bg, #1d2020) !important; }
+}
+@media (forced-colors: active) {
+  .chip, .primary, .icon-btn, .glass, .modal { border: 1px solid CanvasText; }
+}
+
+/* ===== phone dialogs and panels: ONE row design =====
+   Two older phone style sheets disagree about these rows (padding 12px 14px with a card background in one, 8px 2px with a bottom line in the other),
+   so the text ended up against the edge of its card and long labels pushed the switch onto a second line. These rules decide it, for every dialog
+   (Settings, Tools, quiz setup, ...): a card with side padding, label on the left, switch or control on the right, always on one line. */
+.app.phone .modal .form-row, .app.phone .modal label.form-row, .app.phone .tools-panel .row, .app.phone .quiz-setup > label.row {
+  display: flex !important; align-items: center !important; justify-content: space-between !important; gap: 12px !important; box-sizing: border-box;
+  padding: 12px 16px !important; margin: 0 0 6px !important; min-height: 54px; border: 0 !important; border-radius: 16px;
+  background: color-mix(in srgb, var(--text) 6%, transparent);
+}
+.app.phone .modal .form-row:has(input[type="checkbox"]), .app.phone .tools-panel .row:has(input[type="checkbox"]) { flex-direction: row !important; flex-wrap: nowrap !important; }
+.app.phone .modal .form-row:has(.segmented), .app.phone .modal .form-row:has(.swatches), .app.phone .modal .form-row:has(.accent-row) { flex-direction: column !important; align-items: stretch !important; gap: 10px !important; }
+.app.phone .modal .form-row > span, .app.phone .modal label.form-row > span { flex: 1 1 0; min-width: 0; overflow-wrap: anywhere; }
+.app.phone .modal .form-row > input[type="checkbox"], .app.phone .tools-panel label > input[type="checkbox"] { flex: none; margin-left: auto; }
+.app.phone .modal .form-row .btn-row { flex: none; display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+.app.phone .modal .muted.small { margin: 0 8px 10px; }
+.app.phone .modal { padding-inline: 14px; }
+html.compact .app.phone .modal .form-row, html.compact .app.phone .modal label.form-row { padding-block: 8px !important; min-height: 46px; }
+
+/* settings: compact layout and OLED black (see extras/appearance.ts) */
+html.compact { --ctl-h: 30px; --row-h: 38px; }
+html.compact .form-row { padding-block: 4px; }
+html.compact .layer-row { padding: 5px 8px !important; }
+html.compact .chip { padding-inline: 10px; }
+html.oled:not([data-theme="light"]) { --scene: #000 !important; --bg: #000 !important; --fill: #0c0c0c !important; --stage-1: #0b0b0b !important; --stage-2: #000 !important; --glass: rgba(8, 8, 8, .84) !important; --glass-mica: rgba(8, 8, 8, .78) !important; --line: rgba(255, 255, 255, .10) !important; }
+html.oled:not([data-theme="light"]) body, html.oled:not([data-theme="light"]) .app, html.oled:not([data-theme="light"]) .stage { background: #000 !important; }
+html.oled:not([data-theme="light"]) .app:not(.phone) .stage::before { display: none; }

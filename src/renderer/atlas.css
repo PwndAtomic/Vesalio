@@ -1,0 +1,44 @@
+/* Atlas tab: list, page with pictures (names hidden until you tap), terms and quiz. Phone layout only. */
+.atlas { position: fixed; z-index: 62; left: 0; right: 0; top: 0; bottom: var(--tab-h); display: flex; flex-direction: column; background: var(--bg, #0b0e12); color: var(--text); animation: sheetUp .28s cubic-bezier(.2,.8,.2,1) both; }
+.atlas-top { flex: none; display: flex; align-items: center; gap: 8px; padding: calc(var(--safe-top) + 10px) 14px 8px; }
+.atlas-top h1 { flex: 1; font-size: 26px; font-weight: 750; letter-spacing: -.02em; margin: 0; }
+.atlas-top-title { flex: 1; text-align: center; font-weight: 650; font-size: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.atlas-x { width: 38px; height: 38px; border-radius: 50%; border: none; background: color-mix(in srgb, var(--text) 9%, transparent); color: var(--text); display: grid; place-items: center; cursor: pointer; }
+.atlas-nav { display: flex; gap: 4px; } .atlas-nav button { width: 34px; height: 34px; border-radius: 50%; border: none; background: color-mix(in srgb, var(--text) 9%, transparent); color: var(--text); font-size: 20px; line-height: 1; cursor: pointer; } .atlas-nav button:disabled { opacity: .3; }
+.atlas-search { flex: none; display: flex; align-items: center; gap: 8px; margin: 2px 14px 8px; padding: 0 12px; height: 42px; border-radius: 14px; background: color-mix(in srgb, var(--text) 8%, transparent); color: var(--muted); }
+.atlas-search input { flex: 1; min-width: 0; border: none; outline: none; background: none; color: var(--text); font: 400 16px var(--font); }
+.atlas-chips { flex: none; display: flex; gap: 6px; overflow-x: auto; padding: 0 14px 8px; scrollbar-width: none; } .atlas-chips::-webkit-scrollbar { display: none; } .atlas-chips .chip { flex: none; }
+.atlas-list { flex: 1; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; list-style: none; margin: 0; padding: 0 10px 20px; }
+.atlas-list li { content-visibility: auto; contain-intrinsic-size: auto 56px; }
+.atlas-list li > button { width: 100%; display: flex; align-items: center; gap: 12px; padding: 10px 8px; border: none; background: none; color: var(--text); text-align: left; border-bottom: .5px solid var(--line); cursor: pointer; }
+.atlas-list li > button:active { background: color-mix(in srgb, var(--text) 7%, transparent); }
+.atlas-list i { flex: none; width: 14px; height: 14px; border-radius: 50%; border: 1.5px solid rgba(255,255,255,.35); }
+.atlas-li-text { flex: 1; min-width: 0; display: grid; gap: 1px; } .atlas-li-text strong { font-size: 16px; font-weight: 600; } .atlas-li-text span { font-size: 13px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.atlas-list em { font-style: normal; font-size: 12px; font-weight: 700; color: var(--accent); background: color-mix(in srgb, var(--accent) 16%, transparent); border-radius: 10px; padding: 2px 8px; }
+.atlas-empty, .atlas-more { text-align: center; color: var(--muted); padding: 18px; } .atlas-more { font-weight: 600; color: var(--accent) !important; justify-content: center; }
+.atlas-page { display: flex; flex-direction: column; height: 100%; }
+.atlas-scroll { flex: 1; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 0 16px 28px; }
+.atlas-scroll h2 { font-size: 28px; font-weight: 750; letter-spacing: -.02em; margin: 4px 0 2px; } .atlas-sub { margin: 0; color: var(--muted); font-size: 15px; } .atlas-sub.small { font-size: 12.5px; margin-bottom: 10px; }
+.atlas-views { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; margin: 4px -16px 10px; padding: 0 16px; } .atlas-views::-webkit-scrollbar { display: none; }
+.atlas-views button { flex: none; padding: 7px 14px; border-radius: 999px; border: none; background: color-mix(in srgb, var(--text) 8%, transparent); color: var(--text); font: 600 13px var(--font); cursor: pointer; } .atlas-views button.on { background: var(--accent); color: #fff; }
+.atlas-figure { position: relative; width: 100%; border-radius: 22px; overflow: hidden; background: radial-gradient(120% 90% at 50% 20%, #f4f1ea 0%, #d9d3c6 55%, #bdb6a6 100%); box-shadow: inset 0 0 0 .5px rgba(0,0,0,.18), 0 10px 30px rgba(0,0,0,.25); -webkit-tap-highlight-color: transparent; }
+.atlas-figure.small { cursor: default; } .atlas-figure img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; user-select: none; -webkit-user-drag: none; animation: fadeIn .35s ease both; }
+.atlas-loading { position: absolute; inset: 0; display: grid; place-items: center; padding: 20px; text-align: center; color: #555; }
+.atlas-hint { position: absolute; left: 50%; bottom: 10px; transform: translateX(-50%); padding: 4px 11px; border-radius: 999px; background: rgba(20,20,20,.62); color: #fff; font: 600 11.5px var(--font); pointer-events: none; white-space: nowrap; backdrop-filter: blur(6px); }
+.atlas-lines { position: absolute; inset: 0; pointer-events: none; } .atlas-lines line { stroke: rgba(30,30,30,.55); stroke-width: 1; } .atlas-lines circle { fill: #1c1c1c; stroke: #fff; stroke-width: 1.5; } .atlas-lines circle.hot { fill: #e0362c; }
+.atlas-label { position: absolute; max-width: 46%; padding: 3px 8px; border-radius: 9px; background: rgba(255,255,255,.93); color: #181818; font: 600 11px/1.25 var(--font); box-shadow: 0 1px 4px rgba(0,0,0,.25); animation: fadeIn .25s ease both; }
+.atlas-label.l { left: 4px; } .atlas-label.r { right: 4px; text-align: right; }
+.atlas-desc { font-size: 15px; line-height: 1.5; margin: 14px 0 6px; color: color-mix(in srgb, var(--text) 88%, transparent); }
+.atlas-terms h3, .atlas-quiz h3 { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .09em; color: var(--muted); margin: 18px 2px 8px; }
+.atlas-terms ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; counter-reset: t; }
+.atlas-terms li button { width: 100%; text-align: left; display: flex; flex-direction: column; gap: 1px; padding: 9px 12px; border-radius: 12px; border: 1.5px solid transparent; background: color-mix(in srgb, var(--text) 6%, transparent); color: var(--text); cursor: pointer; font: 400 14px var(--font); }
+.atlas-terms li button.on { border-color: #e0362c; background: color-mix(in srgb, #e0362c 14%, transparent); } .atlas-terms li strong { font-weight: 600; font-size: 14.5px; } .atlas-terms li span { font-size: 12.5px; color: var(--muted); }
+.atlas-quiz { margin-top: 8px; padding: 4px 0 6px; } .atlas-q { font-size: 16px; font-weight: 650; margin: 0 0 10px; } .atlas-score { font-size: 40px; font-weight: 800; text-align: center; margin: 10px 0; }
+.atlas-dot { position: absolute; width: 22px; height: 22px; margin: -11px 0 0 -11px; border-radius: 50%; border: 2.5px solid #fff; background: #1c1c1c; box-shadow: 0 1px 6px rgba(0,0,0,.4); padding: 0; }
+.atlas-dot.hot { background: #e0362c; animation: pulse 1.2s ease-in-out infinite; } .atlas-dot.tap { width: 34px; height: 34px; margin: -17px 0 0 -17px; background: rgba(28,28,28,.35); cursor: pointer; } .atlas-dot.good { background: #2e9e57; } .atlas-dot.bad { background: #d6372d; }
+@keyframes pulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(224,54,44,.55); } 50% { box-shadow: 0 0 0 10px rgba(224,54,44,0); } }
+.atlas-options { display: grid; gap: 8px; margin-top: 12px; } .atlas-options button { padding: 13px 14px; border-radius: 14px; border: 1.5px solid var(--line); background: color-mix(in srgb, var(--text) 6%, transparent); color: var(--text); font: 600 15px var(--font); text-align: left; cursor: pointer; transition: transform .15s, background .2s; }
+.atlas-options button:active { transform: scale(.98); } .atlas-options .good { border-color: #2e9e57; background: color-mix(in srgb, #2e9e57 24%, transparent); } .atlas-options .bad { border-color: #d6372d; background: color-mix(in srgb, #d6372d 24%, transparent); } .atlas-options .dim { opacity: .45; }
+.atlas-fb { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 12px; padding: 10px 12px; border-radius: 14px; background: color-mix(in srgb, var(--text) 8%, transparent); font-weight: 600; font-size: 14px; }
+.atlas-actions { margin-top: 18px; } .atlas .study-test { width: 100%; }
+@media (prefers-reduced-motion: reduce) { .atlas, .atlas-figure img, .atlas-label, .atlas-dot.hot { animation: none; } }

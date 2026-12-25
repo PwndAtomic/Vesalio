@@ -1,0 +1,168 @@
+// Info panel: everything the data knows about the selected structure, plus favorites, learned tracker and pronunciation.
+import { useMemo, useState } from 'react';
+import type { Bootstrap, Settings, Structure } from '../../shared/types';
+import type { Progress } from '../../shared/progressModel';
+import { t, type Lang } from '../i18n';
+import { speakLatin, speechAvailable, pickLatinVoice } from '../speech';
+import { BODY_PARTS } from '../../shared/bodyParts';
+import { asHitsFor, buildAsIndex } from '../anatomyStandard';
+import { AnatomyIndex } from '../viewer/regionIndex';
+import { EmptyState, Icon, Skeleton } from './States';
+import { useModelSource } from './modelSource';
+import { plainNl } from '../data/plainNl';
+
+interface Props {
+  lang: Lang;
+  boot: Bootstrap;
+  selectionId: string | null;
+  nameDisplay: Settings['nameDisplay'];
+  pronunciation: boolean;
+  voicesReady: boolean;
+  progress: Progress;
+  loading: boolean;
+  onToggleFavorite: (id: string) => void;
+  onToggleLearned: (id: string) => void;
+  onClose: () => void;
+}
+
+const sideWord = (lang: Lang, s: Structure): string => (s.side === 'midline' ? '' : ` (${t(lang, s.side)})`);
+
+function Field({ label, children }: { label: string; children: React.ReactNode }) {
+  return <section className="field"><h4>{label}</h4><div className="field-body">{children}</div></section>;
+}
+
+/** A box to type the Dutch name; saved on this PC (the model data has Latin names only). */
+function DutchNameEditor({ lang, s }: { lang: Lang; s: Structure }) {
+  const [value, setValue] = useState(s.dutch !== s.latin ? s.dutch : '');
+  const [saved, setSaved] = useState(false);
+  const save = (): void => {
+    const name = value.trim();
+    s.dutch = name || s.latin;
+    setSaved(true);
+    window.osteo.saveDutchName(s.id, name).catch((e: unknown) => window.osteo.log('error', 'saving the Dutch name failed: ' + String(e)));
+  };
+  if (lang !== 'nl') return null; // no Dutch-name box in the English version
+  return (
+    <form className="dutch-edit" onSubmit={(e) => { e.preventDefault(); save(); }}>
+      <label htmlFor="dutch-name-input">{t(lang, 'dutchEditLabel')}</label>
+      <div className="dutch-edit-row">
+        <input id="dutch-name-input" type="text" value={value} maxLength={80} placeholder={t(lang, 'dutchEditPlaceholder')} onChange={(e) => { setValue(e.target.value); setSaved(false); }} />
+        <button type="submit" className="chip">{t(lang, 'dutchEditSave')}</button>
+      </div>
+      {saved && <span className="muted small" role="status">{t(lang, 'dutchEditSaved')}</span>}
+    </form>
+  );
+}
+
+export function InfoPanel({ lang, boot, selectionId, nameDisplay, pronunciation, voicesReady, progress, loading, onToggleFavorite, onToggleLearned, onClose }: Props) {
+  const index = useMemo(() => new AnatomyIndex(boot), [boot]);
+  const asIndex = useMemo(() => buildAsIndex(boot.anatomyStandard), [boot]);
+  const s = selectionId ? index.structures.get(selectionId) : undefined;
+  const layer = s ? boot.layers.find((l) => l.id === s.layer) : undefined;
+  const source = useModelSource(layer);
+  const region = s ? index.regions.get(s.region) : undefined;
+  // The Latin name is always shown. Below it: the Dutch name (Latin + Dutch), the English name from the Anatomy Standard term lists (Latin + English), or nothing (Latin only).
+  const showDutch = !!s && (nameDisplay === 'both' || nameDisplay === 'dutch') && s.dutch !== s.latin;
+  const english = s && nameDisplay === 'english' ? (asHitsFor(asIndex, s.latin)[0]?.term.english ?? '') : '';
+
+  return (
+    <aside className="info-panel glass" aria-label={t(lang, 'infoWord')}>
+      <header className="info-head">
+        <span className="kicker">{t(lang, 'infoWord')}</span>
+        <button className="icon-btn" onClick={onClose} aria-label={t(lang, 'closeInfo')} title={t(lang, 'closeInfo')}><Icon name="close" /></button>
+      </header>
+
+      {loading && <Skeleton lines={6} label={t(lang, 'loading')} />}
+      {!loading && !s && <EmptyState compact icon="info" title={t(lang, 'noSelection')} />}
+
+      {!loading && s && (
+        <div className="info-body" key={s.id}>
+          <div className="title-row">
+            <div>
+              <h2 className="latin-name" lang="la">{s.latin}{sideWord(lang, s)}</h2>
+              {showDutch && <h2 className="dutch-name secondary" lang="nl">{s.dutch}{sideWord(lang, s)}</h2>}
+              {english && <h2 className="dutch-name secondary" lang="en">{english}{sideWord(lang, s)}</h2>}
+            </div>
+            <div className="title-actions">
+              <button className={'icon-btn' + (progress.favorites.includes(s.id) ? ' on' : '')} aria-pressed={progress.favorites.includes(s.id)} onClick={() => onToggleFavorite(s.id)} aria-label={t(lang, 'favorite')} title={t(lang, 'favorite') + ' (F)'}><Icon name="star" /></button>
+              <button className={'icon-btn' + (progress.learned[s.id] ? ' on' : '')} aria-pressed={!!progress.learned[s.id]} onClick={() => onToggleLearned(s.id)} aria-label={progress.learned[s.id] ? t(lang, 'learnedWord') : t(lang, 'notLearned')} title={(progress.learned[s.id] ? t(lang, 'learnedWord') : t(lang, 'notLearned')) + ' (M)'}><Icon name="check" /></button>
+              {pronunciation && (
+                <button className="icon-btn" disabled={!speechAvailable() || !voicesReady || !pickLatinVoice()} onClick={() => speakLatin(s.latin)} aria-label={t(lang, 'speak')}
+                  title={voicesReady && pickLatinVoice() ? `${t(lang, 'speak')} (${t(lang, 'speakApprox')})` : t(lang, 'speakNone')}><Icon name="speaker" /></button>
+              )}
+            </div>
+          </div>
+
+          <DutchNameEditor lang={lang} s={s} key={s.id} />
+
+          {lang === 'nl' && plainNl(s) && <Field label="In gewone taal">{plainNl(s)}</Field>}
+
+          {(s.dutchSynonyms.length > 0 || s.verification === 'UNVERIFIED') && (
+            <div className="chips-row">
+              {s.dutchSynonyms.map((x) => <span key={x} className="tag" title={t(lang, 'synonyms')}>{x}</span>)}
+              {s.verification === 'UNVERIFIED' && <span className="tag warn" title={t(lang, 'unverifiedTip')}>{t(lang, 'unverified')}</span>}
+            </div>
+          )}
+
+          <div className="meta-grid">
+            <Field label={t(lang, 'layerWord')}>{layer ? `${layer.latin} · ${lang === 'nl' ? layer.dutch : layer.english}` : s.layer}</Field>
+            <Field label={t(lang, 'category')}>{s.category}</Field>
+            <Field label={t(lang, 'location')}>{region ? `${region.latin} · ${lang === 'nl' ? region.dutch : region.english}` : s.region}</Field>
+            <Field label={t(lang, 'side')}>{t(lang, s.side)}</Field>
+          </div>
+
+          {s.attachments ? (
+            <>
+              <Field label={t(lang, 'origin')}>{s.attachments.origin}</Field>
+              <Field label={t(lang, 'insertion')}>{s.attachments.insertion}</Field>
+              <Field label={t(lang, 'action')}>{s.attachments.action ?? <span className="muted">{t(lang, 'noData')}</span>}</Field>
+              <Field label={t(lang, 'innervation')}>{s.innervation ?? <span className="muted">{t(lang, 'noData')}</span>}</Field>
+              <Field label={t(lang, 'bloodSupply')}>{s.bloodSupply ?? <span className="muted">{t(lang, 'noData')}</span>}</Field>
+            </>
+          ) : (
+            <>
+              <Field label={t(lang, 'articulations')}>
+                {s.articulations.length > 0 ? <ul className="plain-list">{s.articulations.map((a) => <li key={a}>{a}</li>)}</ul> : <span className="muted">{t(lang, 'noData')}</span>}
+              </Field>
+              {(s.innervation || s.bloodSupply || s.course) && (
+                <>
+                  {s.course && <Field label={t(lang, 'course')}>{s.course}</Field>}
+                  {s.innervation && <Field label={t(lang, 'innervation')}>{s.innervation}</Field>}
+                  {s.bloodSupply && <Field label={t(lang, 'bloodSupply')}>{s.bloodSupply}</Field>}
+                </>
+              )}
+            </>
+          )}
+
+          <Field label={t(lang, 'descriptionWord')}>
+            <p>{s.description[lang]}</p>
+            {s.descriptionSource === 'template' && <span className="muted small">{t(lang, 'templateText')}</span>}
+          </Field>
+          {boot.anatomyStandard && asHitsFor(asIndex, s.latin).length > 0 && (
+            <Field label="Anatomy Standard">
+              {asHitsFor(asIndex, s.latin).map((h) => (
+                <div key={h.page.url} className="as-hit">
+                  <strong>{h.page.title}</strong>{h.section.bodyPart ? <span className="tag">{BODY_PARTS.find((p) => p.id === h.section.bodyPart)?.[lang === 'nl' ? 'dutch' : 'english'] ?? h.section.bodyPart}</span> : null}
+                  {h.section.caption && <p className="muted small">{h.section.caption}</p>}
+                  <p><span lang="la">{h.term.latin}</span> – {h.term.english}</p>
+                  {h.section.terms.length > 1 && <div className="chips-row">{h.section.terms.filter((x) => x !== h.term).slice(0, 8).map((x) => <span key={x.latin} className="tag" title={x.english}>{x.latin}</span>)}</div>}
+                </div>
+              ))}
+              <span className="muted small">{boot.anatomyStandard.source.attribution}</span>
+            </Field>
+          )}
+          <Field label={t(lang, 'clinical')}>{s.clinicalNote ? <p>{s.clinicalNote[lang]}</p> : <span className="muted">{t(lang, 'noData')}</span>}</Field>
+          <Field label={t(lang, 'mnemonic')}>{s.mnemonic ? <p>{s.mnemonic}{s.mnemonicLanguage ? <span className="muted small"> [{s.mnemonicLanguage}]</span> : null}</p> : <span className="muted">{t(lang, 'noData')}</span>}</Field>
+
+          <footer className="source-line">
+            <strong>{t(lang, 'sourceWord')}</strong>
+            <div>{t(lang, 'sourceModel')}: {source === undefined ? '…' : source && (source.model || source.author || source.license)
+              ? [source.model, source.author, source.license].filter(Boolean).join(' · ')
+              : t(lang, 'sourceNone')}</div>
+            <div>{t(lang, 'sourceText')}: {t(lang, 'sourceTextValue')}</div>
+          </footer>
+        </div>
+      )}
+    </aside>
+  );
+}

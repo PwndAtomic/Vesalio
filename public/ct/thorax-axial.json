@@ -1,0 +1,394 @@
+{
+  "version": 1,
+  "region": "thorax",
+  "sex": "male",
+  "orientation": "radiological",
+  "width": 320,
+  "height": 256,
+  "yMin": 1.135,
+  "yMax": 1.455,
+  "xMin": -0.17767,
+  "xMax": 0.16974,
+  "zMin": -0.11987,
+  "zMax": 0.15207,
+  "windows": {
+    "soft": {
+      "label": "Soft tissue",
+      "wl": 40,
+      "ww": 400
+    },
+    "lung": {
+      "label": "Lung",
+      "wl": -600,
+      "ww": 1500
+    }
+  },
+  "levels": [
+    {
+      "level": "T1",
+      "yMin": 1.42,
+      "yMax": 1.455,
+      "yCenter": 1.4375
+    },
+    {
+      "level": "T2",
+      "yMin": 1.3989,
+      "yMax": 1.4385,
+      "yCenter": 1.4187
+    },
+    {
+      "level": "T3",
+      "yMin": 1.3778,
+      "yMax": 1.42,
+      "yCenter": 1.3989
+    },
+    {
+      "level": "T4",
+      "yMin": 1.3559,
+      "yMax": 1.3995,
+      "yCenter": 1.3777
+    },
+    {
+      "level": "T5",
+      "yMin": 1.3179,
+      "yMax": 1.3754,
+      "yCenter": 1.3466
+    },
+    {
+      "level": "T6",
+      "yMin": 1.2875,
+      "yMax": 1.3472,
+      "yCenter": 1.3173
+    },
+    {
+      "level": "T7",
+      "yMin": 1.2574,
+      "yMax": 1.3199,
+      "yCenter": 1.2887
+    },
+    {
+      "level": "T8",
+      "yMin": 1.2319,
+      "yMax": 1.2912,
+      "yCenter": 1.2615
+    },
+    {
+      "level": "T9",
+      "yMin": 1.2047,
+      "yMax": 1.263,
+      "yCenter": 1.2338
+    },
+    {
+      "level": "T10",
+      "yMin": 1.1779,
+      "yMax": 1.2352,
+      "yCenter": 1.2066
+    },
+    {
+      "level": "T11",
+      "yMin": 1.1538,
+      "yMax": 1.2074,
+      "yCenter": 1.1806
+    },
+    {
+      "level": "T12",
+      "yMin": 1.1281,
+      "yMax": 1.1797,
+      "yCenter": 1.1539
+    }
+  ],
+  "slices": [
+    {
+      "index": 0,
+      "z": 22,
+      "y": 1.135,
+      "heightMm": 1135,
+      "level": "T12",
+      "soft": "./ct/soft-00.webp",
+      "lung": "./ct/lung-00.webp"
+    },
+    {
+      "index": 1,
+      "z": 26,
+      "y": 1.1453,
+      "heightMm": 1145,
+      "level": "T12",
+      "soft": "./ct/soft-01.webp",
+      "lung": "./ct/lung-01.webp"
+    },
+    {
+      "index": 2,
+      "z": 29,
+      "y": 1.1556,
+      "heightMm": 1156,
+      "level": "T12",
+      "soft": "./ct/soft-02.webp",
+      "lung": "./ct/lung-02.webp"
+    },
+    {
+      "index": 3,
+      "z": 33,
+      "y": 1.166,
+      "heightMm": 1166,
+      "level": "T12",
+      "soft": "./ct/soft-03.webp",
+      "lung": "./ct/lung-03.webp"
+    },
+    {
+      "index": 4,
+      "z": 37,
+      "y": 1.1763,
+      "heightMm": 1176,
+      "level": "T11",
+      "soft": "./ct/soft-04.webp",
+      "lung": "./ct/lung-04.webp"
+    },
+    {
+      "index": 5,
+      "z": 41,
+      "y": 1.1866,
+      "heightMm": 1187,
+      "level": "T11",
+      "soft": "./ct/soft-05.webp",
+      "lung": "./ct/lung-05.webp"
+    },
+    {
+      "index": 6,
+      "z": 44,
+      "y": 1.1969,
+      "heightMm": 1197,
+      "level": "T10",
+      "soft": "./ct/soft-06.webp",
+      "lung": "./ct/lung-06.webp"
+    },
+    {
+      "index": 7,
+      "z": 48,
+      "y": 1.2073,
+      "heightMm": 1207,
+      "level": "T10",
+      "soft": "./ct/soft-07.webp",
+      "lung": "./ct/lung-07.webp"
+    },
+    {
+      "index": 8,
+      "z": 52,
+      "y": 1.2176,
+      "heightMm": 1218,
+      "level": "T10",
+      "soft": "./ct/soft-08.webp",
+      "lung": "./ct/lung-08.webp"
+    },
+    {
+      "index": 9,
+      "z": 56,
+      "y": 1.2279,
+      "heightMm": 1228,
+      "level": "T9",
+      "soft": "./ct/soft-09.webp",
+      "lung": "./ct/lung-09.webp"
+    },
+    {
+      "index": 10,
+      "z": 59,
+      "y": 1.2382,
+      "heightMm": 1238,
+      "level": "T9",
+      "soft": "./ct/soft-10.webp",
+      "lung": "./ct/lung-10.webp"
+    },
+    {
+      "index": 11,
+      "z": 63,
+      "y": 1.2485,
+      "heightMm": 1249,
+      "level": "T8",
+      "soft": "./ct/soft-11.webp",
+      "lung": "./ct/lung-11.webp"
+    },
+    {
+      "index": 12,
+      "z": 67,
+      "y": 1.2589,
+      "heightMm": 1259,
+      "level": "T8",
+      "soft": "./ct/soft-12.webp",
+      "lung": "./ct/lung-12.webp"
+    },
+    {
+      "index": 13,
+      "z": 71,
+      "y": 1.2692,
+      "heightMm": 1269,
+      "level": "T8",
+      "soft": "./ct/soft-13.webp",
+      "lung": "./ct/lung-13.webp"
+    },
+    {
+      "index": 14,
+      "z": 74,
+      "y": 1.2795,
+      "heightMm": 1280,
+      "level": "T7",
+      "soft": "./ct/soft-14.webp",
+      "lung": "./ct/lung-14.webp"
+    },
+    {
+      "index": 15,
+      "z": 78,
+      "y": 1.2898,
+      "heightMm": 1290,
+      "level": "T7",
+      "soft": "./ct/soft-15.webp",
+      "lung": "./ct/lung-15.webp"
+    },
+    {
+      "index": 16,
+      "z": 82,
+      "y": 1.3002,
+      "heightMm": 1300,
+      "level": "T7",
+      "soft": "./ct/soft-16.webp",
+      "lung": "./ct/lung-16.webp"
+    },
+    {
+      "index": 17,
+      "z": 86,
+      "y": 1.3105,
+      "heightMm": 1310,
+      "level": "T6",
+      "soft": "./ct/soft-17.webp",
+      "lung": "./ct/lung-17.webp"
+    },
+    {
+      "index": 18,
+      "z": 89,
+      "y": 1.3208,
+      "heightMm": 1321,
+      "level": "T6",
+      "soft": "./ct/soft-18.webp",
+      "lung": "./ct/lung-18.webp"
+    },
+    {
+      "index": 19,
+      "z": 93,
+      "y": 1.3311,
+      "heightMm": 1331,
+      "level": "T6",
+      "soft": "./ct/soft-19.webp",
+      "lung": "./ct/lung-19.webp"
+    },
+    {
+      "index": 20,
+      "z": 97,
+      "y": 1.3415,
+      "heightMm": 1341,
+      "level": "T5",
+      "soft": "./ct/soft-20.webp",
+      "lung": "./ct/lung-20.webp"
+    },
+    {
+      "index": 21,
+      "z": 101,
+      "y": 1.3518,
+      "heightMm": 1352,
+      "level": "T5",
+      "soft": "./ct/soft-21.webp",
+      "lung": "./ct/lung-21.webp"
+    },
+    {
+      "index": 22,
+      "z": 104,
+      "y": 1.3621,
+      "heightMm": 1362,
+      "level": "T5",
+      "soft": "./ct/soft-22.webp",
+      "lung": "./ct/lung-22.webp"
+    },
+    {
+      "index": 23,
+      "z": 108,
+      "y": 1.3724,
+      "heightMm": 1372,
+      "level": "T4",
+      "soft": "./ct/soft-23.webp",
+      "lung": "./ct/lung-23.webp"
+    },
+    {
+      "index": 24,
+      "z": 112,
+      "y": 1.3827,
+      "heightMm": 1383,
+      "level": "T4",
+      "soft": "./ct/soft-24.webp",
+      "lung": "./ct/lung-24.webp"
+    },
+    {
+      "index": 25,
+      "z": 116,
+      "y": 1.3931,
+      "heightMm": 1393,
+      "level": "T3",
+      "soft": "./ct/soft-25.webp",
+      "lung": "./ct/lung-25.webp"
+    },
+    {
+      "index": 26,
+      "z": 119,
+      "y": 1.4034,
+      "heightMm": 1403,
+      "level": "T3",
+      "soft": "./ct/soft-26.webp",
+      "lung": "./ct/lung-26.webp"
+    },
+    {
+      "index": 27,
+      "z": 123,
+      "y": 1.4137,
+      "heightMm": 1414,
+      "level": "T2",
+      "soft": "./ct/soft-27.webp",
+      "lung": "./ct/lung-27.webp"
+    },
+    {
+      "index": 28,
+      "z": 127,
+      "y": 1.424,
+      "heightMm": 1424,
+      "level": "T2",
+      "soft": "./ct/soft-28.webp",
+      "lung": "./ct/lung-28.webp"
+    },
+    {
+      "index": 29,
+      "z": 131,
+      "y": 1.4344,
+      "heightMm": 1434,
+      "level": "T1",
+      "soft": "./ct/soft-29.webp",
+      "lung": "./ct/lung-29.webp"
+    },
+    {
+      "index": 30,
+      "z": 134,
+      "y": 1.4447,
+      "heightMm": 1445,
+      "level": "T1",
+      "soft": "./ct/soft-30.webp",
+      "lung": "./ct/lung-30.webp"
+    },
+    {
+      "index": 31,
+      "z": 138,
+      "y": 1.455,
+      "heightMm": 1455,
+      "level": "T1",
+      "soft": "./ct/soft-31.webp",
+      "lung": "./ct/lung-31.webp"
+    }
+  ],
+  "source": "3D Slicer SampleData CTChest (CT-chest.nrrd)",
+  "license": "3D Slicer BSD-style open-source sample dataset (unrestricted educational and visualization use)",
+  "url": "https://github.com/Slicer/SlicerTestingData/releases/download/SHA256/4507b664690840abb6cb9af2d919377ffc4ef75b167cb6fd0f747befdb12e38e",
+  "sha256": "4507b664690840abb6cb9af2d919377ffc4ef75b167cb6fd0f747befdb12e38e"
+}

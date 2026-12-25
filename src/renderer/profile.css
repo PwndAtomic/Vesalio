@@ -1,0 +1,16 @@
+/* Settings, Progress and privacy: same look as the other settings (cards, rows, switches, chips). */
+.prof { margin-bottom: 4px; }
+.prof-card { margin: 4px 0 8px; padding: 12px 14px; border-radius: 14px; background: color-mix(in srgb, var(--text) 6%, transparent); border: .5px solid var(--line); }
+.prof-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
+.prof-head span { color: var(--muted); font-size: 13px; }
+.prof-head strong { font-size: 18px; font-weight: 650; letter-spacing: -.01em; }
+.prof-track { height: 8px; border-radius: 999px; overflow: hidden; background: color-mix(in srgb, var(--text) 14%, transparent); }
+.prof-fill { height: 100%; border-radius: 999px; background: var(--accent); transition: width .3s; }
+.prof-tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-top: 12px; }
+.prof-tile { padding: 8px 6px; border-radius: 12px; text-align: center; background: color-mix(in srgb, var(--text) 6%, transparent); }
+.prof-tile b { display: block; font-size: 18px; font-weight: 650; line-height: 1.2; }
+.prof-tile span { display: block; font-size: 11px; color: var(--muted); }
+.prof-num { width: 84px; min-height: 34px; padding: 4px 10px; border-radius: 10px; border: 1px solid var(--line); background: color-mix(in srgb, var(--text) 6%, transparent); color: var(--text); font: inherit; text-align: center; }
+.prof-num:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+.prof-status { color: var(--muted); font-size: 12.5px; flex: 1 1 200px; }
+@media (max-width: 480px) { .prof-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

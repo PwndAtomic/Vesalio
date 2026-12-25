@@ -1,0 +1,19 @@
+/* The small view cube on the phone (and the font size of the cube on the website, whose faces carry longer anatomical terms), the compass (phone: under the cube; website: in the right dock) and the credit line of the About window. */
+.pcube { position: fixed; right: 10px; top: calc(var(--safe-top, 0px) + 62px); z-index: 40; width: 56px; height: 56px; perspective: 200px; display: grid; place-items: center; pointer-events: none; }
+.pcube-box { position: relative; width: 36px; height: 36px; transform-style: preserve-3d; pointer-events: auto; }
+.pcube-box i { position: absolute; inset: 0; display: grid; place-items: center; font-style: normal; font-size: 7px; letter-spacing: -.02em; font-weight: 700; color: var(--text); background: color-mix(in srgb, var(--bg, #0b0e12) 78%, var(--accent) 14%); border: 1px solid color-mix(in srgb, var(--text) 30%, transparent); backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.pcube-box i.on { background: var(--accent); color: #fff; }
+.web-cube-scene .web-cube i { font-size: 8.5px; letter-spacing: -.01em; }
+
+.compass svg { width: 100%; height: 100%; display: block; overflow: visible; color: var(--text); }
+.compass text { font: 700 8px system-ui, -apple-system, sans-serif; text-anchor: middle; dominant-baseline: central; }
+.pcompass { position: fixed; right: 10px; top: calc(var(--safe-top, 0px) + 124px); z-index: 40; width: 56px; height: 56px; border-radius: 50%; pointer-events: none; background: color-mix(in srgb, var(--bg, #0b0e12) 60%, transparent); }
+.pcompass text { font-size: 9px; }
+.web-compass-dock { width: 84px; height: 84px; margin: 4px auto 0; }
+
+.made-by { font-size: 13px; font-weight: 600; margin: 4px 0 10px; }
+.made-by a { color: var(--accent); text-decoration: none; border-bottom: 1px solid color-mix(in srgb, var(--accent) 50%, transparent); }
+.made-by a:hover { border-bottom-color: var(--accent); }
+.made-by .heart { display: inline-block; color: #e0455f; animation: heartbeat 1.8s ease-in-out infinite; }
+@keyframes heartbeat { 0%, 60%, 100% { transform: scale(1); } 15% { transform: scale(1.22); } 30% { transform: scale(1); } 40% { transform: scale(1.14); } }
+@media (prefers-reduced-motion: reduce) { .made-by .heart { animation: none; } }

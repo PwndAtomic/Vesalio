@@ -1,0 +1,7 @@
+/* Home-screen web app on iPhone and iPad: no rubber-band scrolling or pull-to-refresh behind the 3D view, no text-size jumps, no long-press menu on the 3D picture. */
+html, body { overscroll-behavior: none; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { -webkit-touch-callout: none; }
+input, textarea, [contenteditable="true"] { -webkit-touch-callout: default; }
+@media (display-mode: standalone) {
+  html, body { background: var(--scene, #000); }
+}

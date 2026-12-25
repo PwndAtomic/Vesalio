@@ -1,0 +1,66 @@
+/* Browser version, round 2: full-bleed 3D window with floating panels, a quieter top bar, better tools and quiz, nicer buttons. Scoped to .app:not(.phone). */
+
+/* The Atlas leans on --tab-h (the phone tab bar) for its height; in the side panel it needs a real one, otherwise the lists cannot scroll. */
+.web-atlas { --tab-h: 0px; --safe-top: 0px; }
+.web-atlas .atlas { bottom: 0; animation: none; }
+
+/* 3D window: the whole area is the picture; rail, panels and info float above it */
+.app:not(.phone) .body { position: relative; padding: 0; gap: 0; }
+.app:not(.phone) .stage { position: absolute; inset: 0 10px 4px 10px; flex: none; }
+.app:not(.phone) .viewer { cursor: grab; touch-action: none; }
+.app:not(.phone) .viewer:active { cursor: grabbing; }
+.app:not(.phone) .web-rail { position: absolute; left: 20px; top: 10px; margin: 0; }
+.app:not(.phone) .sidebar { position: absolute; left: 80px; top: 10px; bottom: 16px; z-index: 6; }
+.app:not(.phone) .info-wrap { top: 10px; right: 20px; }
+.app:not(.phone) .navbar { left: 84px; right: 330px; top: 10px; padding: 3px 8px; border-radius: 14px; gap: 4px; flex-wrap: nowrap; overflow: hidden; }
+.app:not(.phone) .body:has(.sidebar) .navbar { left: 340px; }
+.app:not(.phone) .navbar .mini, .app:not(.phone) .navbar .zoom-badge { display: none; }
+.app:not(.phone) .navbar .chip { padding: 3px 10px; font-size: 12px; }
+.app:not(.phone) .crumbs { flex-wrap: nowrap; white-space: nowrap; overflow: hidden; font-size: 13px; }
+.app:not(.phone) .tools-wrap { left: 84px; right: auto; top: 58px; width: 300px; align-items: flex-start; }
+.app:not(.phone) .body:has(.sidebar) .tools-wrap { left: 340px; }
+
+/* top bar: one slim row, nothing stacks */
+.app:not(.phone) .titlebar, .app:not(.phone) .titlebar-inner { height: 36px; }
+.app:not(.phone) .titlebar .searchbar { height: 28px; flex: 1 1 200px; min-width: 120px; max-width: 360px; }
+.app:not(.phone) .titlebar .icon-btn { min-width: 30px; height: 30px; }
+.app:not(.phone) .titlebar .icon-btn.text { padding: 0 9px; font-size: 12px; }
+@media (max-width: 1100px) { .app:not(.phone) .lab-wrap, .app:not(.phone) .titlebar .brand .app-title { display: none; } }
+
+/* tools panel */
+.app:not(.phone) .tools-toggle { height: 34px; padding: 0 14px; border-radius: 12px; font-weight: 600; }
+.app:not(.phone) .tools-panel { border-radius: 20px; padding: 6px 14px 14px; max-height: calc(100vh - 200px); box-shadow: 0 18px 50px rgba(0, 0, 0, .4); }
+.app:not(.phone) .tools-panel h2 { margin: 14px 2px 6px; }
+.app:not(.phone) .tools-panel .row { padding: 8px 12px; margin: 4px 0; border-radius: 12px; background: color-mix(in srgb, var(--text) 5%, transparent); }
+.app:not(.phone) .tools-panel fieldset, .app:not(.phone) .tools-panel details { border: none; border-radius: 16px; background: color-mix(in srgb, var(--text) 5%, transparent); padding: 6px 12px 10px; }
+.app:not(.phone) .tools-panel summary { cursor: pointer; font-weight: 600; padding: 6px 0; }
+.app:not(.phone) .tools-panel input[type="checkbox"], .app:not(.phone) .quiz-setup input[type="checkbox"], .app:not(.phone) .modal input[type="checkbox"] { -webkit-appearance: none; appearance: none; position: relative; flex: none; width: 38px; height: 22px; margin: 0; border: none; border-radius: 999px; background: color-mix(in srgb, var(--text) 22%, transparent); transition: background-color .2s; }
+.app:not(.phone) .tools-panel input[type="checkbox"]::after, .app:not(.phone) .quiz-setup input[type="checkbox"]::after, .app:not(.phone) .modal input[type="checkbox"]::after { content: ""; position: absolute; top: 2px; left: 2px; width: 18px; height: 18px; border-radius: 50%; background: #fff; box-shadow: 0 1px 4px rgba(0, 0, 0, .35); transition: transform .2s cubic-bezier(.2, .9, .3, 1.3); }
+.app:not(.phone) .tools-panel input[type="checkbox"]:checked, .app:not(.phone) .quiz-setup input[type="checkbox"]:checked, .app:not(.phone) .modal input[type="checkbox"]:checked { background: var(--accent); }
+.app:not(.phone) .tools-panel input[type="checkbox"]:checked::after, .app:not(.phone) .quiz-setup input[type="checkbox"]:checked::after, .app:not(.phone) .modal input[type="checkbox"]:checked::after { transform: translateX(16px); }
+
+/* quiz */
+.app:not(.phone) .quiz-setup { display: grid; gap: 8px; }
+.app:not(.phone) .quiz-setup > .form-col, .app:not(.phone) .quiz-setup .quiz-types, .app:not(.phone) .quiz-setup > label.row { margin: 0; padding: 10px 12px; border: none; border-radius: 14px; background: color-mix(in srgb, var(--text) 6%, transparent); }
+.app:not(.phone) .quiz-setup > label.row, .app:not(.phone) .quiz-setup .quiz-types .row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.app:not(.phone) .quiz-setup .start-btn { min-height: 44px; border-radius: 14px; font-size: 15px; font-weight: 700; box-shadow: 0 8px 22px color-mix(in srgb, var(--accent) 38%, transparent); }
+.app:not(.phone) .prompt-name { font-size: 22px; font-weight: 750; letter-spacing: -.01em; }
+.app:not(.phone) .choices { display: grid; gap: 8px; }
+.app:not(.phone) .choice { border-radius: 14px; padding: 12px 14px; text-align: left; }
+.app:not(.phone) .answer-input { border-radius: 14px; }
+.app:not(.phone) .meter { height: 6px; }
+.app:not(.phone) .fb-title { font-weight: 700; }
+.app:not(.phone) .quiz-score { padding: 16px; border-radius: 18px; background: color-mix(in srgb, var(--text) 6%, transparent); }
+.app:not(.phone) .resume-card { border-radius: 14px; }
+
+/* buttons and dialogs */
+.app:not(.phone) .primary { border-radius: 14px; padding: 9px 20px; box-shadow: 0 6px 18px color-mix(in srgb, var(--accent) 35%, transparent); transition: transform .25s cubic-bezier(.2, .9, .3, 1.3), filter .2s, box-shadow .2s; }
+.app:not(.phone) .primary:hover:not(:disabled) { transform: translateY(-1px); filter: brightness(1.06); }
+.app:not(.phone) .primary:active:not(:disabled) { transform: scale(.96); }
+.app:not(.phone) .chip { border-radius: 12px; }
+.app:not(.phone) .segmented { padding: 3px; }
+.app:not(.phone) .segmented button { transition: background-color .2s, color .2s, box-shadow .2s; }
+.app:not(.phone) .modal { border-radius: 22px; }
+.app:not(.phone) ::-webkit-scrollbar { width: 10px; height: 10px; }
+.app:not(.phone) ::-webkit-scrollbar-thumb { border-radius: 10px; border: 3px solid transparent; background: color-mix(in srgb, var(--text) 25%, transparent); background-clip: padding-box; }
+.app:not(.phone) ::-webkit-scrollbar-track { background: transparent; }
