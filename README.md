@@ -2,11 +2,11 @@
 
 # 🦴 Vesalio
 
-**Gratis 3D-atlas van de menselijke anatomie om mee te studeren**
+**Free 3D human anatomy atlas for study**
 
-Skelet · gewrichten · ligamenten · spieren · vaten · zenuwen · organen
+Skeleton · joints · ligaments · muscles · vessels · nerves · organs
 
-[![Website](https://img.shields.io/badge/Website-openen-2ea44f?style=for-the-badge)](https://pwndatomic.github.io/Vesalio-Old/)
+[![Website](https://img.shields.io/badge/Website-open-2ea44f?style=for-the-badge)](https://pwndatomic.github.io/Vesalio-Old/)
 [![Release](https://img.shields.io/badge/Downloads-releases-0366d6?style=for-the-badge)](https://github.com/PwndAtomic/Vesalio/releases/latest)
 
 ![Windows](https://img.shields.io/badge/Windows-0078D6?logo=windows&logoColor=white)
@@ -16,129 +16,129 @@ Skelet · gewrichten · ligamenten · spieren · vaten · zenuwen · organen
 
 </div>
 
-> ⚠️ **Alleen voor onderwijs.** Niet bedoeld voor diagnose of klinische beslissingen.
+> ⚠️ **Education only.** Not intended for diagnosis or clinical decisions.
 
-Vesalio is genoemd naar Andreas Vesalius, grondlegger van de moderne anatomie.
-
----
-
-## ✨ Functies
-
-- 🧍 Volledig 3D-lichaam met lagen: skelet, gewrichten, ligamenten, spieren, vaten, zenuwen en organen
-- 🏷️ Latijnse en Nederlandse namen (Nederlands standaard, Engels optioneel)
-- 📝 Quiz, flashcards, atlas en cursus
-- 🔒 Geen account, geen reclame, voortgang blijft op je toestel
+Vesalio is named after Andreas Vesalius, founder of modern anatomy.
 
 ---
 
-## 📥 Installeren
+## ✨ Features
 
-Alle bestanden staan onder **[Releases](https://github.com/PwndAtomic/Vesalio/releases/latest)**.
+- 🧍 Full 3D body with layers: skeleton, joints, ligaments, muscles, vessels, nerves and organs
+- 🏷️ Latin and Dutch names (Dutch by default, English optional)
+- 📝 Quiz, flashcards, atlas and course
+- 🔒 No account, no ads, progress stays on your device
 
-| Platform | Bestand | Installatie |
+---
+
+## 📥 Installation
+
+All files are on the **[Releases](https://github.com/PwndAtomic/Vesalio/releases/latest)** page.
+
+| Platform | File | Install |
 |---|---|---|
-| 🌐 Website | - | [Openen in de browser](https://pwndatomic.github.io/Vesalio-Old/) |
-| 🪟 Windows (installer) | `...-Setup-<versie>.exe` | Dubbelklik en volg de wizard |
-| 🪟 Windows (portable) | `...-Portable-<versie>.exe` | Dubbelklik, geen installatie nodig |
-| 🤖 Android | `.apk` | Zie hieronder |
-| 🍎 iPhone / iPad | `.ipa` | Zie hieronder (iloader) |
+| 🌐 Website | - | [Open in the browser](https://pwndatomic.github.io/Vesalio-Old/) |
+| 🪟 Windows (installer) | `...-Setup-<version>.exe` | Double-click and follow the wizard |
+| 🪟 Windows (portable) | `...-Portable-<version>.exe` | Double-click, no installation needed |
+| 🤖 Android | `.apk` | See below |
+| 🍎 iPhone / iPad | `.ipa` | See below (iloader) |
 
 ### 🌐 Website
 
-Open **<https://pwndatomic.github.io/Vesalio-Old/>** in een moderne browser. Er is niets te installeren.
+Open **<https://pwndatomic.github.io/Vesalio-Old/>** in a modern browser. Nothing to install.
 
-### 🪟 Windows: installeerbaar
+### 🪟 Windows: installer
 
-1. Download het `Setup`-bestand van de [laatste release](https://github.com/PwndAtomic/Vesalio/releases/latest).
-2. Start het bestand en kies de gewenste map.
-3. Open Vesalio via het Startmenu.
+1. Download the `Setup` file from the [latest release](https://github.com/PwndAtomic/Vesalio/releases/latest).
+2. Run it and choose the install folder.
+3. Open Vesalio from the Start menu.
 
-> Krijg je *"Windows heeft uw pc beschermd"*? Klik op **Meer info → Toch uitvoeren**. De app is niet digitaal ondertekend.
+> Seeing *"Windows protected your PC"*? Click **More info → Run anyway**. The app is not code-signed.
 
 ### 🪟 Windows: portable
 
-1. Download het `Portable`-bestand.
-2. Zet het in een map naar keuze (of op een USB-stick).
-3. Dubbelklik om te starten.
+1. Download the `Portable` file.
+2. Put it in any folder (or on a USB stick).
+3. Double-click to start.
 
 ### 🤖 Android (APK)
 
-1. Download het `.apk`-bestand op je telefoon.
-2. Open het bestand en sta **Installeren van onbekende apps** toe voor je browser of bestandsbeheer.
-3. Tik op **Installeren**.
+1. Download the `.apk` file on your phone.
+2. Open it and allow **Install unknown apps** for your browser or file manager.
+3. Tap **Install**.
 
 ### 🍎 iPhone / iPad (IPA via iloader)
 
-De IPA is niet ondertekend en staat niet in de App Store. Installeer hem met [iloader](https://github.com/nab138/iloader) via een Apple ID.
+The IPA is unsigned and not on the App Store. Install it with [iloader](https://github.com/nab138/iloader) using an Apple ID.
 
-1. **Windows:** installeer iTunes (nodig voor `usbmuxd`). **macOS:** al aanwezig.
-2. Download iloader van de [officiële releases](https://github.com/nab138/iloader/releases) en installeer het.
-3. Download het `.ipa`-bestand van de [Vesalio-release](https://github.com/PwndAtomic/Vesalio/releases/latest).
-4. Sluit je iPhone met een kabel aan en ontgrendel hem. Kies **Vertrouw** op het toestel.
-5. Open iloader en meld je aan met je Apple ID.
-6. Kies **Import IPA** en selecteer het Vesalio-`.ipa`-bestand.
-7. Op de iPhone: **Instellingen → Algemeen → VPN en apparaatbeheer** → vertrouw je Apple ID-profiel.
-8. Zet indien gevraagd **Ontwikkelaarsmodus** aan (**Instellingen → Privacy en beveiliging**) en herstart.
+1. **Windows:** install iTunes (needed for `usbmuxd`). **macOS:** already included.
+2. Download iloader from its [official releases](https://github.com/nab138/iloader/releases) and install it.
+3. Download the `.ipa` file from the [Vesalio release](https://github.com/PwndAtomic/Vesalio/releases/latest).
+4. Connect your iPhone with a cable and unlock it. Tap **Trust** on the device.
+5. Open iloader and sign in with your Apple ID.
+6. Choose **Import IPA** and select the Vesalio `.ipa` file.
+7. On the iPhone: **Settings → General → VPN & Device Management** → trust your Apple ID profile.
+8. If asked, enable **Developer Mode** (**Settings → Privacy & Security**) and restart.
 
-> Met een gratis Apple ID verloopt de app na 7 dagen en moet je hem opnieuw installeren.
+> With a free Apple ID the app expires after 7 days and must be reinstalled.
 
 ---
 
 ## 🔄 Updates
 
-Er is geen automatische update. De app meldt wanneer een nieuwe versie beschikbaar is. Download die dan via [Releases](https://github.com/PwndAtomic/Vesalio/releases/latest).
+There is no automatic updating. The app tells you when a newer version is available. Download it from [Releases](https://github.com/PwndAtomic/Vesalio/releases/latest).
 
 ## 🔐 Privacy
 
-- Geen account en geen advertenties.
-- Anonieme gebruikerstelling (alleen grove klassen, geen naam of adres). Uit te zetten in **Instellingen**.
-- De app controleert op een nieuwere versie.
+- No account and no advertising.
+- Anonymous user counting (coarse classes only, no name or address). Can be switched off in **Settings**.
+- The app checks for a newer version.
 
 ---
 
-## 📜 Licenties en bronnen
+## 📜 Licences and sources
 
-**Programmacode:** MIT. De modellen, data, teksten en afbeeldingen hieronder behouden hun eigen licentie.
+**Program code:** MIT. The models, data, texts and pictures below keep their own licences.
 
-### 3D-modellen en data
+### 3D models and data
 
-| Bron | Gebruikt voor | Licentie |
+| Source | Used for | Licence |
 |---|---|---|
-| [Z-Anatomy](https://www.z-anatomy.com/) (Lluis Vinent Juanico en medewerkers) | 3D-modellen, Latijnse namen | CC BY-SA 4.0 |
-| [BodyParts3D](https://lifesciencedb.jp/bp3d/) (DBCLS) | Botten, spieren, vaten, organen in Z-Anatomy | CC BY 4.0 (oudere bestanden CC BY-SA 2.1 JP) |
-| Wikipedia | Korte beschrijvingen | CC BY-SA 3.0 |
-| [Anatomy Standard](https://www.anatomystandard.com/) (J. Šavlovskis, K. Raits) | Termen, pagina's, afbeeldingen | CC BY-NC 4.0 (**niet-commercieel**) |
+| [Z-Anatomy](https://www.z-anatomy.com/) (Lluis Vinent Juanico and contributors) | 3D models, Latin names | CC BY-SA 4.0 |
+| [BodyParts3D](https://lifesciencedb.jp/bp3d/) (DBCLS) | Bone, muscle, vessel and organ meshes inside Z-Anatomy | CC BY 4.0 (older files CC BY-SA 2.1 JP) |
+| Wikipedia | Short descriptions | CC BY-SA 3.0 |
+| [Anatomy Standard](https://www.anatomystandard.com/) (J. Šavlovskis, K. Raits) | Terms, pages, pictures | CC BY-NC 4.0 (**non-commercial**) |
 
-### Overgenomen uit andere projecten
+### Taken from other projects
 
-| Project | Gebruikt voor | Licentie |
+| Project | Used for | Licence |
 |---|---|---|
-| [Anatomy Studio](https://github.com/anaba5is/anatomy-studio) | Cursus, CT-beelden, oormodel | Code MIT; modellen o.a. CC BY 4.0, CC BY-SA 4.0, CC BY-SA 2.1 JP; CT: 3D Slicer (BSD-stijl) en Visible Human (NLM-voorwaarden) |
-| [Live Anatomy Atlas](https://github.com/musi27/live-anatomy-atlas) | Notities en zenuwkaarten (alleen data en teksten) | Code GPL-3.0+ of CC BY-SA 4.0; modellen o.a. OpenEar CC BY 4.0, Brain for Blender CC BY-SA 3.0 |
+| [Anatomy Studio](https://github.com/anaba5is/anatomy-studio) | Course, CT images, ear model | Code MIT; models incl. CC BY 4.0, CC BY-SA 4.0, CC BY-SA 2.1 JP; CT: 3D Slicer (BSD-style) and Visible Human (NLM terms) |
+| [Live Anatomy Atlas](https://github.com/musi27/live-anatomy-atlas) | Notes and nerve maps (data and texts only) | Code GPL-3.0+ or CC BY-SA 4.0; models incl. OpenEar CC BY 4.0, Brain for Blender CC BY-SA 3.0 |
 
-### Software in de apps
+### Software in the apps
 
-| Pakket | Licentie |
+| Package | Licence |
 |---|---|
 | three.js | MIT |
 | React / React DOM | MIT |
-| Electron (Windows) | MIT + Chromium-licenties |
+| Electron (Windows) | MIT + Chromium licences |
 | Capacitor (iPhone, Android) | MIT |
-| Inter-lettertype | SIL OFL 1.1 |
+| Inter font | SIL OFL 1.1 |
 
-### Let op
+### Please note
 
-- Elke build met het Z-Anatomy-model moet die modelonderdelen aanbieden onder **CC BY-SA 4.0**.
-- Anatomy Standard-materiaal is **uitsluitend niet-commercieel** te gebruiken.
-- Twee onderdelen van Z-Anatomy (nier, binnenoor) worden door derden als niet-commercieel gemeld; dit is niet geverifieerd.
-- De cursus en notities uit de bronprojecten zijn niet door een docent of instelling nagekeken.
+- Any build containing the Z-Anatomy model must offer those model parts under **CC BY-SA 4.0**.
+- Anatomy Standard material may be used **for non-commercial purposes only**.
+- Two Z-Anatomy parts (kidney, inner ear) are reported by a third party as non-commercial; this is not verified.
+- The course and notes from the source projects have not been reviewed by a teacher or institution.
 
-Volledige details: [`NOTICE.md`](https://github.com/PwndAtomic/Vesalio-Old/blob/main/NOTICE.md) · [`CREDITS.md`](https://github.com/PwndAtomic/Vesalio-Old/blob/main/CREDITS.md) · [`THIRD_PARTY_LICENSES.txt`](https://github.com/PwndAtomic/Vesalio-Old/blob/main/THIRD_PARTY_LICENSES.txt)
+Full details: [`NOTICE.md`](https://github.com/PwndAtomic/Vesalio-Old/blob/main/NOTICE.md) · [`CREDITS.md`](https://github.com/PwndAtomic/Vesalio-Old/blob/main/CREDITS.md) · [`THIRD_PARTY_LICENSES.txt`](https://github.com/PwndAtomic/Vesalio-Old/blob/main/THIRD_PARTY_LICENSES.txt)
 
 ---
 
 <div align="center">
 
-Gemaakt door [PwndAtomic](https://github.com/PwndAtomic) · Alleen voor onderwijs
+Made by [PwndAtomic](https://github.com/PwndAtomic) · Education only
 
 </div>
