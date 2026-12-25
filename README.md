@@ -6,7 +6,7 @@
 
 Skeleton · joints · ligaments · muscles · vessels · nerves · organs
 
-[![Website](https://img.shields.io/badge/Website-open-2ea44f?style=for-the-badge)](https://pwndatomic.github.io/Vesalio-Old/)
+[![Website](https://img.shields.io/badge/Website-open-2ea44f?style=for-the-badge)](https://pwndatomic.github.io/Vesalio/)
 [![Release](https://img.shields.io/badge/Downloads-releases-0366d6?style=for-the-badge)](https://github.com/PwndAtomic/Vesalio/releases/latest)
 
 ![Windows](https://img.shields.io/badge/Windows-0078D6?logo=windows&logoColor=white)
@@ -37,7 +37,7 @@ All files are on the **[Releases](https://github.com/PwndAtomic/Vesalio/releases
 
 | Platform | File | Install |
 |---|---|---|
-| 🌐 Website | - | [Open in the browser](https://pwndatomic.github.io/Vesalio-Old/) |
+| 🌐 Website | - | [Open in the browser](https://pwndatomic.github.io/Vesalio/) |
 | 🪟 Windows (installer) | `...-Setup-<version>.exe` | Double-click and follow the wizard |
 | 🪟 Windows (portable) | `...-Portable-<version>.exe` | Double-click, no installation needed |
 | 🤖 Android | `.apk` | See below |
@@ -46,7 +46,7 @@ All files are on the **[Releases](https://github.com/PwndAtomic/Vesalio/releases
 
 ### 🌐 Website
 
-Open **<https://pwndatomic.github.io/Vesalio-Old/>** in a modern browser. Nothing to install.
+Open **<https://pwndatomic.github.io/Vesalio/>** in a modern browser. Nothing to install.
 
 ### 🪟 Windows: installer
 
@@ -72,7 +72,7 @@ Open **<https://pwndatomic.github.io/Vesalio-Old/>** in a modern browser. Nothin
 
 Add the website to your Home Screen so it opens like an app. No Apple ID or file download required.
 
-1. Open **<https://pwndatomic.github.io/Vesalio-Old/>** in **Safari**.
+1. Open **<https://pwndatomic.github.io/Vesalio/>** in **Safari**.
 2. Tap the **Share** button (square with an arrow).
 3. Scroll down and tap **Add to Home Screen**.
 4. Tap **Add**. Vesalio now appears on your Home Screen.
@@ -105,6 +105,12 @@ There is no automatic updating. The app tells you when a newer version is availa
 - No account and no advertising.
 - Anonymous user counting (coarse classes only, no name or address). Can be switched off in **Settings**.
 - The app checks for a newer version.
+
+---
+
+## 🛠️ Build it yourself
+
+This repository holds the source files. With Node.js 22: `npm install`, then `npm run build` (the website, in `www-web/`) or `npm run dist` (the Windows app, in `release/`). The finished apps and the website are built and published automatically.
 
 ---
 
@@ -145,7 +151,7 @@ There is no automatic updating. The app tells you when a newer version is availa
 - Two Z-Anatomy parts (kidney, inner ear) are reported by a third party as non-commercial; this is not verified.
 - The course and notes from the source projects have not been reviewed by a teacher or institution.
 
-Full details: [`NOTICE.md`](https://github.com/PwndAtomic/Vesalio-Old/blob/main/NOTICE.md) · [`CREDITS.md`](https://github.com/PwndAtomic/Vesalio-Old/blob/main/CREDITS.md) · [`THIRD_PARTY_LICENSES.txt`](https://github.com/PwndAtomic/Vesalio-Old/blob/main/THIRD_PARTY_LICENSES.txt)
+Full details: [`NOTICE.md`](https://github.com/PwndAtomic/Vesalio/blob/main/NOTICE.md) · [`CREDITS.md`](https://github.com/PwndAtomic/Vesalio/blob/main/CREDITS.md) · [`THIRD_PARTY_LICENSES.txt`](https://github.com/PwndAtomic/Vesalio/blob/main/THIRD_PARTY_LICENSES.txt)
 
 ---
 
