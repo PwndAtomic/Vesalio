@@ -1,0 +1,408 @@
+{
+  "parts": [
+    {
+      "id": "ZA:ear-tympanic-membrane-l",
+      "name": "Left tympanic membrane",
+      "system": "sensory",
+      "conceptId": "ZA:ear-tympanic-membrane-l",
+      "fittedSource": "Z-Anatomy",
+      "positions": 0,
+      "normals": 9456,
+      "indices": 14184,
+      "vertexCount": 788,
+      "indexCount": 4716,
+      "bounds": [
+        [
+          0.04632406309247017,
+          1.5790668725967407,
+          -0.021913578733801842
+        ],
+        [
+          0.05143029987812042,
+          1.5878102779388428,
+          -0.011127651669085026
+        ]
+      ]
+    },
+    {
+      "id": "ZA:ear-malleus-l",
+      "name": "Left malleus",
+      "system": "skeletal",
+      "conceptId": "ZA:ear-malleus-l",
+      "fittedSource": "Z-Anatomy",
+      "positions": 33048,
+      "normals": 56964,
+      "indices": 68924,
+      "vertexCount": 1993,
+      "indexCount": 11946,
+      "bounds": [
+        [
+          0.04705866798758507,
+          1.5837124586105347,
+          -0.017505967989563942
+        ],
+        [
+          0.05079856887459755,
+          1.5921229124069214,
+          -0.014549135230481625
+        ]
+      ]
+    },
+    {
+      "id": "ZA:ear-incus-l",
+      "name": "Left incus",
+      "system": "skeletal",
+      "conceptId": "ZA:ear-incus-l",
+      "fittedSource": "Z-Anatomy",
+      "positions": 116708,
+      "normals": 131924,
+      "indices": 139532,
+      "vertexCount": 1268,
+      "indexCount": 7596,
+      "bounds": [
+        [
+          0.045622289180755615,
+          1.585275650024414,
+          -0.021912580356001854
+        ],
+        [
+          0.04996291920542717,
+          1.591684103012085,
+          -0.016881652176380157
+        ]
+      ]
+    },
+    {
+      "id": "ZA:ear-stapes-l",
+      "name": "Left stapes",
+      "system": "skeletal",
+      "conceptId": "ZA:ear-stapes-l",
+      "fittedSource": "Z-Anatomy",
+      "positions": 169916,
+      "normals": 195968,
+      "indices": 208996,
+      "vertexCount": 2171,
+      "indexCount": 13026,
+      "bounds": [
+        [
+          0.04148781672120094,
+          1.5855481624603271,
+          -0.018119489774107933
+        ],
+        [
+          0.04565662145614624,
+          1.588047981262207,
+          -0.01498136855661869
+        ]
+      ]
+    },
+    {
+      "id": "ZA:ear-vestibule-l",
+      "name": "Left vestibule and semicircular canals",
+      "system": "sensory",
+      "conceptId": "ZA:ear-vestibule-l",
+      "fittedSource": "Z-Anatomy",
+      "positions": 261100,
+      "normals": 312892,
+      "indices": 338788,
+      "vertexCount": 4316,
+      "indexCount": 25920,
+      "bounds": [
+        [
+          0.03499197959899902,
+          1.5828230381011963,
+          -0.026513483375310898
+        ],
+        [
+          0.04550668224692345,
+          1.5960402488708496,
+          -0.01416963804513216
+        ]
+      ]
+    },
+    {
+      "id": "ZA:ear-cochlea-l",
+      "name": "Left cochlea",
+      "system": "sensory",
+      "conceptId": "ZA:ear-cochlea-l",
+      "fittedSource": "Z-Anatomy",
+      "positions": 442468,
+      "normals": 493492,
+      "indices": 519004,
+      "vertexCount": 4252,
+      "indexCount": 25500,
+      "bounds": [
+        [
+          0.036699049174785614,
+          1.5816937685012817,
+          -0.017042269930243492
+        ],
+        [
+          0.043322157114744186,
+          1.589892029762268,
+          -0.006957196164876223
+        ]
+      ]
+    },
+    {
+      "id": "ZA:ear-tympanic-membrane-r",
+      "name": "Right tympanic membrane",
+      "system": "sensory",
+      "conceptId": "ZA:ear-tympanic-membrane-r",
+      "fittedSource": "Z-Anatomy",
+      "positions": 621004,
+      "normals": 630460,
+      "indices": 635188,
+      "vertexCount": 788,
+      "indexCount": 4716,
+      "bounds": [
+        [
+          -0.052682094275951385,
+          1.5790671110153198,
+          -0.021913545206189156
+        ],
+        [
+          -0.04757586121559143,
+          1.5878105163574219,
+          -0.011127621866762638
+        ]
+      ]
+    },
+    {
+      "id": "ZA:ear-malleus-r",
+      "name": "Right malleus",
+      "system": "skeletal",
+      "conceptId": "ZA:ear-malleus-r",
+      "fittedSource": "Z-Anatomy",
+      "positions": 654052,
+      "normals": 677968,
+      "indices": 689928,
+      "vertexCount": 1993,
+      "indexCount": 11946,
+      "bounds": [
+        [
+          -0.052050333470106125,
+          1.5837124586105347,
+          -0.017505967989563942
+        ],
+        [
+          -0.04831043258309364,
+          1.5921229124069214,
+          -0.014549135230481625
+        ]
+      ]
+    },
+    {
+      "id": "ZA:ear-incus-r",
+      "name": "Right incus",
+      "system": "skeletal",
+      "conceptId": "ZA:ear-incus-r",
+      "fittedSource": "Z-Anatomy",
+      "positions": 737712,
+      "normals": 752928,
+      "indices": 760536,
+      "vertexCount": 1268,
+      "indexCount": 7596,
+      "bounds": [
+        [
+          -0.051214683800935745,
+          1.585275650024414,
+          -0.021912580356001854
+        ],
+        [
+          -0.04687405377626419,
+          1.591684103012085,
+          -0.016881652176380157
+        ]
+      ]
+    },
+    {
+      "id": "ZA:ear-stapes-r",
+      "name": "Right stapes",
+      "system": "skeletal",
+      "conceptId": "ZA:ear-stapes-r",
+      "fittedSource": "Z-Anatomy",
+      "positions": 790920,
+      "normals": 816972,
+      "indices": 830000,
+      "vertexCount": 2171,
+      "indexCount": 13026,
+      "bounds": [
+        [
+          -0.046908386051654816,
+          1.5855481624603271,
+          -0.018119489774107933
+        ],
+        [
+          -0.04273958131670952,
+          1.588047981262207,
+          -0.01498136855661869
+        ]
+      ]
+    },
+    {
+      "id": "ZA:ear-vestibule-r",
+      "name": "Right vestibule and semicircular canals",
+      "system": "sensory",
+      "conceptId": "ZA:ear-vestibule-r",
+      "fittedSource": "Z-Anatomy",
+      "positions": 882104,
+      "normals": 933896,
+      "indices": 959792,
+      "vertexCount": 4316,
+      "indexCount": 25920,
+      "bounds": [
+        [
+          -0.046758465468883514,
+          1.5828232765197754,
+          -0.026513447985053062
+        ],
+        [
+          -0.03624375909566879,
+          1.5960404872894287,
+          -0.014169607311487198
+        ]
+      ]
+    },
+    {
+      "id": "ZA:ear-cochlea-r",
+      "name": "Right cochlea",
+      "system": "sensory",
+      "conceptId": "ZA:ear-cochlea-r",
+      "fittedSource": "Z-Anatomy",
+      "positions": 1063472,
+      "normals": 1114496,
+      "indices": 1140008,
+      "vertexCount": 4252,
+      "indexCount": 25500,
+      "bounds": [
+        [
+          -0.04454765468835831,
+          1.5816930532455444,
+          -0.017026158049702644
+        ],
+        [
+          -0.037929024547338486,
+          1.5898927450180054,
+          -0.006958496756851673
+        ]
+      ]
+    }
+  ],
+  "concepts": [
+    {
+      "id": "ZA:ear-tympanic-membrane-l",
+      "name": "Left tympanic membrane",
+      "elements": [
+        "ZA:ear-tympanic-membrane-l"
+      ]
+    },
+    {
+      "id": "ZA:ear-malleus-l",
+      "name": "Left malleus",
+      "elements": [
+        "ZA:ear-malleus-l"
+      ]
+    },
+    {
+      "id": "ZA:ear-incus-l",
+      "name": "Left incus",
+      "elements": [
+        "ZA:ear-incus-l"
+      ]
+    },
+    {
+      "id": "ZA:ear-stapes-l",
+      "name": "Left stapes",
+      "elements": [
+        "ZA:ear-stapes-l"
+      ]
+    },
+    {
+      "id": "ZA:ear-vestibule-l",
+      "name": "Left vestibule and semicircular canals",
+      "elements": [
+        "ZA:ear-vestibule-l"
+      ]
+    },
+    {
+      "id": "ZA:ear-cochlea-l",
+      "name": "Left cochlea",
+      "elements": [
+        "ZA:ear-cochlea-l"
+      ]
+    },
+    {
+      "id": "ZA:ear-tympanic-membrane-r",
+      "name": "Right tympanic membrane",
+      "elements": [
+        "ZA:ear-tympanic-membrane-r"
+      ]
+    },
+    {
+      "id": "ZA:ear-malleus-r",
+      "name": "Right malleus",
+      "elements": [
+        "ZA:ear-malleus-r"
+      ]
+    },
+    {
+      "id": "ZA:ear-incus-r",
+      "name": "Right incus",
+      "elements": [
+        "ZA:ear-incus-r"
+      ]
+    },
+    {
+      "id": "ZA:ear-stapes-r",
+      "name": "Right stapes",
+      "elements": [
+        "ZA:ear-stapes-r"
+      ]
+    },
+    {
+      "id": "ZA:ear-vestibule-r",
+      "name": "Right vestibule and semicircular canals",
+      "elements": [
+        "ZA:ear-vestibule-r"
+      ]
+    },
+    {
+      "id": "ZA:ear-cochlea-r",
+      "name": "Right cochlea",
+      "elements": [
+        "ZA:ear-cochlea-r"
+      ]
+    },
+    {
+      "id": "ZA:ear-l",
+      "name": "Left middle and inner ear",
+      "elements": [
+        "ZA:ear-tympanic-membrane-l",
+        "ZA:ear-malleus-l",
+        "ZA:ear-incus-l",
+        "ZA:ear-stapes-l",
+        "ZA:ear-vestibule-l",
+        "ZA:ear-cochlea-l"
+      ]
+    },
+    {
+      "id": "ZA:ear-r",
+      "name": "Right middle and inner ear",
+      "elements": [
+        "ZA:ear-tympanic-membrane-r",
+        "ZA:ear-malleus-r",
+        "ZA:ear-incus-r",
+        "ZA:ear-stapes-r",
+        "ZA:ear-vestibule-r",
+        "ZA:ear-cochlea-r"
+      ]
+    }
+  ],
+  "chunk": {
+    "url": "/models/zanatomy-ear-male.bin",
+    "bytes": 1242008,
+    "gzip": "/models/zanatomy-ear-male.bin.gz",
+    "gzipBytes": 717655
+  }
+}

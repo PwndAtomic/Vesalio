@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'" />
+<title>Vesalio</title>
+<style>
+  html,body{margin:0;height:100%;background:#12151a;color:#e8eaf0;font-family:"Segoe UI Variable","Segoe UI",system-ui,sans-serif;overflow:hidden}
+  .wrap{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
+        background:radial-gradient(ellipse at 30% 20%,rgba(80,150,170,.28),transparent 60%),#12151a;border:1px solid rgba(255,255,255,.12);box-sizing:border-box}
+  h1{font-size:26px;font-weight:600;margin:0;letter-spacing:.3px}
+  p{margin:0;color:#9aa3b2;font-size:13px}
+  .bar{width:220px;height:3px;border-radius:2px;background:rgba(255,255,255,.12);overflow:hidden;margin-top:6px}
+  .bar i{display:block;height:100%;width:40%;background:#59d2e0;border-radius:2px;animation:slide 1.2s ease-in-out infinite}
+  @keyframes slide{0%{margin-left:-40%}100%{margin-left:100%}}
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <svg width="84" height="84" viewBox="0 0 512 512" aria-hidden="true">
+      <defs>
+        <linearGradient id="bg" x1="0.2" y1="0" x2="0.8" y2="1"><stop offset="0" stop-color="#1c2733"/><stop offset="1" stop-color="#0c121a"/></linearGradient>
+        <linearGradient id="v" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2fdff"/><stop offset="1" stop-color="#59d2e0"/></linearGradient>
+      </defs>
+      <rect x="24" y="24" width="464" height="464" rx="107" fill="url(#bg)" stroke="#59d2e0" stroke-opacity=".45" stroke-width="3"/>
+      <path d="M159 148 L256 374 L353 148" fill="none" stroke="url(#v)" stroke-width="53" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="159" cy="148" r="36" fill="#ecfdff"/><circle cx="353" cy="148" r="36" fill="#ecfdff"/>
+      <circle cx="159" cy="148" r="15" fill="#1a2330"/><circle cx="353" cy="148" r="15" fill="#1a2330"/>
+      <circle cx="256" cy="374" r="26" fill="#5cdcee"/>
+    </svg>
+    <h1>Vesalio</h1>
+    <p>Anatomie-atlas wordt geladen&hellip; / Loading anatomy atlas&hellip;</p>
+    <div class="bar"><i></i></div>
+  </div>
+</body>
+</html>

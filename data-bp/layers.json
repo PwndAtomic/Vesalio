@@ -1,0 +1,76 @@
+{
+ "layers": [
+  {
+   "id": "skeleton",
+   "latin": "Skeleton",
+   "dutch": "Skeleton",
+   "english": "Skelet",
+   "order": 1,
+   "dataFile": "skeleton.json",
+   "modelFile": "skeleton.glb",
+   "availability": "sourced-export",
+   "unavailableReason": null,
+   "modelFolder": "bodyparts3d-set"
+  },
+  {
+   "id": "joints",
+   "latin": "Juncturae",
+   "dutch": "Gewrichten",
+   "english": "Joints (capsules, discs, menisci)",
+   "order": 2,
+   "dataFile": "joints.json",
+   "modelFile": "joints.glb",
+   "availability": "sourced-export",
+   "unavailableReason": null,
+   "modelFolder": "bodyparts3d-set"
+  },
+  {
+   "id": "muscles",
+   "latin": "Musculi",
+   "dutch": "Spieren",
+   "english": "Muscles",
+   "order": 3,
+   "dataFile": "muscles.json",
+   "modelFile": "muscles.glb",
+   "availability": "sourced-export",
+   "unavailableReason": null,
+   "modelFolder": "bodyparts3d-set"
+  },
+  {
+   "id": "vessels",
+   "latin": "Vasa",
+   "dutch": "Vaten",
+   "english": "Vessels",
+   "order": 4,
+   "dataFile": "vessels.json",
+   "modelFile": "vessels.glb",
+   "availability": "sourced-export",
+   "unavailableReason": null,
+   "modelFolder": "bodyparts3d-set"
+  },
+  {
+   "id": "nerves",
+   "latin": "Nervi",
+   "dutch": "Zenuwen",
+   "english": "Nerves",
+   "order": 5,
+   "dataFile": "nerves.json",
+   "modelFile": "nerves.glb",
+   "availability": "sourced-export",
+   "unavailableReason": null,
+   "modelFolder": "bodyparts3d-set"
+  },
+  {
+   "id": "organs",
+   "latin": "Viscera et organa lymphoidea",
+   "dutch": "Organen en lymfoïde organen",
+   "english": "Organs and lymphoid organs",
+   "order": 6,
+   "dataFile": "organs.json",
+   "modelFile": "organs.glb",
+   "availability": "sourced-export",
+   "unavailableReason": null,
+   "modelFolder": "bodyparts3d-set"
+  }
+ ]
+}
