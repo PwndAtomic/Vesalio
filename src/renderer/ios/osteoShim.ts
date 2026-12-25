@@ -233,7 +233,7 @@ export function installWebShim(): void {
       try { parsed = JSON.parse(text); } catch { return { ok: false, message: 'not JSON', progress: null }; }
       const p = parseImport(parsed);
       if (!p) return { ok: false, message: 'not an OsteoAtlas export', progress: null };
-      const next = applyOp(sanitizeSession === undefined ? defaultProgress() : (sanitizeProgress(read<unknown>(KEY.progress, null)) ?? defaultProgress()), { type: 'merge', progress: p });
+      const next = applyOp(sanitizeProgress(read<unknown>(KEY.progress, null)) ?? defaultProgress(), { type: 'merge', progress: p });
       write(KEY.progress, next);
       return { ok: true, message: 'ok', progress: next };
     },
