@@ -7,8 +7,11 @@
 //   Settings, Profile has the switch and a test button.
 // A new user sees one short notice about this before anything is sent.
 
+declare const __OSTEO_APP__: string | undefined;
+
 const STATS_URL = 'https://osteoatlas-stats.pwndatomic.workers.dev';
-const VERSION = '1.7.0';
+// the version comes from app.config.json (set at build time), so a new version number never has to be typed here
+const VERSION = typeof __OSTEO_APP__ === 'string' && /^[0-9][0-9.]{0,9}$/.test(__OSTEO_APP__) ? __OSTEO_APP__ : '1.7.1';
 const K_STATS = 'osteo.profile.stats'; // '0' = off
 const K_ASKED = 'osteo.profile.asked'; // the notice has been shown
 const K_GOAL = 'osteo.profile.goal';
