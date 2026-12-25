@@ -233,7 +233,7 @@ export function installWebShim(): void {
       try { parsed = JSON.parse(text); } catch { return { ok: false, message: 'not JSON', progress: null }; }
       const p = parseImport(parsed);
       if (!p) return { ok: false, message: 'not an OsteoAtlas export', progress: null };
-      const next = applyOp(sanitizeProgress(read<unknown>(KEY.progress, null)) ?? defaultProgress(), { type: 'merge', progress: p });
+      const next = applyOp(sanitizeSession === undefined ? defaultProgress() : (sanitizeProgress(read<unknown>(KEY.progress, null)) ?? defaultProgress()), { type: 'merge', progress: p });
       write(KEY.progress, next);
       return { ok: true, message: 'ok', progress: next };
     },
@@ -264,3 +264,13 @@ export function installWebShim(): void {
 }
 
 export type { Progress };
+
+// ---- version 1.7.2: the app starts in medium quality with Latin names only. This is set ONCE per device, the first time this version starts
+// (new and existing users alike); after that Settings decides. qualityDefaultV2 is set so that the older "move to High once" step does not undo it.
+(function startSettings172(): void {
+  try {
+    if (localStorage.getItem('osteo.start172')) return;
+    localStorage.setItem('osteo.start172', '1');
+    write(KEY.settings, { ...read<Partial<Settings>>(KEY.settings, {}), quality: 'medium', nameDisplay: 'latin', qualityDefaultV2: true });
+  } catch { /* keep the defaults */ }
+})();
