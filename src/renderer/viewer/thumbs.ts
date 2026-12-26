@@ -1,16 +1,26 @@
 // Thumbnail service: renders structure and region previews with the real 3D engine, caches them in memory
 // and on disk (keyed by the model files' signatures), and serialises rendering so the UI never stalls.
-// Region, division and body pictures used to be drawn from the skeleton layer only, and before that layer was loaded. A region without bones, or a picture asked for too early, came out empty and
-// that empty picture was kept for good. Now: the layer is loaded first (with a time limit so one slow layer cannot block the others), the layer is the one that has most structures in the region
-// (the skeleton when it has a few), an empty picture is never kept, the next layer is tried, and nothing is stored when no picture could be made (the row asks again later).
+// Region and division pictures: first drawn by our own small renderer (regionThumb.ts), which shows only the structures of that region in one layer; only when that gives nothing
+// the engine's own thumbnail call is tried. The layer is loaded first (with a time limit), an empty picture is never kept, nothing is stored when no picture could be made,
+// and the row asks again later. What went wrong is written to window.__thumbLog (last 50 entries) for diagnosis.
 import type { LayerId } from '../../shared/types';
 import { focusKey, type FocusTarget } from './regionIndex';
 import type { ViewerEngine } from './engine';
+import { renderGroupThumb } from './regionThumb';
 
 const SIZE = 160;
-const CACHE_VERSION = 'v3'; // a new number throws away pictures that were stored empty by the earlier versions
+const CACHE_VERSION = 'v4'; // a new number throws away pictures that were stored by the earlier versions
 const LAYER_WAIT_MS = 8000;
 const wait = (ms: number): Promise<void> => new Promise((r) => setTimeout(r, ms));
+
+function note(line: string): void {
+  try {
+    const w = window as unknown as { __thumbLog?: string[] };
+    const log = (w.__thumbLog = w.__thumbLog || []);
+    log.push(new Date().toISOString().slice(11, 19) + ' ' + line);
+    if (log.length > 50) log.shift();
+  } catch { /* logging is optional */ }
+}
 
 function hash(text: string): string {
   let h = 5381;
@@ -39,7 +49,7 @@ async function isBlank(url: string): Promise<boolean> {
 interface Renderable {
   renderThumbnail(target: FocusTarget, size?: number, layer?: LayerId): string | null;
   ensureLayer(id: LayerId): Promise<void>;
-  index?: { structuresOfTarget(t: FocusTarget): { layer: LayerId }[] };
+  index?: { structuresOfTarget(t: FocusTarget): { id: string; layer: LayerId }[] };
 }
 
 export class ThumbService {
@@ -60,18 +70,19 @@ export class ThumbService {
     return this.mem.get(this.keyFor(target, layer)) ?? null;
   }
 
+  private structuresOf(target: FocusTarget): { id: string; layer: LayerId }[] {
+    try { const idx = (this.engine as unknown as Renderable).index; return idx ? idx.structuresOfTarget(target) : []; } catch { return []; }
+  }
+
   /** Layers to try, best first. A single structure uses its own layer. */
   private candidates(target: FocusTarget, wanted: LayerId): LayerId[] {
     if (target.kind === 'structure') return [wanted];
+    const counts = new Map<LayerId, number>();
+    for (const s of this.structuresOf(target)) counts.set(s.layer, (counts.get(s.layer) ?? 0) + 1);
+    const ranked = [...counts.entries()].sort((a, b) => b[1] - a[1]).map((e) => e[0]);
     const out: LayerId[] = [];
-    try {
-      const idx = (this.engine as unknown as Renderable).index;
-      const counts = new Map<LayerId, number>();
-      for (const s of idx ? idx.structuresOfTarget(target) : []) counts.set(s.layer, (counts.get(s.layer) ?? 0) + 1);
-      const ranked = [...counts.entries()].sort((a, b) => b[1] - a[1]).map((e) => e[0]);
-      if ((counts.get('skeleton' as LayerId) ?? 0) >= 3) out.push('skeleton' as LayerId);
-      for (const l of ranked) if (!out.includes(l)) out.push(l);
-    } catch { /* no index: fall back to the asked layer */ }
+    if ((counts.get('skeleton' as LayerId) ?? 0) >= 3) out.push('skeleton' as LayerId);
+    for (const l of ranked) if (!out.includes(l)) out.push(l);
     if (!out.includes(wanted)) out.push(wanted);
     return out.slice(0, 3);
   }
@@ -83,13 +94,23 @@ export class ThumbService {
 
   private async render(target: FocusTarget, wanted: LayerId): Promise<string | null> {
     const eng = this.engine as unknown as Renderable;
+    const name = focusKey(target);
     for (const layer of this.candidates(target, wanted)) {
       await this.ready(layer);
       if (layer !== 'skeleton') await this.ready('skeleton' as LayerId);
       await wait(30);
+      if (target.kind === 'region' || target.kind === 'division') {
+        try {
+          const ids = this.structuresOf(target).filter((s) => s.layer === layer).map((s) => s.id);
+          const own = renderGroupThumb(this.engine, ids, layer, SIZE);
+          if (own && !(await isBlank(own))) return own;
+          note(`${name} ${layer}: own picture ${own ? 'blank' : 'not possible'} (${ids.length} structures)`);
+        } catch (e) { note(`${name} ${layer}: own picture failed: ${String(e)}`); }
+      }
       let url: string | null = null;
-      try { url = eng.renderThumbnail(target, SIZE, layer); } catch { url = null; }
+      try { url = eng.renderThumbnail(target, SIZE, layer); } catch (e) { note(`${name} ${layer}: engine picture failed: ${String(e)}`); }
       if (url && !(await isBlank(url))) return url;
+      note(`${name} ${layer}: engine picture ${url ? 'blank' : 'empty'}`);
     }
     return null;
   }

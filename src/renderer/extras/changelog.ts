@@ -3,15 +3,32 @@ export interface Release { v: string; date: string; nl: string[]; en: string[] }
 
 export const CHANGELOG: Release[] = [
   {
+    v: '1.8.1', date: '2026-12-26',
+    nl: [
+      'Miniaturen van regio\u2019s en gebieden worden nu op een andere manier gemaakt en zijn weer zichtbaar.',
+      'Rustiger starten op mobiele data, met Data Saver of op een trage verbinding: de lagen worden dan niet allemaal op de achtergrond geladen.',
+      'Pins achter het model worden gedimd of verborgen, naar keuze.',
+      'Toetsenbordbediening van het 3D-model (pijltjes, + en \u2212, Home), hoog contrast (Alt+H) en voorlezen van de gekozen structuur voor schermlezers.',
+      'Website: een melding als je offline bent, alle modellen vooraf opslaan, opgeslagen modellen wissen (Alt+O) en nieuwe versies automatisch laden als jij dat toestaat.',
+      'Bijwerken vanuit de Windows- en Android-app met jouw toestemming is voorbereid en werkt zodra die apps in een nieuwe versie uitkomen.',
+    ],
+    en: [
+      'Thumbnails of regions and areas are now made in a different way and show up again.',
+      'A calmer start on mobile data, with Data Saver or on a slow connection: the layers are then not all loaded in the background.',
+      'Pins on the far side of the model are dimmed or hidden, as you choose.',
+      'Keyboard control of the 3D model (arrows, + and \u2212, Home), high contrast (Alt+H) and spoken announcements of the selected structure for screen readers.',
+      'Website: a message when you are offline, save all models in advance, clear the saved models (Alt+O) and load new versions automatically if you allow it.',
+      'Updating from the Windows and Android apps with your consent is prepared and works once those apps come out in a new version.',
+    ],
+  },
+  {
     v: '1.8.0', date: '2026-12-26',
     nl: [
       'Wat is nieuw: deze lijst staat nu in de app (Alt+W of het Extra-menu).',
       'Op de computer opent de app met een overzicht van de sneltoetsen. Later weer openen kan met Alt+K.',
       'Gezichtspunt delen: kopieer met Alt+V een link naar precies wat je nu ziet.',
       'Eigen notities bij elke structuur, alleen op je eigen apparaat (Alt+N voor al je notities).',
-      'Pins op het 3D-model met een eigen tekst (Alt+P). Pins aan de achterkant van het model worden gedimd of verborgen, naar keuze.',
-      'Toetsenbordbediening van het 3D-model (pijltjes, + en \u2212, Home), hoog contrast (Alt+H) en voorlezen van de gekozen structuur voor schermlezers.',
-      'Website: een melding als je offline bent, alle modellen vooraf opslaan, opgeslagen modellen wissen (Alt+O) en nieuwe versies automatisch laden als jij dat toestaat.',
+      'Pins op het 3D-model met een eigen tekst (Alt+P).',
       'Meer anonieme gebruikscijfers om de app te verbeteren: welke onderdelen worden gebruikt, fouten en snelheid. Uitzetten kan bij Instellingen, Profiel.',
     ],
     en: [
@@ -19,9 +36,7 @@ export const CHANGELOG: Release[] = [
       'On a computer the app opens with an overview of the keyboard shortcuts. Open it again with Alt+K.',
       'Share a viewpoint: Alt+V copies a link to exactly what you see now.',
       'Your own notes on every structure, on your own device only (Alt+N for all your notes).',
-      'Pins on the 3D model with your own text (Alt+P). Pins on the far side of the model are dimmed or hidden, as you choose.',
-      'Keyboard control of the 3D model (arrows, + and \u2212, Home), high contrast (Alt+H) and spoken announcements of the selected structure for screen readers.',
-      'Website: a message when you are offline, save all models in advance, clear the saved models (Alt+O) and load new versions automatically if you allow it.',
+      'Pins on the 3D model with your own text (Alt+P).',
       'More anonymous usage numbers to improve the app: which parts are used, errors and speed. You can turn it off in Settings, Profile.',
     ],
   },
