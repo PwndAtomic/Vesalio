@@ -79,7 +79,7 @@ Counts: {"caput":889,"collum":280,"thorax":575,"abdomen":278,"pelvis":169,"membr
 
 ## regions: 216 (small groups are merged into their parent group), divisions: 13
 
-## landmarks: 754 definitions, 754 anchors; {"noParent":14,"noMatrix":0,"noPin":0,"sameAsStructure":18,"duplicate":0,"snapped":715,"unsnapped":39,"far":66} (far = nearest vertex more than 3 cm from the pin)
+## landmarks: 754 definitions, 754 anchors; {"noParent":14,"noMatrix":0,"noPin":0,"sameAsStructure":18,"duplicate":0,"snapped":551,"unsnapped":203,"far":21} (far = nearest vertex more than 3 cm from the pin)
 
 ## Possibly non-commercial parts (8): reported by a third party as CC BY-NC (kidney) and CC BY-NC-SA (inner ear); not verified here. Keep this in mind before sharing the installer.
 - Cochlea.r (nerves)
