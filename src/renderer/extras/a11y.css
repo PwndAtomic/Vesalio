@@ -1,0 +1,29 @@
+/* Accessibility and offline: hidden live text, focus ring on the 3D window, pins behind the model, offline chip, high contrast. */
+.ex18-sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.stage canvas:focus-visible { outline: 3px solid #59d2e0; outline-offset: -3px; }
+
+/* pins on the far side of the model */
+.ex18-pin.behind { opacity: .28; filter: grayscale(.6); }
+.ex18-pin.behind:hover, .ex18-pin.behind:focus-visible { opacity: .95; filter: none; }
+.ex18-pins.hide .ex18-pin.behind { visibility: hidden; pointer-events: none; }
+
+/* offline */
+.ex18-offline { position: fixed; left: 12px; bottom: 12px; z-index: 2600; display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 999px; border: 1px solid #5a4a1a; background: #2a2410; color: #ffd23f; font: 600 12px system-ui, sans-serif; cursor: pointer; }
+.ex18-offline::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: #ffb347; }
+.ex18-bar-progress { height: 8px; border-radius: 6px; background: rgba(127, 127, 127, .3); overflow: hidden; margin: 8px 0; }
+.ex18-bar-progress > i { display: block; height: 100%; width: 0; background: #59d2e0; transition: width .2s; }
+.ex18-status { display: grid; grid-template-columns: max-content 1fr; gap: 4px 14px; margin: 6px 0 10px; }
+.ex18-status b { opacity: .75; font-weight: 600; }
+
+/* high contrast: black on white or white on black, strong borders, yellow or blue accents, a thick focus ring. The 3D picture itself is not touched. */
+html.ex18-hc { --ex18-bg: #000; --ex18-fg: #fff; --ex18-acc: #ffd23f; --ex18-line: #fff; }
+html.ex18-hc[data-theme=light] { --ex18-bg: #fff; --ex18-fg: #000; --ex18-acc: #0b3dd0; --ex18-line: #000; }
+html.ex18-hc body, html.ex18-hc .app { color: var(--ex18-fg) !important; }
+html.ex18-hc .glass, html.ex18-hc .sidebar, html.ex18-hc .info-panel, html.ex18-hc .info-wrap, html.ex18-hc .topbar, html.ex18-hc .footer, html.ex18-hc .tools-wrap > *, html.ex18-hc .ex-menu, html.ex18-hc .ex-hint, html.ex18-hc .ex18-box, html.ex18-hc .ex18-pop, html.ex18-hc .ex18-bar, html.ex18-hc .ex18-toast, html.ex18-hc .osp-note, html.ex18-hc .osu-note, html.ex18-hc .toast, html.ex18-hc .modal, html.ex18-hc [role=dialog] { background: var(--ex18-bg) !important; color: var(--ex18-fg) !important; border: 2px solid var(--ex18-line) !important; box-shadow: none !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+html.ex18-hc button, html.ex18-hc .chip, html.ex18-hc .icon-btn, html.ex18-hc input, html.ex18-hc select, html.ex18-hc textarea, html.ex18-hc .ex18-btn { background: var(--ex18-bg) !important; color: var(--ex18-fg) !important; border: 2px solid var(--ex18-line) !important; }
+html.ex18-hc .selected, html.ex18-hc [aria-pressed=true], html.ex18-hc [aria-selected=true], html.ex18-hc .on, html.ex18-hc .primary, html.ex18-hc .ex18-btn.primary { background: var(--ex18-acc) !important; color: #000 !important; border-color: var(--ex18-line) !important; }
+html.ex18-hc a { color: var(--ex18-acc) !important; text-decoration: underline !important; }
+html.ex18-hc .muted, html.ex18-hc small, html.ex18-hc .small, html.ex18-hc .kicker, html.ex18-hc h4 { color: var(--ex18-fg) !important; opacity: 1 !important; }
+html.ex18-hc .label-host * { background: var(--ex18-bg) !important; color: var(--ex18-fg) !important; border-color: var(--ex18-line) !important; text-shadow: none !important; }
+html.ex18-hc *:focus-visible { outline: 3px solid var(--ex18-acc) !important; outline-offset: 2px !important; }
+html.ex18-hc .ex18-pin { border-color: var(--ex18-line); }

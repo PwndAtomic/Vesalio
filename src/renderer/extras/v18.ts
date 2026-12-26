@@ -1,11 +1,15 @@
 // Version 1.8.0 for the computer, the website and the phone apps: a list of what is new, an overview of the keyboard shortcuts when the app opens on a computer,
-// sharing a viewpoint, your own notes on structures, and pins on the 3D model. Started by profile.ts (startProfile), so it never touches the files that other parts of the build change.
+// sharing a viewpoint, your own notes on structures, pins on the 3D model (dimmed or hidden when they are behind the model), and the entries of the Extra menu for offline use and high contrast.
+// Started by profile.ts (startProfile), so it never touches the files that other parts of the build change.
 // Notes and pins stay on this device (localStorage) and are never sent anywhere. It reaches the viewer through window.__vesalioEngine, like the Extra menu does.
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import * as THREE from 'three';
 import { encodeSession } from './shareCodec';
 import { CHANGELOG } from './changelog';
 import { track } from '../profile';
+import { el, toast, modal, T, isNl, readJson, writeJson } from './ui18';
+import { applyContrast, announce, contrastOn, startA11y, toggleContrast } from './a11y';
+import { offlineSupported, showOfflineModal, startOfflineWatch } from './offline';
 import './v18.css';
 
 declare const __OSTEO_APP__: string | undefined;
@@ -15,54 +19,10 @@ const K_SEEN = 'osteo.seen.version';
 const K_KEYS_HIDE = 'osteo.keys.hide';
 const K_NOTES = 'osteo.notes';
 const K_PINS = 'osteo.pins';
+const K_BEHIND = 'osteo.pins.behind'; // 'dim' (default) or 'hide'
 const SITE = 'https://pwndatomic.github.io/Vesalio-Old/';
 
 const eng = (): any => (window as any).__vesalioEngine ?? null;
-const isNl = (): boolean => (document.documentElement.lang || navigator.language || 'en').toLowerCase().startsWith('nl');
-const T = (a: string, b: string): string => (isNl() ? a : b);
-const readJson = <V,>(k: string, fallback: V): V => { try { const raw = localStorage.getItem(k); return raw ? (JSON.parse(raw) as V) : fallback; } catch { return fallback; } };
-const writeJson = (k: string, v: unknown): boolean => { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch { return false; } };
-
-function el<K extends keyof HTMLElementTagNameMap>(tag: K, cls = '', text?: string): HTMLElementTagNameMap[K] {
-  const e = document.createElement(tag);
-  if (cls) e.className = cls;
-  if (text !== undefined) e.textContent = text;
-  return e;
-}
-
-function toast(msg: string): void {
-  document.querySelector('.ex18-toast')?.remove();
-  const t = el('div', 'ex18-toast', msg);
-  t.setAttribute('role', 'status');
-  document.body.appendChild(t);
-  window.setTimeout(() => t.remove(), 2800);
-}
-
-/** A window with a title and a close button; Esc and a click next to it close it. Returns the close function. */
-function modal(title: string, build: (body: HTMLElement, foot: HTMLElement, close: () => void) => void, wide = false, onClose?: () => void): () => void {
-  const back = el('div', 'ex18-back');
-  const box = el('div', 'ex18-box glass' + (wide ? ' wide' : ''));
-  box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-label', title);
-  const head = el('div', 'ex18-head');
-  head.appendChild(el('h2', '', title));
-  const x = el('button', 'ex18-x', '\u00d7'); x.type = 'button'; x.setAttribute('aria-label', T('Sluiten', 'Close'));
-  head.appendChild(x);
-  const body = el('div', 'ex18-body'); const foot = el('div', 'ex18-foot');
-  box.append(head, body, foot);
-  back.appendChild(box);
-  const prevFocus = document.activeElement as HTMLElement | null;
-  let closed = false;
-  const close = (): void => { if (closed) return; closed = true; window.removeEventListener('keydown', onKey, true); back.remove(); try { prevFocus?.focus(); } catch { /* ignore */ } onClose?.(); };
-  const onKey = (e: KeyboardEvent): void => { if (e.key === 'Escape') { e.stopPropagation(); close(); } };
-  window.addEventListener('keydown', onKey, true);
-  x.addEventListener('click', close);
-  back.addEventListener('pointerdown', (e) => { if (e.target === back) close(); });
-  build(body, foot, close);
-  if (!foot.childNodes.length) foot.remove();
-  document.body.appendChild(back);
-  x.focus();
-  return close;
-}
 
 // ---------------------------------------------------------------- what is new
 function showWhatsNew(onDone?: () => void): void {
@@ -78,32 +38,41 @@ function showWhatsNew(onDone?: () => void): void {
 }
 
 // ---------------------------------------------------------------- keyboard overview
-const KEYS: [string, string, string][] = [
-  ['Ctrl K', 'Opdrachten zoeken', 'Command palette'],
-  ['Ctrl F', 'Zoeken', 'Search'],
-  ['? / F1', 'Hulp met sneltoetsen', 'Help with shortcuts'],
-  ['L', 'Labels aan of uit', 'Labels on or off'],
-  ['X', 'R\u00f6ntgenweergave', 'X-ray view'],
-  ['F', 'Favoriet (gekozen structuur)', 'Favourite (selected structure)'],
-  ['M', 'Markeren als geleerd', 'Mark as learned'],
-  ['I', 'Infopaneel', 'Info panel'],
-  ['[', 'Linkerpaneel', 'Left panel'],
-  ['F11', 'Beeldvullend (presentatiestand)', 'Full screen (presentation)'],
-  ['Ctrl Shift L', 'Study+', 'Study+'],
-  ['Ctrl Shift E', 'Extra-menu', 'Extra menu'],
-  ['Esc', 'Venster of schone weergave sluiten', 'Close a window or the clean view'],
-  ['Alt W', 'Wat is nieuw', 'What\u2019s new'],
-  ['Alt K', 'Dit overzicht', 'This overview'],
-  ['Alt N', 'Mijn notities', 'My notes'],
-  ['Alt P', 'Pins plaatsen', 'Place pins'],
-  ['Alt V', 'Link naar dit gezichtspunt kopi\u00ebren', 'Copy a link to this viewpoint'],
-];
+function keyList(): [string, string, string][] {
+  const keys: [string, string, string][] = [
+    ['Ctrl K', 'Opdrachten zoeken', 'Command palette'],
+    ['Ctrl F', 'Zoeken', 'Search'],
+    ['? / F1', 'Hulp met sneltoetsen', 'Help with shortcuts'],
+    ['L', 'Labels aan of uit', 'Labels on or off'],
+    ['X', 'R\u00f6ntgenweergave', 'X-ray view'],
+    ['F', 'Favoriet (gekozen structuur)', 'Favourite (selected structure)'],
+    ['M', 'Markeren als geleerd', 'Mark as learned'],
+    ['I', 'Infopaneel', 'Info panel'],
+    ['[', 'Linkerpaneel', 'Left panel'],
+    ['F11', 'Beeldvullend (presentatiestand)', 'Full screen (presentation)'],
+    ['Ctrl Shift L', 'Study+', 'Study+'],
+    ['Ctrl Shift E', 'Extra-menu', 'Extra menu'],
+    ['Esc', 'Venster of schone weergave sluiten', 'Close a window or the clean view'],
+    ['\u2190 \u2191 \u2192 \u2193', 'Model draaien (3D-venster aangeklikt of met Tab gekozen)', 'Turn the model (3D window clicked or reached with Tab)'],
+    ['Shift + pijlen', 'Model verschuiven', 'Move the model'],
+    ['+ / \u2212', 'In- en uitzoomen', 'Zoom in and out'],
+    ['Home', 'Terug naar het hele lichaam', 'Back to the whole body'],
+    ['Alt W', 'Wat is nieuw', 'What\u2019s new'],
+    ['Alt K', 'Dit overzicht', 'This overview'],
+    ['Alt N', 'Mijn notities', 'My notes'],
+    ['Alt P', 'Pins plaatsen', 'Place pins'],
+    ['Alt V', 'Link naar dit gezichtspunt kopi\u00ebren', 'Copy a link to this viewpoint'],
+    ['Alt H', 'Hoog contrast aan of uit', 'High contrast on or off'],
+  ];
+  if (offlineSupported()) keys.push(['Alt O', 'Offline gebruik en opslag', 'Offline use and storage']);
+  return keys;
+}
 
 function showKeys(atOpen: boolean): void {
   track('keys_open');
   modal(T('Sneltoetsen en bediening', 'Keyboard shortcuts and controls'), (body, foot, close) => {
     const grid = el('div', 'ex18-keys');
-    for (const [k, nlText, enText] of KEYS) { grid.appendChild(el('kbd', '', k)); grid.appendChild(el('span', '', T(nlText, enText))); }
+    for (const [k, nlText, enText] of keyList()) { grid.appendChild(el('kbd', '', k)); grid.appendChild(el('span', '', T(nlText, enText))); }
     body.appendChild(grid);
     body.appendChild(el('p', '', T('Muis: slepen draait het model, scrollen zoomt, klikken kiest een structuur.', 'Mouse: dragging turns the model, scrolling zooms, clicking selects a structure.')));
     if (atOpen) {
@@ -210,6 +179,12 @@ function showNotes(): void {
     search.addEventListener('input', draw);
     body.append(search, list);
     draw();
+    // pins on the far side of the model: dimmed or hidden
+    const behind = el('label', 'ex18-row'); behind.appendChild(document.createTextNode(T('Pins achter het model: ', 'Pins behind the model: ')));
+    const sel = el('select'); for (const [v, a, b] of [['dim', 'dimmen', 'dim'], ['hide', 'verbergen', 'hide']] as const) { const o = el('option', '', T(a, b)); o.value = v; sel.appendChild(o); }
+    sel.value = behindMode(); sel.addEventListener('change', () => { try { localStorage.setItem(K_BEHIND, sel.value); } catch { /* ignore */ } applyBehindMode(); });
+    sel.addEventListener('keydown', (e) => e.stopPropagation());
+    behind.appendChild(sel); body.appendChild(behind);
     // backup: copy or download everything, or read a backup file
     const exp = el('button', 'ex18-btn', T('Bewaren als bestand', 'Save as file')); exp.type = 'button';
     exp.addEventListener('click', () => {
@@ -242,6 +217,7 @@ function showNotes(): void {
 interface Pin { id: string; p: [number, number, number]; t: string; c: string; at: number }
 const COLORS = ['#ff6b5b', '#ffd23f', '#59d2e0', '#7be08c'];
 function readPins(): Pin[] { const v = readJson<Pin[]>(K_PINS, []); return Array.isArray(v) ? v.filter((p) => p && Array.isArray(p.p) && p.p.length === 3).slice(0, 100) : []; }
+const behindMode = (): 'dim' | 'hide' => { try { return localStorage.getItem(K_BEHIND) === 'hide' ? 'hide' : 'dim'; } catch { return 'dim'; } };
 let pins: Pin[] = [];
 let pinLayer: HTMLDivElement | null = null;
 const markers = new Map<string, HTMLButtonElement>();
@@ -254,11 +230,14 @@ let pinDown: { x: number; y: number; t: number } | null = null;
 let pop: HTMLDivElement | null = null;
 const ray = new THREE.Raycaster();
 
+function applyBehindMode(): void { pinLayer?.classList.toggle('hide', behindMode() === 'hide'); }
+
 function ensureLayer(): HTMLDivElement | null {
   if (pinLayer && pinLayer.isConnected) return pinLayer;
   const stage = document.querySelector('.stage') as HTMLElement | null;
   if (!stage) return null;
   pinLayer = el('div', 'ex18-pins'); stage.appendChild(pinLayer); markers.clear();
+  applyBehindMode();
   return pinLayer;
 }
 
@@ -295,6 +274,43 @@ function project(): void {
     }
   }
   pinRaf = requestAnimationFrame(project);
+}
+
+// Is a pin on the far side of the model? A ray from the camera to the pin is tested against the visible meshes (clear ghost layers do not block it).
+// This runs four times a second, only when the view changed, and checks at most 8 pins per round, so turning the model stays smooth.
+let lastSig = '';
+let pendingProbe = 0;
+let probeIdx = 0;
+const camPos = new THREE.Vector3();
+const pinPos = new THREE.Vector3();
+function probe(): void {
+  if (document.hidden) return;
+  const e = eng();
+  if (!e?.camera || !e.modelRoot || !pins.length) return;
+  const meshes: THREE.Object3D[] = [];
+  e.modelRoot.traverseVisible((o: any) => {
+    if (!o.isMesh) return;
+    const m = Array.isArray(o.material) ? o.material[0] : o.material;
+    if (m && m.transparent && m.opacity < 0.45) return;
+    meshes.push(o);
+  });
+  const c = e.camera.matrixWorld.elements, b = e.modelRoot.matrixWorld.elements;
+  const sig = [c[12], c[13], c[14], c[0], c[1], c[2], c[4], c[5], c[6], b[12], b[13], b[14], b[0], b[5], b[10]].map((x: number) => x.toFixed(3)).join(',') + '|' + meshes.length + '|' + pins.length;
+  if (sig !== lastSig) { lastSig = sig; pendingProbe = pins.length; probeIdx = 0; }
+  let budget = 8;
+  e.modelRoot.updateWorldMatrix(true, false);
+  e.camera.getWorldPosition(camPos);
+  while (pendingProbe > 0 && budget-- > 0) {
+    const p = pins[probeIdx % pins.length]!; probeIdx++; pendingProbe--;
+    pinPos.set(p.p[0], p.p[1], p.p[2]).applyMatrix4(e.modelRoot.matrixWorld);
+    const dir = pinPos.clone().sub(camPos);
+    const dist = dir.length();
+    if (dist < 1e-4) continue;
+    ray.set(camPos, dir.normalize());
+    ray.near = 0; ray.far = dist - Math.max(0.004, dist * 0.01); // the pin sits on a surface: stop just before it
+    const hidden = ray.intersectObjects(meshes, false).length > 0;
+    markers.get(p.id)?.classList.toggle('behind', hidden);
+  }
 }
 
 function closePop(): void { pop?.remove(); pop = null; }
@@ -336,6 +352,7 @@ function pickPoint(ev: PointerEvent): THREE.Vector3 | null {
   const meshes: THREE.Object3D[] = [];
   e.modelRoot.traverseVisible((o: any) => { if (o.isMesh) meshes.push(o); });
   ray.setFromCamera(new THREE.Vector2(((ev.clientX - r.left) / r.width) * 2 - 1, -((ev.clientY - r.top) / r.height) * 2 + 1), e.camera);
+  ray.near = 0; ray.far = Infinity;
   const hit = ray.intersectObjects(meshes, false)[0];
   return hit ? hit.point.clone() : null;
 }
@@ -397,6 +414,7 @@ function initPins(): void {
     syncMarkers();
     cancelAnimationFrame(pinRaf);
     pinRaf = requestAnimationFrame(project);
+    window.setInterval(probe, 250);
   }, 500);
 }
 
@@ -417,13 +435,21 @@ function injectMenu(): void {
   add(T('Notities en pins', 'Notes and pins'), 'Alt+N', () => showNotes());
   add(T('Pin plaatsen', 'Place a pin'), 'Alt+P', () => startPins());
   add(T('Gezichtspunt delen', 'Share this viewpoint'), 'Alt+V', () => { void shareViewpoint(); });
+  add(contrastOn() ? T('Hoog contrast uitzetten', 'Turn high contrast off') : T('Hoog contrast aanzetten', 'Turn high contrast on'), 'Alt+H', () => toggleContrast());
+  if (offlineSupported()) add(T('Offline gebruik en opslag', 'Offline use and storage'), 'Alt+O', () => { void showOfflineModal(); });
   menu.insertBefore(box, menu.querySelector('.ex-more'));
 }
 
+let lastAnnounced = '';
 function watchDom(): void {
   let timer = 0;
-  const run = (): void => { timer = 0; injectNote(); injectMenu(); if (pinLayer && !pinLayer.isConnected) { pinLayer = null; syncMarkers(); } };
-  new MutationObserver(() => { if (!timer) timer = window.setTimeout(run, 150); }).observe(document.body, { childList: true, subtree: true });
+  const run = (): void => {
+    timer = 0; injectNote(); injectMenu();
+    if (pinLayer && !pinLayer.isConnected) { pinLayer = null; syncMarkers(); }
+    const name = selectedName();
+    if (name && name !== lastAnnounced) { lastAnnounced = name; announce(T('Gekozen: ', 'Selected: ') + name); }
+  };
+  new MutationObserver(() => { if (!timer) timer = window.setTimeout(run, 150); }).observe(document.body, { childList: true, subtree: true, characterData: true });
   run();
 }
 
@@ -435,6 +461,8 @@ function onKey(e: KeyboardEvent): void {
   else if (e.code === 'KeyN') run(() => showNotes());
   else if (e.code === 'KeyP') run(() => startPins());
   else if (e.code === 'KeyV') run(() => { void shareViewpoint(); });
+  else if (e.code === 'KeyH') run(() => toggleContrast());
+  else if (e.code === 'KeyO' && offlineSupported()) run(() => { void showOfflineModal(); });
 }
 
 /** Waits until the welcome dialog (language, theme, colour) is gone, at the latest after 30 seconds. */
@@ -448,6 +476,9 @@ let started = false;
 export function startV18(): void {
   if (started) return;
   started = true;
+  applyContrast();
+  startA11y();
+  startOfflineWatch();
   window.addEventListener('keydown', onKey, true);
   watchDom();
   initPins();
