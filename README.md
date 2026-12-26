@@ -25,7 +25,7 @@ Vesalio is named after Andreas Vesalius, founder of modern anatomy.
 ## ✨ Features
 
 - 🧍 Full 3D body with layers: skeleton, joints, ligaments, muscles, vessels, nerves and organs
-- 🏷️ Latin and Dutch names (Dutch by default, English optional)
+- 🏷️ Latin and Dutch names (Latin only at the first start, Dutch and English optional)
 - 📝 Quiz, flashcards, atlas and course
 - 🔒 No account, no ads, progress stays on your device
 
@@ -33,7 +33,7 @@ Vesalio is named after Andreas Vesalius, founder of modern anatomy.
 
 ## 📥 Installation
 
-All files are on the **[Releases](https://github.com/PwndAtomic/Vesalio/releases/latest)** page.
+All files are on the **[Releases](https://github.com/PwndAtomic/Vesalio/releases/latest)** page. Each release holds the Windows installer, the portable Windows app, the Android APK and the iPhone IPA of one version.
 
 | Platform | File | Install |
 |---|---|---|
@@ -131,8 +131,12 @@ This repository holds the source files. With Node.js 22: `npm install`, then `np
 
 | Project | Used for | Licence |
 |---|---|---|
-| [Anatomy Studio](https://github.com/anaba5is/anatomy-studio) | Course, CT images, ear model | Code MIT; models incl. CC BY 4.0, CC BY-SA 4.0, CC BY-SA 2.1 JP; CT: 3D Slicer (BSD-style) and Visible Human (NLM terms) |
+| [Anatomy Studio](https://github.com/anaba5is/anatomy-studio) | Course (labs and questions), CT slices, ear model | MIT, Copyright (c) 2026 ashemag: the original notice is in [`LICENSES/Anatomy-Studio-MIT.txt`](LICENSES/Anatomy-Studio-MIT.txt) and next to the course data in [`public/data-course/`](public/data-course/LICENSE-Anatomy-Studio.txt); models incl. CC BY 4.0, CC BY-SA 4.0, CC BY-SA 2.1 JP |
+| [3D Slicer](https://slicer.org/) SampleData CTChest, through Anatomy Studio | Chest CT slices (T1–T12): windowed WebP slices prepared by Anatomy Studio from the Slicer CTChest sample | [3D Slicer License v1.0, Part B](LICENSES/3D-Slicer-Part-B.txt) with the required Brigham and Women's Hospital preface (copy in [`public/ct/`](public/ct/LICENSE-3D-Slicer-Part-B.txt)) |
+| [TotalSegmentator CT Lite](https://huggingface.co/datasets/YongchengYAO/TotalSegmentator-CT-Lite), case s1045, through Anatomy Studio | Abdominal CT slices (L1–L5), prepared by Anatomy Studio. TotalSegmentator: Jakob Wasserthal and collaborators ([project](https://github.com/wasserth/TotalSegmentator)); combined labels and CT volumes by YongchengYAO | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | [Live Anatomy Atlas](https://github.com/musi27/live-anatomy-atlas) | Notes and nerve maps (data and texts only) | Code GPL-3.0+ or CC BY-SA 4.0; models incl. OpenEar CC BY 4.0, Brain for Blender CC BY-SA 3.0 |
+
+Details of the CT slices: [`public/ct/ATTRIBUTION.txt`](public/ct/ATTRIBUTION.txt).
 
 ### Software in the apps
 
@@ -151,7 +155,7 @@ This repository holds the source files. With Node.js 22: `npm install`, then `np
 - Two Z-Anatomy parts (kidney, inner ear) are reported by a third party as non-commercial; this is not verified.
 - The course and notes from the source projects have not been reviewed by a teacher or institution.
 
-Full details: [`NOTICE.md`](https://github.com/PwndAtomic/Vesalio/blob/main/NOTICE.md) · [`CREDITS.md`](https://github.com/PwndAtomic/Vesalio/blob/main/CREDITS.md) · [`THIRD_PARTY_LICENSES.txt`](https://github.com/PwndAtomic/Vesalio/blob/main/THIRD_PARTY_LICENSES.txt)
+Full details: [`NOTICE.md`](NOTICE.md) · [`CREDITS.md`](CREDITS.md) · [`THIRD_PARTY_LICENSES.txt`](THIRD_PARTY_LICENSES.txt)
 
 ---
 
