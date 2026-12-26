@@ -10,13 +10,13 @@
 //   No address, no device number, nothing that needs a permission. The service forgets the code 90 seconds after the last sign. Country, region and city are worked out by the network from the connection;
 //   the live view shows them (and a position rounded to about 11 km) only while the session is open, the totals only count them.
 //   Settings, Profile has the switch and a test button.
-// A new user sees one short notice about this before anything is sent.
+// A new user sees one short line about this before anything is sent.
 
 declare const __OSTEO_APP__: string | undefined;
 
 const STATS_URL = 'https://osteoatlas-stats.pwndatomic.workers.dev';
 // the version comes from app.config.json (set at build time), so a new version number never has to be typed here
-const VERSION = typeof __OSTEO_APP__ === 'string' && /^[0-9][0-9.]{0,9}$/.test(__OSTEO_APP__) ? __OSTEO_APP__ : '1.8.0';
+const VERSION = typeof __OSTEO_APP__ === 'string' && /^[0-9][0-9.]{0,9}$/.test(__OSTEO_APP__) ? __OSTEO_APP__ : '1.8.1';
 const K_STATS = 'osteo.profile.stats'; // '0' = off
 const K_ASKED = 'osteo.profile.asked'; // the notice has been shown
 const K_GOAL = 'osteo.profile.goal';
@@ -267,14 +267,17 @@ function showNotice(): void {
   if (!document.getElementById('osp-css')) {
     const s = document.createElement('style');
     s.id = 'osp-css';
-    s.textContent = '.osp-note{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 14px);transform:translateX(-50%);z-index:2000;display:flex;gap:12px;align-items:center;max-width:min(560px,calc(100vw - 24px));padding:10px 14px;border-radius:14px;border:1px solid #2a3446;background:#1b2230;color:#e8edf5;box-shadow:0 10px 30px rgba(0,0,0,.4);font:13px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}html[data-theme=light] .osp-note{background:#fffaf0;color:#2b2a27;border-color:#e3d9c6}.osp-note button{border:0;border-radius:9px;padding:7px 14px;font:600 13px system-ui,sans-serif;cursor:pointer;background:#59d2e0;color:#0b1220;flex:none}';
+    s.textContent = '.osp-note{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 16px);transform:translateX(-50%);z-index:2000;box-sizing:border-box;display:flex;align-items:center;gap:14px;width:max-content;max-width:min(440px,calc(100vw - 24px));padding:10px 10px 10px 16px;border-radius:14px;border:1px solid #2a3446;background:#1b2230;color:#e8edf5;box-shadow:0 10px 30px rgba(0,0,0,.4);font:13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;text-align:left}'
+      + 'html[data-theme=light] .osp-note{background:#fffaf0;color:#2b2a27;border-color:#e3d9c6}'
+      + '.osp-note span{flex:1 1 auto;min-width:0}'
+      + '.osp-note button{flex:none;align-self:center;min-width:56px;border:0;border-radius:9px;padding:7px 14px;font:600 13px system-ui,sans-serif;line-height:1.2;cursor:pointer;background:#59d2e0;color:#0b1220}';
     document.head.appendChild(s);
   }
   const box = document.createElement('div');
   box.className = 'osp-note';
   box.setAttribute('role', 'status');
   const msg = document.createElement('span');
-  msg.textContent = T('Vesalio telt anoniem hoe de app wordt gebruikt (welke onderdelen, fouten, snelheid) en grofweg waar vandaan (land, regio, plaats). Alleen tellers, geen naam of adres; je notities en pins blijven op je apparaat. Uitzetten kan bij Instellingen, Profiel.', 'Vesalio counts anonymously how the app is used (which parts, errors, speed) and roughly where from (country, region, city). Counters only, no name or address; your notes and pins stay on your device. You can turn it off in Settings, Profile.');
+  msg.textContent = T('Vesalio telt anoniem hoe de app wordt gebruikt. Geen naam of adres. Uitzetten kan bij Instellingen, Profiel.', 'Vesalio counts how the app is used, anonymously. No name or address. Turn it off in Settings, Profile.');
   const ok = document.createElement('button');
   ok.type = 'button';
   ok.textContent = 'OK';
