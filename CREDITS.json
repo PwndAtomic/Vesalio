@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "app": "Vesalio",
-  "version": "1.7.3",
+  "version": "1.8.0",
   "shareAlikeNote": "The 3D model in this app comes from Z-Anatomy (CC BY-SA 4.0), which is built on BodyParts3D; the descriptions come from Wikipedia (CC BY-SA 3.0). You may use and adapt them, also commercially, but you must keep the attributions, say what you changed, and anything that contains the model or a modified copy of it (the installer, the portable build, an edited model file) must offer the model parts under the same license. The program code of this app is not covered by those licenses. This is a summary, not legal advice.",
   "entries": [
     {
