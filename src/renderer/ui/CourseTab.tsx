@@ -1,5 +1,7 @@
-// Cursus: the guided labs of Anatomy Studio (MIT) on the BodyParts3D model, in Dutch. Steps light up the parts in 3D, questions are answered on the model (tap), by choice or by typing,
-// and a spaced review schedule (1, 3, 7, 14, 30 days) tells which lab to repeat. The Dutch text is laid over the English one from public/data-course/nl.json.
+// Cursus: the guided labs of Anatomy Studio (MIT) on the BodyParts3D model. Steps light up the parts in 3D, questions are answered on the model (tap), by choice or by typing,
+// and a spaced review schedule (1, 3, 7, 14, 30 days) tells which lab to repeat.
+// Language: with the app in Dutch the Dutch text from public/data-course/nl.json is laid over the English one; with the app in English only the English text and English buttons are shown.
+// Parts: the course names its parts by BodyParts3D file number (FJ...). The model data of each structure carries that number (bodyparts3dFile), which is what the lookup uses.
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { Bootstrap, LayerId, Structure } from '../../shared/types';
 import type { Lang } from '../i18n';
@@ -36,7 +38,8 @@ const shuffle = <T,>(a: T[]): T[] => { const b = [...a]; for (let i = b.length -
 function merge<T extends object>(en: T, nl: Partial<T> | undefined): T { return nl ? { ...en, ...Object.fromEntries(Object.entries(nl).filter(([, v]) => v !== undefined && v !== '' && !(Array.isArray(v) && v.length === 0))) } as T : en; }
 
 export function CourseTab({ lang, boot, engine, onClose }: { lang: Lang; boot: Bootstrap; engine: ViewerEngine; onClose: () => void }) {
-  void lang;
+  const dutch = lang === 'nl';
+  const T = (a: string, b: string): string => (dutch ? a : b);
   const ce = engine as unknown as CourseEngine;
   const [data, setData] = useState<Data | null | 'loading'>('loading');
   const [nl, setNl] = useState<Nl>({});
@@ -52,10 +55,14 @@ export function CourseTab({ lang, boot, engine, onClose }: { lang: Lang; boot: B
   }, []);
   const save = (next: Record<string, Rec>): void => { setRec(next); try { localStorage.setItem(KEY, JSON.stringify(next)); } catch { /* no storage */ } };
 
-  // FJ numbers of the course -> structures of the BodyParts3D model
+  // FJ numbers of the course -> structures of the BodyParts3D model (by the file number stored with each structure, or in its mesh name)
   const fj = useMemo(() => {
     const m = new Map<string, Structure>();
-    for (const l of boot.layers) for (const s of l.structures) { const k = /FJ\d+M?/.exec(s.meshName ?? ''); if (k) m.set(k[0], s); }
+    for (const l of boot.layers) for (const s of l.structures) {
+      const file = (s as unknown as { bodyparts3dFile?: string }).bodyparts3dFile;
+      const k = file && /^FJ\d+M?$/.test(file) ? file : /FJ\d+M?/.exec(s.meshName ?? '')?.[0];
+      if (k && !m.has(k)) m.set(k, s);
+    }
     return m;
   }, [boot]);
 
@@ -65,8 +72,9 @@ export function CourseTab({ lang, boot, engine, onClose }: { lang: Lang; boot: B
     return () => { ce.setViewInsets(0, 0); ce.courseClear(); ce.setCourseClick(null); };
   }, [open]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const labs = useMemo(() => (data && data !== 'loading' ? data.labs.map((l) => ({ ...merge(l, nl.labs?.[l.id] as Partial<Lab> | undefined), steps: l.steps.map((s, i) => merge(s, nl.labs?.[l.id]?.steps?.[i])), questions: l.questions.map((q, i) => merge(q, nl.labs?.[l.id]?.questions?.[i])), translated: !!nl.labs?.[l.id]?.translated })) : []), [data, nl]);
-  const blocks = useMemo(() => (data && data !== 'loading' ? data.blocks.map((b) => ({ ...merge(b, nl.blocks?.[b.id] as Partial<Block> | undefined), sections: nl.blocks?.[b.id]?.sections?.length ? nl.blocks[b.id].sections as { title: string; text: string }[] : b.sections })) : []), [data, nl]);
+  const ov: Nl = dutch ? nl : {};
+  const labs = useMemo(() => (data && data !== 'loading' ? data.labs.map((l) => ({ ...merge(l, ov.labs?.[l.id] as Partial<Lab> | undefined), steps: l.steps.map((s, i) => merge(s, ov.labs?.[l.id]?.steps?.[i])), questions: l.questions.map((q, i) => merge(q, ov.labs?.[l.id]?.questions?.[i])), translated: !dutch || !!ov.labs?.[l.id]?.translated })) : []), [data, nl, dutch]); // eslint-disable-line react-hooks/exhaustive-deps
+  const blocks = useMemo(() => (data && data !== 'loading' ? data.blocks.map((b) => ({ ...merge(b, ov.blocks?.[b.id] as Partial<Block> | undefined), sections: ov.blocks?.[b.id]?.sections?.length ? ov.blocks[b.id].sections as { title: string; text: string }[] : b.sections })) : []), [data, nl, dutch]); // eslint-disable-line react-hooks/exhaustive-deps
   const labById = (id: string) => labs.find((l) => l.id === id);
   const now = Date.now();
   const due = labs.filter((l) => (rec[l.id]?.nextReview ?? Infinity) <= now);
@@ -83,34 +91,34 @@ export function CourseTab({ lang, boot, engine, onClose }: { lang: Lang; boot: B
 
   const top = (title: string, back: (() => void) | null) => (
     <header className="crs-top">
-      {back ? <button className="atlas-x" onClick={back} aria-label="Terug"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="m15 5-7 7 7 7" /></svg></button> : <span className="crs-gap" />}
+      {back ? <button className="atlas-x" onClick={back} aria-label={T('Terug', 'Back')}><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="m15 5-7 7 7 7" /></svg></button> : <span className="crs-gap" />}
       <h1>{title}</h1>
-      <button className="crs-fold" onClick={() => setOpen((v) => !v)} aria-label={open ? 'Inklappen' : 'Uitklappen'}>{open ? '⌄' : '⌃'}</button>
-      <button className="atlas-x" onClick={onClose} aria-label="Sluiten"><Icon name="close" size={18} /></button>
+      <button className="crs-fold" onClick={() => setOpen((v) => !v)} aria-label={open ? T('Inklappen', 'Collapse') : T('Uitklappen', 'Expand')}>{open ? '⌄' : '⌃'}</button>
+      <button className="atlas-x" onClick={onClose} aria-label={T('Sluiten', 'Close')}><Icon name="close" size={18} /></button>
     </header>
   );
 
   let body: JSX.Element;
   if (data === 'loading') body = <div className="atlas-empty"><span className="spinner" /></div>;
-  else if (!data || labs.length === 0) body = <div className="atlas-empty">De cursusgegevens zijn nog niet in de app gezet. Start de workflow “Course import” in de private repository en bouw de app opnieuw.</div>;
+  else if (!data || labs.length === 0) body = <div className="atlas-empty">{T('De cursusgegevens zijn nog niet in de app gezet. Start de workflow “Course import” in de private repository en bouw de app opnieuw.', 'The course data is not in the app yet. Run the workflow “Course import” in the private repository and build the app again.')}</div>;
   else if (!bp) {
     body = (
       <div className="atlas-empty">
-        De labs zijn gemaakt voor de BodyParts3D-set. Je gebruikt nu het Z-Anatomy-model.
-        <button className="study-test" onClick={() => { try { localStorage.setItem('osteo.modelSet', 'bodyparts3d'); } catch { /* none */ } window.location.reload(); }}>Wissel naar BodyParts3D en herstart</button>
+        {T('De labs zijn gemaakt voor de BodyParts3D-set. Je gebruikt nu het Z-Anatomy-model.', 'The labs were made for the BodyParts3D set. You are using the Z-Anatomy model now.')}
+        <button className="study-test" onClick={() => { try { localStorage.setItem('osteo.modelSet', 'bodyparts3d'); } catch { /* none */ } window.location.reload(); }}>{T('Wissel naar BodyParts3D en herstart', 'Switch to BodyParts3D and restart')}</button>
       </div>
     );
   } else if (view.k === 'home') {
     body = (
       <div className="crs-scroll">
-        <p className="crs-lead">{labs.length} labs in {blocks.length} blokken, met 3D-oefeningen, vragen en een herhaalschema. Bij elk lab zie je de onderdelen oplichten op het model.</p>
-        {resume && <button className="study-test" onClick={() => setView({ k: 'lab', id: resume })}><Icon name="check" size={18} />Ga verder: {labById(resume)?.title}</button>}
+        <p className="crs-lead">{T(`${labs.length} labs in ${blocks.length} blokken, met 3D-oefeningen, vragen en een herhaalschema. Bij elk lab zie je de onderdelen oplichten op het model.`, `${labs.length} labs in ${blocks.length} blocks, with 3D exercises, questions and a review schedule. In every lab the parts light up on the model.`)}</p>
+        {resume && <button className="study-test" onClick={() => setView({ k: 'lab', id: resume })}><Icon name="check" size={18} />{T('Ga verder: ', 'Continue: ')}{labById(resume)?.title}</button>}
         {due.length > 0 && (
-          <section className="crs-box"><h3>Herhalen ({due.length})</h3>
-            {due.slice(0, 6).map((l) => <button key={l.id} className="crs-row" onClick={() => setView({ k: 'lab', id: l.id })}><strong>{l.title}</strong><span>score {rec[l.id]?.score}/{rec[l.id]?.total}</span></button>)}
+          <section className="crs-box"><h3>{T('Herhalen', 'Review')} ({due.length})</h3>
+            {due.slice(0, 6).map((l) => <button key={l.id} className="crs-row" onClick={() => setView({ k: 'lab', id: l.id })}><strong>{l.title}</strong><span>{T('score', 'score')} {rec[l.id]?.score}/{rec[l.id]?.total}</span></button>)}
           </section>
         )}
-        <h3 className="crs-h">Blokken</h3>
+        <h3 className="crs-h">{T('Blokken', 'Blocks')}</h3>
         {blocks.map((b, i) => {
           const done = b.lessons.filter((id) => rec[id]?.score != null).length;
           return (
@@ -122,15 +130,15 @@ export function CourseTab({ lang, boot, engine, onClose }: { lang: Lang; boot: B
           );
         })}
         <div className="crs-foot">
-          <button className="chip" onClick={backup}>Voortgang bewaren</button>
-          <label className="chip">Voortgang herstellen<input type="file" accept="application/json" hidden onChange={(e) => restore(e.target.files?.[0])} /></label>
+          <button className="chip" onClick={backup}>{T('Voortgang bewaren', 'Save progress')}</button>
+          <label className="chip">{T('Voortgang herstellen', 'Restore progress')}<input type="file" accept="application/json" hidden onChange={(e) => restore(e.target.files?.[0])} /></label>
         </div>
-        <p className="crs-credit">Cursus: <a href="https://github.com/anaba5is/anatomy-studio" target="_blank" rel="noreferrer">Anatomy Studio</a> (MIT) · modellen BodyParts3D (CC BY) · door jou in het Nederlands gezet; nog niet door een docent nagekeken. Alleen voor studie.</p>
+        <p className="crs-credit">{T('Cursus: ', 'Course: ')}<a href="https://github.com/anaba5is/anatomy-studio" target="_blank" rel="noreferrer">Anatomy Studio</a>{T(' (MIT) · modellen BodyParts3D (CC BY) · in het Nederlands gezet, deels automatisch vertaald en nog niet door een docent nagekeken. Alleen voor studie.', ' (MIT) · models BodyParts3D (CC BY) · for study only.')}</p>
       </div>
     );
   } else if (view.k === 'block') {
     const b = blocks.find((x) => x.id === view.id);
-    body = !b ? <div className="atlas-empty">Blok niet gevonden.</div> : (
+    body = !b ? <div className="atlas-empty">{T('Blok niet gevonden.', 'Block not found.')}</div> : (
       <div className="crs-scroll">
         <p className="crs-lead">{b.summary}</p>
         {b.systems.length > 0 && <p className="crs-tags">{b.systems.map((s) => <span key={s}>{s}</span>)}</p>}
@@ -138,18 +146,18 @@ export function CourseTab({ lang, boot, engine, onClose }: { lang: Lang; boot: B
         {b.lessons.map((id) => { const l = labById(id); if (!l) return null; const r = rec[id]; return (
           <button key={id} className="crs-row" onClick={() => setView({ k: 'lab', id })}><strong>{l.title}</strong><span>{l.minutes} min{r?.score != null ? ` · ${r.score}/${r.total}` : ''}{!l.translated ? ' · EN' : ''}</span></button>
         ); })}
-        <h3 className="crs-h">Lezen</h3>
+        <h3 className="crs-h">{T('Lezen', 'Reading')}</h3>
         {b.sections.map((s) => <details key={s.title} className="crs-sec"><summary>{s.title}</summary><p>{s.text}</p></details>)}
-        <h3 className="crs-h">Bronnen</h3>
+        <h3 className="crs-h">{T('Bronnen', 'Sources')}</h3>
         <ul className="crs-src">{b.sources.map((s) => <li key={s.url}><a href={s.url} target="_blank" rel="noreferrer">{s.title}</a></li>)}</ul>
       </div>
     );
   } else {
     const lab = labById(view.id);
-    body = !lab ? <div className="atlas-empty">Lab niet gevonden.</div> : <LabRunner key={lab.id} lab={lab} fj={fj} ce={ce} rec={rec[lab.id]} onRec={(r) => save({ ...rec, [lab.id]: { ...rec[lab.id], ...r } })} />;
+    body = !lab ? <div className="atlas-empty">{T('Lab niet gevonden.', 'Lab not found.')}</div> : <LabRunner key={lab.id} lang={lang} lab={lab} fj={fj} ce={ce} rec={rec[lab.id]} onRec={(r) => save({ ...rec, [lab.id]: { ...rec[lab.id], ...r } })} />;
   }
 
-  const title = view.k === 'home' ? 'Cursus' : view.k === 'block' ? blocks.find((x) => x.id === view.id)?.title ?? 'Blok' : labById(view.id)?.title ?? 'Lab';
+  const title = view.k === 'home' ? T('Cursus', 'Course') : view.k === 'block' ? blocks.find((x) => x.id === view.id)?.title ?? T('Blok', 'Block') : labById(view.id)?.title ?? 'Lab';
   const back = view.k === 'home' ? null : view.k === 'block' ? () => setView({ k: 'home' }) : () => { const b = blocks.find((x) => x.lessons.includes(view.id)); setView(b ? { k: 'block', id: b.id } : { k: 'home' }); };
   return (
     <div ref={sheetRef} className={'crs-sheet' + (open ? '' : ' small')}>
@@ -159,7 +167,9 @@ export function CourseTab({ lang, boot, engine, onClose }: { lang: Lang; boot: B
   );
 }
 
-function LabRunner({ lab, fj, ce, rec, onRec }: { lab: Lab & { translated: boolean }; fj: Map<string, Structure>; ce: CourseEngine; rec: Rec | undefined; onRec: (r: Rec) => void }) {
+function LabRunner({ lang, lab, fj, ce, rec, onRec }: { lang: Lang; lab: Lab & { translated: boolean }; fj: Map<string, Structure>; ce: CourseEngine; rec: Rec | undefined; onRec: (r: Rec) => void }) {
+  const dutch = lang === 'nl';
+  const T = (a: string, b: string): string => (dutch ? a : b);
   const [mode, setMode] = useState<'intro' | 'les' | 'toets' | 'uitslag'>('intro');
   const [si, setSi] = useState(rec?.step ?? 0);
   const [order, setOrder] = useState<number[]>(() => lab.questions.map((_, i) => i));
@@ -243,16 +253,16 @@ function LabRunner({ lab, fj, ce, rec, onRec }: { lab: Lab & { translated: boole
   if (mode === 'intro') {
     return (
       <div className="crs-scroll">
-        {!lab.translated && <p className="crs-note">Deze les is nog niet in het Nederlands vertaald; de tekst is nog Engels.</p>}
+        {dutch && !lab.translated && <p className="crs-note">Deze les is nog niet in het Nederlands vertaald; de tekst is nog Engels.</p>}
         <p className="crs-lead">{lab.summary}</p>
-        <h3 className="crs-h">Leerdoelen</h3>
+        <h3 className="crs-h">{T('Leerdoelen', 'Learning objectives')}</h3>
         <ul className="crs-obj">{lab.objectives.map((o) => <li key={o}>{o}</li>)}</ul>
-        <p className="crs-meta">{lab.region} · {lab.minutes} min · {lab.steps.length} stappen · {lab.questions.length} vragen{rec?.score != null ? ` · beste score ${rec.best}/${rec.total}` : ''}</p>
+        <p className="crs-meta">{lab.region} · {lab.minutes} min · {lab.steps.length} {T('stappen', 'steps')} · {lab.questions.length} {T('vragen', 'questions')}{rec?.score != null ? ` · ${T('beste score', 'best score')} ${rec.best}/${rec.total}` : ''}</p>
         <div className="crs-actions">
-          <button className="study-test" onClick={() => { setSi(rec?.step ?? 0); setMode('les'); }}><Icon name="book" size={18} />{rec?.step ? 'Verder met de les' : 'Begin de les'}</button>
-          <button className="study-test alt" onClick={() => retake(null)}><Icon name="check" size={18} />Meteen toetsen</button>
+          <button className="study-test" onClick={() => { setSi(rec?.step ?? 0); setMode('les'); }}><Icon name="book" size={18} />{rec?.step ? T('Verder met de les', 'Continue the lesson') : T('Begin de les', 'Start the lesson')}</button>
+          <button className="study-test alt" onClick={() => retake(null)}><Icon name="check" size={18} />{T('Meteen toetsen', 'Take the test now')}</button>
         </div>
-        <h3 className="crs-h">Bronnen</h3>
+        <h3 className="crs-h">{T('Bronnen', 'Sources')}</h3>
         <ul className="crs-src">{lab.sources.map((s) => <li key={s.url}><a href={s.url} target="_blank" rel="noreferrer">{s.title}</a></li>)}</ul>
       </div>
     );
@@ -260,15 +270,15 @@ function LabRunner({ lab, fj, ce, rec, onRec }: { lab: Lab & { translated: boole
   if (mode === 'les' && step) {
     return (
       <div className="crs-scroll">
-        <p className="crs-meta">Stap {si + 1} van {lab.steps.length}</p>
+        <p className="crs-meta">{T('Stap', 'Step')} {si + 1} {T('van', 'of')} {lab.steps.length}</p>
         <h2 className="crs-step">{step.title}</h2>
         <p className="crs-text">{step.text}</p>
         {step.cue && <p className="crs-cue">{step.cue}</p>}
-        {step.clinical && <p className="crs-clin"><strong>Klinisch.</strong> {step.clinical}</p>}
-        {missing > 0 && <p className="crs-note">{missing} onderdeel{missing === 1 ? '' : 'en'} van deze stap zit{missing === 1 ? '' : 'ten'} niet in het BodyParts3D-model.</p>}
+        {step.clinical && <p className="crs-clin"><strong>{T('Klinisch.', 'Clinical.')}</strong> {step.clinical}</p>}
+        {missing > 0 && <p className="crs-note">{dutch ? `${missing} onderdeel${missing === 1 ? '' : 'en'} van deze stap zit${missing === 1 ? '' : 'ten'} niet in het BodyParts3D-model.` : `${missing} part${missing === 1 ? '' : 's'} of this step ${missing === 1 ? 'is' : 'are'} not in the BodyParts3D model.`}</p>}
         <div className="crs-actions">
-          <button className="chip" disabled={si === 0} onClick={() => stepGo(si - 1)}>Vorige</button>
-          {si + 1 < lab.steps.length ? <button className="chip on" onClick={() => stepGo(si + 1)}>Volgende</button> : <button className="chip on" onClick={() => { onRec({ step: 0 }); retake(null); }}>Naar de toets</button>}
+          <button className="chip" disabled={si === 0} onClick={() => stepGo(si - 1)}>{T('Vorige', 'Previous')}</button>
+          {si + 1 < lab.steps.length ? <button className="chip on" onClick={() => stepGo(si + 1)}>{T('Volgende', 'Next')}</button> : <button className="chip on" onClick={() => { onRec({ step: 0 }); retake(null); }}>{T('Naar de toets', 'To the test')}</button>}
         </div>
       </div>
     );
@@ -277,32 +287,32 @@ function LabRunner({ lab, fj, ce, rec, onRec }: { lab: Lab & { translated: boole
     const spot = !q.options && !!q.correctIds && correctRef.current.size > 0;
     return (
       <div className="crs-scroll">
-        <p className="crs-meta">Vraag {qi + 1} van {order.length} · score {score}</p>
+        <p className="crs-meta">{T('Vraag', 'Question')} {qi + 1} {T('van', 'of')} {order.length} · score {score}</p>
         <h2 className="crs-step">{typing && q.recallPrompt ? q.recallPrompt : q.prompt}</h2>
         {q.options && (
           <div className="atlas-options">
             {q.options.map((o, i) => <button key={o} className={picked === null ? '' : i === q.correctIndex ? 'good' : i === picked ? 'bad' : 'dim'} onClick={() => pickOption(i)}>{o}</button>)}
           </div>
         )}
-        {spot && state === 'open' && !typing && <p className="crs-cue">Tik op het model om te antwoorden{tries > 0 ? ' · dat was niet goed, probeer nog eens' : ''}.</p>}
+        {spot && state === 'open' && !typing && <p className="crs-cue">{T('Tik op het model om te antwoorden', 'Tap the model to answer')}{tries > 0 ? T(' · dat was niet goed, probeer nog eens', ' · that was not right, try again') : ''}.</p>}
         {!q.options && state === 'open' && (typing || !spot) && (
           <div className="crs-type">
-            <input value={typed} onChange={(e) => setTyped(e.target.value)} placeholder="Typ de naam" autoCapitalize="none" autoCorrect="off" onKeyDown={(e) => { if (e.key === 'Enter') checkTyped(); }} />
-            <button className="chip on" onClick={checkTyped}>Controleer</button>
-            {tries > 0 && <span className="crs-wrong">Niet goed, probeer nog eens.</span>}
+            <input value={typed} onChange={(e) => setTyped(e.target.value)} placeholder={T('Typ de naam', 'Type the name')} autoCapitalize="none" autoCorrect="off" onKeyDown={(e) => { if (e.key === 'Enter') checkTyped(); }} />
+            <button className="chip on" onClick={checkTyped}>{T('Controleer', 'Check')}</button>
+            {tries > 0 && <span className="crs-wrong">{T('Niet goed, probeer nog eens.', 'Not right, try again.')}</span>}
           </div>
         )}
         {!q.options && state === 'open' && (
           <div className="crs-actions">
-            {spot && q.recallPrompt && <button className="chip" onClick={() => setTyping((v) => !v)}>{typing ? 'Antwoord op het model' : 'Typ de naam'}</button>}
-            <button className="chip" onClick={reveal}>Toon antwoord</button>
+            {spot && q.recallPrompt && <button className="chip" onClick={() => setTyping((v) => !v)}>{typing ? T('Antwoord op het model', 'Answer on the model') : T('Typ de naam', 'Type the name')}</button>}
+            <button className="chip" onClick={reveal}>{T('Toon antwoord', 'Show answer')}</button>
           </div>
         )}
         {state !== 'open' && (
           <div className="crs-fb">
-            <strong>{state === 'good' ? 'Goed!' : state === 'bad' ? 'Niet helemaal.' : 'Antwoord:'}</strong> <span>{q.answer}</span>
+            <strong>{state === 'good' ? T('Goed!', 'Correct!') : state === 'bad' ? T('Niet helemaal.', 'Not quite.') : T('Antwoord:', 'Answer:')}</strong> <span>{q.answer}</span>
             <p>{q.explanation}</p>
-            <button className="chip on" onClick={next}>{qi + 1 >= order.length ? 'Uitslag' : 'Volgende'}</button>
+            <button className="chip on" onClick={next}>{qi + 1 >= order.length ? T('Uitslag', 'Result') : T('Volgende', 'Next')}</button>
           </div>
         )}
       </div>
@@ -310,13 +320,13 @@ function LabRunner({ lab, fj, ce, rec, onRec }: { lab: Lab & { translated: boole
   }
   return (
     <div className="crs-scroll">
-      <h2 className="crs-step">Uitslag</h2>
+      <h2 className="crs-step">{T('Uitslag', 'Result')}</h2>
       <p className="atlas-score">{score} / {order.length}</p>
-      <p className="crs-text">{misses.length === 0 ? 'Alles goed. De volgende herhaling komt later in het schema.' : `${misses.length} vraag${misses.length === 1 ? '' : 'en'} gemist. Morgen staat dit lab in je herhaallijst.`}</p>
+      <p className="crs-text">{misses.length === 0 ? T('Alles goed. De volgende herhaling komt later in het schema.', 'All correct. The next review comes later in the schedule.') : (dutch ? `${misses.length} vraag${misses.length === 1 ? '' : 'en'} gemist. Morgen staat dit lab in je herhaallijst.` : `${misses.length} question${misses.length === 1 ? '' : 's'} missed. This lab is on your review list tomorrow.`)}</p>
       <div className="crs-actions">
-        {misses.length > 0 && <button className="study-test" onClick={() => retake(misses)}>Gemiste vragen opnieuw</button>}
-        <button className="study-test alt" onClick={() => retake(null)}>Alles opnieuw</button>
-        <button className="chip" onClick={() => { setMode('intro'); ce.courseClear(); }}>Terug naar het lab</button>
+        {misses.length > 0 && <button className="study-test" onClick={() => retake(misses)}>{T('Gemiste vragen opnieuw', 'Retry the missed questions')}</button>}
+        <button className="study-test alt" onClick={() => retake(null)}>{T('Alles opnieuw', 'Retake everything')}</button>
+        <button className="chip" onClick={() => { setMode('intro'); ce.courseClear(); }}>{T('Terug naar het lab', 'Back to the lab')}</button>
       </div>
     </div>
   );
