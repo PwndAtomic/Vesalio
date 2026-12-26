@@ -14,6 +14,7 @@ import { startModelSwitch } from './extras/modelSwitch';
 import { startGhost } from './extras/ghost';
 import { startInstallHint } from './extras/installHint';
 import { startCrumbs } from './extras/crumbs';
+import { startNetAware } from './extras/netAware';
 import './styles.css';
 import './tools2.css'; // the Tools panel: grouped cards and switches (after every other style sheet)
 import './align.css'; // alignment pass over the whole interface
@@ -26,6 +27,7 @@ import './standalone.css'; // home-screen web app: no rubber-band scrolling (las
 declare const __OSTEO_BUILD__: string | undefined;
 
 if (!('osteo' in window)) installWebShim(); // iPhone build: no Electron, the same API is provided by the web view
+startNetAware(); // slow or metered connection: do not load every layer in the background
 startThemeBoot(); // follow the system theme on a first start, accent colour on every element (before the app reads its settings)
 startAppearance(); // OLED black and compact layout, before the first picture
 startModelSwitch(); // Settings: switch between Z-Anatomy and BodyParts3D
