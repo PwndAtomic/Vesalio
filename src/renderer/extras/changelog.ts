@@ -6,7 +6,9 @@ export const CHANGELOG: Release[] = [
     v: '1.8.1', date: '2026-12-26',
     nl: [
       'Miniaturen van regio\u2019s en gebieden worden nu op een andere manier gemaakt en zijn weer zichtbaar.',
-      'Rustiger starten op mobiele data, met Data Saver of op een trage verbinding: de lagen worden dan niet allemaal op de achtergrond geladen.',
+      'De website laadt de lagen niet meer allemaal vooraf: een laag laadt zodra je hem aanzet. Dat bespaart data. In Instellingen kun je het voorladen weer aanzetten.',
+      'Kleinere modelbestanden (gecomprimeerd), behalve het skelet, zodat de lagen sneller laden.',
+      'Rustiger starten op mobiele data, met Data Saver of op een trage verbinding.',
       'Pins achter het model worden gedimd of verborgen, naar keuze.',
       'Toetsenbordbediening van het 3D-model (pijltjes, + en \u2212, Home), hoog contrast (Alt+H) en voorlezen van de gekozen structuur voor schermlezers.',
       'Website: een melding als je offline bent, alle modellen vooraf opslaan, opgeslagen modellen wissen (Alt+O) en nieuwe versies automatisch laden als jij dat toestaat.',
@@ -14,7 +16,9 @@ export const CHANGELOG: Release[] = [
     ],
     en: [
       'Thumbnails of regions and areas are now made in a different way and show up again.',
-      'A calmer start on mobile data, with Data Saver or on a slow connection: the layers are then not all loaded in the background.',
+      'The website no longer loads all layers in advance: a layer loads when you switch it on. This saves data. You can turn the pre-loading on again in Settings.',
+      'Smaller model files (compressed), except the skeleton, so the layers load faster.',
+      'A calmer start on mobile data, with Data Saver or on a slow connection.',
       'Pins on the far side of the model are dimmed or hidden, as you choose.',
       'Keyboard control of the 3D model (arrows, + and \u2212, Home), high contrast (Alt+H) and spoken announcements of the selected structure for screen readers.',
       'Website: a message when you are offline, save all models in advance, clear the saved models (Alt+O) and load new versions automatically if you allow it.',

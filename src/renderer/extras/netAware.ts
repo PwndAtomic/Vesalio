@@ -1,8 +1,11 @@
-// A calmer start on a slow or metered connection. The 3D viewer loads every layer in the background after the first picture, so that switching layers on later is instant.
-// That is hundreds of megabytes: fine on wifi, too much on mobile data, with Data Saver on, on a slow connection or on a device with very little memory.
-// There the background loading is switched off for this session (a layer is still loaded the moment you switch it on, and the setting in Settings is not changed).
+// A calmer start. The 3D viewer can load every layer in the background after the first picture, so that switching layers on later is instant. That is a hundred megabytes or more.
+// - On the WEBSITE this is off by default (once, the first time this version opens): a layer loads the moment you switch it on. You can switch it on again in Settings and that choice is kept.
+// - On a slow or metered connection (mobile data, Data Saver, 3G or slower, a device with 2 GB of memory or less) it is also off for this session, in the apps too; the setting in Settings is not changed for that.
 // It wraps the bootstrap call of the page, before the app reads its settings.
 /* eslint-disable @typescript-eslint/no-explicit-any */
+
+const K_SETTINGS = 'osteo.settings';
+const K_DONE = 'osteo.preloadOff182'; // the one-time default has been applied on this device
 
 function constrained(): boolean {
   try {
@@ -16,15 +19,37 @@ function constrained(): boolean {
   return false;
 }
 
+/** The website in a browser: not the desktop app (Electron), not the iPhone app (capacitor:), not the Android app (localhost). */
+function isWebsite(): boolean {
+  try {
+    return /^https?:$/.test(location.protocol) && location.hostname !== 'localhost' && location.hostname !== '127.0.0.1' && !navigator.userAgent.includes('Electron');
+  } catch { return false; }
+}
+
+/** Writes preloadAll = false into the saved settings, once. After that the choice in Settings is respected. */
+function applyWebDefault(): void {
+  try {
+    if (!isWebsite() || localStorage.getItem(K_DONE) === '1') return;
+    const saved = JSON.parse(localStorage.getItem(K_SETTINGS) || '{}') as Record<string, unknown>;
+    saved.preloadAll = false;
+    localStorage.setItem(K_SETTINGS, JSON.stringify(saved));
+    localStorage.setItem(K_DONE, '1');
+  } catch { /* storage not available: the default of the program is used */ }
+}
+
 export function startNetAware(): void {
   const o = (window as any).osteo;
   if (!o || typeof o.bootstrap !== 'function' || o.__netAware) return;
   o.__netAware = true;
   const original = o.bootstrap.bind(o);
   o.bootstrap = async (...args: unknown[]) => {
+    applyWebDefault();
     const boot = await original(...args);
     try {
-      if (boot && boot.settings && constrained()) boot.settings = { ...boot.settings, preloadAll: false };
+      if (boot && boot.settings) {
+        if (isWebsite() && localStorage.getItem(K_DONE) === '1' && boot.settings.preloadAll === undefined) boot.settings = { ...boot.settings, preloadAll: false };
+        if (constrained()) boot.settings = { ...boot.settings, preloadAll: false };
+      }
     } catch { /* leave the settings as they are */ }
     return boot;
   };
