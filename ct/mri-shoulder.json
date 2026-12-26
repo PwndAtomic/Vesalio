@@ -1,0 +1,202 @@
+{
+ "version": 2,
+ "id": "mri-shoulder",
+ "kind": "mri",
+ "sex": "unknown",
+ "orientation": "radiological",
+ "width": 320,
+ "height": 160,
+ "windows": {
+  "mri": {
+   "label": "MRI"
+  }
+ },
+ "legend": {
+  "1": "adrenal_gland_left",
+  "2": "adrenal_gland_right",
+  "3": "aorta",
+  "4": "autochthon_left",
+  "5": "autochthon_right",
+  "6": "clavicula_left",
+  "7": "clavicula_right",
+  "8": "colon",
+  "9": "duodenum",
+  "10": "esophagus",
+  "11": "heart",
+  "12": "humerus_left",
+  "13": "humerus_right",
+  "14": "inferior_vena_cava",
+  "15": "intervertebral_discs",
+  "16": "kidney_left",
+  "17": "kidney_right",
+  "18": "liver",
+  "19": "lung_left",
+  "20": "lung_right",
+  "21": "pancreas",
+  "22": "portal_vein_and_splenic_vein",
+  "23": "scapula_left",
+  "24": "scapula_right",
+  "25": "small_bowel",
+  "26": "spinal_cord",
+  "27": "spleen",
+  "28": "stomach",
+  "29": "vertebrae"
+ },
+ "colors": {
+  "1": "#4e7ef4",
+  "2": "#aff44e",
+  "3": "#f44ee0",
+  "4": "#4ef4d8",
+  "5": "#f4a84e",
+  "6": "#774ef4",
+  "7": "#55f44e",
+  "8": "#f44e85",
+  "9": "#4eb6f4",
+  "10": "#e7f44e",
+  "11": "#d14ef4",
+  "12": "#4ef4a1",
+  "13": "#f4704e",
+  "14": "#4e5cf4",
+  "15": "#8df44e",
+  "16": "#f44ebd",
+  "17": "#4eeef4",
+  "18": "#f4ca4e",
+  "19": "#9a4ef4",
+  "20": "#4ef469",
+  "21": "#f44e63",
+  "22": "#4e94f4",
+  "23": "#c4f44e",
+  "24": "#f44ef4",
+  "25": "#4ef4c3",
+  "26": "#f4934e",
+  "27": "#624ef4",
+  "28": "#6af44e",
+  "29": "#f44e9b"
+ },
+ "slices": [
+  {
+   "index": 0,
+   "z": 66,
+   "mri": "./ct/mri-shoulder-mri-00.webp",
+   "lab": "./ct/mri-shoulder-lab-00.png"
+  },
+  {
+   "index": 1,
+   "z": 75,
+   "mri": "./ct/mri-shoulder-mri-01.webp",
+   "lab": "./ct/mri-shoulder-lab-01.png"
+  },
+  {
+   "index": 2,
+   "z": 83,
+   "mri": "./ct/mri-shoulder-mri-02.webp",
+   "lab": "./ct/mri-shoulder-lab-02.png"
+  },
+  {
+   "index": 3,
+   "z": 92,
+   "mri": "./ct/mri-shoulder-mri-03.webp",
+   "lab": "./ct/mri-shoulder-lab-03.png"
+  },
+  {
+   "index": 4,
+   "z": 101,
+   "mri": "./ct/mri-shoulder-mri-04.webp",
+   "lab": "./ct/mri-shoulder-lab-04.png"
+  },
+  {
+   "index": 5,
+   "z": 109,
+   "mri": "./ct/mri-shoulder-mri-05.webp",
+   "lab": "./ct/mri-shoulder-lab-05.png"
+  },
+  {
+   "index": 6,
+   "z": 118,
+   "mri": "./ct/mri-shoulder-mri-06.webp",
+   "lab": "./ct/mri-shoulder-lab-06.png"
+  },
+  {
+   "index": 7,
+   "z": 126,
+   "mri": "./ct/mri-shoulder-mri-07.webp",
+   "lab": "./ct/mri-shoulder-lab-07.png"
+  },
+  {
+   "index": 8,
+   "z": 135,
+   "mri": "./ct/mri-shoulder-mri-08.webp",
+   "lab": "./ct/mri-shoulder-lab-08.png"
+  },
+  {
+   "index": 9,
+   "z": 144,
+   "mri": "./ct/mri-shoulder-mri-09.webp",
+   "lab": "./ct/mri-shoulder-lab-09.png"
+  },
+  {
+   "index": 10,
+   "z": 152,
+   "mri": "./ct/mri-shoulder-mri-10.webp",
+   "lab": "./ct/mri-shoulder-lab-10.png"
+  },
+  {
+   "index": 11,
+   "z": 161,
+   "mri": "./ct/mri-shoulder-mri-11.webp",
+   "lab": "./ct/mri-shoulder-lab-11.png"
+  },
+  {
+   "index": 12,
+   "z": 170,
+   "mri": "./ct/mri-shoulder-mri-12.webp",
+   "lab": "./ct/mri-shoulder-lab-12.png"
+  },
+  {
+   "index": 13,
+   "z": 178,
+   "mri": "./ct/mri-shoulder-mri-13.webp",
+   "lab": "./ct/mri-shoulder-lab-13.png"
+  },
+  {
+   "index": 14,
+   "z": 187,
+   "mri": "./ct/mri-shoulder-mri-14.webp",
+   "lab": "./ct/mri-shoulder-lab-14.png"
+  },
+  {
+   "index": 15,
+   "z": 195,
+   "mri": "./ct/mri-shoulder-mri-15.webp",
+   "lab": "./ct/mri-shoulder-lab-15.png"
+  },
+  {
+   "index": 16,
+   "z": 204,
+   "mri": "./ct/mri-shoulder-mri-16.webp",
+   "lab": "./ct/mri-shoulder-lab-16.png"
+  },
+  {
+   "index": 17,
+   "z": 213,
+   "mri": "./ct/mri-shoulder-mri-17.webp",
+   "lab": "./ct/mri-shoulder-lab-17.png"
+  },
+  {
+   "index": 18,
+   "z": 221,
+   "mri": "./ct/mri-shoulder-mri-18.webp",
+   "lab": "./ct/mri-shoulder-lab-18.png"
+  },
+  {
+   "index": 19,
+   "z": 230,
+   "mri": "./ct/mri-shoulder-mri-19.webp",
+   "lab": "./ct/mri-shoulder-lab-19.png"
+  }
+ ],
+ "region": "mri-shoulder",
+ "source": "TotalSegmentator MRI dataset v3.0.0 (Wasserthal J, Akinci D'Antonoli T, et al., University Hospital Basel), case s0630",
+ "license": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+ "url": "https://doi.org/10.5281/zenodo.22688334"
+}
