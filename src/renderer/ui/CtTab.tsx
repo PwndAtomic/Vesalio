@@ -13,6 +13,19 @@ const SETS = [
 const WIN_NL: Record<string, string> = { soft: 'Weke delen', lung: 'Long', bone: 'Bot' };
 const WIN_EN: Record<string, string> = { soft: 'Soft tissue', lung: 'Lung', bone: 'Bone' };
 
+/** The credit of each series: the dataset by name, its licence, and that Anatomy Studio prepared the slices (the full licence texts are in the Credits page). */
+function SetCredit({ id, en }: { id: string; en: boolean }) {
+  const a = (href: string, text: string) => <a href={href} target="_blank" rel="noreferrer">{text}</a>;
+  if (id === 'thorax') {
+    return en
+      ? <>Chest CT: windowed WebP slices prepared by Anatomy Studio from the {a('https://github.com/Slicer/SlicerTestingData/releases/download/SHA256/4507b664690840abb6cb9af2d919377ffc4ef75b167cb6fd0f747befdb12e38e', '3D Slicer CTChest sample')}, used under the {a('https://slicer.org/LICENSE', '3D Slicer License, Part B')} (obtained under license from The Brigham and Women’s Hospital, Inc.). Full text: Credits.</>
+      : <>CT borstkas: bewerkte WebP-doorsneden met een venster, door Anatomy Studio gemaakt van het {a('https://github.com/Slicer/SlicerTestingData/releases/download/SHA256/4507b664690840abb6cb9af2d919377ffc4ef75b167cb6fd0f747befdb12e38e', '3D Slicer CTChest-voorbeeld')}, gebruikt onder de {a('https://slicer.org/LICENSE', '3D Slicer-licentie, Deel B')} (verkregen onder licentie van The Brigham and Women’s Hospital, Inc.). Volledige tekst: Bronnen.</>;
+  }
+  return en
+    ? <>Abdominal CT: {a('https://huggingface.co/datasets/YongchengYAO/TotalSegmentator-CT-Lite', 'TotalSegmentator CT Lite')}, case s1045 (Jakob Wasserthal and collaborators, University Hospital Basel; combined labels and CT volumes by YongchengYAO), {a('https://creativecommons.org/licenses/by/4.0/', 'CC BY 4.0')}. Slices prepared by Anatomy Studio.</>
+    : <>CT buik: {a('https://huggingface.co/datasets/YongchengYAO/TotalSegmentator-CT-Lite', 'TotalSegmentator CT Lite')}, casus s1045 (Jakob Wasserthal en medewerkers, University Hospital Basel; gecombineerde labels en CT-volumes door YongchengYAO), {a('https://creativecommons.org/licenses/by/4.0/', 'CC BY 4.0')}. Doorsneden gemaakt door Anatomy Studio.</>;
+}
+
 export function CtTab({ onClose }: { onClose: () => void }) {
   const en = document.documentElement.lang === 'en';
   const [setId, setSetId] = useState('thorax');
@@ -62,6 +75,7 @@ export function CtTab({ onClose }: { onClose: () => void }) {
             <div className="tl-chips">{levels.map((l) => <button key={l} className={'chip' + (l === slice.level ? ' on' : '')} onClick={() => setI(data.slices.findIndex((s) => s.level === l) + Math.floor(data.slices.filter((s) => s.level === l).length / 2))}>{l}</button>)}</div>
             <p className="tl-note">{en ? 'Radiological view: the right side of the patient is on the left of the image. This is a different person than the 3D model; the levels match the vertebrae. For orientation only, not for judging anything.' : 'Radiologische weergave: de rechterkant van de pati\u00ebnt staat links op het beeld. Dit is een andere persoon dan het 3D-model; de niveaus komen overeen met de wervels. Alleen om te ori\u00ebnteren, niet om iets te beoordelen.'}</p>
             <p className="tl-credit">{en ? 'Source' : 'Bron'}: {data.source ?? 'Anatomy Studio'} · {data.license ?? (en ? 'see credits' : 'zie bronvermelding')}</p>
+            <p className="tl-credit"><SetCredit id={setId} en={en} /></p>
           </>
         )}
       </div>

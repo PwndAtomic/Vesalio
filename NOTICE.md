@@ -1,6 +1,6 @@
 # NOTICE: sources and licences
 
-This file lists everything in this repository that comes from somewhere else, the licence it is said to carry, and where the licence text is. The full texts are in `LICENSES/` (run the workflow "Licences" once to download them from the official sites). This is a summary and not legal advice; the licences are only as reliable as the sources that state them, and several statements below come from the projects themselves and were not checked independently.
+This file lists everything in this repository that comes from somewhere else, the licence it is said to carry, and where the licence text is. The full texts are in `LICENSES/`. This is a summary and not legal advice; the licences are only as reliable as the sources that state them, and several statements below come from the projects themselves and were not checked independently.
 
 ## This app's own code
 
@@ -15,25 +15,37 @@ The program code written for Vesalio (called Vesalio before version 1.7.0) is MI
 | Wikipedia contributors | Short structure descriptions | CC BY-SA 3.0 | `CC-BY-SA-3.0.txt` |
 | Anatomy Standard (Janis Savlovskis, Kristaps Raits), https://www.anatomystandard.com/ | Terms, captions, pages and pictures of the Anatomy Standard section | CC BY-NC 4.0 as stated in `CREDITS.md`; not independently verified. Non-commercial only, attribution required | `CC-BY-NC-4.0.txt` |
 
-Anatomy Standard: the pages and pictures are not stored in this repository. They are in the separate public data repository `osteoatlas-anatomystandard`, which the app reads when it runs. The scripts that collect that material (`scripts/anatomystandard-*.mjs`, `scripts/fetch-anatomy-standard.mjs`) are included for anyone who wants to rebuild it for their own non-commercial study. The website includes Anatomy Standard by default (the workflow has a switch to leave it out); whoever publishes it must keep to CC BY-NC 4.0 (attribution, no commercial use) and to the terms of anatomystandard.com. It is kept apart from the app's own 3D atlas: the two sources are not mixed.
+Anatomy Standard: the pages and pictures are not stored in this repository. They are in the separate public data repository `osteoatlas-anatomystandard`, which the app reads when it runs. The website includes Anatomy Standard by default; whoever publishes it must keep to CC BY-NC 4.0 (attribution, no commercial use) and to the terms of anatomystandard.com. It is kept apart from the app's own 3D atlas: the two sources are not mixed.
 
 `CREDITS.md` (generated from `CREDITS.json`) has the full attribution lines for the sources above. It also records that a third party reports two parts of the Z-Anatomy data (kidney, inner ear) as non-commercial; that is not verified.
 
 ## Course, CT slices and ear model (from Anatomy Studio)
 
-Source: https://github.com/anaba5is/anatomy-studio. Files: `public/data-course/`, `public/ct/`, `public/ear/`. The project lists these licences for its parts; they are repeated here as listed and were not checked at the original sources:
+Source: https://github.com/anaba5is/anatomy-studio. Files: `public/data-course/`, `public/ct/`, `public/ear/`.
+
+**Anatomy Studio copyright and MIT permission notice.** Anatomy Studio is MIT licensed, Copyright (c) 2026 ashemag, as in the LICENSE file of that project. The original notice is in `LICENSES/Anatomy-Studio-MIT.txt`. A copy lies next to the imported course data (`public/data-course/LICENSE-Anatomy-Studio.txt`) and is included in every build (`legal/Anatomy-Studio-MIT.txt`, the Credits page of the app, `THIRD_PARTY_LICENSES.txt` and the installer licence page). The Dutch course text is a translation and rewrite made for this app.
+
+The project lists these licences for its other parts; they are repeated here as listed and were not checked at the original sources:
 
 | Part | Licence as listed by the project |
 |---|---|
-| Project code | MIT (`LICENSES/MIT.txt`) |
 | BodyParts3D 4.0, Human Reference Atlas, Andreassen, BoneHub, TotalSegmentator | CC BY 4.0 (`CC-BY-4.0.txt`) |
 | Z-Anatomy | CC BY-SA 4.0 (`CC-BY-SA-4.0.txt`) |
 | BodyParts3D 4.3 (nerves) | CC BY-SA 2.1 Japan (`CC-BY-SA-2.1-JP.txt`) |
-| CT images: 3D Slicer sample data | BSD-style (https://github.com/Slicer/Slicer/blob/main/License.txt) |
-| CT images: Visible Human | U.S. National Library of Medicine terms of use, not a standard licence |
 | Fonts | SIL Open Font License 1.1 (`OFL-1.1.txt`) |
 
-The course makers say that their material has not been reviewed by a teacher or an institution. The Dutch course text in this repository is a translation and rewrite made for this app.
+The course makers say that their material has not been reviewed by a teacher or an institution.
+
+### CT slices (`public/ct/`)
+
+Both series are windowed WebP slices (320x256 grayscale) prepared by Anatomy Studio. Details: `public/ct/ATTRIBUTION.txt`.
+
+| Series | Dataset | Licence | Text file |
+|---|---|---|---|
+| Chest (thorax T1-T12): `thorax-axial.json`, `soft-*.webp`, `lung-*.webp` | 3D Slicer SampleData `CTChest` (`CT-chest.nrrd`); windowed WebP slices prepared by Anatomy Studio from the Slicer CTChest sample | 3D Slicer License v1.0, Part B, with the required preface from The Brigham and Women's Hospital, Inc. (https://slicer.org/LICENSE) | `3D-Slicer-Part-B.txt` (copy in `public/ct/LICENSE-3D-Slicer-Part-B.txt`) |
+| Abdomen (L1-L5): `abdomen-axial.json`, `abd-soft-*.webp`, `abd-bone-*.webp` | TotalSegmentator CT Lite, case s1045: Jakob Wasserthal and collaborators (University Hospital Basel, TotalSegmentator), combined labels and CT volumes by YongchengYAO; slices prepared by Anatomy Studio. https://huggingface.co/datasets/YongchengYAO/TotalSegmentator-CT-Lite | CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) | `CC-BY-4.0.txt` |
+
+The chest images are modified versions of the Slicer sample data and the abdomen images are adaptations of case s1045; neither series is the original data. The Windows installer, the website and the apps show these credits in the Credits page (CT slices) and in the CT viewer.
 
 ## Structure notes and nerve maps (from Live Anatomy Atlas)
 

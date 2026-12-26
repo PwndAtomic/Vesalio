@@ -70,6 +70,30 @@ Generated from CREDITS.json by scripts/generate-legal.mjs. Do not edit by hand.
 - Used for: Application runtime
 - Status: Bundled in the installer and the portable build.
 
+### Anatomy Studio (course, CT slices and ear model)
+- Attribution: Anatomy Studio, Copyright (c) 2026 ashemag, MIT License. The original copyright and MIT permission notice is in LICENSES/Anatomy-Studio-MIT.txt and travels with the course data (public/data-course/LICENSE-Anatomy-Studio.txt).
+- Author: ashemag and the Anatomy Studio contributors (github.com/anaba5is/anatomy-studio)
+- License: MIT (https://github.com/anaba5is/anatomy-studio/blob/main/LICENSE)
+- Source: https://github.com/anaba5is/anatomy-studio
+- Used for: Course labs and questions, CT slices, ear model
+- Status: The labs and questions of the Course, the CT slices and the ear model were imported from Anatomy Studio. The Dutch course text is a translation and rewrite made for this app and has not been reviewed by a teacher. The licences Anatomy Studio lists for its own sources are repeated as listed and were not checked at the original sources.
+
+### 3D Slicer SampleData CTChest (chest CT slices)
+- Attribution: All or portions of this licensed product (such portions are the "Software") have been obtained under license from The Brigham and Women's Hospital, Inc. and are subject to the following terms and conditions: see LICENSES/3D-Slicer-Part-B.txt (3D Slicer License v1.0, Part B). Chest CT images: windowed WebP slices prepared by Anatomy Studio from the 3D Slicer CTChest sample.
+- Author: The 3D Slicer project (The Brigham and Women's Hospital, Inc.); slices prepared by Anatomy Studio
+- License: 3D Slicer License v1.0, Part B (https://slicer.org/LICENSE)
+- Source: https://github.com/Slicer/SlicerTestingData/releases/download/SHA256/4507b664690840abb6cb9af2d919377ffc4ef75b167cb6fd0f747befdb12e38e
+- Used for: CT slices, chest (T1 to T12)
+- Status: The 32 paired axial chest CT slices (soft tissue and lung windows, 320x256 WebP) in public/ct/ were prepared by Anatomy Studio from the Slicer SampleData CTChest dataset (CT-chest.nrrd). They are modified versions of the data, not the original. Part B of the licence with its required preface travels with them (public/ct/LICENSE-3D-Slicer-Part-B.txt, LICENSES/3D-Slicer-Part-B.txt).
+
+### TotalSegmentator CT Lite, case s1045 (abdominal CT slices)
+- Attribution: TotalSegmentator CT Lite, case s1045: TotalSegmentator dataset by Jakob Wasserthal and collaborators (University Hospital Basel, https://github.com/wasserth/TotalSegmentator); combined labels and CT volumes by YongchengYAO (https://huggingface.co/datasets/YongchengYAO/TotalSegmentator-CT-Lite), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Abdominal CT slices prepared by Anatomy Studio.
+- Author: Jakob Wasserthal and collaborators, University Hospital Basel (TotalSegmentator); combined labels and CT volumes by YongchengYAO; slices prepared by Anatomy Studio
+- License: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)
+- Source: https://huggingface.co/datasets/YongchengYAO/TotalSegmentator-CT-Lite
+- Used for: CT slices, abdomen (L1 to L5)
+- Status: The 28 paired axial abdominal CT slices (soft tissue and bone windows, 320x256 WebP) in public/ct/ were prepared by Anatomy Studio from case s1045 (male, no pathology) and registered by Anatomy Studio to L1 to L5. They are adaptations of the data. See public/ct/ATTRIBUTION.txt.
+
 ## Not included (source, candidate or user-supplied)
 
 ### Terminologia Anatomica, second edition (TA2)

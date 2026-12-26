@@ -63,6 +63,13 @@ for (const e of credits.entries.filter((x) => x.kind !== 'library' && x.kind !==
   out += `${e.name}\n  Author:      ${e.author}\n  License:     ${e.license}\n  License URL: ${e.licenseUrl}\n  Source:      ${e.sourceUrl}\n  Attribution: ${e.attribution}\n  In this build: ${e.bundled ? 'YES' : 'NO'}. ${e.status}\n\n`;
 }
 out += `${credits.shareAlikeNote}\n\n`;
+// licence texts that must travel with the imported course and CT data: the original Anatomy Studio MIT notice and Part B of the 3D Slicer licence with its preface
+const TRAVEL = ['Anatomy-Studio-MIT.txt', '3D-Slicer-Part-B.txt'];
+out += `${bar}\n1b. LICENCE TEXTS THAT TRAVEL WITH THE COURSE AND CT DATA\n${bar}\n\n`;
+for (const f of TRAVEL) {
+  if (fs.existsSync(p('LICENSES', f))) out += `--- ${f}\n${fs.readFileSync(p('LICENSES', f), 'utf8').trim()}\n\n`;
+  else warnings.push(`LICENSES/${f} is missing`);
+}
 out += `${bar}\n2. ELECTRON AND CHROMIUM\n${bar}\n\nThe installer and the portable build contain Electron. Its license (LICENSE.electron.txt) and the licenses of Chromium and its\ncomponents (LICENSES.chromium.html) are placed next to the executable by electron-builder.\n\n`;
 out += `${bar}\n3. NPM PACKAGES INCLUDED IN THE APP (${packages.length})\n${bar}\n\n`;
 for (const x of packages) out += `--- ${x.name} ${x.version} - ${x.license}${x.repo ? ` - ${x.repo}` : ''}\n${x.text || '(license file not found; see the license field above)'}\n\n`;
@@ -91,6 +98,7 @@ let lic = `${cfg.fullName} ${cfg.version}\n\nEducational anatomy atlas. Not for 
 lic += `ATTRIBUTIONS AND LICENSES\n\n`;
 for (const e of credits.entries) lic += `* ${e.attribution}\n  License: ${e.license} - ${e.licenseUrl}\n  In this installer: ${e.bundled ? 'yes' : 'no'}\n`;
 lic += `\n${credits.shareAlikeNote}\n\nThe complete third-party license texts are in the app: About > Licenses, and in the file THIRD_PARTY_LICENSES.txt.\n`;
+for (const f of TRAVEL) if (fs.existsSync(p('LICENSES', f))) lic += `\n${'-'.repeat(78)}\n${fs.readFileSync(p('LICENSES', f), 'utf8').trim()}\n`;
 fs.writeFileSync(p('build', 'license.txt'), lic);
 
 for (const w of warnings) console.warn('WARNING: ' + w);
