@@ -2,8 +2,11 @@
 // The web build brings everything: the PC layout, all patches, Anatomy Standard, statistics, the update check. This file provides the window,
 // serves the files through its own address (vesalio://app/), allows the network hosts the app needs (and nothing else), and makes it fast:
 // the graphics card (high-performance GPU on laptops with two), GPU drawing, a big disk cache, a compiled-code cache and a larger memory limit for the page.
+// Updating: only when the user clicks "Update now" in the app's own message (see src/renderer/updates.ts). Then electron-updater fetches the new installer from the
+// releases of PwndAtomic/Vesalio, checks its checksum, and installs it after a second click ("Restart and install"). Nothing is downloaded or installed by itself.
+// The portable build cannot update itself: it opens the download page instead.
 'use strict';
-const { app, BrowserWindow, Menu, protocol, net, session, shell } = require('electron');
+const { app, BrowserWindow, Menu, ipcMain, protocol, net, session, shell } = require('electron');
 const fs = require('node:fs');
 const path = require('node:path');
 const { pathToFileURL } = require('node:url');
@@ -24,6 +27,8 @@ const STATS_HOST = 'osteoatlas-stats.pwndatomic.workers.dev';
 const SITE_ORIGIN = 'https://pwndatomic.github.io';
 // the only hosts the app may talk to: Anatomy Standard data and pictures, the statistics service, and the site's version file
 const NET_HOSTS = new Set(['cdn.jsdelivr.net', 'raw.githubusercontent.com', STATS_HOST, 'pwndatomic.github.io']);
+// the update download: only the app's own update code (the main process, no web page) may reach these hosts
+const UPDATE_HOSTS = new Set(['github.com', 'api.github.com', 'objects.githubusercontent.com', 'release-assets.githubusercontent.com', 'github-releases.githubusercontent.com']);
 // links the app may open in the browser
 const LINKS = ['https://github.com/PwndAtomic/', 'https://pwndatomic.github.io/', 'https://creativecommons.org/', 'https://opensource.org/', 'https://www.anatomystandard.com/', 'https://anatomystandard.com/', 'https://www.z-anatomy.com/', 'https://lifesciencedb.jp/'];
 const MIME = {
@@ -73,7 +78,9 @@ function hardenSession(ses) {
     let u;
     try { u = new URL(details.url); } catch { callback({ cancel: true }); return; }
     const local = u.protocol === SCHEME + ':' || u.protocol === 'devtools:' || u.protocol === 'data:' || u.protocol === 'blob:' || u.protocol === 'chrome-extension:';
-    callback({ cancel: !(local || (u.protocol === 'https:' && NET_HOSTS.has(u.hostname))) });
+    const fromMain = !details.webContentsId && !details.webContents; // a request of the update code itself, not of a web page
+    const host = u.protocol === 'https:' && (NET_HOSTS.has(u.hostname) || (fromMain && UPDATE_HOSTS.has(u.hostname)));
+    callback({ cancel: !(local || host) });
   });
   // the statistics service allows the website's address; the app presents itself with it and accepts the answer
   ses.webRequest.onBeforeSendHeaders({ urls: ['https://' + STATS_HOST + '/*'] }, (details, callback) => {
@@ -89,12 +96,65 @@ function hardenSession(ses) {
   ses.setPermissionCheckHandler((_wc, permission) => permission === 'clipboard-sanitized-write' || permission === 'fullscreen');
 }
 
+// ---------------------------------------------------------------- updating, only after the user agrees
+let updater; // undefined = not loaded yet, null = not available
+function getUpdater() {
+  if (updater !== undefined) return updater;
+  try {
+    const { autoUpdater } = require('electron-updater');
+    autoUpdater.autoDownload = false;          // nothing is downloaded until the user clicks
+    autoUpdater.autoInstallOnAppQuit = false;  // nothing is installed when the app closes
+    autoUpdater.allowDowngrade = false;
+    autoUpdater.logger = null;
+    updater = autoUpdater;
+  } catch { updater = null; }
+  return updater;
+}
+const isPortable = () => !!process.env.PORTABLE_EXECUTABLE_DIR;
+const canUpdate = () => app.isPackaged && !isPortable() && !!getUpdater();
+const newer = (a, b) => {
+  const pa = String(a).split('.').map((x) => parseInt(x, 10) || 0), pb = String(b).split('.').map((x) => parseInt(x, 10) || 0);
+  for (let i = 0; i < Math.max(pa.length, pb.length); i++) { const x = pa[i] || 0, y = pb[i] || 0; if (x !== y) return x > y; }
+  return false;
+};
+const send = (state) => { if (win && !win.isDestroyed()) win.webContents.send('vesalio:update', state); };
+const trusted = (event) => { try { return !!event.senderFrame && event.senderFrame.url.startsWith(SCHEME + '://app/'); } catch { return false; } };
+
+function initUpdates() {
+  ipcMain.handle('vesalio:update:info', (event) => (trusted(event) ? { available: canUpdate(), portable: isPortable() } : { available: false, portable: false }));
+  ipcMain.handle('vesalio:update:start', async (event) => {
+    if (!trusted(event) || !canUpdate()) return { ok: false, error: 'unsupported' };
+    const u = getUpdater();
+    try {
+      u.removeAllListeners('download-progress'); u.removeAllListeners('update-downloaded'); u.removeAllListeners('error');
+      u.on('download-progress', (p) => send({ state: 'downloading', percent: Math.round(p.percent || 0) }));
+      u.on('update-downloaded', (info) => send({ state: 'ready', version: info && info.version }));
+      u.on('error', (e) => send({ state: 'error', error: String((e && e.message) || e).slice(0, 200) }));
+      send({ state: 'checking' });
+      const result = await u.checkForUpdates();
+      const found = result && result.updateInfo && result.updateInfo.version;
+      if (!found || !newer(found, app.getVersion())) { send({ state: 'none' }); return { ok: true }; }
+      await u.downloadUpdate();
+      return { ok: true };
+    } catch (e) {
+      send({ state: 'error', error: String((e && e.message) || e).slice(0, 200) });
+      return { ok: false, error: 'failed' };
+    }
+  });
+  ipcMain.handle('vesalio:update:install', (event) => {
+    if (!trusted(event) || !canUpdate()) return false;
+    // quiet install for this user (no administrator rights needed), then the app starts again
+    setImmediate(() => getUpdater().quitAndInstall(true, true));
+    return true;
+  });
+}
+
 function createWindow() {
   win = new BrowserWindow({
     width: 1440, height: 900, minWidth: 900, minHeight: 600,
     backgroundColor: '#1a1d22', title: cfg.fullName, show: false, autoHideMenuBar: true,
     icon: path.join(__dirname, '..', 'build', 'icon.ico'),
-    webPreferences: { contextIsolation: true, nodeIntegration: false, sandbox: true, webSecurity: true, devTools: !app.isPackaged, spellcheck: false, v8CacheOptions: 'bypassHeatCheck', backgroundThrottling: true },
+    webPreferences: { preload: path.join(__dirname, 'preload.cjs'), contextIsolation: true, nodeIntegration: false, sandbox: true, webSecurity: true, devTools: !app.isPackaged, spellcheck: false, v8CacheOptions: 'bypassHeatCheck', backgroundThrottling: true },
   });
   win.once('ready-to-show', () => win && win.show());
   win.webContents.setWindowOpenHandler(({ url }) => {
@@ -116,6 +176,7 @@ app.whenReady().then(() => {
   protocol.handle(SCHEME, serve);
   clearCacheOnNewVersion(session.defaultSession);
   hardenSession(session.defaultSession);
+  initUpdates();
   Menu.setApplicationMenu(null);
   createWindow();
 });

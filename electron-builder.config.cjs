@@ -12,7 +12,9 @@ module.exports = {
     { from: 'www-web', to: 'web' },
   ],
   electronLanguages: ['en-US', 'nl'], // only the two languages of the app: the other Chromium language files are left out (smaller app)
-  publish: null, // no automatic updating: the app tells you when a newer version exists
+  // Updating: the installer build knows where the releases are (app-update.yml) and the build writes latest.yml next to the installer.
+  // The app only looks there after the user clicks "Update now"; nothing is published from here (--publish never).
+  publish: [{ provider: 'github', owner: 'PwndAtomic', repo: 'Vesalio', releaseType: 'release' }],
   asar: true,
   compression: 'normal',
   win: {
