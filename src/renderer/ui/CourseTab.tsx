@@ -2,8 +2,11 @@
 // and a spaced review schedule (1, 3, 7, 14, 30 days) tells which lab to repeat.
 // Language: with the app in Dutch the Dutch text from public/data-course/nl.json is laid over the English one; with the app in English only the English text and English buttons are shown.
 // Parts: the course names its parts by BodyParts3D file number (FJ...). The model data of each structure carries that number (bodyparts3dFile), which is what the lookup uses.
-// Layout: while the course is open the body gets the class crs-open (src/renderer/courseDock.css): the left panels are closed and, on the computer, the 3D view shrinks to the free left part of the window so the model is centred there.
+// Layout: while the course is open the body gets the class crs-open (src/renderer/courseDock.css): the left panels are closed and, on the computer, the 3D view shrinks to the free left part of the window.
+// A button at the top left shows or hides the left dock (class crs-dock). On the computer the camera is then moved so that the shown parts (or the whole body) fit and are centred in that free part.
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
+import * as THREE from 'three';
 import type { Bootstrap, LayerId, Structure } from '../../shared/types';
 import type { Lang } from '../i18n';
 import type { ViewerEngine } from '../viewer/engine';
@@ -39,6 +42,56 @@ const shuffle = <T,>(a: T[]): T[] => { const b = [...a]; for (let i = b.length -
 
 function merge<T extends object>(en: T, nl: Partial<T> | undefined): T { return nl ? { ...en, ...Object.fromEntries(Object.entries(nl).filter(([, v]) => v !== undefined && v !== '' && !(Array.isArray(v) && v.length === 0))) } as T : en; }
 
+// ---- fit the shown parts in the free part of the window (computer only). It waits until the viewer's own camera flight is over, keeps the viewing direction, and only changes the distance and the centre.
+/* eslint-disable @typescript-eslint/no-explicit-any */
+let fitToken = 0;
+function applyFit(e: any, ids: string[], token: number): void {
+  const cam = e?.camera as THREE.PerspectiveCamera | undefined;
+  const ctl = e?.controls as { target: THREE.Vector3; update(): void } | undefined;
+  const entries = e?.entries as Map<string, { root: THREE.Object3D }> | undefined;
+  if (!cam || !ctl || !entries) return;
+  let box = new THREE.Box3();
+  for (const id of ids) { const en = entries.get(id); if (en?.root) box.expandByObject(en.root); }
+  if (box.isEmpty() && typeof e.bodyBox === 'function') { try { box = (e.bodyBox() as THREE.Box3).clone(); } catch { /* no body box */ } }
+  if (box.isEmpty()) return;
+  const sphere = box.getBoundingSphere(new THREE.Sphere());
+  if (!(sphere.radius > 0) || !Number.isFinite(sphere.radius)) return;
+  const vHalf = THREE.MathUtils.degToRad(cam.fov / 2);
+  const hHalf = Math.atan(Math.tan(vHalf) * Math.max(0.2, cam.aspect));
+  const dist = Math.min(14, (sphere.radius / Math.sin(Math.min(vHalf, hHalf))) * 1.12);
+  const dir = cam.position.clone().sub(ctl.target);
+  if (dir.lengthSq() < 1e-8) dir.set(0, 0.2, 1);
+  dir.normalize();
+  const fromT = ctl.target.clone(), fromP = cam.position.clone();
+  const toT = sphere.center.clone(), toP = toT.clone().addScaledVector(dir, dist);
+  const start = performance.now(), dur = 380;
+  const step = (): void => {
+    if (token !== fitToken) return;
+    const k = Math.min(1, (performance.now() - start) / dur), s = k * k * (3 - 2 * k);
+    ctl.target.lerpVectors(fromT, toT, s);
+    cam.position.lerpVectors(fromP, toP, s);
+    ctl.update();
+    try { e.invalidate?.(); } catch { /* the viewer draws on its own */ }
+    if (k < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+function scheduleFit(engine: unknown, ids: string[]): void {
+  if (window.innerWidth < 900) return;
+  const token = ++fitToken;
+  const e = engine as any;
+  const t0 = performance.now();
+  const tick = (): void => {
+    if (token !== fitToken) return;
+    const t = performance.now() - t0;
+    if (t < 450 || (e?.flying && t < 4000)) { window.setTimeout(tick, 80); return; }
+    applyFit(e, ids, token);
+  };
+  window.setTimeout(tick, 80);
+}
+const cancelFit = (): void => { fitToken++; };
+/* eslint-enable @typescript-eslint/no-explicit-any */
+
 export function CourseTab({ lang, boot, engine, onClose }: { lang: Lang; boot: Bootstrap; engine: ViewerEngine; onClose: () => void }) {
   const dutch = lang === 'nl';
   const T = (a: string, b: string): string => (dutch ? a : b);
@@ -48,6 +101,7 @@ export function CourseTab({ lang, boot, engine, onClose }: { lang: Lang; boot: B
   const [rec, setRec] = useState<Record<string, Rec>>(load);
   const [view, setView] = useState<{ k: 'home' } | { k: 'block'; id: string } | { k: 'lab'; id: string }>({ k: 'home' });
   const [open, setOpen] = useState(true);
+  const [dock, setDock] = useState(false);
   const sheetRef = useRef<HTMLDivElement>(null);
   const bp = (() => { try { return localStorage.getItem('osteo.modelSet') === 'bodyparts3d'; } catch { return false; } })();
 
@@ -57,21 +111,25 @@ export function CourseTab({ lang, boot, engine, onClose }: { lang: Lang; boot: B
   }, []);
   const save = (next: Record<string, Rec>): void => { setRec(next); try { localStorage.setItem(KEY, JSON.stringify(next)); } catch { /* no storage */ } };
 
-  // the left panels close and the 3D view makes room for the course panel while the course is open
+  // the left panels close and the 3D view makes room for the course panel while the course is open; the whole body is fitted in the free part
   useEffect(() => {
     document.body.classList.add('crs-open');
     const kick = (): void => { window.dispatchEvent(new Event('resize')); };
     kick();
     const t1 = window.setTimeout(kick, 120);
     const t2 = window.setTimeout(kick, 340);
+    scheduleFit(engine, []);
     return () => {
+      cancelFit();
       window.clearTimeout(t1); window.clearTimeout(t2);
       document.body.classList.remove('crs-open');
+      document.body.classList.remove('crs-dock');
       kick();
       window.setTimeout(kick, 120);
       window.setTimeout(kick, 340);
     };
-  }, []);
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { document.body.classList.toggle('crs-dock', dock); }, [dock]);
 
   // FJ numbers of the course -> structures of the BodyParts3D model (by the file number stored with each structure, or in its mesh name)
   const fj = useMemo(() => {
@@ -177,11 +235,20 @@ export function CourseTab({ lang, boot, engine, onClose }: { lang: Lang; boot: B
 
   const title = view.k === 'home' ? T('Cursus', 'Course') : view.k === 'block' ? blocks.find((x) => x.id === view.id)?.title ?? T('Blok', 'Block') : labById(view.id)?.title ?? 'Lab';
   const back = view.k === 'home' ? null : view.k === 'block' ? () => setView({ k: 'home' }) : () => { const b = blocks.find((x) => x.lessons.includes(view.id)); setView(b ? { k: 'block', id: b.id } : { k: 'home' }); };
+  const dockLabel = dock ? T('Linkerpaneel verbergen', 'Hide the left panel') : T('Linkerpaneel tonen', 'Show the left panel');
   return (
-    <div ref={sheetRef} className={'crs-sheet' + (open ? '' : ' small')}>
-      {top(title, back)}
-      {body}
-    </div>
+    <>
+      {createPortal(
+        <button className={'crs-dockbtn' + (dock ? ' on' : '')} onClick={() => setDock((v) => !v)} aria-label={dockLabel} aria-pressed={dock} title={dockLabel}>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="4" width="18" height="16" rx="3" /><path d="M9 4v16" />{dock ? <path d="m16 9-3 3 3 3" /> : <path d="m14 9 3 3-3 3" />}</svg>
+        </button>,
+        document.body,
+      )}
+      <div ref={sheetRef} className={'crs-sheet' + (open ? '' : ' small')}>
+        {top(title, back)}
+        {body}
+      </div>
+    </>
   );
 }
 
@@ -210,6 +277,7 @@ function LabRunner({ lang, lab, fj, ce, rec, onRec }: { lang: Lang; lab: Lab & {
     for (const l of layers) await ce.ensureLayer(l);
     if (o.length + h.length === 0) { ce.courseClear(); return; }
     ce.courseShow(o.map((s) => s.id), h.map((s) => s.id), f.map((s) => s.id), angle ?? null);
+    scheduleFit(ce, [...o, ...h].map((s) => s.id)); // fit and centre the shown parts in the free part of the window (computer)
   };
 
   const step = lab.steps[si];
