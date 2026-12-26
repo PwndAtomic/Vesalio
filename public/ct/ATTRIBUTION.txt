@@ -1,0 +1,25 @@
+CT slices in Vesalio - sources, licences and what was changed
+==============================================================
+
+All CT slices in this folder come from the Anatomy Studio project (https://github.com/anaba5is/anatomy-studio, MIT; see ../data-course/LICENSE-Anatomy-Studio.txt
+and ../legal/Anatomy-Studio-MIT.txt). Anatomy Studio prepared them as windowed grayscale WebP slices (320x256) from two public datasets. They are one body per
+series and different from the 3D model: for orientation only, not for judging anything.
+
+Chest (thorax T1-T12): thorax-axial.json, soft-00.webp to soft-31.webp, lung-00.webp to lung-31.webp
+  Dataset: 3D Slicer SampleData "CTChest" (CT-chest.nrrd, SHA-256 4507b664690840abb6cb9af2d919377ffc4ef75b167cb6fd0f747befdb12e38e)
+  Windowed WebP slices prepared by Anatomy Studio from the Slicer CTChest sample: soft tissue WL 40 / WW 400, lung WL -600 / WW 1500.
+  Source archive: https://github.com/Slicer/SlicerTestingData/releases/download/SHA256/4507b664690840abb6cb9af2d919377ffc4ef75b167cb6fd0f747befdb12e38e
+  Licence: 3D Slicer License v1.0, Part B, with the required Brigham and Women's Hospital preface: see LICENSE-3D-Slicer-Part-B.txt in this folder
+  (also in ../legal/3D-Slicer-Part-B.txt and, in the apps, in the Credits page). https://slicer.org/LICENSE
+
+Abdomen (L1-L5): abdomen-axial.json, abd-soft-00.webp to abd-soft-27.webp, abd-bone-00.webp to abd-bone-27.webp
+  Dataset: TotalSegmentator CT Lite, male case s1045 (Images/s1045.nii.gz, no_pathology, SHA-256 f9727bc02cc7e9925cb75c369fa23f783659ad691051ee8148e95ea647707b6a)
+  Credit: Jakob Wasserthal and collaborators, University Hospital Basel (TotalSegmentator dataset and publication); combined labels and CT volumes
+  by YongchengYAO (TotalSegmentator CT Lite).
+  Windowed WebP slices prepared by Anatomy Studio: soft tissue WL 40 / WW 400, bone and vessels WL 300 / WW 1500; linearly registered by Anatomy Studio to the
+  vertebrae L1 to L5 and the iliac wings of its male BodyParts3D model.
+  Dataset: https://huggingface.co/datasets/YongchengYAO/TotalSegmentator-CT-Lite
+  Project: https://github.com/wasserth/TotalSegmentator
+  Licence: Creative Commons Attribution 4.0 International (CC BY 4.0), https://creativecommons.org/licenses/by/4.0/
+
+Details as stated by Anatomy Studio: https://github.com/anaba5is/anatomy-studio/blob/main/public/ATTRIBUTION.md
