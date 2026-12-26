@@ -1,0 +1,39 @@
+// What is new in each version, shown in the app (Alt+W, the Extra menu, and once after an update). Newest first. Keep every line short and in plain words.
+export interface Release { v: string; date: string; nl: string[]; en: string[] }
+
+export const CHANGELOG: Release[] = [
+  {
+    v: '1.8.0', date: '2026-12-26',
+    nl: [
+      'Wat is nieuw: deze lijst staat nu in de app (Alt+W of het Extra-menu).',
+      'Op de computer opent de app met een overzicht van de sneltoetsen. Later weer openen kan met Alt+K.',
+      'Gezichtspunt delen: kopieer met Alt+V een link naar precies wat je nu ziet.',
+      'Eigen notities bij elke structuur, alleen op je eigen apparaat (Alt+N voor al je notities).',
+      'Pins op het 3D-model met een eigen tekst (Alt+P).',
+      'Meer anonieme gebruikscijfers om de app te verbeteren: welke onderdelen worden gebruikt, fouten en snelheid. Uitzetten kan bij Instellingen, Profiel.',
+    ],
+    en: [
+      'What\u2019s new: this list is now in the app (Alt+W or the Extra menu).',
+      'On a computer the app opens with an overview of the keyboard shortcuts. Open it again with Alt+K.',
+      'Share a viewpoint: Alt+V copies a link to exactly what you see now.',
+      'Your own notes on every structure, on your own device only (Alt+N for all your notes).',
+      'Pins on the 3D model with your own text (Alt+P).',
+      'More anonymous usage numbers to improve the app: which parts are used, errors and speed. You can turn it off in Settings, Profile.',
+    ],
+  },
+  {
+    v: '1.7.3', date: '2026-12-26',
+    nl: ['Bronvermelding van Anatomy Studio, 3D Slicer en TotalSegmentator, met de volledige licentieteksten bij Bronnen.'],
+    en: ['Credits for Anatomy Studio, 3D Slicer and TotalSegmentator, with the full licence texts under Credits.'],
+  },
+  {
+    v: '1.7.2', date: '2026-12-26',
+    nl: ['De app begint in gemiddelde kwaliteit met alleen Latijnse namen. Aanpassen kan bij Instellingen.'],
+    en: ['The app starts in medium quality with Latin names only. You can change this in Settings.'],
+  },
+  {
+    v: '1.7.1', date: '2026-12-25',
+    nl: ['Kleine verbeteringen en het nieuwe adres van de site.'],
+    en: ['Small improvements and the new address of the site.'],
+  },
+];

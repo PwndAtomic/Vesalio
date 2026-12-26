@@ -1,10 +1,12 @@
 // Anonymous statistics and your own daily goal, for the site and the apps (same code).
-// - The daily goal and the overview in Settings stay on this device (localStorage) and are never sent anywhere. There is no name and no account.
+// - The daily goal, your notes, your pins and the overview in Settings stay on this device (localStorage) and are never sent anywhere. There is no name and no account.
 // - Anonymous statistics: while the page or app is open it tells the statistics service (osteoatlas-stats) every 30 seconds that a session is alive. It sends only a random code that exists in memory
 //   for this session and coarse classes, never exact values: platform, kind of screen, theme, language, version, browser, system, screen width class, pixel density class, connection type,
 //   processor and memory class, installed or in the browser, WebGL yes or no, quality setting, visit count class, how long ago the first visit was, how much has been learned (class),
 //   name display, accent colour, screen orientation, touch yes or no, system colour scheme, reduced motion yes or no, browser language, load speed class, where the visitor came from (class: direct, GitHub, Google ...),
 //   time zone (whole hours), days-in-a-row class and daily goal class. With every beat it also says whether the person is ACTIVE (clicked, tapped, scrolled or typed in the last minute) or idle.
+//   Since 1.8.0 it also sends counts of usage events (see extras/usage.ts): which screens were opened, quiz and flashcard starts and finishes, which layers were switched on, the Latin names of structures
+//   that were looked at, search words that found nothing (letters only), errors and speed classes. Never the text of a note, never a pin, never what was typed except those empty search words.
 //   No address, no device number, nothing that needs a permission. The service forgets the code 90 seconds after the last sign. Country, region and city are worked out by the network from the connection;
 //   the live view shows them (and a position rounded to about 11 km) only while the session is open, the totals only count them.
 //   Settings, Profile has the switch and a test button.
@@ -14,7 +16,7 @@ declare const __OSTEO_APP__: string | undefined;
 
 const STATS_URL = 'https://osteoatlas-stats.pwndatomic.workers.dev';
 // the version comes from app.config.json (set at build time), so a new version number never has to be typed here
-const VERSION = typeof __OSTEO_APP__ === 'string' && /^[0-9][0-9.]{0,9}$/.test(__OSTEO_APP__) ? __OSTEO_APP__ : '1.7.3';
+const VERSION = typeof __OSTEO_APP__ === 'string' && /^[0-9][0-9.]{0,9}$/.test(__OSTEO_APP__) ? __OSTEO_APP__ : '1.8.0';
 const K_STATS = 'osteo.profile.stats'; // '0' = off
 const K_ASKED = 'osteo.profile.asked'; // the notice has been shown
 const K_GOAL = 'osteo.profile.goal';
@@ -64,6 +66,35 @@ function bindInput(): void {
   for (const ev of ['pointerdown', 'pointermove', 'keydown', 'wheel', 'touchstart']) window.addEventListener(ev, mark, { passive: true, capture: true });
 }
 const isActive = (): boolean => document.visibilityState === 'visible' && Date.now() - lastInput < ACTIVE_MS;
+
+// ---- usage counters, filled by extras/usage.ts and sent with the next beat
+const pendingEv: Record<string, number> = {};
+const pendingSt: Record<string, number> = {};
+const pendingEs: Record<string, number> = {};
+const addTo = (o: Record<string, number>, k: string, cap: number): void => { if (k in o || Object.keys(o).length < cap) o[k] = (o[k] || 0) + 1; };
+
+/** Counts one usage event (a name of letters, digits and underscores). Only counted while the statistics are on and running. */
+export function track(name: string): void {
+  if (!started || !statsEnabled() || !/^[a-z0-9_]{2,40}$/.test(name)) return;
+  addTo(pendingEv, name, 40);
+}
+/** Counts that a structure (its Latin name) was looked at. */
+export function trackStructure(latin: string): void {
+  if (!started || !statsEnabled() || latin.length < 2 || latin.length > 60) return;
+  addTo(pendingSt, latin, 30);
+}
+/** Counts a search word that found nothing (letters only, at most 24). */
+export function trackEmptySearch(term: string): void {
+  if (!started || !statsEnabled() || !/^[a-z\u00e0-\u00ff ]{3,24}$/.test(term)) return;
+  addTo(pendingEs, term, 20);
+}
+function takePending(): { ev?: Record<string, number>; st?: Record<string, number>; es?: Record<string, number> } {
+  const out: { ev?: Record<string, number>; st?: Record<string, number>; es?: Record<string, number> } = {};
+  for (const [key, src] of [['ev', pendingEv], ['st', pendingSt], ['es', pendingEs]] as const) {
+    if (Object.keys(src).length) { out[key] = { ...src }; for (const k of Object.keys(src)) delete src[k]; }
+  }
+  return out;
+}
 
 /** Where the visitor came from, as a class. */
 function referrer(): string {
@@ -156,7 +187,7 @@ function send(first: boolean): Promise<void> {
       credentials: 'omit',
       keepalive: true,
       headers: { 'Content-Type': 'text/plain' },
-      body: JSON.stringify({ sid, first, act: isActive(), platform: platform(), device: device(), theme: theme(), lang, version: VERSION, ...(first ? classes() : {}) }),
+      body: JSON.stringify({ sid, first, act: isActive(), platform: platform(), device: device(), theme: theme(), lang, version: VERSION, ...(first ? classes() : {}), ...takePending() }),
     }).then((r) => { status = { ok: r.ok, code: r.status, at: Date.now() }; })
       .catch(() => { status = { ok: false, code: 0, at: Date.now() }; });
   } catch { status = { ok: false, code: 0, at: Date.now() }; return Promise.resolve(); }
@@ -172,6 +203,7 @@ function stopStats(): void {
   if (timer) { window.clearInterval(timer); timer = 0; }
   started = false;
   sid = '';
+  for (const o of [pendingEv, pendingSt, pendingEs]) for (const k of Object.keys(o)) delete o[k];
 }
 
 function startStats(): void {
@@ -180,6 +212,7 @@ function startStats(): void {
   bindInput();
   void send(true);
   timer = window.setInterval(() => { if (document.visibilityState === 'visible') void send(false); }, BEAT_MS);
+  void import('./extras/usage').then((m) => m.startUsage()).catch(() => undefined);
 }
 
 // ---------------------------------------------------------------- what Settings, Profile uses
@@ -241,7 +274,7 @@ function showNotice(): void {
   box.className = 'osp-note';
   box.setAttribute('role', 'status');
   const msg = document.createElement('span');
-  msg.textContent = T('Vesalio telt anoniem hoeveel mensen de app gebruiken, en grofweg waar vandaan (land, regio, plaats). Alleen tellers, geen naam of adres. Uitzetten kan bij Instellingen, Profiel.', 'Vesalio counts anonymously how many people use the app, and roughly where from (country, region, city). Counters only, no name or address. You can turn it off in Settings, Profile.');
+  msg.textContent = T('Vesalio telt anoniem hoe de app wordt gebruikt (welke onderdelen, fouten, snelheid) en grofweg waar vandaan (land, regio, plaats). Alleen tellers, geen naam of adres; je notities en pins blijven op je apparaat. Uitzetten kan bij Instellingen, Profiel.', 'Vesalio counts anonymously how the app is used (which parts, errors, speed) and roughly where from (country, region, city). Counters only, no name or address; your notes and pins stay on your device. You can turn it off in Settings, Profile.');
   const ok = document.createElement('button');
   ok.type = 'button';
   ok.textContent = 'OK';
@@ -265,6 +298,8 @@ export function startProfile(): void {
   if (!read(K_FIRST)) write(K_FIRST, String(Date.now()));
   write(K_VISITS, String((Number(read(K_VISITS)) || 0) + 1));
   bindInput();
+  // what is new, the keyboard overview, notes and pins (works with the statistics off as well)
+  void import('./extras/v18').then((m) => m.startV18()).catch(() => undefined);
   const go = (): void => {
     if (!statsEnabled()) { write(K_ASKED, '1'); return; }
     if (read(K_ASKED) === '1') startStats(); else whenCalm(showNotice);

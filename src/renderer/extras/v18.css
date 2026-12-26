@@ -1,0 +1,43 @@
+/* Version 1.8.0: what's new, keyboard overview, notes, pins. Colours follow the app (--text, --bg ...) with fallbacks. */
+.ex18-back { position: fixed; inset: 0; z-index: 3000; background: rgba(8, 12, 20, .55); display: grid; place-items: center; padding: 16px; }
+.ex18-box { width: min(560px, 100%); max-height: min(86vh, 720px); display: flex; flex-direction: column; border-radius: 16px; border: 1px solid rgba(127, 140, 160, .35); background: var(--panel, #1b2230); color: var(--text, #e8edf5); box-shadow: 0 20px 60px rgba(0, 0, 0, .5); font: 14px/1.5 system-ui, -apple-system, 'Segoe UI', sans-serif; }
+.ex18-box.wide { width: min(760px, 100%); }
+html[data-theme=light] .ex18-box { background: #fffaf0; color: #2b2a27; border-color: #e3d9c6; }
+.ex18-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 14px 16px 8px; }
+.ex18-head h2 { margin: 0; font-size: 17px; }
+.ex18-x { border: 0; background: transparent; color: inherit; font-size: 22px; line-height: 1; cursor: pointer; padding: 2px 8px; border-radius: 8px; }
+.ex18-x:hover { background: rgba(127, 127, 127, .2); }
+.ex18-body { padding: 4px 16px 14px; overflow: auto; }
+.ex18-foot { display: flex; gap: 10px; align-items: center; justify-content: space-between; flex-wrap: wrap; padding: 10px 16px 14px; border-top: 1px solid rgba(127, 140, 160, .25); font-size: 13px; }
+.ex18-body h3 { margin: 14px 0 4px; font-size: 14px; }
+.ex18-body h3 small { opacity: .6; font-weight: 400; margin-left: 6px; }
+.ex18-body ul { margin: 4px 0 8px; padding-left: 20px; }
+.ex18-body li { margin: 3px 0; }
+.ex18-keys { display: grid; grid-template-columns: max-content 1fr; gap: 6px 14px; margin: 6px 0; }
+.ex18-keys kbd { font: 600 12px ui-monospace, 'Cascadia Mono', Consolas, monospace; padding: 2px 7px; border-radius: 6px; border: 1px solid rgba(127, 140, 160, .5); background: rgba(127, 127, 127, .16); white-space: nowrap; justify-self: start; }
+.ex18-btn { border: 1px solid rgba(127, 140, 160, .45); background: rgba(127, 127, 127, .16); color: inherit; border-radius: 9px; padding: 6px 12px; font: 600 13px system-ui, sans-serif; cursor: pointer; }
+.ex18-btn.primary { background: #59d2e0; color: #0b1220; border-color: transparent; }
+.ex18-btn.danger { color: #ff8a7a; }
+.ex18-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin: 6px 0; }
+.ex18-toast { position: fixed; left: 50%; bottom: 70px; transform: translateX(-50%); z-index: 3100; padding: 9px 16px; border-radius: 12px; background: #1b2230; color: #e8edf5; border: 1px solid #2a3446; box-shadow: 0 10px 30px rgba(0, 0, 0, .4); font: 13px system-ui, sans-serif; }
+.ex18-note { margin-top: 10px; }
+.ex18-note textarea { width: 100%; min-height: 70px; resize: vertical; box-sizing: border-box; border-radius: 10px; border: 1px solid rgba(127, 140, 160, .45); background: rgba(127, 127, 127, .1); color: inherit; font: inherit; padding: 8px 10px; }
+.ex18-note .meta { display: flex; justify-content: space-between; gap: 8px; font-size: 12px; opacity: .7; margin-top: 4px; }
+.ex18-item { border: 1px solid rgba(127, 140, 160, .3); border-radius: 12px; padding: 8px 10px; margin: 8px 0; }
+.ex18-item b { display: block; }
+.ex18-item p { margin: 4px 0; white-space: pre-wrap; word-break: break-word; }
+.ex18-search { width: 100%; box-sizing: border-box; border-radius: 10px; border: 1px solid rgba(127, 140, 160, .45); background: rgba(127, 127, 127, .1); color: inherit; font: inherit; padding: 7px 10px; margin: 6px 0; }
+.ex18-pins { position: absolute; inset: 0; pointer-events: none; z-index: 30; overflow: hidden; }
+.ex18-pin { position: absolute; left: 0; top: 0; width: 22px; height: 22px; margin: -22px 0 0 -11px; border-radius: 50% 50% 50% 0; transform-origin: 50% 100%; rotate: -45deg; border: 2px solid #14161b; box-shadow: 0 2px 8px rgba(0, 0, 0, .5); pointer-events: auto; cursor: pointer; padding: 0; will-change: transform; }
+.ex18-pin::after { content: ''; position: absolute; left: 5px; top: 5px; width: 8px; height: 8px; border-radius: 50%; background: #14161b; opacity: .75; }
+.ex18-pin:hover::before { content: attr(data-t); position: absolute; left: 24px; top: -4px; rotate: 45deg; transform-origin: 0 0; white-space: nowrap; max-width: 220px; overflow: hidden; text-overflow: ellipsis; background: #14161b; color: #fff; padding: 3px 8px; border-radius: 8px; font: 12px system-ui, sans-serif; }
+.ex18-pop { position: fixed; z-index: 3050; width: min(280px, calc(100vw - 24px)); border-radius: 14px; padding: 10px; border: 1px solid rgba(127, 140, 160, .4); background: #1b2230; color: #e8edf5; box-shadow: 0 14px 40px rgba(0, 0, 0, .5); font: 13px system-ui, sans-serif; }
+html[data-theme=light] .ex18-pop { background: #fffaf0; color: #2b2a27; border-color: #e3d9c6; }
+.ex18-pop input[type=text] { width: 100%; box-sizing: border-box; border-radius: 9px; border: 1px solid rgba(127, 140, 160, .45); background: rgba(127, 127, 127, .12); color: inherit; font: inherit; padding: 7px 9px; }
+.ex18-dot { width: 22px; height: 22px; border-radius: 50%; border: 2px solid transparent; cursor: pointer; padding: 0; }
+.ex18-dot.on { border-color: #fff; box-shadow: 0 0 0 2px #14161b; }
+.ex18-bar { position: fixed; top: 12px; left: 50%; transform: translateX(-50%); z-index: 3050; display: flex; gap: 10px; align-items: center; padding: 8px 12px; border-radius: 14px; background: #1b2230; color: #e8edf5; border: 1px solid #2a3446; box-shadow: 0 10px 30px rgba(0, 0, 0, .4); font: 13px system-ui, sans-serif; }
+.ex18-stage-pin canvas { cursor: crosshair !important; }
+.ex18-menu { margin-top: 8px; display: grid; gap: 6px; }
+.ex18-menu h5 { margin: 6px 0 0; font-size: 12px; opacity: .7; letter-spacing: .06em; text-transform: uppercase; }
+.ex18-menu .chip small { opacity: .6; margin-left: 6px; }
