@@ -2,8 +2,11 @@
 // - The daily goal and the overview in Settings stay on this device (localStorage) and are never sent anywhere. There is no name and no account.
 // - Anonymous statistics: while the page or app is open it tells the statistics service (osteoatlas-stats) every 30 seconds that a session is alive. It sends only a random code that exists in memory
 //   for this session and coarse classes, never exact values: platform, kind of screen, theme, language, version, browser, system, screen width class, pixel density class, connection type,
-//   processor and memory class, installed or in the browser, WebGL yes or no, quality setting, visit count class, how long ago the first visit was, and how much has been learned (class).
-//   No address, no device number, nothing that needs a permission. The service forgets the code 90 seconds after the last sign. Country and province are worked out by the network and only counted.
+//   processor and memory class, installed or in the browser, WebGL yes or no, quality setting, visit count class, how long ago the first visit was, how much has been learned (class),
+//   name display, accent colour, screen orientation, touch yes or no, system colour scheme, reduced motion yes or no, browser language, load speed class, where the visitor came from (class: direct, GitHub, Google ...),
+//   time zone (whole hours), days-in-a-row class and daily goal class. With every beat it also says whether the person is ACTIVE (clicked, tapped, scrolled or typed in the last minute) or idle.
+//   No address, no device number, nothing that needs a permission. The service forgets the code 90 seconds after the last sign. Country, region and city are worked out by the network from the connection;
+//   the live view shows them (and a position rounded to about 11 km) only while the session is open, the totals only count them.
 //   Settings, Profile has the switch and a test button.
 // A new user sees one short notice about this before anything is sent.
 
@@ -11,7 +14,7 @@ declare const __OSTEO_APP__: string | undefined;
 
 const STATS_URL = 'https://osteoatlas-stats.pwndatomic.workers.dev';
 // the version comes from app.config.json (set at build time), so a new version number never has to be typed here
-const VERSION = typeof __OSTEO_APP__ === 'string' && /^[0-9][0-9.]{0,9}$/.test(__OSTEO_APP__) ? __OSTEO_APP__ : '1.7.1';
+const VERSION = typeof __OSTEO_APP__ === 'string' && /^[0-9][0-9.]{0,9}$/.test(__OSTEO_APP__) ? __OSTEO_APP__ : '1.7.3';
 const K_STATS = 'osteo.profile.stats'; // '0' = off
 const K_ASKED = 'osteo.profile.asked'; // the notice has been shown
 const K_GOAL = 'osteo.profile.goal';
@@ -19,6 +22,7 @@ const K_FIRST = 'osteo.profile.first'; // time of the first visit (stays on this
 const K_VISITS = 'osteo.profile.visits'; // number of visits (stays on this device, only a class is sent)
 const K_OLD_NAME = 'osteo.profile.name'; // an earlier version kept a name here: removed
 const BEAT_MS = 30000;
+const ACTIVE_MS = 60000; // active = something was clicked, tapped, scrolled or typed in the last minute
 
 const read = (k: string): string | null => { try { return localStorage.getItem(k); } catch { return null; } };
 const write = (k: string, v: string): void => { try { localStorage.setItem(k, v); } catch { /* storage not available */ } };
@@ -50,6 +54,33 @@ function randomCode(): string {
   return Array.from(a, (b) => b.toString(16).padStart(2, '0')).join('');
 }
 
+// ---- is the person active? Only the time of the last input is kept, in memory; nothing is recorded about what was done.
+let lastInput = Date.now();
+let inputBound = false;
+function bindInput(): void {
+  if (inputBound) return;
+  inputBound = true;
+  const mark = (): void => { lastInput = Date.now(); };
+  for (const ev of ['pointerdown', 'pointermove', 'keydown', 'wheel', 'touchstart']) window.addEventListener(ev, mark, { passive: true, capture: true });
+}
+const isActive = (): boolean => document.visibilityState === 'visible' && Date.now() - lastInput < ACTIVE_MS;
+
+/** Where the visitor came from, as a class. */
+function referrer(): string {
+  const rf = document.referrer;
+  if (!rf) return 'direct';
+  try {
+    const h = new URL(rf).hostname.replace(/^www\./, '');
+    if (h === location.hostname) return 'direct';
+    if (h === 'github.com' || h.endsWith('.github.io') || h.endsWith('github.com')) return 'github';
+    if (/(^|\.)google\./.test(h)) return 'google';
+    if (/(^|\.)bing\./.test(h)) return 'bing';
+    if (/duckduckgo\./.test(h)) return 'duckduckgo';
+    if (/(facebook|instagram|twitter|(^|\.)x\.com|t\.co|reddit|whatsapp|telegram|linkedin|tiktok|youtube|discord|snapchat)/.test(h)) return 'social';
+    return 'other';
+  } catch { return 'other'; }
+}
+
 /** Coarse classes about this device and how it is used. Sent once per session, with the first message. */
 function classes(): Record<string, string> {
   const out: Record<string, string> = {};
@@ -79,6 +110,27 @@ function classes(): Record<string, string> {
     const ov = readOverview();
     out.learned = ov.learned === 0 ? 'l0' : ov.learned < 10 ? 'l1_9' : ov.learned < 50 ? 'l10_49' : ov.learned < 200 ? 'l50_199' : 'l200';
     out.fav = ov.favourites > 0 ? 'yes' : 'no';
+    out.streak = ov.streak <= 0 ? 's0' : ov.streak <= 2 ? 's1_2' : ov.streak <= 6 ? 's3_6' : ov.streak <= 29 ? 's7_29' : 's30';
+    const goal = getGoal();
+    out.goal = goal < 5 ? 'g1_4' : goal === 5 ? 'g5' : goal < 20 ? 'g6_19' : 'g20';
+    // settings that were chosen in the app
+    const st = (() => { try { return JSON.parse(read('osteo.settings') || '{}') as { nameDisplay?: string; accent?: string; preloadAll?: boolean }; } catch { return {}; } })();
+    out.names = st.nameDisplay === 'latin' || st.nameDisplay === 'english' || st.nameDisplay === 'dutch' ? st.nameDisplay : 'both';
+    if (st.accent) out.accent = st.accent;
+    out.preload = st.preloadAll ? 'yes' : 'no';
+    // the screen and the system
+    out.orient = window.innerHeight > window.innerWidth ? 'portrait' : 'landscape';
+    out.touch = navigator.maxTouchPoints > 0 ? 'yes' : 'no';
+    out.scheme = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+    out.motion = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'yes' : 'no';
+    const bl = (navigator.language || '').slice(0, 2).toLowerCase();
+    if (/^[a-z]{2}$/.test(bl)) out.blang = bl;
+    const off = -new Date().getTimezoneOffset() / 60;
+    out.tz = 'z' + (off < 0 ? 'm' : 'p') + Math.abs(Math.trunc(off)) + (Math.abs(off % 1) >= 0.25 ? 'h' : '');
+    out.ref = referrer();
+    const nt = (performance.getEntriesByType?.('navigation')?.[0] ?? null) as PerformanceNavigationTiming | null;
+    const ms = nt ? nt.domContentLoadedEventEnd : 0;
+    if (ms > 0) out.load = ms < 1500 ? 'fast' : ms < 5000 ? 'ok' : 'slow';
   } catch { /* the classes are optional */ }
   return out;
 }
@@ -104,7 +156,7 @@ function send(first: boolean): Promise<void> {
       credentials: 'omit',
       keepalive: true,
       headers: { 'Content-Type': 'text/plain' },
-      body: JSON.stringify({ sid, first, platform: platform(), device: device(), theme: theme(), lang, version: VERSION, ...(first ? classes() : {}) }),
+      body: JSON.stringify({ sid, first, act: isActive(), platform: platform(), device: device(), theme: theme(), lang, version: VERSION, ...(first ? classes() : {}) }),
     }).then((r) => { status = { ok: r.ok, code: r.status, at: Date.now() }; })
       .catch(() => { status = { ok: false, code: 0, at: Date.now() }; });
   } catch { status = { ok: false, code: 0, at: Date.now() }; return Promise.resolve(); }
@@ -125,6 +177,7 @@ function stopStats(): void {
 function startStats(): void {
   if (started || !statsEnabled()) return;
   started = true;
+  bindInput();
   void send(true);
   timer = window.setInterval(() => { if (document.visibilityState === 'visible') void send(false); }, BEAT_MS);
 }
@@ -188,7 +241,7 @@ function showNotice(): void {
   box.className = 'osp-note';
   box.setAttribute('role', 'status');
   const msg = document.createElement('span');
-  msg.textContent = T('Vesalio telt anoniem hoeveel mensen de app gebruiken (alleen tellers, geen naam of adres). Uitzetten kan bij Instellingen, Profiel.', 'Vesalio counts anonymously how many people use the app (counters only, no name or address). You can turn it off in Settings, Profile.');
+  msg.textContent = T('Vesalio telt anoniem hoeveel mensen de app gebruiken, en grofweg waar vandaan (land, regio, plaats). Alleen tellers, geen naam of adres. Uitzetten kan bij Instellingen, Profiel.', 'Vesalio counts anonymously how many people use the app, and roughly where from (country, region, city). Counters only, no name or address. You can turn it off in Settings, Profile.');
   const ok = document.createElement('button');
   ok.type = 'button';
   ok.textContent = 'OK';
@@ -211,6 +264,7 @@ export function startProfile(): void {
   erase(K_OLD_NAME); // no names are kept any more
   if (!read(K_FIRST)) write(K_FIRST, String(Date.now()));
   write(K_VISITS, String((Number(read(K_VISITS)) || 0) + 1));
+  bindInput();
   const go = (): void => {
     if (!statsEnabled()) { write(K_ASKED, '1'); return; }
     if (read(K_ASKED) === '1') startStats(); else whenCalm(showNotice);
