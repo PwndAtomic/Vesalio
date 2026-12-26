@@ -92,7 +92,15 @@ Generated from CREDITS.json by scripts/generate-legal.mjs. Do not edit by hand.
 - License: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)
 - Source: https://huggingface.co/datasets/YongchengYAO/TotalSegmentator-CT-Lite
 - Used for: CT slices, abdomen (L1 to L5)
-- Status: The 28 paired axial abdominal CT slices (soft tissue and bone windows, 320x256 WebP) in public/ct/ were prepared by Anatomy Studio from case s1045 (male, no pathology) and registered by Anatomy Studio to L1 to L5. They are adaptations of the data. See public/ct/ATTRIBUTION.txt.
+- Status: The 28 paired axial abdominal CT slices (soft tissue and bone windows, 320x256 WebP) in public/ct/ were prepared by Anatomy Studio from case s1045 (male, no pathology) and registered by Anatomy Studio to L1 to L5. They are adaptations of the data. See public/ct/ATTRIBUTION.txt. The series with names (ct-abdomen) was cut again from the same case by scripts/ct-mri-build.py, with the structure masks of the dataset merged into one label picture per slice.
+
+### TotalSegmentator MRI dataset, version 3.0.0 (MRI slices)
+- Attribution: TotalSegmentator MRI dataset v3.0.0, Wasserthal J, Akinci D'Antonoli T, et al., University Hospital Basel, Zenodo, doi 10.5281/zenodo.22688334, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Citation of the paper: Akinci D'Antonoli T, et al. TotalSegmentator MRI: Robust Sequence-independent Segmentation of Multiple Anatomic Structures in MRI. Radiology 2025.
+- Author: Jakob Wasserthal, Tugba Akinci D'Antonoli and collaborators, University Hospital Basel
+- License: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)
+- Source: https://doi.org/10.5281/zenodo.22688334
+- Used for: MRI slices with structure names (CT tab)
+- Status: One scan per region (abdomen, pelvis, brain, shoulder) was taken from version 3.0.0 only (versions 1 and 2 are CC BY-NC-SA and are not used). Changes: slices selected, cropped, windowed and resized to WebP; the per-structure masks were merged into one label picture per slice (scripts/ct-mri-build.py). Which case is used is written in the series file (public/ct/mri-*.json).
 
 ## Not included (source, candidate or user-supplied)
 

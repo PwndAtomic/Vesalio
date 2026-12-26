@@ -41,6 +41,9 @@ ATTRIBUTIONS AND LICENSES
 * TotalSegmentator CT Lite, case s1045: TotalSegmentator dataset by Jakob Wasserthal and collaborators (University Hospital Basel, https://github.com/wasserth/TotalSegmentator); combined labels and CT volumes by YongchengYAO (https://huggingface.co/datasets/YongchengYAO/TotalSegmentator-CT-Lite), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Abdominal CT slices prepared by Anatomy Studio.
   License: CC BY 4.0 - https://creativecommons.org/licenses/by/4.0/
   In this installer: yes
+* TotalSegmentator MRI dataset v3.0.0, Wasserthal J, Akinci D'Antonoli T, et al., University Hospital Basel, Zenodo, doi 10.5281/zenodo.22688334, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Citation of the paper: Akinci D'Antonoli T, et al. TotalSegmentator MRI: Robust Sequence-independent Segmentation of Multiple Anatomic Structures in MRI. Radiology 2025.
+  License: CC BY 4.0 - https://creativecommons.org/licenses/by/4.0/
+  In this installer: yes
 
 The 3D model in this app comes from Z-Anatomy (CC BY-SA 4.0), which is built on BodyParts3D; the descriptions come from Wikipedia (CC BY-SA 3.0). You may use and adapt them, also commercially, but you must keep the attributions, say what you changed, and anything that contains the model or a modified copy of it (the installer, the portable build, an edited model file) must offer the model parts under the same license. The program code of this app is not covered by those licenses. This is a summary, not legal advice.
 

@@ -157,8 +157,21 @@
       "sourceUrl": "https://huggingface.co/datasets/YongchengYAO/TotalSegmentator-CT-Lite",
       "attribution": "TotalSegmentator CT Lite, case s1045: TotalSegmentator dataset by Jakob Wasserthal and collaborators (University Hospital Basel, https://github.com/wasserth/TotalSegmentator); combined labels and CT volumes by YongchengYAO (https://huggingface.co/datasets/YongchengYAO/TotalSegmentator-CT-Lite), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Abdominal CT slices prepared by Anatomy Studio.",
       "bundled": true,
-      "status": "The 28 paired axial abdominal CT slices (soft tissue and bone windows, 320x256 WebP) in public/ct/ were prepared by Anatomy Studio from case s1045 (male, no pathology) and registered by Anatomy Studio to L1 to L5. They are adaptations of the data. See public/ct/ATTRIBUTION.txt.",
+      "status": "The 28 paired axial abdominal CT slices (soft tissue and bone windows, 320x256 WebP) in public/ct/ were prepared by Anatomy Studio from case s1045 (male, no pathology) and registered by Anatomy Studio to L1 to L5. They are adaptations of the data. See public/ct/ATTRIBUTION.txt. The series with names (ct-abdomen) was cut again from the same case by scripts/ct-mri-build.py, with the structure masks of the dataset merged into one label picture per slice.",
       "usedFor": "CT slices, abdomen (L1 to L5)"
+    },
+    {
+      "id": "totalsegmentator-mri",
+      "kind": "dataset",
+      "name": "TotalSegmentator MRI dataset, version 3.0.0 (MRI slices)",
+      "author": "Jakob Wasserthal, Tugba Akinci D'Antonoli and collaborators, University Hospital Basel",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "sourceUrl": "https://doi.org/10.5281/zenodo.22688334",
+      "attribution": "TotalSegmentator MRI dataset v3.0.0, Wasserthal J, Akinci D'Antonoli T, et al., University Hospital Basel, Zenodo, doi 10.5281/zenodo.22688334, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Citation of the paper: Akinci D'Antonoli T, et al. TotalSegmentator MRI: Robust Sequence-independent Segmentation of Multiple Anatomic Structures in MRI. Radiology 2025.",
+      "bundled": true,
+      "status": "One scan per region (abdomen, pelvis, brain, shoulder) was taken from version 3.0.0 only (versions 1 and 2 are CC BY-NC-SA and are not used). Changes: slices selected, cropped, windowed and resized to WebP; the per-structure masks were merged into one label picture per slice (scripts/ct-mri-build.py). Which case is used is written in the series file (public/ct/mri-*.json).",
+      "usedFor": "MRI slices with structure names (CT tab)"
     }
   ]
 }
