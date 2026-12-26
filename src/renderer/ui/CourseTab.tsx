@@ -2,12 +2,14 @@
 // and a spaced review schedule (1, 3, 7, 14, 30 days) tells which lab to repeat.
 // Language: with the app in Dutch the Dutch text from public/data-course/nl.json is laid over the English one; with the app in English only the English text and English buttons are shown.
 // Parts: the course names its parts by BodyParts3D file number (FJ...). The model data of each structure carries that number (bodyparts3dFile), which is what the lookup uses.
+// Layout: while the course is open the body gets the class crs-open (src/renderer/courseDock.css): the left panels are closed and, on the computer, the 3D view shrinks to the free left part of the window so the model is centred there.
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { Bootstrap, LayerId, Structure } from '../../shared/types';
 import type { Lang } from '../i18n';
 import type { ViewerEngine } from '../viewer/engine';
 import { Icon } from './States';
 import '../course.css';
+import '../courseDock.css';
 
 interface Step { title: string; text: string; only: string[]; highlight: string[]; angle?: number; focus?: string[]; cue?: string; clinical?: string }
 interface Question { prompt: string; recallPrompt?: string; only: string[]; correctIds?: string[]; options?: string[]; correctIndex?: number; explanation: string; answer: string; angle?: number; focus?: string[] }
@@ -54,6 +56,22 @@ export function CourseTab({ lang, boot, engine, onClose }: { lang: Lang; boot: B
     void fetch('data-course/nl.json').then((r) => (r.ok ? (r.json() as Promise<Nl>) : {})).catch(() => ({})).then((d) => setNl(d as Nl));
   }, []);
   const save = (next: Record<string, Rec>): void => { setRec(next); try { localStorage.setItem(KEY, JSON.stringify(next)); } catch { /* no storage */ } };
+
+  // the left panels close and the 3D view makes room for the course panel while the course is open
+  useEffect(() => {
+    document.body.classList.add('crs-open');
+    const kick = (): void => { window.dispatchEvent(new Event('resize')); };
+    kick();
+    const t1 = window.setTimeout(kick, 120);
+    const t2 = window.setTimeout(kick, 340);
+    return () => {
+      window.clearTimeout(t1); window.clearTimeout(t2);
+      document.body.classList.remove('crs-open');
+      kick();
+      window.setTimeout(kick, 120);
+      window.setTimeout(kick, 340);
+    };
+  }, []);
 
   // FJ numbers of the course -> structures of the BodyParts3D model (by the file number stored with each structure, or in its mesh name)
   const fj = useMemo(() => {

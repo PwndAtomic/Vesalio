@@ -1,0 +1,14 @@
+/* While the course is open (body.crs-open, set by CourseTab): everything on the left is closed and, on the computer, the 3D view only uses the part of the window to the left of the course panel,
+   so the model is centred there and nothing covers it. Closing the course puts everything back as it was (nothing is changed in the panels themselves, they are only hidden). */
+body.crs-open .sidebar,
+body.crs-open .tools-wrap,
+body.crs-open .loading-bar,
+body.crs-open .web-hint { display: none !important; }
+
+@media (min-width: 900px) {
+  body.crs-open .app:not(.phone) .web-rail,
+  body.crs-open .app:not(.phone) .navbar,
+  body.crs-open .app:not(.phone) .info-wrap { display: none !important; }
+  /* the course panel sits at right: 160px with width min(500px, 38vw); the view ends just left of it */
+  body.crs-open .app:not(.phone) .stage { right: calc(160px + min(500px, 38vw) + 14px); transition: right .25s ease; }
+}
