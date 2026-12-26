@@ -2,6 +2,7 @@
 // the last downloaded copy when there is no network, and the copy that came with the app or site as the last resort (pages.json; its pictures come from the public repository when they are not bundled).
 // When nothing works, asProblem() tells what went wrong at each place.
 // Names are shown in Latin (page titles are made from the Latin file names) and Dutch (from the app's own names); English translations are not shown.
+// Thumbnails: the data (pages.json) has no thumb for most pages, so every page without one gets the first usable picture of the page (a clean picture without names, preferably a markup or single picture) as its thumbnail.
 import { getCached, putCached } from '../ios/diskCache';
 
 const BASES = [
@@ -9,7 +10,7 @@ const BASES = [
   'https://raw.githubusercontent.com/PwndAtomic/osteoatlas-anatomystandard/main/',
 ];
 
-interface Fig { a: string; b: string | null }
+interface Fig { a: string; b: string | null; kind?: string }
 interface Term { la: string; en: string }
 interface Page { id: string; title: string; orig?: string; thumb?: string; section: string; figures: Fig[]; terms: Term[] }
 interface Data { pages: Page[] }
@@ -47,13 +48,22 @@ const SHORT: [RegExp, string][] = [
 /** Short form for lists: usual anatomical abbreviations (Lig., Artt., M., ...). */
 export const shortName = (name: string): string => SHORT.reduce((s, [re, to]) => s.replace(re, to), name);
 
+/** The picture that stands for a page in lists: its own thumb when the data has one, otherwise the first usable picture (a clean one without names; markup and single pictures first). */
+function thumbOf(p: Page): string | undefined {
+  if (p.thumb) return p.thumb;
+  const figs = (p.figures ?? []).filter((f) => typeof f.a === 'string' && f.a.length > 0);
+  const best = figs.find((f) => f.kind === 'markup') ?? figs.find((f) => f.kind === 'single') ?? figs[0];
+  return best?.a;
+}
+
 function localize(d: Data): Data {
   return {
     ...d,
     pages: d.pages.map((p) => {
-      if (p.section === 'biomechanics') return { ...p, terms: p.terms.map((t) => ({ la: t.la, en: dutchOf(t.la) })) };
+      const thumb = thumbOf(p);
+      if (p.section === 'biomechanics') return { ...p, thumb, terms: p.terms.map((t) => ({ la: t.la, en: dutchOf(t.la) })) };
       const la = latinTitle(p.id), nl = dutchOf(la);
-      return { ...p, orig: p.title, title: nl && nl.toLowerCase() !== la.toLowerCase() ? `${la} \u00b7 ${nl}` : la, terms: p.terms.map((t) => ({ la: t.la, en: dutchOf(t.la) })) };
+      return { ...p, thumb, orig: p.title, title: nl && nl.toLowerCase() !== la.toLowerCase() ? `${la} \u00b7 ${nl}` : la, terms: p.terms.map((t) => ({ la: t.la, en: dutchOf(t.la) })) };
     }),
   };
 }
