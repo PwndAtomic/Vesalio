@@ -29,8 +29,19 @@ const SITE_ORIGIN = 'https://pwndatomic.github.io';
 const NET_HOSTS = new Set(['cdn.jsdelivr.net', 'raw.githubusercontent.com', STATS_HOST, 'pwndatomic.github.io']);
 // the update download: only the app's own update code (the main process, no web page) may reach these hosts
 const UPDATE_HOSTS = new Set(['github.com', 'api.github.com', 'objects.githubusercontent.com', 'release-assets.githubusercontent.com', 'github-releases.githubusercontent.com']);
-// links the app may open in the browser
-const LINKS = ['https://github.com/PwndAtomic/', 'https://pwndatomic.github.io/', 'https://creativecommons.org/', 'https://opensource.org/', 'https://www.anatomystandard.com/', 'https://anatomystandard.com/', 'https://www.z-anatomy.com/', 'https://lifesciencedb.jp/'];
+// links the app may open in the browser: [host, path that the address must start with]. The check is on the parsed address (protocol, host and path), never on the text.
+const LINKS = [
+  ['github.com', '/PwndAtomic/'], ['pwndatomic.github.io', '/'], ['creativecommons.org', '/'], ['opensource.org', '/'],
+  ['www.anatomystandard.com', '/'], ['anatomystandard.com', '/'], ['www.z-anatomy.com', '/'], ['lifesciencedb.jp', '/'],
+  ['en.wikipedia.org', '/wiki/'], // the Poonch link in About
+];
+function allowedLink(raw) {
+  try {
+    const u = new URL(String(raw));
+    if (u.protocol !== 'https:' || u.username || u.password) return false;
+    return LINKS.some(([host, prefix]) => u.hostname === host && u.pathname.startsWith(prefix));
+  } catch { return false; }
+}
 const MIME = {
   '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.wasm': 'application/wasm',
   '.glb': 'model/gltf-binary', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.svg': 'image/svg+xml', '.ico': 'image/x-icon', '.woff2': 'font/woff2', '.txt': 'text/plain; charset=utf-8',
@@ -158,7 +169,7 @@ function createWindow() {
   });
   win.once('ready-to-show', () => win && win.show());
   win.webContents.setWindowOpenHandler(({ url }) => {
-    if (LINKS.some((p) => url.startsWith(p))) void shell.openExternal(url);
+    if (allowedLink(url)) void shell.openExternal(url);
     return { action: 'deny' };
   });
   win.webContents.on('will-navigate', (event, url) => { if (!url.startsWith(SCHEME + '://')) event.preventDefault(); });
