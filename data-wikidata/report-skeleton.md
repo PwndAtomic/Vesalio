@@ -4,15 +4,14 @@ Retrieved: 2026-12-27. Source: Wikidata, CC0 1.0. Properties: P2789 connects wit
 
 - Our bones: 277, ligaments: 246, joints: 233 (left and right count separately)
 - Ligaments matched to a Wikidata ligament item: 157 of 246 (name fits several items, not used: 0; no match, each name once: 46)
-- Bones that Wikidata items resolve to: 62 of 277
-- Ligament-bone links: 209 (ligaments with a bone: 108; bones with a ligament: 55)
+- Bones that Wikidata items resolve to: 77 of 277; bone parts resolved from their name ("... of talus"): 40
+- Ligament-bone links: 228 (ligaments with a bone: 112; bones with a ligament: 62)
 - Ligament-joint links: 90 (ligaments with a joint: 86; joints with a ligament: 42)
-- Muscle-bone links: 283 (muscles with a bone: 175; bones with a muscle: 48)
+- Muscle-bone links: 373 (muscles with a bone: 199; bones with a muscle: 63)
 - Muscle-joint links, from the muscle action: 0 (muscles with a joint: 0; joints with a muscle: 0)
 
 ## Targets that did not resolve to one of our bones (name: how often, top 60)
 - Interosseous membrane of leg: 16
-- lateral condyle of tibia: 12
 - fifth metatarsal bone: 12
 - fourth metatarsal bone: 12
 - second metatarsal bone: 12
@@ -27,19 +26,10 @@ Retrieved: 2026-12-27. Source: Wikidata, CC0 1.0. Properties: P2789 connects wit
 - cuneiform bones: 8
 - Lateral meniscus: 8
 - Medial meniscus: 8
-- axis: 8
 - third metacarpal bone: 8
-- medial surface of fibula: 8
-- C5 vertebra: 8
-- C4 vertebra: 8
-- C6 vertebra: 8
 - greater horn: 8
-- atlas: 8
 - first rib: 8
-- thyroid cartilage: 7
 - body of vertebra: 6
-- L4 vertebra: 6
-- L5 vertebra: 6
 - fourth metacarpal bone: 6
 - talar sulcus: 6
 - proximal phalanx of thumb: 6
@@ -49,20 +39,16 @@ Retrieved: 2026-12-27. Source: Wikidata, CC0 1.0. Properties: P2789 connects wit
 - distal phalanx of foot: 6
 - distal phalanx of index finger: 6
 - linea alba: 6
-- posterior surface of tibia: 6
 - sacrotuberous ligament: 6
-- C3 vertebra: 6
 - inferior pubic ramus: 4
 - lateral process of talus: 4
 - transverse acetabular ligament: 4
 - medial tubercle: 4
-- C7 vertebra: 4
 - phalanx of foot: 4
 - lateral tubercle: 4
 - iliopubic eminence: 4
 - obturator crest: 4
 - fascia lata: 4
-- angle of the mandible: 4
 - neck of talus: 4
 - ligament of head of femur: 4
 - Palmar radioulnar ligament: 4
@@ -71,6 +57,20 @@ Retrieved: 2026-12-27. Source: Wikidata, CC0 1.0. Properties: P2789 connects wit
 - proximal phalanx of index finger: 4
 - radial collateral ligament of elbow joint: 4
 - middle phalanx of little finger: 4
+- middle phalanx of foot: 4
+- middle phalanx of index finger: 4
+- distal phalanx of middle finger: 4
+- distal phalanx of ring finger: 4
+- distal phalanx of thumb: 4
+- antebrachial fascia: 4
+- galea aponeurotica: 4
+- Iliotibial tract: 4
+- inguinal ligament: 4
+- thoracolumbar fascia: 4
+- Obturator membrane: 4
+- fifth metacarpal bone: 4
+- third rib: 4
+- fourth rib: 4
 
 ## Ligaments without a match (first 80)
 - Ligamentum anulare radii
