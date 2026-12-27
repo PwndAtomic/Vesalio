@@ -1,4 +1,4 @@
-/* Wikidata addition in the info panel. Colours come from the theme (currentColor), so every theme and accent keeps its contrast. */
+/* Wikidata blocks in the info panel. Colours come from the theme (currentColor), so every theme and accent keeps its contrast. */
 .wd-block { margin-top: 12px; padding-top: 8px; border-top: 1px solid color-mix(in srgb, currentColor 22%, transparent); }
 .wd-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .wd-head h4 { margin: 0; }
@@ -9,4 +9,7 @@
 .wd-row h5 { margin: 0 0 2px; font-size: 0.85em; font-weight: 600; opacity: 0.85; }
 .wd-row .plain-list { margin: 0; }
 .wd-block a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+.wd-pick { background: none; border: 0; padding: 0; font: inherit; color: inherit; text-align: left; text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
+.wd-pick:hover, .wd-pick:focus-visible { text-decoration-thickness: 2px; }
+.wd-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
 .wd-badge { display: inline-block; margin: 10px 0 4px; padding: 2px 8px; border: 1px solid color-mix(in srgb, currentColor 40%, transparent); border-radius: 6px; font-size: 0.78em; }
