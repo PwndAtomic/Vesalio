@@ -1,0 +1,419 @@
+{
+ "version": 2,
+ "id": "ct-abdomen",
+ "kind": "ct",
+ "sex": "unknown",
+ "orientation": "radiological",
+ "width": 320,
+ "height": 219,
+ "windows": {
+  "soft": {
+   "label": "Soft tissue"
+  },
+  "bone": {
+   "label": "Bone"
+  }
+ },
+ "legend": {
+  "1": "spleen",
+  "2": "kidney_right",
+  "3": "kidney_left",
+  "4": "gallbladder",
+  "5": "liver",
+  "6": "stomach",
+  "7": "pancreas",
+  "8": "adrenal_gland_right",
+  "9": "adrenal_gland_left",
+  "10": "small_bowel",
+  "11": "duodenum",
+  "12": "colon",
+  "13": "sacrum",
+  "14": "vertebrae_S1",
+  "15": "vertebrae_L5",
+  "16": "vertebrae_L4",
+  "17": "vertebrae_L3",
+  "18": "vertebrae_L2",
+  "19": "vertebrae_L1",
+  "20": "vertebrae_T12",
+  "21": "aorta",
+  "22": "inferior_vena_cava",
+  "23": "portal_vein_and_splenic_vein",
+  "24": "iliac_artery_left",
+  "25": "iliac_artery_right",
+  "26": "iliac_vena_left",
+  "27": "iliac_vena_right",
+  "28": "humerus_left",
+  "29": "humerus_right",
+  "30": "hip_left",
+  "31": "hip_right",
+  "32": "spinal_cord",
+  "33": "gluteus_maximus_left",
+  "34": "gluteus_maximus_right",
+  "35": "gluteus_medius_left",
+  "36": "gluteus_medius_right",
+  "37": "gluteus_minimus_left",
+  "38": "gluteus_minimus_right",
+  "39": "autochthon_left",
+  "40": "autochthon_right",
+  "41": "iliopsoas_left",
+  "42": "iliopsoas_right",
+  "43": "rib_left_9",
+  "44": "rib_left_10",
+  "45": "rib_left_11",
+  "46": "rib_left_12",
+  "47": "rib_right_8",
+  "48": "rib_right_9",
+  "49": "rib_right_10",
+  "50": "rib_right_11",
+  "51": "costal_cartilages"
+ },
+ "colors": {
+  "1": "#4e7ef4",
+  "2": "#aff44e",
+  "3": "#f44ee0",
+  "4": "#4ef4d8",
+  "5": "#f4a84e",
+  "6": "#774ef4",
+  "7": "#55f44e",
+  "8": "#f44e85",
+  "9": "#4eb6f4",
+  "10": "#e7f44e",
+  "11": "#d14ef4",
+  "12": "#4ef4a1",
+  "13": "#f4704e",
+  "14": "#4e5cf4",
+  "15": "#8df44e",
+  "16": "#f44ebd",
+  "17": "#4eeef4",
+  "18": "#f4ca4e",
+  "19": "#9a4ef4",
+  "20": "#4ef469",
+  "21": "#f44e63",
+  "22": "#4e94f4",
+  "23": "#c4f44e",
+  "24": "#f44ef4",
+  "25": "#4ef4c3",
+  "26": "#f4934e",
+  "27": "#624ef4",
+  "28": "#6af44e",
+  "29": "#f44e9b",
+  "30": "#4ecbf4",
+  "31": "#f4ed4e",
+  "32": "#bc4ef4",
+  "33": "#4ef48c",
+  "34": "#f45b4e",
+  "35": "#4e71f4",
+  "36": "#a2f44e",
+  "37": "#f44ed2",
+  "38": "#4ef4e6",
+  "39": "#f4b54e",
+  "40": "#844ef4",
+  "41": "#4ef454",
+  "42": "#f44e78",
+  "43": "#4ea9f4",
+  "44": "#daf44e",
+  "45": "#df4ef4",
+  "46": "#4ef4ae",
+  "47": "#f47d4e",
+  "48": "#4e4ff4",
+  "49": "#7ff44e",
+  "50": "#f44eb0",
+  "51": "#4ee1f4"
+ },
+ "slices": [
+  {
+   "index": 0,
+   "z": 125,
+   "y": 0.965,
+   "level": "L5",
+   "soft": "./ct/ct-abdomen-soft-00.webp",
+   "bone": "./ct/ct-abdomen-bone-00.webp",
+   "lab": "./ct/ct-abdomen-lab-00.png"
+  },
+  {
+   "index": 1,
+   "z": 130,
+   "y": 0.9713,
+   "level": "L5",
+   "soft": "./ct/ct-abdomen-soft-01.webp",
+   "bone": "./ct/ct-abdomen-bone-01.webp",
+   "lab": "./ct/ct-abdomen-lab-01.png"
+  },
+  {
+   "index": 2,
+   "z": 134,
+   "y": 0.9776,
+   "level": "L5",
+   "soft": "./ct/ct-abdomen-soft-02.webp",
+   "bone": "./ct/ct-abdomen-bone-02.webp",
+   "lab": "./ct/ct-abdomen-lab-02.png"
+  },
+  {
+   "index": 3,
+   "z": 139,
+   "y": 0.9839,
+   "level": "L5",
+   "soft": "./ct/ct-abdomen-soft-03.webp",
+   "bone": "./ct/ct-abdomen-bone-03.webp",
+   "lab": "./ct/ct-abdomen-lab-03.png"
+  },
+  {
+   "index": 4,
+   "z": 144,
+   "y": 0.9902,
+   "level": "L5",
+   "soft": "./ct/ct-abdomen-soft-04.webp",
+   "bone": "./ct/ct-abdomen-bone-04.webp",
+   "lab": "./ct/ct-abdomen-lab-04.png"
+  },
+  {
+   "index": 5,
+   "z": 149,
+   "y": 0.9965,
+   "level": "L5",
+   "soft": "./ct/ct-abdomen-soft-05.webp",
+   "bone": "./ct/ct-abdomen-bone-05.webp",
+   "lab": "./ct/ct-abdomen-lab-05.png"
+  },
+  {
+   "index": 6,
+   "z": 153,
+   "y": 1.0028,
+   "level": "L5",
+   "soft": "./ct/ct-abdomen-soft-06.webp",
+   "bone": "./ct/ct-abdomen-bone-06.webp",
+   "lab": "./ct/ct-abdomen-lab-06.png"
+  },
+  {
+   "index": 7,
+   "z": 158,
+   "y": 1.0091,
+   "level": "L5",
+   "soft": "./ct/ct-abdomen-soft-07.webp",
+   "bone": "./ct/ct-abdomen-bone-07.webp",
+   "lab": "./ct/ct-abdomen-lab-07.png"
+  },
+  {
+   "index": 8,
+   "z": 163,
+   "y": 1.0154,
+   "level": "L5",
+   "soft": "./ct/ct-abdomen-soft-08.webp",
+   "bone": "./ct/ct-abdomen-bone-08.webp",
+   "lab": "./ct/ct-abdomen-lab-08.png"
+  },
+  {
+   "index": 9,
+   "z": 168,
+   "y": 1.0217,
+   "level": "L4",
+   "soft": "./ct/ct-abdomen-soft-09.webp",
+   "bone": "./ct/ct-abdomen-bone-09.webp",
+   "lab": "./ct/ct-abdomen-lab-09.png"
+  },
+  {
+   "index": 10,
+   "z": 172,
+   "y": 1.028,
+   "level": "L4",
+   "soft": "./ct/ct-abdomen-soft-10.webp",
+   "bone": "./ct/ct-abdomen-bone-10.webp",
+   "lab": "./ct/ct-abdomen-lab-10.png"
+  },
+  {
+   "index": 11,
+   "z": 177,
+   "y": 1.0343,
+   "level": "L4",
+   "soft": "./ct/ct-abdomen-soft-11.webp",
+   "bone": "./ct/ct-abdomen-bone-11.webp",
+   "lab": "./ct/ct-abdomen-lab-11.png"
+  },
+  {
+   "index": 12,
+   "z": 182,
+   "y": 1.0406,
+   "level": "L4",
+   "soft": "./ct/ct-abdomen-soft-12.webp",
+   "bone": "./ct/ct-abdomen-bone-12.webp",
+   "lab": "./ct/ct-abdomen-lab-12.png"
+  },
+  {
+   "index": 13,
+   "z": 187,
+   "y": 1.0469,
+   "level": "L4",
+   "soft": "./ct/ct-abdomen-soft-13.webp",
+   "bone": "./ct/ct-abdomen-bone-13.webp",
+   "lab": "./ct/ct-abdomen-lab-13.png"
+  },
+  {
+   "index": 14,
+   "z": 191,
+   "y": 1.0531,
+   "level": "L3",
+   "soft": "./ct/ct-abdomen-soft-14.webp",
+   "bone": "./ct/ct-abdomen-bone-14.webp",
+   "lab": "./ct/ct-abdomen-lab-14.png"
+  },
+  {
+   "index": 15,
+   "z": 196,
+   "y": 1.0594,
+   "level": "L3",
+   "soft": "./ct/ct-abdomen-soft-15.webp",
+   "bone": "./ct/ct-abdomen-bone-15.webp",
+   "lab": "./ct/ct-abdomen-lab-15.png"
+  },
+  {
+   "index": 16,
+   "z": 201,
+   "y": 1.0657,
+   "level": "L3",
+   "soft": "./ct/ct-abdomen-soft-16.webp",
+   "bone": "./ct/ct-abdomen-bone-16.webp",
+   "lab": "./ct/ct-abdomen-lab-16.png"
+  },
+  {
+   "index": 17,
+   "z": 206,
+   "y": 1.072,
+   "level": "L3",
+   "soft": "./ct/ct-abdomen-soft-17.webp",
+   "bone": "./ct/ct-abdomen-bone-17.webp",
+   "lab": "./ct/ct-abdomen-lab-17.png"
+  },
+  {
+   "index": 18,
+   "z": 210,
+   "y": 1.0783,
+   "level": "L3",
+   "soft": "./ct/ct-abdomen-soft-18.webp",
+   "bone": "./ct/ct-abdomen-bone-18.webp",
+   "lab": "./ct/ct-abdomen-lab-18.png"
+  },
+  {
+   "index": 19,
+   "z": 215,
+   "y": 1.0846,
+   "level": "L2",
+   "soft": "./ct/ct-abdomen-soft-19.webp",
+   "bone": "./ct/ct-abdomen-bone-19.webp",
+   "lab": "./ct/ct-abdomen-lab-19.png"
+  },
+  {
+   "index": 20,
+   "z": 220,
+   "y": 1.0909,
+   "level": "L2",
+   "soft": "./ct/ct-abdomen-soft-20.webp",
+   "bone": "./ct/ct-abdomen-bone-20.webp",
+   "lab": "./ct/ct-abdomen-lab-20.png"
+  },
+  {
+   "index": 21,
+   "z": 225,
+   "y": 1.0972,
+   "level": "L2",
+   "soft": "./ct/ct-abdomen-soft-21.webp",
+   "bone": "./ct/ct-abdomen-bone-21.webp",
+   "lab": "./ct/ct-abdomen-lab-21.png"
+  },
+  {
+   "index": 22,
+   "z": 229,
+   "y": 1.1035,
+   "level": "L2",
+   "soft": "./ct/ct-abdomen-soft-22.webp",
+   "bone": "./ct/ct-abdomen-bone-22.webp",
+   "lab": "./ct/ct-abdomen-lab-22.png"
+  },
+  {
+   "index": 23,
+   "z": 234,
+   "y": 1.1098,
+   "level": "L1",
+   "soft": "./ct/ct-abdomen-soft-23.webp",
+   "bone": "./ct/ct-abdomen-bone-23.webp",
+   "lab": "./ct/ct-abdomen-lab-23.png"
+  },
+  {
+   "index": 24,
+   "z": 239,
+   "y": 1.1161,
+   "level": "L1",
+   "soft": "./ct/ct-abdomen-soft-24.webp",
+   "bone": "./ct/ct-abdomen-bone-24.webp",
+   "lab": "./ct/ct-abdomen-lab-24.png"
+  },
+  {
+   "index": 25,
+   "z": 244,
+   "y": 1.1224,
+   "level": "L1",
+   "soft": "./ct/ct-abdomen-soft-25.webp",
+   "bone": "./ct/ct-abdomen-bone-25.webp",
+   "lab": "./ct/ct-abdomen-lab-25.png"
+  },
+  {
+   "index": 26,
+   "z": 248,
+   "y": 1.1287,
+   "level": "L1",
+   "soft": "./ct/ct-abdomen-soft-26.webp",
+   "bone": "./ct/ct-abdomen-bone-26.webp",
+   "lab": "./ct/ct-abdomen-lab-26.png"
+  },
+  {
+   "index": 27,
+   "z": 253,
+   "y": 1.135,
+   "level": "L1",
+   "soft": "./ct/ct-abdomen-soft-27.webp",
+   "bone": "./ct/ct-abdomen-bone-27.webp",
+   "lab": "./ct/ct-abdomen-lab-27.png"
+  }
+ ],
+ "region": "abdomen",
+ "levels": [
+  {
+   "level": "L1",
+   "yMin": 1.0933,
+   "yMax": 1.1501,
+   "yCenter": 1.1217
+  },
+  {
+   "level": "L2",
+   "yMin": 1.0704,
+   "yMax": 1.1179,
+   "yCenter": 1.0941
+  },
+  {
+   "level": "L3",
+   "yMin": 1.0414,
+   "yMax": 1.0878,
+   "yCenter": 1.0646
+  },
+  {
+   "level": "L4",
+   "yMin": 1.0087,
+   "yMax": 1.0615,
+   "yCenter": 1.0351
+  },
+  {
+   "level": "L5",
+   "yMin": 0.9729,
+   "yMax": 1.0329,
+   "yCenter": 1.0029
+  }
+ ],
+ "xMin": -0.20042,
+ "xMax": 0.20636,
+ "zMin": -0.11733,
+ "zMax": 0.12238,
+ "yMin": 0.965,
+ "yMax": 1.135,
+ "source": "TotalSegmentator CT Lite male case s1045 (Wasserthal et al., University Hospital Basel; packaged by YongchengYAO)",
+ "license": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+ "url": "https://huggingface.co/datasets/YongchengYAO/TotalSegmentator-CT-Lite/resolve/6f14b84ecf8ad7592fd7ad06c57c26d34ee61067/Images.zip"
+}

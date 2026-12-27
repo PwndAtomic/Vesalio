@@ -1,0 +1,218 @@
+{
+ "version": 2,
+ "id": "mri-pelvis",
+ "kind": "mri",
+ "sex": "unknown",
+ "orientation": "radiological",
+ "width": 320,
+ "height": 215,
+ "windows": {
+  "mri": {
+   "label": "MRI"
+  }
+ },
+ "legend": {
+  "1": "autochthon_left",
+  "2": "autochthon_right",
+  "3": "colon",
+  "4": "femur_left",
+  "5": "femur_right",
+  "6": "gluteus_maximus_left",
+  "7": "gluteus_maximus_right",
+  "8": "gluteus_medius_left",
+  "9": "gluteus_medius_right",
+  "10": "gluteus_minimus_left",
+  "11": "gluteus_minimus_right",
+  "12": "hip_left",
+  "13": "hip_right",
+  "14": "iliac_artery_left",
+  "15": "iliac_artery_right",
+  "16": "iliac_vena_left",
+  "17": "iliac_vena_right",
+  "18": "iliopsoas_left",
+  "19": "iliopsoas_right",
+  "20": "intervertebral_discs",
+  "21": "sacrum",
+  "22": "small_bowel",
+  "23": "spinal_cord",
+  "24": "urinary_bladder",
+  "25": "vertebrae"
+ },
+ "colors": {
+  "1": "#4e7ef4",
+  "2": "#aff44e",
+  "3": "#f44ee0",
+  "4": "#4ef4d8",
+  "5": "#f4a84e",
+  "6": "#774ef4",
+  "7": "#55f44e",
+  "8": "#f44e85",
+  "9": "#4eb6f4",
+  "10": "#e7f44e",
+  "11": "#d14ef4",
+  "12": "#4ef4a1",
+  "13": "#f4704e",
+  "14": "#4e5cf4",
+  "15": "#8df44e",
+  "16": "#f44ebd",
+  "17": "#4eeef4",
+  "18": "#f4ca4e",
+  "19": "#9a4ef4",
+  "20": "#4ef469",
+  "21": "#f44e63",
+  "22": "#4e94f4",
+  "23": "#c4f44e",
+  "24": "#f44ef4",
+  "25": "#4ef4c3"
+ },
+ "slices": [
+  {
+   "index": 0,
+   "z": 6,
+   "mri": "./ct/mri-pelvis-mri-00.webp",
+   "lab": "./ct/mri-pelvis-lab-00.png"
+  },
+  {
+   "index": 1,
+   "z": 11,
+   "mri": "./ct/mri-pelvis-mri-01.webp",
+   "lab": "./ct/mri-pelvis-lab-01.png"
+  },
+  {
+   "index": 2,
+   "z": 17,
+   "mri": "./ct/mri-pelvis-mri-02.webp",
+   "lab": "./ct/mri-pelvis-lab-02.png"
+  },
+  {
+   "index": 3,
+   "z": 22,
+   "mri": "./ct/mri-pelvis-mri-03.webp",
+   "lab": "./ct/mri-pelvis-lab-03.png"
+  },
+  {
+   "index": 4,
+   "z": 27,
+   "mri": "./ct/mri-pelvis-mri-04.webp",
+   "lab": "./ct/mri-pelvis-lab-04.png"
+  },
+  {
+   "index": 5,
+   "z": 32,
+   "mri": "./ct/mri-pelvis-mri-05.webp",
+   "lab": "./ct/mri-pelvis-lab-05.png"
+  },
+  {
+   "index": 6,
+   "z": 37,
+   "mri": "./ct/mri-pelvis-mri-06.webp",
+   "lab": "./ct/mri-pelvis-lab-06.png"
+  },
+  {
+   "index": 7,
+   "z": 42,
+   "mri": "./ct/mri-pelvis-mri-07.webp",
+   "lab": "./ct/mri-pelvis-lab-07.png"
+  },
+  {
+   "index": 8,
+   "z": 47,
+   "mri": "./ct/mri-pelvis-mri-08.webp",
+   "lab": "./ct/mri-pelvis-lab-08.png"
+  },
+  {
+   "index": 9,
+   "z": 52,
+   "mri": "./ct/mri-pelvis-mri-09.webp",
+   "lab": "./ct/mri-pelvis-lab-09.png"
+  },
+  {
+   "index": 10,
+   "z": 57,
+   "mri": "./ct/mri-pelvis-mri-10.webp",
+   "lab": "./ct/mri-pelvis-lab-10.png"
+  },
+  {
+   "index": 11,
+   "z": 62,
+   "mri": "./ct/mri-pelvis-mri-11.webp",
+   "lab": "./ct/mri-pelvis-lab-11.png"
+  },
+  {
+   "index": 12,
+   "z": 67,
+   "mri": "./ct/mri-pelvis-mri-12.webp",
+   "lab": "./ct/mri-pelvis-lab-12.png"
+  },
+  {
+   "index": 13,
+   "z": 72,
+   "mri": "./ct/mri-pelvis-mri-13.webp",
+   "lab": "./ct/mri-pelvis-lab-13.png"
+  },
+  {
+   "index": 14,
+   "z": 77,
+   "mri": "./ct/mri-pelvis-mri-14.webp",
+   "lab": "./ct/mri-pelvis-lab-14.png"
+  },
+  {
+   "index": 15,
+   "z": 82,
+   "mri": "./ct/mri-pelvis-mri-15.webp",
+   "lab": "./ct/mri-pelvis-lab-15.png"
+  },
+  {
+   "index": 16,
+   "z": 87,
+   "mri": "./ct/mri-pelvis-mri-16.webp",
+   "lab": "./ct/mri-pelvis-lab-16.png"
+  },
+  {
+   "index": 17,
+   "z": 92,
+   "mri": "./ct/mri-pelvis-mri-17.webp",
+   "lab": "./ct/mri-pelvis-lab-17.png"
+  },
+  {
+   "index": 18,
+   "z": 97,
+   "mri": "./ct/mri-pelvis-mri-18.webp",
+   "lab": "./ct/mri-pelvis-lab-18.png"
+  },
+  {
+   "index": 19,
+   "z": 102,
+   "mri": "./ct/mri-pelvis-mri-19.webp",
+   "lab": "./ct/mri-pelvis-lab-19.png"
+  },
+  {
+   "index": 20,
+   "z": 107,
+   "mri": "./ct/mri-pelvis-mri-20.webp",
+   "lab": "./ct/mri-pelvis-lab-20.png"
+  },
+  {
+   "index": 21,
+   "z": 112,
+   "mri": "./ct/mri-pelvis-mri-21.webp",
+   "lab": "./ct/mri-pelvis-lab-21.png"
+  },
+  {
+   "index": 22,
+   "z": 118,
+   "mri": "./ct/mri-pelvis-mri-22.webp",
+   "lab": "./ct/mri-pelvis-lab-22.png"
+  },
+  {
+   "index": 23,
+   "z": 123,
+   "mri": "./ct/mri-pelvis-mri-23.webp",
+   "lab": "./ct/mri-pelvis-lab-23.png"
+  }
+ ],
+ "region": "mri-pelvis",
+ "source": "TotalSegmentator MRI dataset v3.0.0 (Wasserthal J, Akinci D'Antonoli T, et al., University Hospital Basel), case s0968",
+ "license": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+ "url": "https://doi.org/10.5281/zenodo.22688334"
+}

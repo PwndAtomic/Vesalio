@@ -2,8 +2,8 @@
   "modelName": "Perplexity",
   "shortName": "Vesalio",
   "fullName": "Vesalio",
-  "fileSafeName": "Vesalio-Perplexity",
+  "fileSafeName": "Vesalio",
   "appId": "be.vesalio.perplexity",
-  "version": "1.8.2",
+  "version": "1.8.3",
   "dataFolderName": "Vesalio"
 }
