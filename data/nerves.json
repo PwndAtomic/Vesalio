@@ -707,7 +707,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Anterior corticospinal tract",
-   "bodyPart": "thorax"
+   "bodyPart": "caput"
   },
   {
    "id": "nerves.anterior-cutaneous-branches-of-femoral-nerve.dexter",
@@ -1059,7 +1059,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Anterior fasciculus proprius",
-   "bodyPart": "thorax"
+   "bodyPart": "caput"
   },
   {
    "id": "nerves.anterior-horn-of-spinal-cord",
@@ -1091,7 +1091,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Anterior horn of spinal cord",
-   "bodyPart": "thorax"
+   "bodyPart": "caput"
   },
   {
    "id": "nerves.anterior-interosseous-nerve-of-forearm.dexter",
@@ -1379,7 +1379,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Anterior root of spinal nerve.r",
-   "bodyPart": "thorax"
+   "bodyPart": "caput"
   },
   {
    "id": "nerves.anterior-root-of-spinal-nerve.sinister",
@@ -1411,7 +1411,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Anterior root of spinal nerve.l",
-   "bodyPart": "thorax"
+   "bodyPart": "caput"
   },
   {
    "id": "nerves.anterior-segment-of-eyeball.dexter",
@@ -1539,7 +1539,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Anterior spinothalamic tract",
-   "bodyPart": "thorax"
+   "bodyPart": "caput"
   },
   {
    "id": "nerves.aqueduct-of-midbrain",
@@ -1985,7 +1985,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Cauda equina",
-   "bodyPart": "abdomen"
+   "bodyPart": "caput"
   },
   {
    "id": "nerves.caudate-nucleus.dexter",
@@ -2081,7 +2081,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Central canal",
-   "bodyPart": "thorax"
+   "bodyPart": "caput"
   },
   {
    "id": "nerves.central-canal-2",
@@ -3429,7 +3429,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Cuneate fasciculus",
-   "bodyPart": "collum"
+   "bodyPart": "caput"
   },
   {
    "id": "nerves.cuneus.dexter",
@@ -4849,7 +4849,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Gracile fasciculus",
-   "bodyPart": "thorax"
+   "bodyPart": "caput"
   },
   {
    "id": "nerves.gracile-lobule.dexter",
@@ -6249,7 +6249,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Intermediolateral nucleus",
-   "bodyPart": "thorax"
+   "bodyPart": "caput"
   },
   {
    "id": "nerves.intermediomedial-nucleus",
@@ -6281,7 +6281,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Intermediomedial nucleus",
-   "bodyPart": "thorax"
+   "bodyPart": "caput"
   },
   {
    "id": "nerves.interpeduncular-fossa.dexter",
@@ -6937,7 +6937,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Lateral corticospinal tract",
-   "bodyPart": "thorax"
+   "bodyPart": "caput"
   },
   {
    "id": "nerves.lateral-fasciculus-proprius",
@@ -6969,7 +6969,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Lateral fasciculus proprius",
-   "bodyPart": "thorax"
+   "bodyPart": "caput"
   },
   {
    "id": "nerves.lateral-femoral-cutaneous-nerve.dexter",
@@ -7129,7 +7129,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Lateral intermediate substance",
-   "bodyPart": "thorax"
+   "bodyPart": "caput"
   },
   {
    "id": "nerves.lateral-occipital-gyrus-middle-occipital-gyrus.dexter",
@@ -7417,7 +7417,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Lateral reticulospinal tract",
-   "bodyPart": "thorax"
+   "bodyPart": "caput"
   },
   {
    "id": "nerves.lateral-spinothalamic-tract",
@@ -7449,7 +7449,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Lateral spinothalamic tract",
-   "bodyPart": "thorax"
+   "bodyPart": "caput"
   },
   {
    "id": "nerves.lateral-ventricle.dexter",
@@ -8625,7 +8625,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Medial reticulospinal tract",
-   "bodyPart": "thorax"
+   "bodyPart": "caput"
   },
   {
    "id": "nerves.medial-sural-cutaneous-nerve.dexter",
@@ -10439,7 +10439,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Nucleus proprius",
-   "bodyPart": "thorax"
+   "bodyPart": "caput"
   },
   {
    "id": "nerves.obturator-nerve.dexter",
@@ -12739,7 +12739,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Posterior fasciculus proprius",
-   "bodyPart": "thorax"
+   "bodyPart": "caput"
   },
   {
    "id": "nerves.posterior-femoral-cutaneous-nerve.dexter",
@@ -12835,7 +12835,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Posterior horn of spinal cord",
-   "bodyPart": "thorax"
+   "bodyPart": "caput"
   },
   {
    "id": "nerves.posterior-interosseous-nerve-of-forearm.dexter",
@@ -13123,7 +13123,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Posterior root of spinal nerve.r",
-   "bodyPart": "thorax"
+   "bodyPart": "caput"
   },
   {
    "id": "nerves.posterior-root-of-spinal-nerve.sinister",
@@ -13155,7 +13155,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Posterior root of spinal nerve.l",
-   "bodyPart": "thorax"
+   "bodyPart": "caput"
   },
   {
    "id": "nerves.posterior-segment-of-eyeball.dexter",
@@ -13347,7 +13347,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Posterolateral tract",
-   "bodyPart": "thorax"
+   "bodyPart": "caput"
   },
   {
    "id": "nerves.precentral-gyrus.dexter",
@@ -14359,7 +14359,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Rubrospinal tract",
-   "bodyPart": "thorax"
+   "bodyPart": "caput"
   },
   {
    "id": "nerves.saphenous-nerve.dexter",
@@ -14737,7 +14737,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Spinal ganglion.r",
-   "bodyPart": "thorax"
+   "bodyPart": "caput"
   },
   {
    "id": "nerves.spinal-ganglion.sinister",
@@ -14769,7 +14769,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Spinal ganglion.l",
-   "bodyPart": "thorax"
+   "bodyPart": "caput"
   },
   {
    "id": "nerves.spinal-reticular-process",
@@ -14801,7 +14801,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Spinal reticular process",
-   "bodyPart": "thorax"
+   "bodyPart": "caput"
   },
   {
    "id": "nerves.spinotectal-tract",
@@ -14833,7 +14833,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Spinotectal tract",
-   "bodyPart": "thorax"
+   "bodyPart": "caput"
   },
   {
    "id": "nerves.straight-gyrus-gyrus-rectus.dexter",
@@ -16773,7 +16773,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Tectospinal tract",
-   "bodyPart": "thorax"
+   "bodyPart": "caput"
   },
   {
    "id": "nerves.temporal-plane.dexter",
@@ -18237,7 +18237,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "White matter of spinal cord",
-   "bodyPart": "thorax"
+   "bodyPart": "caput"
   },
   {
    "id": "nerves.white-matter-of-telencephalon.dexter",
