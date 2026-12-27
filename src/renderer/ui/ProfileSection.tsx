@@ -28,7 +28,7 @@ export function ProfileSection({ lang }: { lang: string }) {
         <input className="prof-num" type="number" min={1} max={200} value={goal} aria-label={nl ? 'Doel per dag' : 'Daily goal'}
           onChange={(e) => { const n = Number(e.target.value); setGoalState(n); if (n >= 1) setGoal(n); }} />
       </div>
-      <label className="form-row"><span>{nl ? 'Anonieme statistieken delen' : 'Share anonymous statistics'}</span>
+      <label className="form-row"><span>{nl ? 'Gebruiksstatistieken delen' : 'Share usage statistics'}</span>
         <input type="checkbox" checked={stats} onChange={(e) => { setStats(e.target.checked); setStatsEnabled(e.target.checked); }} />
       </label>
     </section>

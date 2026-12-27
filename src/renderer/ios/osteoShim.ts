@@ -5,16 +5,18 @@ import { applyOp, defaultProgress, makeExport, parseImport, sanitizeOp, sanitize
 import { sanitizeSession, type Session } from '../../shared/sessionModel';
 import { defaultQuizData, sanitizeQuizData, type QuizData } from '../../shared/quizModel';
 
+import { bodyPartsAvailable } from '../extras/modelSwitch';
+
 declare const __OSTEO_APP__: string | undefined;
 
 const KEY = { settings: 'osteo.settings', progress: 'osteo.progress', session: 'osteo.session', quiz: 'osteo.quiz', anchors: 'osteo.anchors', dutch: 'osteo.dutch' };
-try { if (localStorage.getItem('osteo.webFast') !== '1') { const s = JSON.parse(localStorage.getItem(KEY.settings) ?? '{}') as { quality?: string }; if (s && s.quality === 'high') { s.quality = 'balanced'; localStorage.setItem(KEY.settings, JSON.stringify(s)); } localStorage.setItem('osteo.webFast', '1'); } } catch { /* storage not available */ }
+try { if (localStorage.getItem('osteo.webFast') !== '1') { const s = JSON.parse(localStorage.getItem(KEY.settings) ?? '{}') as { quality?: string }; if (s && s.quality === 'high') { s.quality = 'medium'; localStorage.setItem(KEY.settings, JSON.stringify(s)); } localStorage.setItem('osteo.webFast', '1'); } } catch { /* storage not available */ }
 try { if (localStorage.getItem('osteo.webLight') !== '1') { const s = JSON.parse(localStorage.getItem(KEY.settings) ?? '{}') as { theme?: string }; if (s && s.theme === 'dark') { s.theme = 'light'; localStorage.setItem(KEY.settings, JSON.stringify(s)); } localStorage.setItem('osteo.webLight', '1'); } } catch { /* storage not available */ }
 
 // iPhone 14 Pro: 6 GB RAM and a web view with its own memory limit, so layers load on demand (not all at once) by default.
 const DEFAULT_SETTINGS: Settings = {
   language: 'nl', theme: 'light', nameDisplay: 'both', backdrop: 'none', accent: 'teal', reduceMotion: 'system', onboardingDone: false, pronunciation: true,
-  quality: 'balanced', sounds: false, showFps: false, parallax: false, cursorGlow: false, preloadAll: false, qualityDefaultV2: true,
+  quality: 'medium', sounds: false, showFps: false, parallax: false, cursorGlow: false, preloadAll: false, qualityDefaultV2: true,
 };
 
 function read<T>(key: string, fallback: T): T {
@@ -23,17 +25,22 @@ function read<T>(key: string, fallback: T): T {
 function write(key: string, value: unknown): void {
   try { localStorage.setItem(key, JSON.stringify(value)); } catch { /* storage full: the data of this session stays in memory only */ }
 }
-const dataDir = (): string => (localStorage.getItem('osteo.modelSet') === 'bodyparts3d' ? 'data-bp' : 'data');
+let selectedDataDir = 'data';
+const dataDir = (): string => selectedDataDir;
 async function json<T>(url: string): Promise<T> {
   const r = await fetch(url);
   if (!r.ok) throw new Error(`${url}: ${r.status}`);
   return (await r.json()) as T;
 }
-let present: Set<string> | null = null;
+let present: Promise<Set<string>> | null = null;
 /** The bundle lists its model files in models/manifest.json (made by scripts/ios-prepare.mjs): no download is needed to find out what is there. */
 async function exists(url: string): Promise<boolean> {
-  if (!present) present = new Set(await json<{ files: string[] }>('models/manifest.json').then((m) => m.files).catch(() => []));
-  return present.has(url);
+  if (!present) {
+    const pending = json<{ files: string[] }>('models/manifest.json').then((m) => new Set(m.files)).catch(() => new Set<string>());
+    present = pending;
+    void pending.then((files) => { if (!files.size && present === pending) present = null; });
+  }
+  return (await present).has(url);
 }
 
 // ---- once, on first start of this version: a strong computer on a good connection loads every layer in the background, so switching layers on is instant.
@@ -157,6 +164,10 @@ export function installWebShim(): void {
   const api: OsteoApi = {
     async bootstrap(): Promise<Bootstrap> {
       performanceDefaults();
+      let requested = false;
+      try { requested = localStorage.getItem('osteo.modelSet') === 'bodyparts3d'; } catch { /* use the default set */ }
+      selectedDataDir = requested && await bodyPartsAvailable() ? 'data-bp' : 'data';
+      if (requested && selectedDataDir === 'data') { try { localStorage.setItem('osteo.modelSet', 'z-anatomy'); } catch { /* no local storage */ } }
       const [config, layers, regions, landmarks, defaults] = await Promise.all([
         json<Bootstrap['config']>('app.config.json'),
         loadLayers(),

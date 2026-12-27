@@ -20,7 +20,8 @@ async function makeLink(): Promise<string | null> {
   const e = eng();
   if (!e?.exportSession) return null;
   const token = await encodeSession(e.exportSession());
-  const base = /^https?:$/.test(location.protocol) ? location.origin + location.pathname : 'https://pwndatomic.github.io/Vesalio-Old/';
+  const native = /Electron/.test(navigator.userAgent) || !!(window as any).Capacitor?.isNativePlatform?.();
+  const base = !native && /^https?:$/.test(location.protocol) && location.hostname !== 'localhost' ? location.origin + location.pathname : 'https://pwndatomic.github.io/Vesalio/';
   return base + '#' + token;
 }
 

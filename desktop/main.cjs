@@ -34,12 +34,14 @@ const LINKS = [
   ['github.com', '/PwndAtomic/'], ['pwndatomic.github.io', '/'], ['creativecommons.org', '/'], ['opensource.org', '/'],
   ['www.anatomystandard.com', '/'], ['anatomystandard.com', '/'], ['www.z-anatomy.com', '/'], ['lifesciencedb.jp', '/'],
   ['en.wikipedia.org', '/wiki/'], // the Poonch link in About
+  ['www.wikipedia.org', '/'], ['openfontlicense.org', '/'], ['threejs.org', '/'], ['react.dev', '/'], ['capacitorjs.com', '/'], ['www.electronjs.org', '/'], ['rsms.me', '/inter/'], ['slicer.org', '/LICENSE'],
+  ['github.com', '/anaba5is/anatomy-studio'], ['github.com', '/musi27/live-anatomy-atlas'], ['github.com', '/Slicer/SlicerTestingData/'], ['github.com', '/mrdoob/three.js/'], ['github.com', '/facebook/react/'], ['github.com', '/electron/electron/'], ['huggingface.co', '/datasets/YongchengYAO/TotalSegmentator-CT-Lite'],
   ['www.wikidata.org', '/wiki/'], // the Wikidata item links in the info panel (the page itself is never loaded by the app, only opened in the browser)
 ];
 function allowedLink(raw) {
   try {
     const u = new URL(String(raw));
-    if (u.protocol !== 'https:' || u.username || u.password) return false;
+    if (u.protocol !== 'https:' || u.username || u.password || u.port) return false;
     return LINKS.some(([host, prefix]) => u.hostname === host && u.pathname.startsWith(prefix));
   } catch { return false; }
 }
@@ -57,8 +59,9 @@ app.setPath('userData', path.join(app.getPath('appData'), cfg.dataFolderName));
 let win = null;
 
 async function serve(request) {
-  const url = new URL(request.url);
-  let rel = decodeURIComponent(url.pathname);
+  let url, rel;
+  try { url = new URL(request.url); rel = decodeURIComponent(url.pathname); } catch { return new Response('Bad request', { status: 400 }); }
+  if (url.protocol !== SCHEME + ':' || url.hostname !== 'app' || url.port || url.username || url.password || rel.includes('\\') || rel.includes('\0')) return new Response('Forbidden', { status: 403 });
   if (rel === '/' || rel === '') rel = '/index.html';
   const file = path.normalize(path.join(WEB_ROOT, rel));
   if (file !== WEB_ROOT && !file.startsWith(WEB_ROOT + path.sep)) return new Response('Forbidden', { status: 403 });
@@ -73,13 +76,12 @@ async function serve(request) {
 }
 
 /** A new version of the app starts with an empty cache, so old files are never mixed with new ones. */
-function clearCacheOnNewVersion(ses) {
+async function clearCacheOnNewVersion(ses) {
   const marker = path.join(app.getPath('userData'), 'cache-version.txt');
   let last = '';
   try { last = fs.readFileSync(marker, 'utf8').trim(); } catch { /* first start */ }
   if (last !== cfg.version + ':' + (app.isPackaged ? 'p' : 'd')) {
-    void ses.clearCache().catch(() => undefined);
-    void ses.clearCodeCaches({}).catch(() => undefined);
+    try { await ses.clearCache(); await ses.clearCodeCaches({}); } catch { return; }
     try { fs.mkdirSync(path.dirname(marker), { recursive: true }); fs.writeFileSync(marker, cfg.version + ':' + (app.isPackaged ? 'p' : 'd')); } catch { /* cannot write: the cache is simply kept */ }
   }
 }
@@ -173,7 +175,7 @@ function createWindow() {
     if (allowedLink(url)) void shell.openExternal(url);
     return { action: 'deny' };
   });
-  win.webContents.on('will-navigate', (event, url) => { if (!url.startsWith(SCHEME + '://')) event.preventDefault(); });
+  win.webContents.on('will-navigate', (event, url) => { try { const u = new URL(url); if (u.protocol !== SCHEME + ':' || u.hostname !== 'app' || u.port || u.username || u.password) event.preventDefault(); } catch { event.preventDefault(); } });
   win.webContents.on('before-input-event', (event, input) => {
     if (input.type === 'keyDown' && input.key === 'F11' && win) { win.setFullScreen(!win.isFullScreen()); event.preventDefault(); }
   });
@@ -184,9 +186,9 @@ function createWindow() {
 app.on('second-instance', () => { if (win) { if (win.isMinimized()) win.restore(); win.focus(); } });
 app.on('window-all-closed', () => app.quit());
 
-app.whenReady().then(() => {
+app.whenReady().then(async () => {
   protocol.handle(SCHEME, serve);
-  clearCacheOnNewVersion(session.defaultSession);
+  await clearCacheOnNewVersion(session.defaultSession);
   hardenSession(session.defaultSession);
   initUpdates();
   Menu.setApplicationMenu(null);

@@ -115,7 +115,7 @@ export class NameIndex {
   nameSetFor(s: Structure): NameSet {
     // Left/right twins share their names: they are the same answer, not "other" structures.
     const twins = new Set<string>();
-    for (const o of this.byId.values()) if (o.latin === s.latin || o.dutch === s.dutch) twins.add(o.id);
+    for (const o of this.byId.values()) if (o.id === s.id || (o.layer === s.layer && !!s.latin.trim() && cleanInput(o.latin) === cleanInput(s.latin))) twins.add(o.id);
     const others: string[] = [];
     for (const [name, ids] of this.owners) { let own = false; for (const id of ids) if (twins.has(id)) { own = true; break; } if (!own) others.push(name); }
     return { latin: s.latin, dutch: s.dutch, synonyms: s.dutchSynonyms, others };
@@ -134,6 +134,7 @@ export function buildHint(answer: string, level: number): Hint {
   const clean = answer.replace(/\([^)]*\)/g, ' ').replace(/\s+/g, ' ').trim();
   const words = clean.split(' ');
   const lvl = Math.max(1, Math.min(4, Math.floor(level)));
+  if (!clean) return { level: lvl, text: '' };
   if (lvl === 1) return { level: 1, text: `${clean[0]}…` };
   const mask = (w: string, keep: (i: number) => boolean) => [...w].map((ch, i) => (/\p{L}|\d/u.test(ch) && !keep(i) ? '_' : ch)).join('');
   if (lvl === 2) return { level: 2, text: words.map((w) => mask(w, () => false)).join(' ') + `  (${words.map((w) => w.length).join(' + ')})` };

@@ -1,6 +1,6 @@
 // About: short and sleek. Tabs: About, Controls (every button and key), Sources (credits), Licences.
 import { useEffect, useRef, useState, type ReactNode } from 'react';
-import type { Bootstrap, CreditEntry, LegalBundle } from '../../shared/types';
+import type { Bootstrap, LegalBundle } from '../../shared/types';
 import { t, type Lang } from '../i18n';
 import { useDialog } from './useDialog';
 import { Icon, Skeleton } from './States';
@@ -9,24 +9,11 @@ import '../about.css';
 
 type Tab = 'about' | 'controls' | 'credits' | 'licenses';
 
-function CreditCard({ lang, e }: { lang: Lang; e: CreditEntry }) {
-  return (
-    <li className="credit">
-      <div className="credit-head"><strong>{e.name}</strong> <span className="tag">{e.license}</span></div>
-      <p className="credit-attr">{e.attribution}</p>
-      <dl className="credit-meta">
-        <dt>{t(lang, 'authorWord')}</dt><dd>{e.author}</dd>
-        <dt>{t(lang, 'linkWord')}</dt><dd><code>{e.sourceUrl}</code></dd>
-        <dt>{t(lang, 'licenseWord')}</dt><dd><code>{e.licenseUrl}</code></dd>
-      </dl>
-    </li>
-  );
-}
-
 const LICENCES: { name: string; use: [string, string]; url: string }[] = [
   { name: 'CC BY-SA 4.0', use: ['3D-modellen (Z-Anatomy, BodyParts3D)', '3D models (Z-Anatomy, BodyParts3D)'], url: 'https://creativecommons.org/licenses/by-sa/4.0/' },
   { name: 'CC BY-SA 3.0', use: ['Beschrijvingen uit Wikipedia', 'Descriptions from Wikipedia'], url: 'https://creativecommons.org/licenses/by-sa/3.0/' },
   { name: 'CC BY-NC 4.0', use: ['Anatomy Standard: termen en afbeeldingen (alleen niet-commercieel)', 'Anatomy Standard: terms and pictures (non-commercial only)'], url: 'https://creativecommons.org/licenses/by-nc/4.0/' },
+  { name: 'CC0 1.0', use: ['Aanvullende Wikidata-gegevens', 'Supplementary Wikidata data'], url: 'https://creativecommons.org/publicdomain/zero/1.0/' },
   { name: 'MIT', use: ['De programmacode van deze app', 'The program code of this app'], url: 'https://opensource.org/license/mit' },
 ];
 
@@ -93,17 +80,6 @@ export default function About({ lang, boot, onClose }: { lang: Lang; boot: Boots
   // About closes first (its focus trap would pull the cursor out of the form), then the feedback form opens over the app
   const feedback = (): void => { onClose(); void import('../extras/feedback').then((m) => m.openFeedback()); };
 
-  // Anatomy Standard is always listed, also when the credits file does not mention it
-  const as = boot.anatomyStandard?.source;
-  const asEntry: CreditEntry = {
-    id: 'anatomy-standard', kind: 'terminology', name: 'Anatomy Standard', author: as?.authors || 'anatomystandard.com',
-    license: as?.license || 'CC BY-NC 4.0', licenseUrl: as?.licenseUrl || 'https://creativecommons.org/licenses/by-nc/4.0/', sourceUrl: as?.url || 'https://anatomystandard.com/',
-    attribution: as?.attribution || (nl ? 'Anatomische termen en afbeeldingen van anatomystandard.com, onder CC BY-NC 4.0 (alleen niet-commercieel gebruik).' : 'Anatomical terms and pictures from anatomystandard.com, under CC BY-NC 4.0 (non-commercial use only).'),
-    bundled: !!boot.anatomyStandard, status: '', usedFor: 'terms',
-  };
-  const base = legal?.credits?.entries ?? [];
-  const entries: CreditEntry[] = base.some((e) => /anatomy\s*standard/i.test(e.name + ' ' + e.id)) ? base : [...base, asEntry];
-
   return (
     <div className="modal-backdrop" onMouseDown={onClose}>
       <div ref={ref} className="modal glass wide about" role="dialog" aria-modal="true" aria-labelledby="about-title" onMouseDown={(e) => e.stopPropagation()}>
@@ -116,12 +92,12 @@ export default function About({ lang, boot, onClose }: { lang: Lang; boot: Boots
           <div className="about-body">
             <p className="about-lead">{nl ? 'Vesalio is een gratis 3D-atlas van de menselijke anatomie om mee te studeren: skelet, spieren, zenuwen, vaten en organen, met quiz en flashcards. Genoemd naar Andreas Vesalius, grondlegger van de moderne anatomie.' : 'Vesalio is a free 3D atlas of human anatomy for studying: skeleton, muscles, nerves, vessels and organs, with quizzes and flashcards. Named after Andreas Vesalius, the founder of modern anatomy.'}</p>
             <dl className="about-rows">
-              <div><dt>{nl ? 'Gemaakt door' : 'Made by'}</dt><dd>{link('https://github.com/PwndAtomic/Vesalio-Old', 'PwndAtomic')} {'\u00b7'} {nl ? 'Met \u2665 in ' : 'With \u2665 in '}{link('https://en.wikipedia.org/wiki/Poonch_Jagir', 'Poonch')}<br />{nl ? 'Met behulp van AI.' : 'With the help of AI.'}</dd></div>
+              <div><dt>{nl ? 'Gemaakt door' : 'Made by'}</dt><dd>{link('https://github.com/PwndAtomic/Vesalio', 'PwndAtomic')} {'\u00b7'} {nl ? 'Met \u2665 in ' : 'With \u2665 in '}{link('https://en.wikipedia.org/wiki/Poonch_Jagir', 'Poonch')}<br />{nl ? 'Met behulp van AI.' : 'With the help of AI.'}</dd></div>
               <div><dt>{nl ? 'Doel' : 'Purpose'}</dt><dd>{nl ? 'Alleen om te leren, niet voor diagnose of behandeling.' : 'For learning only, not for diagnosis or treatment.'}</dd></div>
               <div><dt>Privacy</dt><dd>{nl
-                ? 'Geen account, geen reclame. Alleen anonieme tellers. Uitzetten kan bij Instellingen. Je voortgang blijft op je toestel.'
-                : 'No account, no ads. Only anonymous counters. You can turn them off in Settings. Your progress stays on your device.'}</dd></div>
-              <div><dt>{nl ? 'Licentie' : 'Licence'}</dt><dd>{nl ? 'Modellen en teksten zijn CC BY-SA en blijven dat bij hergebruik. ' : 'Models and texts are CC BY-SA and stay so when reused. '}<a href="#" onClick={(e) => { e.preventDefault(); setTab('licenses'); }}>{nl ? 'Alle licenties' : 'All licences'}</a></dd></div>
+                ? 'Geen account, geen reclame. Gebruiksstatistieken worden alleen gedeeld na toestemming. Je voortgang blijft op je toestel.'
+                : 'No account, no ads. Usage statistics are shared only with your consent. Your progress stays on your device.'}</dd></div>
+              <div><dt>{nl ? 'Licentie' : 'Licence'}</dt><dd>{nl ? 'Modellen, teksten en aanvullende gegevens hebben hun eigen licenties. ' : 'Models, texts and supplementary data have their own licences. '}<a href="#" onClick={(e) => { e.preventDefault(); setTab('licenses'); }}>{nl ? 'Alle licenties' : 'All licences'}</a></dd></div>
               <div><dt>Feedback</dt><dd>{nl ? 'Een klacht, een fout, een idee of een compliment? Stuur het gerust. Er gaat niets weg zonder dat je zelf op Versturen drukt.' : 'A complaint, a bug, an idea or a compliment? Please send it. Nothing leaves until you press Send yourself.'}<br /><button className="primary" style={{ marginTop: 8 }} onClick={feedback}>{nl ? 'Feedback of klacht sturen' : 'Send feedback or a complaint'}</button></dd></div>
             </dl>
           </div>
@@ -141,18 +117,6 @@ export default function About({ lang, boot, onClose }: { lang: Lang; boot: Boots
         )}
 
         {tab === 'credits' && <CreditsPage lang={lang} />}
-        {false && (
-          <div className="about-body">
-            {!legal && <Skeleton lines={5} label={t(lang, 'loading')} />}
-            {legal && (
-              <>
-                {legal.credits && <p className="lic-note">{legal.credits.shareAlikeNote}</p>}
-                <ul className="credit-list">{entries.map((e) => <CreditCard key={e.id} lang={lang} e={e} />)}</ul>
-              </>
-            )}
-          </div>
-        )}
-
         {tab === 'licenses' && (
           <div className="about-body">
             <p className="lic-note">{nl ? 'Wat je gebruikt of aanpast moet de bronvermelding houden. Wat uit CC BY-SA komt, blijft onder dezelfde licentie. Dit is een samenvatting, geen juridisch advies.' : 'What you use or change must keep the credit. What comes from CC BY-SA stays under the same licence. This is a summary, not legal advice.'}</p>

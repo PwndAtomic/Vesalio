@@ -20,7 +20,7 @@ const K_KEYS_HIDE = 'osteo.keys.hide';
 const K_NOTES = 'osteo.notes';
 const K_PINS = 'osteo.pins';
 const K_BEHIND = 'osteo.pins.behind'; // 'dim' (default) or 'hide'
-const SITE = 'https://pwndatomic.github.io/Vesalio-Old/';
+const SITE = 'https://pwndatomic.github.io/Vesalio/';
 
 const eng = (): any => (window as any).__vesalioEngine ?? null;
 

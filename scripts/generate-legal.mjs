@@ -94,7 +94,7 @@ for (const [title, flag] of [['Included in this build', true], ['Not included (s
 fs.writeFileSync(p('CREDITS.md'), md);
 
 // --- installer license page (plain text, shown by the NSIS installer)
-let lic = `${cfg.fullName} ${cfg.version}\n\nEducational anatomy atlas. Not for diagnosis or treatment.\nThe app works fully offline: no telemetry, no automatic updates, no network connections while it runs.\n\n`;
+let lic = `${cfg.fullName} ${cfg.version}\n\nEducational anatomy atlas. Not for diagnosis or treatment.\nThe local anatomy data works offline. Optional usage statistics require consent; update checks and online resources require a connection.\n\n`;
 lic += `ATTRIBUTIONS AND LICENSES\n\n`;
 for (const e of credits.entries) lic += `* ${e.attribution}\n  License: ${e.license} - ${e.licenseUrl}\n  In this installer: ${e.bundled ? 'yes' : 'no'}\n`;
 lic += `\n${credits.shareAlikeNote}\n\nThe complete third-party license texts are in the app: About > Licenses, and in the file THIRD_PARTY_LICENSES.txt.\n`;

@@ -5,6 +5,7 @@
 // Layout: while the course is open the body gets the class crs-open (src/renderer/courseDock.css): the left panels are closed and, on the computer, the 3D view shrinks to the free left part of the window.
 // A button at the top left shows or hides the left dock (class crs-dock). On the computer the camera is then moved so that the shown parts (or the whole body) fit and are centred in that free part.
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { bodyPartsAvailable } from '../extras/modelSwitch';
 import { createPortal } from 'react-dom';
 import * as THREE from 'three';
 import type { Bootstrap, LayerId, Structure } from '../../shared/types';
@@ -103,6 +104,8 @@ export function CourseTab({ lang, boot, engine, onClose }: { lang: Lang; boot: B
   const [open, setOpen] = useState(true);
   const [dock, setDock] = useState(false);
   const sheetRef = useRef<HTMLDivElement>(null);
+  const [bpReady, setBpReady] = useState(false);
+  useEffect(() => { let alive = true; void bodyPartsAvailable().then((ok) => { if (alive) setBpReady(ok); }); return () => { alive = false; }; }, []);
   const bp = (() => { try { return localStorage.getItem('osteo.modelSet') === 'bodyparts3d'; } catch { return false; } })();
 
   useEffect(() => {
@@ -181,7 +184,8 @@ export function CourseTab({ lang, boot, engine, onClose }: { lang: Lang; boot: B
     body = (
       <div className="atlas-empty">
         {T('De labs zijn gemaakt voor de BodyParts3D-set. Je gebruikt nu het Z-Anatomy-model.', 'The labs were made for the BodyParts3D set. You are using the Z-Anatomy model now.')}
-        <button className="study-test" onClick={() => { try { localStorage.setItem('osteo.modelSet', 'bodyparts3d'); } catch { /* none */ } window.location.reload(); }}>{T('Wissel naar BodyParts3D en herstart', 'Switch to BodyParts3D and restart')}</button>
+        <button className="study-test" disabled={!bpReady} onClick={() => { if (!bpReady) return; try { localStorage.setItem('osteo.modelSet', 'bodyparts3d'); } catch { /* none */ } window.location.reload(); }}>{T('Wissel naar BodyParts3D en herstart', 'Switch to BodyParts3D and restart')}</button>
+        {!bpReady && <p>{T('BodyParts3D is niet beschikbaar in deze build.', 'BodyParts3D is unavailable in this build.')}</p>}
       </div>
     );
   } else if (view.k === 'home') {

@@ -16,18 +16,19 @@ export function useViewer(boot: Bootstrap | null, theme: 'dark' | 'light', onRep
 
   useEffect(() => {
     if (!boot || !stageRef.current || !labelRef.current) return;
+    let alive = true;
     let eng: ViewerEngine;
     try {
-      eng = new ViewerEngine({ container: stageRef.current, labelHost: labelRef.current, boot, theme, onState: setState });
+      eng = new ViewerEngine({ container: stageRef.current, labelHost: labelRef.current, boot, theme, onState: (s) => { if (alive) setState(s); } });
     } catch (e) {
       reportRef.current({ webgl: false, rendered: false, modelsLoaded: [], fallbackSkeleton: false, triangles: 0, error: String(e) });
       return;
     }
     setEngine(eng);
     eng.start()
-      .then((r) => reportRef.current({ ...r, webgl: true }))
-      .catch((e: unknown) => reportRef.current({ webgl: true, rendered: false, modelsLoaded: [], fallbackSkeleton: false, triangles: 0, error: String(e) }));
-    return () => { eng.dispose(); setEngine(null); setState(null); };
+      .then((r) => { if (alive) reportRef.current({ ...r, webgl: true }); })
+      .catch((e: unknown) => { if (alive) reportRef.current({ webgl: true, rendered: false, modelsLoaded: [], fallbackSkeleton: false, triangles: 0, error: String(e) }); });
+    return () => { alive = false; eng.dispose(); setEngine(null); setState(null); };
     // The engine is created once per bootstrap; theme changes are applied by the effect below.
   }, [boot]);
 

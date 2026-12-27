@@ -25,7 +25,10 @@ export const NERVE_TEXT = {
 
 const QID = /^Q[1-9]\d{0,12}$/;
 const str = (x: unknown): string => (typeof x === 'string' ? x : '');
-const idList = (x: unknown): string[] => (Array.isArray(x) ? x.filter((v): v is string => typeof v === 'string' && v.length > 0 && v.length < 200) : []);
+const validId = (v: unknown): v is string => typeof v === 'string' && v.length > 0 && v.length < 200 && !['__proto__', 'constructor', 'prototype'].includes(v);
+const idList = (x: unknown): string[] => (Array.isArray(x) ? [...new Set(x.filter(validId))] : []);
+// Malformed imported labels (including stray quotation marks) fall back to the English label.
+const latinLabel = (v: unknown): string => { const s = str(v).trim(); return /["']/.test(s) ? '' : s.slice(0, 200); };
 
 function refs(x: unknown): WdRef[] {
   if (!Array.isArray(x)) return [];
@@ -34,7 +37,7 @@ function refs(x: unknown): WdRef[] {
     if (!r || typeof r !== 'object') continue;
     const o = r as Record<string, unknown>;
     const q = str(o.q);
-    if (QID.test(q)) out.push({ q, la: str(o.la).slice(0, 200), en: str(o.en).slice(0, 200) });
+    if (QID.test(q)) out.push({ q, la: latinLabel(o.la), en: str(o.en).trim().slice(0, 200) });
   }
   return out;
 }
@@ -44,9 +47,9 @@ export function validatePack(x: unknown): WdPack | null {
   if (!x || typeof x !== 'object') return null;
   const o = x as Record<string, unknown>;
   if (o.license !== 'CC0-1.0' || !o.entries || typeof o.entries !== 'object') return null;
-  const entries: Record<string, WdEntry> = {};
+  const entries: Record<string, WdEntry> = Object.create(null);
   for (const [id, v] of Object.entries(o.entries as Record<string, unknown>)) {
-    if (!v || typeof v !== 'object') continue;
+    if (!validId(id) || !v || typeof v !== 'object') continue;
     const e = v as Record<string, unknown>;
     const q = str(e.wikidata);
     if (!QID.test(q) || e.license !== 'CC0-1.0') continue;
@@ -60,35 +63,39 @@ export function validateNervePack(x: unknown): NervePack | null {
   if (!x || typeof x !== 'object') return null;
   const o = x as Record<string, unknown>;
   if (o.license !== 'CC0-1.0' || !o.entries || typeof o.entries !== 'object') return null;
-  const entries: Record<string, NerveEntry> = {};
-  const kept = new Set<string>();
+  const entries: Record<string, NerveEntry> = Object.create(null);
   for (const [id, v] of Object.entries(o.entries as Record<string, unknown>)) {
-    if (!v || typeof v !== 'object') continue;
+    if (!validId(id) || !v || typeof v !== 'object') continue;
     const e = v as Record<string, unknown>;
     const q = str(e.wikidata);
     if (!QID.test(q) || e.license !== 'CC0-1.0') continue;
     entries[id] = { wikidata: q, branchOf: refs(e.branchOf), partOf: refs(e.partOf), branches: refs(e.branches), innervates: refs(e.innervates), muscles: idList(e.muscles) };
-    kept.add(id);
   }
-  const muscleNerves: Record<string, string[]> = {};
-  if (o.muscleNerves && typeof o.muscleNerves === 'object') {
-    for (const [m, list] of Object.entries(o.muscleNerves as Record<string, unknown>)) {
-      const ok = idList(list).filter((n) => kept.has(n));
-      if (ok.length > 0) muscleNerves[m] = ok;
-    }
+  // Derive the reverse index from validated nerve entries, so the two directions cannot disagree.
+  const muscleNerves: Record<string, string[]> = Object.create(null);
+  for (const [id, entry] of Object.entries(entries)) {
+    for (const muscle of entry.muscles) (muscleNerves[muscle] ??= []).push(id);
   }
   return { retrieved: str(o.retrieved), entries, muscleNerves };
 }
 
 let cached: Promise<WdPack | null> | null = null;
 let cachedNerves: Promise<NervePack | null> | null = null;
-/** Loads the local file once; every later call gets the same result. Offline-safe: a missing file gives null. */
+/** Shares in-flight requests and caches successful reads; failed reads can be retried on a later visit. */
 export function loadWikidata(): Promise<WdPack | null> {
-  if (!cached) cached = fetch('data-wikidata/muscles.json').then((r) => (r.ok ? (r.json() as Promise<unknown>) : null)).then(validatePack).catch(() => null);
+  if (!cached) {
+    const pending = fetch('data-wikidata/muscles.json').then((r) => (r.ok ? (r.json() as Promise<unknown>) : null)).then(validatePack).catch(() => null);
+    cached = pending;
+    void pending.then((p) => { if (!p && cached === pending) cached = null; });
+  }
   return cached;
 }
 export function loadNerves(): Promise<NervePack | null> {
-  if (!cachedNerves) cachedNerves = fetch('data-wikidata/nerves.json').then((r) => (r.ok ? (r.json() as Promise<unknown>) : null)).then(validateNervePack).catch(() => null);
+  if (!cachedNerves) {
+    const pending = fetch('data-wikidata/nerves.json').then((r) => (r.ok ? (r.json() as Promise<unknown>) : null)).then(validateNervePack).catch(() => null);
+    cachedNerves = pending;
+    void pending.then((p) => { if (!p && cachedNerves === pending) cachedNerves = null; });
+  }
   return cachedNerves;
 }
 export function resetWikidataCache(): void { cached = null; cachedNerves = null; }

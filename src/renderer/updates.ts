@@ -11,9 +11,9 @@
 declare const __OSTEO_BUILD__: string | undefined;
 declare const __OSTEO_APP__: string | undefined;
 
-const SITE = 'https://pwndatomic.github.io/Vesalio-Old/';
-const RELEASES = 'https://github.com/PwndAtomic/Vesalio-Old/releases/latest';
-const API = 'https://api.github.com/repos/PwndAtomic/Vesalio-Old/releases/tags/';
+const SITE = 'https://pwndatomic.github.io/Vesalio/';
+const RELEASES = 'https://github.com/PwndAtomic/Vesalio/releases/latest';
+const API = 'https://api.github.com/repos/PwndAtomic/Vesalio/releases/tags/';
 const K_DISMISSED = 'osteo.update.dismissed';
 const K_AUTO = 'osteo.update.auto'; // '1' = the user allowed automatic updating on the site
 const K_AUTO_TRY = 'osteo.update.autotry'; // build id and time of the last automatic reload (prevents a loop)
@@ -105,7 +105,7 @@ function scheduleAuto(latest: string): void {
   autoTimer = window.setInterval(() => {
     if (read(K_AUTO) !== '1') { window.clearInterval(autoTimer); autoTimer = 0; return; }
     if (document.visibilityState !== 'visible' || Date.now() - lastInput < IDLE_MS) return;
-    if (document.querySelector('.modal-backdrop, .ex18-back, .ex18-pop, .ex18-bar, .ex-ruler-chip, .ex-drawbar, textarea:focus, input:focus')) return;
+    if (document.querySelector('[data-study-active="true"], [role="dialog"], .modal-backdrop, .ex18-back, .ex18-pop, .ex18-bar, .ex-ruler-chip, .ex-drawbar, textarea:focus, input:focus')) return;
     window.clearInterval(autoTimer); autoTimer = 0;
     write(K_AUTO_TRY, latest + '|' + Date.now());
     const note = document.createElement('div');
@@ -113,7 +113,10 @@ function scheduleAuto(latest: string): void {
     note.setAttribute('role', 'status');
     note.textContent = T('Vesalio wordt bijgewerkt naar de nieuwste versie...', 'Vesalio is updating to the newest version...');
     document.body.appendChild(note);
-    window.setTimeout(() => location.reload(), 2500);
+    window.setTimeout(() => {
+      if (read(K_AUTO) === '1' && document.visibilityState === 'visible' && Date.now() - lastInput >= IDLE_MS && !document.querySelector('[data-study-active="true"], [role="dialog"], .modal-backdrop, .ex18-back, .ex18-pop, .ex18-bar, .ex-ruler-chip, .ex-drawbar, textarea:focus, input:focus')) location.reload();
+      else { note.remove(); erase(K_AUTO_TRY); scheduleAuto(latest); }
+    }, 2500);
   }, 5000);
 }
 
@@ -146,7 +149,8 @@ async function showAppBanner(latest: string, version: string): Promise<void> {
   const later = document.createElement('button');
   later.type = 'button';
   later.textContent = T('Sluiten', 'Close');
-  later.addEventListener('click', () => { write(K_DISMISSED, latest); box.remove(); });
+  let cleanup: (() => void) | null = null;
+  later.addEventListener('click', () => { cleanup?.(); write(K_DISMISSED, latest); box.remove(); });
   box.append(msg);
 
   const openPage = (): void => { window.open(RELEASES, '_blank'); };
@@ -155,6 +159,7 @@ async function showAppBanner(latest: string, version: string): Promise<void> {
   if (mode === 'windows') {
     main.textContent = T('Nu bijwerken', 'Update now');
     let off: (() => void) | null = null;
+    cleanup = () => off?.();
     main.onclick = () => {
       main.disabled = true;
       msg.textContent = T('Nieuwe versie zoeken...', 'Looking for the new version...');
@@ -194,6 +199,7 @@ async function showAppBanner(latest: string, version: string): Promise<void> {
           const sha = String(a.digest || '').replace(/^sha256:/, '');
           if (!/^[0-9a-f]{64}$/i.test(sha)) { fail(T('het bestand kan niet gecontroleerd worden', 'the file cannot be checked')); return; }
           await P.download({ url: a.browser_download_url, sha256: sha });
+          if (!box.isConnected) return;
           const poll = window.setInterval(() => {
             void (async () => {
               try {
@@ -212,6 +218,7 @@ async function showAppBanner(latest: string, version: string): Promise<void> {
               } catch (e) { window.clearInterval(poll); fail(String(e)); }
             })();
           }, 700);
+          cleanup = () => window.clearInterval(poll);
         } catch (e) { fail(e instanceof Error ? e.message : String(e)); }
       })();
     };

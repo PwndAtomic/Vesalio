@@ -62,6 +62,20 @@ try {
   let appVersion = '';
   try { appVersion = String(JSON.parse(fs.readFileSync('app.config.json', 'utf8')).version || ''); } catch { /* no version in app.config.json */ }
   fs.writeFileSync(OUT + '/version.json', JSON.stringify({ build: BUILD_ID, app: appVersion, at: new Date().toISOString() }));
+  // Cache local app assets and data, not the large GLBs (the existing offline download handles those).
+  const offlineFiles = [];
+  const offlineWalk = (dir) => {
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+      const p = path.join(dir, entry.name);
+      if (entry.isDirectory()) offlineWalk(p);
+      else {
+        const f = path.relative(OUT, p).split(path.sep).join('/');
+        if (!f.endsWith('.glb') && !['sw.js', 'version.json', 'offline-manifest.json', '.nojekyll', 'models/manifest.json'].includes(f)) offlineFiles.push(f);
+      }
+    }
+  };
+  offlineWalk(OUT);
+  fs.writeFileSync(OUT + '/offline-manifest.json', JSON.stringify({ build: BUILD_ID, files: offlineFiles.sort() }));
   const bpModels = files.filter((f) => f.includes('bodyparts3d-set')).length;
   console.log(`Browser folder ready: ${dataFiles} data files, ${bpFiles} BodyParts3D data files, ${asFiles} Anatomy Standard file, ${files.length} models (${bpModels} BodyParts3D, ${modelFiles - files.length} source files), ${(bytes / 1048576).toFixed(0)} MB, ${icons} home-screen icons, model fingerprint ${rev}.`);
   if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, `## Browser build\n${dataFiles} data files, ${bpFiles} BodyParts3D data files, ${files.length} models (${bpModels} BodyParts3D), ${(bytes / 1048576).toFixed(0)} MB. Anatomy Standard pages.json: ${asFiles ? 'included' : 'not included'}. Home-screen icons: ${icons}. Model fingerprint ${rev}. Build id ${BUILD_ID}, app version ${appVersion}.\n`);

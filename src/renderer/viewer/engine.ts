@@ -134,6 +134,8 @@ export class ViewerEngine {
   private fpsCap = 0;
   private lastRenderTime = 0;
   private disposed = false;
+  private readonly extraListeners = new AbortController();
+  private relationMark = false;
   private viewW = 1;
   private viewH = 1;
   private pointer: { x: number; y: number; inside: boolean } = { x: 0, y: 0, inside: false };
@@ -280,6 +282,7 @@ export class ViewerEngine {
       await this.ensureLayer('skeleton');
       if (skeleton.state.load === 'error') error = skeleton.state.error;
     }
+    if (this.disposed) throw new Error('Viewer disposed');
     const fallback = !skeleton || skeleton.state.load !== 'loaded';
     if (fallback) {
       this.fallbackGroup = buildFallbackSkeleton();
@@ -294,8 +297,10 @@ export class ViewerEngine {
     this.recompute();
     this.emit();
     await nextFrame(); await nextFrame();
+    if (this.disposed) throw new Error('Viewer disposed');
     this.invalidate();
     await nextFrame();
+    if (this.disposed) throw new Error('Viewer disposed');
     const rendered = this.checkRendered();
     { // one line that tells whether something is on screen: shows up in the log
       const visible = [...this.entries.values()].filter((e) => e.root.visible).length;
@@ -321,8 +326,10 @@ export class ViewerEngine {
       this.preload.label = L.info.latin;
       this.emit();
       await this.whenIdle();
+      if (this.disposed) return;
       await this.ensureLayer(L.info.id);
-      if (L.state.load === 'loaded' && (navigator.hardwareConcurrency || 8) > 4) { await this.whenIdle(); this.warmUp(L); }
+      if (this.disposed) return;
+      if (L.state.load === 'loaded' && (navigator.hardwareConcurrency || 8) > 4) { await this.whenIdle(); if (this.disposed) return; this.warmUp(L); }
       this.preload.done++;
       this.emit();
       await nextFrame();
@@ -367,7 +374,7 @@ export class ViewerEngine {
 
   ensureLayer(id: LayerId): Promise<void> {
     const rt = this.layers.get(id);
-    if (!rt) return Promise.resolve();
+    if (!rt || this.disposed) return Promise.resolve();
     if (rt.state.load === 'loaded' || rt.state.load === 'unavailable') return Promise.resolve();
     if (rt.promise) return rt.promise;
     rt.state.load = 'loading';
@@ -376,7 +383,7 @@ export class ViewerEngine {
     rt.promise = this.loadLayer(rt)
       .then(() => { rt.state.load = 'loaded'; })
       .catch((e: unknown) => { rt.state.load = 'error'; rt.state.error = String(e); window.osteo.log('error', `layer ${id}: ${String(e)}`); })
-      .finally(() => { rt.promise = null; this.recompute(); this.emit(); });
+      .finally(() => { rt.promise = null; if (!this.disposed) { this.recompute(); this.emit(); } });
     return rt.promise;
   }
 
@@ -440,6 +447,7 @@ export class ViewerEngine {
       scene = gltf.scene;
       this.normalize(scene, tf, rt.info.id);
     }
+    if (this.disposed) return;
     rt.group.add(scene);
     scene.updateMatrixWorld(true);
     { // log where this layer sits in the world, to check that layers from different files line up
@@ -448,6 +456,7 @@ export class ViewerEngine {
       window.osteo.log('info', `bounds ${rt.info.id}: size (${f(sz)}) m, center (${f(ce)}) m`);
     }
     await this.registerEntries(rt, scene, mapping ?? {});
+    if (this.disposed) return;
     if (zana) { // meshes that belong to no structure of this layer (the other layer of a shared file) are not shown
       for (const m of rt.unmapped) m.removeFromParent();
       rt.unmapped.length = 0; rt.unmappedMaterials.length = 0;
@@ -881,7 +890,7 @@ export class ViewerEngine {
 
   /** Drops the selection (and a single-part view) and leaves the camera where it is. */
   deselect(): void {
-    if (this.isolatedIds) { this.isolatedIds = null; this.recompute(); }
+    if (this.isolatedIds) { this.relationMark = false; this.isolatedIds = null; this.recompute(); }
     this.clearSelection();
   }
 
@@ -967,6 +976,7 @@ export class ViewerEngine {
     const L = this.layers.get(e.layer);
     if (!L || !L.state.visible) return 0;
     const s = e.structure;
+    if (this.relationMark && this.isolatedIds) return this.isolatedIds.has(e.id) ? 1 : 0;
     if (this.hidden.has(e.id)) return 0;
     if (this.isolatedIds && !this.isolatedIds.has(e.id)) return 0;
     if (this.tools.bodyPart && s.bodyPart !== this.tools.bodyPart && !this.selectionMembers.has(e.id)) return 0;
@@ -1092,8 +1102,8 @@ export class ViewerEngine {
   }
 
   hideStructure(id: string): void { this.hidden.add(id); if (this.selectionId === id) this.clearSelection(); this.recompute(); this.emit(); }
-  isolateStructure(id: string | null): void { this.isolatedIds = id ? new Set([id]) : null; this.recompute(); this.emit(); }
-  showAll(): void { this.hidden.clear(); this.isolatedIds = null; this.recompute(); this.emit(); }
+  isolateStructure(id: string | null): void { this.relationMark = false; this.isolatedIds = id ? new Set([id]) : null; this.recompute(); this.emit(); }
+  showAll(): void { this.relationMark = false; this.hidden.clear(); this.isolatedIds = null; this.recompute(); this.emit(); }
 
   setTools(patch: Partial<ToolState>): void {
     const prev = this.tools;
@@ -1626,15 +1636,15 @@ export class ViewerEngine {
   setCourseClick(h: ((id: string | null) => void) | null): void { this.courseClick = h; }
 
   /** Course: shows only these structures, lights the ones to learn and turns the camera to them (angle in degrees around the body, 0 = from the front). */
-  courseShow(only: string[], highlight: string[], focus: string[], angle: number | null): void {
+  courseShow(only: string[], highlight: string[], focus: string[], angle: number | null, preserveSelection = false): void {
+    this.relationMark = preserveSelection;
     const layers = new Set<string>();
     for (const id of [...only, ...highlight]) { const en = this.entries.get(id); if (en) layers.add(en.layer); }
     for (const l of layers) { const rt = this.layers.get(l as LayerId); if (rt && !rt.state.visible) { rt.state.visible = true; rt.group.visible = true; } }
     const shown = new Set<string>([...only, ...highlight]);
     this.isolatedIds = shown.size > 0 ? shown : null;
     this.recompute();
-    const hi = new Set(highlight);
-    for (const en of this.entries.values()) { en.glow.target = hi.has(en.id) ? 0.9 : (en.id === this.selectionId ? 0.55 : 0); this.applyEntry(en); }
+
     const ids = (focus.length ? focus : highlight.length ? highlight : only).filter((id) => this.entries.has(id));
     const box = new THREE.Box3();
     for (const id of ids) { const en = this.entries.get(id); if (en) box.union(new THREE.Box3().setFromObject(en.root)); }
@@ -1643,9 +1653,11 @@ export class ViewerEngine {
       const a = THREE.MathUtils.degToRad(angle ?? 0);
       this.camera.position.copy(c).add(new THREE.Vector3(Math.sin(a), 0.12, Math.cos(a)).normalize().multiplyScalar(3));
       this.controls.target.copy(c);
-      this.setFocus({ kind: 'body' }, { record: false, keepCamera: true });
+      if (!preserveSelection) this.setFocus({ kind: 'body' }, { record: false, keepCamera: true });
       this.fitCameraToBox(box, true, true, 1.25);
     }
+    const hi = new Set(highlight);
+    for (const en of this.entries.values()) { en.glow.target = hi.has(en.id) ? 0.9 : (en.id === this.selectionId ? 0.55 : 0); this.applyEntry(en); }
     this.shadowDirty = true; this.invalidate(); this.emit();
   }
 
@@ -1700,7 +1712,10 @@ export class ViewerEngine {
     this.rigZoom(f, 16);
   }
 
+  clearRelationMark(): void { if (this.relationMark) this.courseClear(); }
+
   courseClear(): void {
+    this.relationMark = false;
     this.isolatedIds = null;
     for (const en of this.entries.values()) { en.glow.target = en.id === this.selectionId ? 0.55 : 0; this.applyEntry(en); }
     this.recompute(); this.invalidate(); this.emit();
@@ -2188,7 +2203,7 @@ export class ViewerEngine {
       const had = this.selectionId !== null || this.focus.kind === 'structure' || !!this.isolatedIds; // looked at now, before the engine's own Esc handling clears it
       if (!had) return;
       window.setTimeout(() => { if (!this.disposed) this.goHome(false); }, 20);
-    }, true);
+    }, { capture: true, signal: this.extraListeners.signal });
   }
 
   /** Phone start: the whole body seen from the front, fitted by its height in the free part of the screen (between the top bar and the tab bar or sheet). */
@@ -2401,6 +2416,7 @@ export class ViewerEngine {
 
   dispose(): void {
     this.disposed = true;
+    this.extraListeners.abort();
     window.clearTimeout(this.historyTimer);
     this.clearFeedbackTimers();
     this.renderer.setAnimationLoop(null);

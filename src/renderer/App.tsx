@@ -40,8 +40,8 @@ type Dialog = null | 'settings' | 'palette' | 'shortcuts' | 'about';
 /** The part of the viewer that the nerve/muscle marking uses (the same calls as "Toon in 3D" in the MRCS notes). */
 interface MarkApi {
   ensureLayer(id: LayerId): Promise<void>;
-  courseShow?: (only: string[], highlight: string[], focus: string[], angle: number | null) => void;
-  courseClear?: () => void;
+  courseShow?: (only: string[], highlight: string[], focus: string[], angle: number | null, preserveSelection?: boolean) => void;
+  clearRelationMark?: () => void;
 }
 
 export function App() {
@@ -76,8 +76,10 @@ export function App() {
 
   // ---- bootstrap, system preferences, voices
   useEffect(() => {
+    let alive = true;
     window.osteo.bootstrap()
       .then((b) => {
+        if (!alive) return;
         setBoot(b); setSettings(b.settings); setProgress(b.progress); setPresentation(b.presentationMode);
         quizRef.current = b.quiz; setQuiz(b.quiz);
         if (b.session) setPanels(window.innerWidth > 760 ? b.session.panels : { ...b.session.panels, infoOpen: false });
@@ -85,16 +87,15 @@ export function App() {
         if (rec.includes('defaults')) setToast(t(b.settings.language, 'recoveredDefaults'));
         else if (rec.includes('backup')) setToast(t(b.settings.language, 'recoveredBackup'));
       })
-      .catch((e) => { setFatal(String(e)); window.osteo.log('error', 'bootstrap failed: ' + String(e)); });
+      .catch((e) => { if (alive) setFatal(String(e)); window.osteo.log('error', 'bootstrap failed: ' + String(e)); });
     const unsub = window.osteo.onPresentationChanged(setPresentation);
     const dm = window.matchMedia('(prefers-color-scheme: dark)'), rm = window.matchMedia('(prefers-reduced-motion: reduce)');
     const onDm = (e: MediaQueryListEvent) => setSystemDark(e.matches), onRm = (e: MediaQueryListEvent) => setSystemReduce(e.matches);
     dm.addEventListener('change', onDm); rm.addEventListener('change', onRm);
-    if (speechAvailable()) {
-      const sync = () => setVoicesReady(window.speechSynthesis.getVoices().length > 0);
-      sync(); window.speechSynthesis.addEventListener('voiceschanged', sync);
-    }
-    return () => { unsub(); dm.removeEventListener('change', onDm); rm.removeEventListener('change', onRm); };
+    const speech = speechAvailable() ? window.speechSynthesis : null;
+    const sync = () => setVoicesReady((speech?.getVoices().length ?? 0) > 0);
+    if (speech) { sync(); speech.addEventListener('voiceschanged', sync); }
+    return () => { alive = false; unsub(); dm.removeEventListener('change', onDm); rm.removeEventListener('change', onRm); speech?.removeEventListener('voiceschanged', sync); };
   }, []);
 
   const dark = !settings || settings.theme === 'dark' || (settings.theme === 'system' && systemDark);
@@ -181,12 +182,12 @@ export function App() {
     setQuiz(next);
     window.clearTimeout(quizTimer.current);
     if (immediate) void window.osteo.saveQuiz(next).catch((e: unknown) => window.osteo.log('error', String(e)));
-    else quizTimer.current = window.setTimeout(() => { if (quizRef.current) void window.osteo.saveQuiz(quizRef.current); }, 900);
+    else quizTimer.current = window.setTimeout(() => { if (quizRef.current) void window.osteo.saveQuiz(quizRef.current).catch((e: unknown) => window.osteo.log('error', String(e))); }, 900);
   }, []);
   useEffect(() => {
-    const flush = () => { if (quizRef.current) void window.osteo.saveQuiz(quizRef.current); };
+    const flush = () => { if (quizRef.current) void window.osteo.saveQuiz(quizRef.current).catch((e: unknown) => window.osteo.log('error', String(e))); };
     window.addEventListener('beforeunload', flush);
-    return () => window.removeEventListener('beforeunload', flush);
+    return () => { window.clearTimeout(quizTimer.current); window.removeEventListener('beforeunload', flush); };
   }, []);
   const enterQuiz = useCallback(() => { if (!engine) return; setTour(false); engine.setQuizMode(true); setMode('quiz'); setSidebarOpen(true); setDialog(null); }, [engine]);
   const enterFlash = useCallback(() => { if (!engine) return; setTour(false); engine.setQuizMode(true); setMode('flash'); setSidebarOpen(true); setDialog(null); }, [engine]);
@@ -226,8 +227,8 @@ export function App() {
     if (!engine || !boot) return;
     const s = boot.layers.flatMap((l) => l.structures).find((x) => x.id === id);
     if (!s) return;
+    engine.setLayerVisible(s.layer, true);
     if (!engine.hasEntry(id)) {
-      engine.setLayerVisible(s.layer, true);
       await engine.ensureLayer(s.layer);
     }
     if (!engine.hasEntry(id)) { setToast(`${t(lang, 'layerUnavailableTitle')}: ${s.layer}`); return; }
@@ -235,22 +236,30 @@ export function App() {
   }, [engine, boot, lang]);
 
   // Light up a nerve and the muscles it innervates (or the other way round): the same calls as "Toon in 3D" in the MRCS notes. Without those calls the first structure is selected instead.
+  const markRequest = useRef(0);
   const markStructures = useCallback(async (ids: string[]) => {
     if (!engine || !boot) return;
+    const request = ++markRequest.current;
     const byId = new Map<string, Structure>();
     for (const l of boot.layers) for (const s of l.structures) byId.set(s.id, s);
     const list = [...new Set(ids)].map((id) => byId.get(id)).filter((s): s is Structure => !!s);
     if (list.length === 0) return;
     const api = engine as unknown as MarkApi;
     if (typeof api.courseShow !== 'function') { void goToStructure(list[0].id, false); return; }
-    for (const layer of new Set(list.map((s) => s.layer))) {
-      engine.setLayerVisible(layer, true);
-      await api.ensureLayer(layer);
-    }
-    const marked = list.map((s) => s.id);
-    api.courseShow([], marked, marked, null);
+    try {
+      for (const layer of new Set(list.map((s) => s.layer))) {
+        if (request !== markRequest.current) return;
+        engine.setLayerVisible(layer, true);
+        await api.ensureLayer(layer);
+      }
+      if (request !== markRequest.current) return;
+      const marked = list.map((s) => s.id).filter((id) => engine.hasEntry(id));
+      if (!marked.length) return;
+      api.courseShow([], marked, marked, null, true);
+    } catch (e) { window.osteo.log('error', String(e)); }
   }, [engine, boot, goToStructure]);
-  const clearMarking = useCallback(() => { (engine as unknown as MarkApi | null)?.courseClear?.(); }, [engine]);
+  const clearMarking = useCallback(() => { ++markRequest.current; (engine as unknown as MarkApi | null)?.clearRelationMark?.(); }, [engine]);
+  useEffect(() => () => { ++markRequest.current; }, [engine]);
 
   const pickHit = useCallback((hit: SearchHit, query: string) => {
     if (query.trim()) op({ type: 'addSearch', query });
@@ -326,7 +335,7 @@ export function App() {
   const diag = () => { void navigator.clipboard.writeText(JSON.stringify({ app: boot.config.fullName, version: boot.config.version, windowsBuild: boot.windowsBuild, userAgent: navigator.userAgent, report }, null, 2)).then(() => setToast(t(lang, 'copied'))); };
 
   return (
-    <div className={'app' + (presentation ? ' presentation' : '') + (phone ? ' phone' : '')}>
+    <div data-study-active={mode !== 'explore' || tour || presentation ? 'true' : undefined} className={'app' + (presentation ? ' presentation' : '') + (phone ? ' phone' : '')}>
       {!presentation && !phone && (
         <TopBar
           lang={lang} shortName={boot.config.shortName} fullName={boot.config.fullName}
@@ -393,7 +402,7 @@ export function App() {
             <PhoneChrome lang={lang} boot={boot} vs={state} engine={engine} mode={mode} selectionId={selectionId} nameDisplay={settings.nameDisplay}
               layers={<LeftPanel lang={lang} boot={boot} vs={state} engine={engine} progress={progress} thumbs={null} tab={leftTab} onTab={(tab) => setPanels({ ...panels, leftTab: tab })} onPick={(id) => void goToStructure(id, false)} />}
               info={<InfoPanel lang={lang} boot={boot} selectionId={selectionId} nameDisplay={settings.nameDisplay} pronunciation={settings.pronunciation} voicesReady={voicesReady} progress={progress} loading={!ui}
-                onToggleFavorite={(id) => op({ type: 'toggleFavorite', id })} onToggleLearned={(id) => op({ type: 'setLearned', id, learned: !progress.learned[id] })} onClose={() => engine.deselect()} />}
+                onToggleFavorite={(id) => op({ type: 'toggleFavorite', id })} onToggleLearned={(id) => op({ type: 'setLearned', id, learned: !progress.learned[id] })} onClose={() => engine.deselect()} onPick={(id) => void goToStructure(id, false)} onMark={(ids) => void markStructures(ids)} onClearMark={clearMarking} />}
               tools={<ToolsPanel lang={lang} boot={boot} vs={state} engine={engine} />}
               modePanel={mode !== 'explore' && quiz ? (
                 <Suspense fallback={<Skeleton lines={6} label={t(lang, 'loading')} />}>

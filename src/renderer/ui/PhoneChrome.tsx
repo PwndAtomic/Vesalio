@@ -3,6 +3,7 @@
 // In a quiz or with flashcards the top bar is gone and the sheet is small, so most of the screen is 3D.
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import type { Bootstrap, LayerId, Settings, Structure } from '../../shared/types';
+import { bodyPartsAvailable } from '../extras/modelSwitch';
 import { BODY_PARTS } from '../../shared/bodyParts';
 import { t, type Lang } from '../i18n';
 import type { ViewerEngine } from '../viewer/engine';
@@ -112,6 +113,8 @@ export function PhoneChrome(p: Props) {
   const [view, setView] = useState<StudyView>('ventral');
   const [part, setPart] = useState<string | null>(null);
   const [modelOpen, setModelOpen] = useState(false);
+  const [bpReady, setBpReady] = useState(false);
+  useEffect(() => { if (!modelOpen) return; let alive = true; void bodyPartsAvailable().then((ok) => { if (alive) setBpReady(ok); }); return () => { alive = false; }; }, [modelOpen]);
   const [switching, setSwitching] = useState<ModelId | null>(null);
   const [moving, setMoving] = useState(false);
   const moveApi = engine as unknown as { setMoveMode(on: boolean): void; resetMoves(): void };
@@ -171,6 +174,7 @@ export function PhoneChrome(p: Props) {
   const leaveStudy = (): void => { engine.setTools({ bodyPart: null }); setPart(null); setSheet(null); };
   const switchModel = (next: ModelId): void => {
     if (next === model) { setModelOpen(false); return; }
+    if (next === 'bodyparts3d' && !bpReady) return;
     setModelOpen(false);
     setSwitching(next);
     window.setTimeout(() => { try { localStorage.setItem(MODEL_KEY, next); } catch { /* storage not available */ } window.location.reload(); }, 320);
@@ -220,11 +224,12 @@ export function PhoneChrome(p: Props) {
             <h2>{nl ? 'Anatomisch model' : 'Anatomical model'}</h2>
             <div className="mcards">
               {MODELS.map((m) => (
-                <button key={m.id} className={'mcard' + (m.id === model ? ' on' : '')} onClick={() => switchModel(m.id)}>
+                <button key={m.id} className={'mcard' + (m.id === model ? ' on' : '')} disabled={m.id === 'bodyparts3d' && m.id !== model && !bpReady} onClick={() => switchModel(m.id)}>
                   <i className={'ptop-dot big ' + m.id} />
                   <span className="mcard-text">
                     <strong>{m.name}</strong>
                     <span>{nl ? m.nl : m.en}</span>
+                    {m.id === 'bodyparts3d' && m.id !== model && !bpReady && <em>{nl ? 'Niet beschikbaar' : 'Unavailable'}</em>}
                     {m.id === model && <em>{total} {nl ? 'structuren geladen' : 'structures loaded'}</em>}
                   </span>
                   <span className="mcard-check">{m.id === model ? '✓' : ''}</span>

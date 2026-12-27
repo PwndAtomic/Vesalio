@@ -46,8 +46,8 @@ export function WikidataBlock({ lang, structureId, isMuscle, isNerve, has, nameO
   // The marking on the 3D model belongs to this panel: it is removed when another structure is chosen or the panel closes.
   useEffect(() => () => { if (marked.current) clearRef.current?.(); }, []);
 
-  const choose = (v: boolean): void => { setOn(v); writeEnabled(v); };
-  const mark = (ids: string[]): void => { marked.current = true; onMark?.(ids); };
+  const choose = (v: boolean): void => { if (!v && marked.current) { marked.current = false; onClearMark?.(); } setOn(v); writeEnabled(v); };
+  const mark = (ids: string[]): void => { if (onMark) { marked.current = true; onMark(ids); } };
   const unmark = (): void => { marked.current = false; onClearMark?.(); };
 
   if (!relevant) return null;
@@ -63,15 +63,15 @@ export function WikidataBlock({ lang, structureId, isMuscle, isNerve, has, nameO
   const badge = nl ? WD_BADGE.nl : WD_BADGE.en;
   const links = (ids: string[]) => (
     <ul className="plain-list">
-      {ids.map((id) => <li key={id}><button type="button" className="wd-pick" onClick={() => onPick?.(id)}>{nameOf(id)}</button></li>)}
+      {ids.map((id) => <li key={id}>{onPick ? <button type="button" className="wd-pick" onClick={() => onPick(id)}>{nameOf(id)}</button> : nameOf(id)}</li>)}
     </ul>
   );
-  const actions = (label: string, ids: string[]) => (
+  const actions = (label: string, ids: string[]) => onMark && onClearMark ? (
     <div className="wd-actions">
       <button type="button" className="wd-toggle" onClick={() => mark([structureId, ...ids])}>{label}</button>
       <button type="button" className="wd-toggle" onClick={unmark}>{nt.clear}</button>
     </div>
-  );
+  ) : null;
   const frame = (title: string, itemQ: string | null, body: JSX.Element) => {
     const itemUrl = itemQ ? wikidataUrl(itemQ) : null;
     return (

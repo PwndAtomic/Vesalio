@@ -185,6 +185,19 @@
       "bundled": true,
       "status": "One scan per region (abdomen, pelvis, brain, shoulder) was taken from version 3.0.0 only (versions 1 and 2 are CC BY-NC-SA and are not used). Changes: slices selected, cropped, windowed and resized to WebP; the per-structure masks were merged into one label picture per slice (scripts/ct-mri-build.py). Which case is used is written in the series file (public/ct/mri-*.json).",
       "usedFor": "MRI slices with structure names (CT tab)"
+    },
+    {
+      "id": "wikidata",
+      "kind": "dataset",
+      "name": "Wikidata",
+      "author": "Wikidata contributors",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "sourceUrl": "https://www.wikidata.org/wiki/Wikidata:Main_Page",
+      "attribution": "Wikidata contributors (CC0 1.0)",
+      "bundled": true,
+      "status": "Local snapshot, matched to model IDs. Anatomical statements and matches are not independently verified.",
+      "usedFor": "Supplementary muscle and nerve data"
     }
   ]
 }

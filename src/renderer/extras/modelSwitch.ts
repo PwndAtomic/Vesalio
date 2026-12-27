@@ -5,15 +5,25 @@ const KEY = 'osteo.modelSet';
 const isNl = (): boolean => (document.documentElement.lang || navigator.language || 'en').toLowerCase().startsWith('nl');
 const T = (a: string, b: string): string => (isNl() ? a : b);
 
-let available: boolean | null = null;
-function check(): Promise<boolean> {
-  if (available !== null) return Promise.resolve(available);
-  return fetch('data-bp/layers.json', { method: 'HEAD' }).then((r) => r.ok).catch(() => false).then((v) => { available = v; return v; });
+let available: Promise<boolean> | null = null;
+export function bodyPartsAvailable(): Promise<boolean> {
+  if (!available) {
+    const pending = Promise.all([fetch('data-bp/layers.json'), fetch('models/manifest.json')]).then(async ([data, manifest]) => {
+      if (!data.ok || !manifest.ok) return false;
+      const d = await data.json() as { layers?: { id: string; modelFolder: string; modelFile: string }[] };
+      const m = await manifest.json() as { files?: string[] };
+      const skeleton = Array.isArray(d.layers) ? d.layers.find((l) => l.id === 'skeleton') : undefined;
+      return !!skeleton && Array.isArray(m.files) && m.files.includes('models/' + skeleton.modelFolder + '/' + skeleton.modelFile);
+    }).catch(() => false);
+    available = pending;
+    void pending.then((ok) => { if (!ok && available === pending) available = null; });
+  }
+  return available;
 }
 
 const current = (): 'z-anatomy' | 'bodyparts3d' => { try { return localStorage.getItem(KEY) === 'bodyparts3d' ? 'bodyparts3d' : 'z-anatomy'; } catch { return 'z-anatomy'; } };
-const choose = (v: 'z-anatomy' | 'bodyparts3d'): void => {
-  if (v === current()) return;
+const choose = async (v: 'z-anatomy' | 'bodyparts3d'): Promise<void> => {
+  if (v === current() || (v === 'bodyparts3d' && !await bodyPartsAvailable())) return;
   try { localStorage.setItem(KEY, v); } catch { /* storage not available */ }
   window.location.reload();
 };
@@ -32,7 +42,8 @@ function build(): HTMLElement {
     b.type = 'button'; b.setAttribute('role', 'radio'); b.textContent = text; b.dataset.model = id;
     const on = current() === id;
     b.setAttribute('aria-checked', String(on)); b.className = on ? 'selected' : '';
-    b.addEventListener('click', () => choose(id));
+    b.disabled = id === 'bodyparts3d' && !on;
+    b.addEventListener('click', () => { void choose(id); });
     return b;
   };
   seg.append(mk('z-anatomy', 'Z-Anatomy'), mk('bodyparts3d', 'BodyParts3D'));
@@ -40,9 +51,9 @@ function build(): HTMLElement {
   note.className = 'muted small ex-model-note';
   note.style.display = 'none';
   row.append(label, seg, note);
-  void check().then((ok) => {
-    if (ok) return;
+  void bodyPartsAvailable().then((ok) => {
     const bp = seg.querySelector<HTMLButtonElement>('[data-model="bodyparts3d"]');
+    if (ok) { if (bp) bp.disabled = false; return; }
     if (bp && current() !== 'bodyparts3d') { bp.disabled = true; bp.title = T('Niet beschikbaar in deze versie', 'Not available in this version'); }
     note.textContent = T('BodyParts3D zit niet in deze versie van de app.', 'BodyParts3D is not part of this version of the app.');
     note.style.display = 'block';

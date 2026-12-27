@@ -110,6 +110,14 @@ Generated from CREDITS.json by scripts/generate-legal.mjs. Do not edit by hand.
 - Used for: MRI slices with structure names (CT tab)
 - Status: One scan per region (abdomen, pelvis, brain, shoulder) was taken from version 3.0.0 only (versions 1 and 2 are CC BY-NC-SA and are not used). Changes: slices selected, cropped, windowed and resized to WebP; the per-structure masks were merged into one label picture per slice (scripts/ct-mri-build.py). Which case is used is written in the series file (public/ct/mri-*.json).
 
+### Wikidata
+- Attribution: Wikidata contributors (CC0 1.0)
+- Author: Wikidata contributors
+- License: CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/)
+- Source: https://www.wikidata.org/wiki/Wikidata:Main_Page
+- Used for: Supplementary muscle and nerve data
+- Status: Local snapshot, matched to model IDs. Anatomical statements and matches are not independently verified.
+
 ## Not included (source, candidate or user-supplied)
 
 ### Terminologia Anatomica, second edition (TA2)

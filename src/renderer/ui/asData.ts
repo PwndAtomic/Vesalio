@@ -106,6 +106,8 @@ export async function loadAS(): Promise<Data | null> {
     if (!bundled) for (const p of local.pages) { if (p.thumb) p.thumb = BASES[0] + p.thumb; for (const f of p.figures ?? []) { f.a = BASES[0] + f.a; if (f.b) f.b = BASES[0] + f.b; } }
     return local;
   })();
-  const d = await raw;
+  const pending = raw;
+  const d = await pending.catch(() => null);
+  if (!d && raw === pending) raw = null;
   return d ? localize(JSON.parse(JSON.stringify(d)) as Data) : null;
 }

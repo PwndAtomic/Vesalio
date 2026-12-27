@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import type { Lang } from '../i18n';
 import { Icon } from './States';
-import { loadAS, shortName } from './asData';
+import { loadAS, shortName, asProblem } from './asData';
 import { ASQuiz2 } from './ASQuiz';
 import '../atlas2.css';
 
@@ -13,10 +13,8 @@ interface ASTerm { la: string; en: string }
 interface ASPage { id: string; url: string; title: string; section: string; group: string; blocks: ASBlock[]; figures: ASFigure[]; terms: ASTerm[] }
 interface ASData { source: string; site: string; license: string; licenseUrl: string; date: string; pages: ASPage[] }
 
-let loading: Promise<ASData | null> | null = null;
-const loadData = (): Promise<ASData | null> => (loading ??= (loadAS() as Promise<ASData | null>));
 const pretty = (s: string): string => { const t = s.replace(/-/g, ' ').trim(); return t.charAt(0).toUpperCase() + t.slice(1); };
-const shuffle = <T,>(a: T[]): T[] => { const b = [...a]; for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
+
 
 export function AnatomyStandard({ lang, onClose, switcher }: { lang: Lang; onClose: () => void; switcher: ReactNode }) {
   const nl = lang === 'nl';
@@ -25,7 +23,8 @@ export function AnatomyStandard({ lang, onClose, switcher }: { lang: Lang; onClo
   const [section, setSection] = useState('all');
   const [limit, setLimit] = useState(80);
   const [openId, setOpenId] = useState<string | null>(null);
-  useEffect(() => { void loadData().then(setData); }, []);
+  const [attempt, setAttempt] = useState(0);
+  useEffect(() => { let alive = true; void loadAS().then((p) => { if (alive) setData(p as ASData | null); }).catch(() => { if (alive) setData(null); }); return () => { alive = false; }; }, [attempt]);
 
   const pages = data && data !== 'loading' ? data.pages : [];
   const sections = useMemo(() => [...new Set(pages.map((p) => p.group ? `${p.section}/${p.group}` : p.section))].sort(), [pages]);
@@ -55,7 +54,7 @@ export function AnatomyStandard({ lang, onClose, switcher }: { lang: Lang; onClo
       </header>
       {switcher}
       {data === 'loading' && <div className="atlas-empty"><span className="spinner" /></div>}
-      {data === null && <div className="atlas-empty">{nl ? 'De Anatomy Standard-pagina’s konden niet worden geladen.' : 'The Anatomy Standard pages could not be loaded.'}{asProblem() && <small style={{ display: 'block', marginTop: 8, opacity: 0.7 }}>{asProblem()}</small>}</div>}
+      {data === null && <div className="atlas-empty">{nl ? 'De Anatomy Standard-pagina’s konden niet worden geladen.' : 'The Anatomy Standard pages could not be loaded.'}{asProblem() && <small style={{ display: 'block', marginTop: 8, opacity: 0.7 }}>{asProblem()}</small>}<button className="chip" onClick={() => { setData('loading'); setAttempt((n) => n + 1); }}>{nl ? 'Opnieuw proberen' : 'Try again'}</button></div>}
       {data && data !== 'loading' && (
         <>
           <div className="atlas-search"><Icon name="search" size={18} /><input value={query} onChange={(e) => { setQuery(e.target.value); setLimit(80); }} placeholder={nl ? 'Zoek een pagina of term' : 'Search a page or term'} inputMode="search" /></div>
@@ -160,79 +159,3 @@ function ASPageView({ lang, p, meta, allTerms, onBack, onPrev, onNext }: { lang:
   );
 }
 
-interface TQ { prompt: string; answer: string; options: string[]; la: boolean }
-
-function ASQuiz({ lang, p, allTerms, markupFigs }: { lang: Lang; p: ASPage; allTerms: ASTerm[]; markupFigs: ASFigure[] }) {
-  const nl = lang === 'nl';
-  const [mode, setMode] = useState<'menu' | 'terms' | 'pictures'>('menu');
-  const [round, setRound] = useState(0);
-  const [i, setI] = useState(0);
-  const [picked, setPicked] = useState<string | null>(null);
-  const [score, setScore] = useState(0);
-  const [reveal, setReveal] = useState(false);
-
-  const questions = useMemo<TQ[]>(() => {
-    const usable = p.terms.filter((t) => t.la && t.en && t.la !== t.en);
-    if (usable.length < 2) return [];
-    const pool = shuffle(allTerms.filter((t) => t.la && t.en && !usable.some((u) => u.la === t.la)));
-    return shuffle(usable).slice(0, 10).map((t, n): TQ => {
-      const la = n % 2 === 0;
-      const same = shuffle(usable.filter((u) => u.la !== t.la));
-      const others = [...same, ...pool].slice(0, 3);
-      const options = shuffle([la ? t.en : t.la, ...others.map((o) => (la ? o.en : o.la))]).filter((v, k, a) => a.indexOf(v) === k);
-      return { prompt: la ? t.la : t.en, answer: la ? t.en : t.la, options, la: !la };
-    });
-  }, [p, allTerms, round]); // eslint-disable-line react-hooks/exhaustive-deps
-
-  const reset = (m: 'menu' | 'terms' | 'pictures'): void => { setMode(m); setRound((n) => n + 1); setI(0); setPicked(null); setScore(0); setReveal(false); };
-  if (questions.length === 0 && markupFigs.length === 0) return null;
-
-  if (mode === 'menu') {
-    return (
-      <section className="atlas-quiz">
-        <h3>{nl ? 'Test jezelf' : 'Test yourself'}</h3>
-        <div className="as-quiz-menu">
-          {questions.length > 0 && <button className="study-test" onClick={() => reset('terms')}><Icon name="check" size={18} />{nl ? `Termen (${questions.length} vragen)` : `Terms (${questions.length} questions)`}</button>}
-          {markupFigs.length > 0 && <button className="study-test alt" onClick={() => reset('pictures')}><Icon name="box" size={18} />{nl ? `Afbeeldingen zonder namen (${markupFigs.length})` : `Pictures without names (${markupFigs.length})`}</button>}
-        </div>
-      </section>
-    );
-  }
-  if (mode === 'terms') {
-    if (i >= questions.length) {
-      return (<section className="atlas-quiz"><h3>{nl ? 'Klaar' : 'Done'}</h3><p className="atlas-score">{score} / {questions.length}</p><button className="study-test" onClick={() => reset('terms')}>{nl ? 'Opnieuw' : 'Again'}</button><button className="chip" onClick={() => reset('menu')}>{nl ? 'Terug' : 'Back'}</button></section>);
-    }
-    const q = questions[i];
-    return (
-      <section className="atlas-quiz">
-        <h3>{nl ? 'Vraag' : 'Question'} {i + 1} / {questions.length}</h3>
-        <p className="atlas-q" lang={q.la ? 'en' : 'la'}>{q.prompt}</p>
-        <div className="atlas-options">
-          {q.options.map((o) => <button key={o} lang={q.la ? 'la' : 'en'} className={picked === null ? '' : o === q.answer ? 'good' : o === picked ? 'bad' : 'dim'} onClick={() => { if (picked === null) { setPicked(o); if (o === q.answer) setScore((n) => n + 1); } }}>{o}</button>)}
-        </div>
-        {picked !== null && (
-          <div className="atlas-fb"><span>{picked === q.answer ? (nl ? 'Goed!' : 'Correct!') : (nl ? 'Het juiste antwoord: ' : 'Correct answer: ') + q.answer}</span>
-            <button className="chip on" onClick={() => { setPicked(null); setI((n) => n + 1); }}>{i + 1 >= questions.length ? (nl ? 'Uitslag' : 'Result') : (nl ? 'Volgende' : 'Next')}</button></div>
-        )}
-      </section>
-    );
-  }
-  if (i >= markupFigs.length) {
-    return (<section className="atlas-quiz"><h3>{nl ? 'Klaar' : 'Done'}</h3><p className="atlas-score">{score} / {markupFigs.length}</p><button className="study-test" onClick={() => reset('pictures')}>{nl ? 'Opnieuw' : 'Again'}</button><button className="chip" onClick={() => reset('menu')}>{nl ? 'Terug' : 'Back'}</button></section>);
-  }
-  const f = markupFigs[i];
-  return (
-    <section className="atlas-quiz">
-      <h3>{nl ? 'Afbeelding' : 'Picture'} {i + 1} / {markupFigs.length}</h3>
-      <p className="atlas-q">{nl ? 'Noem in gedachten alle onderdelen, en controleer dan.' : 'Name every part in your head, then check.'}</p>
-      <div className="as-img">
-        <img className="as-a" src={f.a} alt="" draggable={false} />
-        {f.b && <img className={'as-b' + (reveal ? ' on' : '')} src={f.b} alt="" draggable={false} />}
-      </div>
-      {!reveal ? <button className="study-test" onClick={() => setReveal(true)}>{nl ? 'Toon de namen' : 'Show the names'}</button> : (
-        <div className="atlas-fb"><span>{nl ? 'Wist je alles?' : 'Did you know them all?'}</span>
-          <span><button className="chip" onClick={() => { setReveal(false); setI((n) => n + 1); }}>{nl ? 'Nog niet' : 'Not yet'}</button> <button className="chip on" onClick={() => { setScore((n) => n + 1); setReveal(false); setI((n) => n + 1); }}>{nl ? 'Ja' : 'Yes'}</button></span></div>
-      )}
-    </section>
-  );
-}

@@ -103,14 +103,14 @@ There is no automatic updating. The app tells you when a newer version is availa
 ## 🔐 Privacy
 
 - No account and no advertising.
-- Anonymous user counting (coarse classes only, no name or address). Can be switched off in **Settings**.
+- Optional usage statistics (counts and coarse classes, no names or search text). Requires explicit consent and can be disabled in **Settings**.
 - The app checks for a newer version.
 
 ---
 
 ## 🛠️ Build it yourself
 
-This repository holds the source files. With Node.js 22: `npm install`, then `npm run build` (the website, in `www-web/`) or `npm run dist` (the Windows app, in `release/`). The finished apps and the website are built and published automatically.
+This repository holds the source files. With Node.js 22: `npm install`, then `npm run build` (the website, in `www-web/`) or `npm run dist` (the Windows app, in `release/`). The finished apps and the website are built and published automatically. Run `npm test` and `npm run typecheck` before publishing (Node.js 22.12 or newer).
 
 ---
 

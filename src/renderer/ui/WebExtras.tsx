@@ -1,6 +1,7 @@
 // Browser version, PC layout: nothing at the top or bottom. Left: a rail with the panels, search, learn menu, quiz, tools and settings.
 // Right: a dock with the view cube, move and rotate pads, zoom, and the display tools. Panels of the learn menu open next to the right dock.
 // Keys: arrows move the view, Shift+arrows turn it, + and - zoom, Home shows the whole body; in a quiz 1-9 choose an answer and Enter goes on.
+import { bodyPartsAvailable } from '../extras/modelSwitch';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import type { Bootstrap } from '../../shared/types';
 import type { LeftTab } from '../../shared/sessionModel';
@@ -105,7 +106,7 @@ export function WebRail(p: {
   const [bpReady, setBpReady] = useState(false);
   const flyRef = useRef<HTMLDivElement>(null);
   const model = ((): 'z-anatomy' | 'bodyparts3d' => { try { return localStorage.getItem(MODEL_KEY) === 'bodyparts3d' ? 'bodyparts3d' : 'z-anatomy'; } catch { return 'z-anatomy'; } })();
-  useEffect(() => { void fetch('data-bp/layers.json', { method: 'HEAD' }).then((r) => setBpReady(r.ok)).catch(() => setBpReady(false)); }, []);
+  useEffect(() => { let alive = true; void bodyPartsAvailable().then((ok) => { if (alive) setBpReady(ok); }); return () => { alive = false; }; }, []);
   useEffect(() => {
     if (!fly) return;
     const onDoc = (e: MouseEvent): void => { if (!flyRef.current?.contains(e.target as Node)) setFly(false); };
@@ -118,6 +119,7 @@ export function WebRail(p: {
     ['mrcs', nl ? 'MRCS-notities' : 'MRCS notes'], ['nerves', nl ? 'Zenuwkaarten' : 'Nerve maps'],
   ];
   const switchModel = (): void => {
+    if (model !== 'bodyparts3d' && !bpReady) return;
     try { localStorage.setItem(MODEL_KEY, model === 'bodyparts3d' ? 'z-anatomy' : 'bodyparts3d'); } catch { /* storage not available */ }
     window.location.reload();
   };
@@ -345,7 +347,6 @@ export function WebExtras({ lang, boot, engine, vs }: { lang: Lang; boot: Bootst
           if (n) { e.preventDefault(); e.stopPropagation(); n.click(); return; }
         }
       }
-      const turn = e.shiftKey;
       switch (e.key) {
         // arrows are handled by the engine (smooth turning, ZQSD move, A and E zoom)
         case '+': case '=': api.dollyBy(0.88); break;

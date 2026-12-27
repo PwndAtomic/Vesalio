@@ -13,7 +13,7 @@ const CC_BY_4 = 'https://creativecommons.org/licenses/by/4.0/';
 const CC_BY_NC_4 = 'https://creativecommons.org/licenses/by-nc/4.0/';
 const MIT = 'https://opensource.org/license/mit';
 const OFL = 'https://openfontlicense.org/';
-const REPO = 'https://github.com/PwndAtomic/Vesalio-Old';
+const REPO = 'https://github.com/PwndAtomic/Vesalio';
 
 function groups(nl: boolean): Group[] {
   const x = (a: string, b: string): string => (nl ? a : b);
@@ -33,6 +33,9 @@ function groups(nl: boolean): Group[] {
         { title: 'Wikipedia', url: 'https://www.wikipedia.org/', author: 'Wikipedia contributors', licence: 'CC BY-SA 3.0', licenceUrl: CC_BY_SA_3,
           usedFor: x('De korte beschrijvingen van structuren (eerste alinea, ingekort, via de definities in het Z-Anatomy-bestand).', 'The short descriptions of structures (first paragraph, shortened, through the definitions in the Z-Anatomy file).'),
           note: x('De auteurs van elk artikel staan in de geschiedenis van dat artikel.', 'The authors of each article are listed in its history.') },
+        { title: 'Wikidata', url: 'https://www.wikidata.org/wiki/Wikidata:Main_Page', author: 'Wikidata contributors', licence: 'CC0 1.0', licenceUrl: 'https://creativecommons.org/publicdomain/zero/1.0/',
+          usedFor: x('Aanvullende spier- en zenuwgegevens.', 'Supplementary muscle and nerve data.'),
+          note: x('Lokaal geïmporteerd en gekoppeld aan modelstructuren; niet anatomisch geverifieerd.', 'Imported locally and linked to model structures; not anatomically verified.') },
         { title: 'Anatomy Standard', url: 'https://www.anatomystandard.com/', author: 'Jānis Šavlovskis and Kristaps Raits', licence: 'CC BY-NC 4.0 (non-commercial)', licenceUrl: CC_BY_NC_4,
           usedFor: x('Het onderdeel Anatomy Standard: pagina’s, plaatjes, termen en bijschriften.', 'The Anatomy Standard section: pages, pictures, terms and captions.'),
           note: x('Alleen voor niet-commercieel gebruik. De pagina’s en plaatjes staan in de aparte gegevensrepo osteoatlas-anatomystandard. Gescheiden gehouden van de eigen 3D-atlas. De vermelde licentie komt uit CREDITS.md en is niet onafhankelijk gecontroleerd.', 'Non-commercial use only. The pages and pictures are in the separate data repository osteoatlas-anatomystandard. Kept apart from the app’s own 3D atlas. The licence is as stated in CREDITS.md and was not independently verified.') },
@@ -101,7 +104,7 @@ export function CreditsPage({ lang }: { lang: Lang }) {
     <div className="about-body credits-page">
       <h4>{x('Bronnen en licenties', 'Credits and licences')}</h4>
       <p>{x('Alles in Vesalio dat van elders komt staat hier, met de maker, een link naar de bron en een link naar de licentie. De modellen, teksten en plaatjes behouden hun eigen licentie en mogen onder die voorwaarden worden hergebruikt, met de vermelding die erbij hoort. De 3D-modellen zijn bewerkt uit Z-Anatomy en worden gedeeld onder CC BY-SA 4.0, zoals die licentie vraagt.', 'Everything in Vesalio that comes from somewhere else is listed here, with its author, a link to the source and a link to its licence. The models, texts and pictures keep their own licences and can be reused under those terms, with the credit that goes with each one. The 3D models are adapted from Z-Anatomy and are shared under CC BY-SA 4.0, as that licence requires.')}</p>
-      <p><strong>{x('De eigen code van Vesalio', 'Vesalio’s own code')}</strong> {x('is MIT-gelicentieerd en staat in de repo', 'is MIT licensed and is in the repository')} <Link href={REPO}>github.com/PwndAtomic/Vesalio-Old</Link> ({x('door', 'by')} PwndAtomic). {x('Dat geldt alleen voor de code; modellen, gegevens, teksten en plaatjes houden hun eigen licentie.', 'This covers the code only; models, data, texts and pictures keep their own licences.')}</p>
+      <p><strong>{x('De eigen code van Vesalio', 'Vesalio’s own code')}</strong> {x('is MIT-gelicentieerd en staat in de repo', 'is MIT licensed and is in the repository')} <Link href={REPO}>github.com/PwndAtomic/Vesalio</Link> ({x('door', 'by')} PwndAtomic). {x('Dat geldt alleen voor de code; modellen, gegevens, teksten en plaatjes houden hun eigen licentie.', 'This covers the code only; models, data, texts and pictures keep their own licences.')}</p>
       {groups(nl).map((g) => (
         <section key={g.id}>
           <h4>{g.title}</h4>
