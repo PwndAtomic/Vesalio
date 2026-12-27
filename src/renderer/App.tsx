@@ -324,8 +324,8 @@ export function App() {
     return () => window.removeEventListener('keydown', onKey);
   }, [engine, state, selectionId, progress, dialog, op]);
 
-  if (fatal) return <div className="fatal">Startup error: {fatal}</div>;
-  if (!boot || !settings || !progress || !searchIndex) return <div className="app"><div className="stage-skeleton" aria-busy="true" /></div>;
+  if (fatal) return <div className="fatal" role="alert">{fatal} <button className="chip" onClick={() => location.reload()}>{lang === 'nl' ? 'Opnieuw proberen' : 'Retry'}</button></div>;
+  if (!boot || !settings || !progress || !searchIndex) return <div className="app"><div className="stage-skeleton" role="status">{lang === 'nl' ? 'Anatomiegegevens laden…' : 'Loading anatomy data…'}</div></div>;
 
   const skeleton = boot.layers.find((l) => l.id === 'skeleton');
   const skeletonMissing = !skeleton || skeleton.status !== 'ready';
@@ -373,7 +373,7 @@ export function App() {
         <main className="stage">
           <div ref={stageRef} className="viewer" />
           <div ref={labelRef} className="label-host" />
-          {!report && <div className="stage-skeleton" aria-busy="true" aria-label={t(lang, 'loading')} />}
+          {!report && <div className="stage-skeleton" role="status">{lang === 'nl' ? '3D-model voorbereiden…' : 'Preparing 3D model…'}</div>}
           {ui && !presentation && mode === 'explore' && <NavBar lang={lang} vs={state} engine={engine} />}
           {ui && mode === 'explore' && <Notices lang={lang} vs={state} engine={engine} />}
           {state && mode === 'explore' && <LoadingBar lang={lang} vs={state} />}

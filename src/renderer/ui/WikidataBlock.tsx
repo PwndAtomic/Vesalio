@@ -31,6 +31,7 @@ export function WikidataBlock({ lang, structureId, isMuscle, isNerve, has, nameO
   const [pack, setPack] = useState<WdPack | null>(null);
   const [nerves, setNerves] = useState<NervePack | null>(null);
   const marked = useRef(false);
+  const [active, setActive] = useState(false);
   const clearRef = useRef(onClearMark);
   clearRef.current = onClearMark;
 
@@ -46,9 +47,9 @@ export function WikidataBlock({ lang, structureId, isMuscle, isNerve, has, nameO
   // The marking on the 3D model belongs to this panel: it is removed when another structure is chosen or the panel closes.
   useEffect(() => () => { if (marked.current) clearRef.current?.(); }, []);
 
-  const choose = (v: boolean): void => { if (!v && marked.current) { marked.current = false; onClearMark?.(); } setOn(v); writeEnabled(v); };
-  const mark = (ids: string[]): void => { if (onMark) { marked.current = true; onMark(ids); } };
-  const unmark = (): void => { marked.current = false; onClearMark?.(); };
+  const choose = (v: boolean): void => { if (!v && marked.current) { marked.current = false; setActive(false); onClearMark?.(); } setOn(v); writeEnabled(v); };
+  const mark = (ids: string[]): void => { if (onMark) { marked.current = true; setActive(true); onMark(ids); } };
+  const unmark = (): void => { marked.current = false; setActive(false); onClearMark?.(); };
 
   if (!relevant) return null;
   if (!on) {
@@ -68,8 +69,7 @@ export function WikidataBlock({ lang, structureId, isMuscle, isNerve, has, nameO
   );
   const actions = (label: string, ids: string[]) => onMark && onClearMark ? (
     <div className="wd-actions">
-      <button type="button" className="wd-toggle" onClick={() => mark([structureId, ...ids])}>{label}</button>
-      <button type="button" className="wd-toggle" onClick={unmark}>{nt.clear}</button>
+      <button type="button" className="wd-toggle" onClick={active ? unmark : () => mark([structureId, ...ids])}>{active ? nt.clear : label}</button>
     </div>
   ) : null;
   const frame = (title: string, itemQ: string | null, body: JSX.Element) => {

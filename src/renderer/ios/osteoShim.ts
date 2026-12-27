@@ -34,13 +34,13 @@ async function json<T>(url: string): Promise<T> {
 }
 let present: Promise<Set<string>> | null = null;
 /** The bundle lists its model files in models/manifest.json (made by scripts/ios-prepare.mjs): no download is needed to find out what is there. */
-async function exists(url: string): Promise<boolean> {
+function modelFiles(): Promise<Set<string>> {
   if (!present) {
     const pending = json<{ files: string[] }>('models/manifest.json').then((m) => new Set(m.files)).catch(() => new Set<string>());
     present = pending;
     void pending.then((files) => { if (!files.size && present === pending) present = null; });
   }
-  return (await present).has(url);
+  return present;
 }
 
 // ---- once, on first start of this version: a strong computer on a good connection loads every layer in the background, so switching layers on is instant.
@@ -143,16 +143,18 @@ interface LayerDef {
 
 async function loadLayers(): Promise<LayerInfo[]> {
   const dutch = read<Record<string, string>>(KEY.dutch, {});
+  const files = modelFiles();
   const defs = (await json<{ layers: LayerDef[] }>(dataDir() + '/layers.json')).layers.sort((a, b) => a.order - b.order);
   return Promise.all(defs.map(async (def): Promise<LayerInfo> => {
     let structures: Structure[] = [];
     try { structures = (await json<{ structures: Structure[] }>(`${dataDir()}/${def.dataFile}`)).structures; } catch { /* layer without data */ }
     for (const st of structures) { const own = dutch[st.id]; if (own) st.dutch = own; }
     const url = `models/${def.modelFolder}/${def.modelFile}`;
-    const there = await exists(url);
+    const manifest = await files;
+    const there = manifest.has(url);
     const status: LayerStatus = there ? 'ready' : def.availability === 'not-available' ? 'not-available' : 'models-missing';
     const extra: string[] = [];
-    if (there) for (const f of def.extraModelFiles ?? []) { const u = `models/${def.modelFolder}/${f}`; if (await exists(u)) extra.push(u); }
+    if (there) for (const f of def.extraModelFiles ?? []) { const u = `models/${def.modelFolder}/${f}`; if (manifest.has(u)) extra.push(u); }
     return {
       id: def.id, latin: def.latin, dutch: def.dutch, english: def.english, order: def.order, modelFile: def.modelFile, modelFolder: def.modelFolder,
       availability: def.availability, unavailableReason: def.unavailableReason, status, modelUrl: there ? url : null, extraModelUrls: extra, structures,
@@ -168,15 +170,15 @@ export function installWebShim(): void {
       try { requested = localStorage.getItem('osteo.modelSet') === 'bodyparts3d'; } catch { /* use the default set */ }
       selectedDataDir = requested && await bodyPartsAvailable() ? 'data-bp' : 'data';
       if (requested && selectedDataDir === 'data') { try { localStorage.setItem('osteo.modelSet', 'z-anatomy'); } catch { /* no local storage */ } }
-      const [config, layers, regions, landmarks, defaults] = await Promise.all([
+      const [config, layers, regions, landmarks, defaults, anatomyStandard] = await Promise.all([
         json<Bootstrap['config']>('app.config.json'),
         loadLayers(),
         json<{ regions: Bootstrap['regions'] }>(dataDir() + '/regions.json').then((r) => r.regions),
         json<{ landmarks: Bootstrap['landmarks'] }>(dataDir() + '/landmarks.json').then((r) => r.landmarks).catch(() => []),
         json<Record<string, LandmarkAnchor>>(dataDir() + '/landmark-anchors.default.json').catch(() => ({})),
+        json<NonNullable<Bootstrap['anatomyStandard']>>('data/anatomy-standard.json').then((d) => (d.pages.length > 0 ? d : null)).catch(() => null),
       ]);
       const anchors = { ...(defaults as Record<string, LandmarkAnchor>), ...read<Record<string, LandmarkAnchor>>(KEY.anchors, {}) };
-      const anatomyStandard = await json<NonNullable<Bootstrap['anatomyStandard']>>('data/anatomy-standard.json').then((d) => (d.pages.length > 0 ? d : null)).catch(() => null);
       const none = 'none' as const;
       return {
         config, settings: { ...DEFAULT_SETTINGS, ...read<Partial<Settings>>(KEY.settings, {}) }, layers, regions,

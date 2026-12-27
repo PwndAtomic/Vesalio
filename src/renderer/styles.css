@@ -136,9 +136,12 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--accent); width
 .toast { position: absolute; left: 50%; bottom: var(--s3); transform: translateX(-50%); display: flex; align-items: center; gap: var(--s1); padding: 8px 8px 8px 16px; border-radius: 999px; z-index: 40; animation: pop .5s var(--ease-spring); }
 .stage-center { position: absolute; inset: 0; display: grid; place-items: center; }
 .missing-card { position: absolute; left: 50%; bottom: 48px; transform: translateX(-50%); width: min(460px, 90%); padding: var(--s1) var(--s2); animation: pop .6s var(--ease-spring); user-select: text; }
-.stage-skeleton { position: absolute; inset: 0; overflow: hidden; background: var(--scene); }
-.stage-skeleton::before { content: ""; position: absolute; left: 50%; top: 50%; width: 120px; height: 300px; transform: translate(-50%, -50%); border-radius: 60px; background: color-mix(in srgb, var(--text) 8%, transparent); }
-.stage-skeleton::after { content: ""; position: absolute; inset: 0; transform: translateX(-100%); background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--text) 10%, transparent), transparent); animation: shimmer 1.6s infinite; }
+.stage-skeleton { position: absolute; inset: 0; background: var(--scene); color: var(--text); display: grid; place-content: center; justify-items: center; gap: 16px; font-weight: 550; }
+.stage-skeleton::before { content: ''; width: 30px; height: 30px; border: 3px solid var(--line); border-top-color: var(--accent); border-radius: 50%; animation: model-spin .9s linear infinite; }
+@keyframes model-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .stage-skeleton::before { animation: none; } }
+.reduce-motion .stage-skeleton::before { animation: none; }
+.panel-status { position: fixed; z-index: 3000; top: 50%; left: 50%; transform: translate(-50%, -50%); width: min(340px, 90vw); padding: 18px; border: 1px solid var(--line); border-radius: 16px; background: var(--glass); display: flex; align-items: center; gap: 14px; justify-content: space-between; }
 
 /* ---- info panel ---- */
 .info-panel { width: 100%; display: flex; flex-direction: column; overflow: hidden; }

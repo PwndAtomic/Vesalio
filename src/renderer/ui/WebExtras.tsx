@@ -1,3 +1,4 @@
+import { StudyPanel, AtlasHub, CourseTab, CtTab, EarTab, MrcsTab, NerveMapTab } from './StudyPanels';
 // Browser version, PC layout: nothing at the top or bottom. Left: a rail with the panels, search, learn menu, quiz, tools and settings.
 // Right: a dock with the view cube, move and rotate pads, zoom, and the display tools. Panels of the learn menu open next to the right dock.
 // Keys: arrows move the view, Shift+arrows turn it, + and - zoom, Home shows the whole body; in a quiz 1-9 choose an answer and Enter goes on.
@@ -8,12 +9,6 @@ import type { LeftTab } from '../../shared/sessionModel';
 import type { ViewerEngine } from '../viewer/engine';
 import type { ViewerState } from '../viewer/state';
 import type { Lang } from '../i18n';
-import { AtlasHub } from './AtlasHub';
-import { CourseTab } from './CourseTab';
-import { CtTab } from './CtTab';
-import { EarTab } from './EarTab';
-import { MrcsTab } from './MrcsTab';
-import { NerveMapTab } from './NerveMapTab';
 import { Compass } from './Compass';
 import '../web.css';
 import '../web4.css';
@@ -106,7 +101,7 @@ export function WebRail(p: {
   const [bpReady, setBpReady] = useState(false);
   const flyRef = useRef<HTMLDivElement>(null);
   const model = ((): 'z-anatomy' | 'bodyparts3d' => { try { return localStorage.getItem(MODEL_KEY) === 'bodyparts3d' ? 'bodyparts3d' : 'z-anatomy'; } catch { return 'z-anatomy'; } })();
-  useEffect(() => { let alive = true; void bodyPartsAvailable().then((ok) => { if (alive) setBpReady(ok); }); return () => { alive = false; }; }, []);
+  useEffect(() => { if (!fly) return; let alive = true; void bodyPartsAvailable().then((ok) => { if (alive) setBpReady(ok); }); return () => { alive = false; }; }, [fly]);
   useEffect(() => {
     if (!fly) return;
     const onDoc = (e: MouseEvent): void => { if (!flyRef.current?.contains(e.target as Node)) setFly(false); };
@@ -361,12 +356,14 @@ export function WebExtras({ lang, boot, engine, vs }: { lang: Lang; boot: Bootst
   return (
     <>
       <WebRight lang={lang} engine={engine} vs={vs} />
-      {panel === 'atlas' && <div className="web-atlas"><AtlasHub lang={lang} boot={boot} engine={engine} onClose={close} onShow3D={(id) => { close(); engine.focusTarget({ kind: 'structure', id }); }} /></div>}
-      {panel === 'course' && <CourseTab lang={lang} boot={boot} engine={engine} onClose={close} />}
-      {panel === 'ct' && <CtTab onClose={close} />}
-      {panel === 'ear' && <EarTab onClose={close} />}
-      {panel === 'mrcs' && <MrcsTab boot={boot} engine={engine} onClose={close} />}
-      {panel === 'nerves' && <NerveMapTab boot={boot} engine={engine} onClose={close} />}
+      <StudyPanel key={panel ?? 'idle'} lang={lang} close={close}>
+        {panel === 'atlas' && <div className="web-atlas"><AtlasHub lang={lang} boot={boot} engine={engine} onClose={close} onShow3D={(id) => { close(); engine.focusTarget({ kind: 'structure', id }); }} /></div>}
+        {panel === 'course' && <CourseTab lang={lang} boot={boot} engine={engine} onClose={close} />}
+        {panel === 'ct' && <CtTab onClose={close} />}
+        {panel === 'ear' && <EarTab onClose={close} />}
+        {panel === 'mrcs' && <MrcsTab boot={boot} engine={engine} onClose={close} />}
+        {panel === 'nerves' && <NerveMapTab boot={boot} engine={engine} onClose={close} />}
+      </StudyPanel>
     </>
   );
 }

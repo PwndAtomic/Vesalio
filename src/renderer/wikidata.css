@@ -13,3 +13,16 @@
 .wd-pick:hover, .wd-pick:focus-visible { text-decoration-thickness: 2px; }
 .wd-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
 .wd-badge { display: inline-block; margin: 10px 0 4px; padding: 2px 8px; border: 1px solid color-mix(in srgb, currentColor 40%, transparent); border-radius: 6px; font-size: 0.78em; }
+
+.info-body .wd-block { padding: 14px; border: 1px solid var(--line); border-radius: var(--r-md); background: color-mix(in srgb, var(--text) 3%, transparent); }
+.wd-block .wd-row { margin: 0; padding: 10px 0; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
+.wd-block .wd-row h5 { margin-bottom: 4px; color: var(--muted); opacity: 1; font-size: 13px; }
+.wd-block .wd-pick { display: block; width: 100%; padding: 7px 0; line-height: 1.45; overflow-wrap: anywhere; }
+.wd-block a, .wd-block .wd-pick { text-decoration-color: color-mix(in srgb, currentColor 45%, transparent); text-underline-offset: 3px; }
+.wd-block .wd-actions .wd-toggle { width: 100%; min-height: 40px; padding: 8px 12px; font-size: 14px; font-weight: 600; background: var(--accent); color: var(--on-accent); border: none; border-radius: 10px; }
+.wd-block .wd-badge { border: 0; padding: 0; color: var(--muted); line-height: 1.5; font-size: 12px; }
+.wd-block .wd-toggle:focus-visible, .wd-pick:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+@media (pointer: coarse) {
+  .wd-block .wd-toggle, .wd-off .wd-toggle, .wd-block .wd-pick, .wd-block .wd-actions .wd-toggle { min-height: 44px; }
+  .wd-block .plain-list a { display: block; padding-block: 8px; }
+}

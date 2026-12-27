@@ -1,3 +1,4 @@
+import { StudyPanel, AtlasHub, CourseTab, CtTab, EarTab, MrcsTab, NerveMapTab } from './StudyPanels';
 // iPhone layout: the 3D view fills the screen; a top bar shows where you are (path, model, search), a tab bar at the bottom (Explore, Study, Layers, Learn, More)
 // and bottom sheets hold the panels of the desktop app. Tapping a part selects it, shows its name and a card above the tab bar.
 // In a quiz or with flashcards the top bar is gone and the sheet is small, so most of the screen is 3D.
@@ -10,13 +11,7 @@ import type { ViewerEngine } from '../viewer/engine';
 import type { ViewerState } from '../viewer/state';
 import { tissueColor } from '../viewer/tissue';
 import { Icon } from './States';
-import { AtlasHub } from './AtlasHub';
-import { CourseTab } from './CourseTab';
-import { CtTab } from './CtTab';
-import { MrcsTab } from './MrcsTab';
-import { NerveMapTab } from './NerveMapTab';
 import '../polish.css';
-import { EarTab } from './EarTab';
 import '../phone.css';
 import '../phone2.css';
 import '../phone3.css';
@@ -351,12 +346,14 @@ export function PhoneChrome(p: Props) {
         </Sheet>
       )}
 
-      {sheet === 'atlas' && <AtlasHub lang={lang} boot={p.boot} engine={engine} onClose={() => setSheet(null)} onShow3D={(id) => { setSheet(null); engine.focusTarget({ kind: 'structure', id }); }} />}
-      {sheet === 'course' && <CourseTab lang={lang} boot={p.boot} engine={engine} onClose={() => setSheet(null)} />}
-      {sheet === 'ct' && <CtTab onClose={() => setSheet(null)} />}
-      {sheet === 'ear' && <EarTab onClose={() => setSheet(null)} />}
-      {sheet === 'mrcs' && <MrcsTab boot={p.boot} engine={engine} onClose={() => setSheet(null)} />}
-      {sheet === 'nerves' && <NerveMapTab boot={p.boot} engine={engine} onClose={() => setSheet(null)} />}
+      <StudyPanel key={sheet ?? 'idle'} lang={lang} close={() => setSheet(null)}>
+        {sheet === 'atlas' && <AtlasHub lang={lang} boot={p.boot} engine={engine} onClose={() => setSheet(null)} onShow3D={(id) => { setSheet(null); engine.focusTarget({ kind: 'structure', id }); }} />}
+        {sheet === 'course' && <CourseTab lang={lang} boot={p.boot} engine={engine} onClose={() => setSheet(null)} />}
+        {sheet === 'ct' && <CtTab onClose={() => setSheet(null)} />}
+        {sheet === 'ear' && <EarTab onClose={() => setSheet(null)} />}
+        {sheet === 'mrcs' && <MrcsTab boot={p.boot} engine={engine} onClose={() => setSheet(null)} />}
+        {sheet === 'nerves' && <NerveMapTab boot={p.boot} engine={engine} onClose={() => setSheet(null)} />}
+      </StudyPanel>
       {moving && (
         <button className="chip on" style={{ position: 'fixed', right: 12, top: 'calc(env(safe-area-inset-top, 0px) + 64px)', zIndex: 30 }} onClick={() => { setMoving(false); moveApi.setMoveMode(false); }}>{nl ? 'Verplaatsen aan · tik om te stoppen' : 'Move on · tap to stop'}</button>
       )}
@@ -368,7 +365,6 @@ export function PhoneChrome(p: Props) {
           </button>
         ))}
       </nav>
-      <span className="sr-only">{t(lang, 'loading')}</span>
     </>
   );
 }
