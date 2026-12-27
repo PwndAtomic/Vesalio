@@ -31,6 +31,7 @@ import { play, setSoundsEnabled } from './sound';
 import { useCursorGlow } from './ui/useCursorGlow';
 import { FloatingToolbar } from './ui/FloatingToolbar';
 import { DEFAULT_STEP, TEXT_STEPS, readTextStep, stepDown, stepUp, writeTextStep, zoomFor } from './textSize';
+import { readDevice, startMemoryGuard, suggestQuality } from './perf';
 
 // Rarely used screens are loaded on demand so the first paint stays fast.
 const QuizPanel = lazy(() => import('./quiz/QuizPanel').then((m) => ({ default: m.QuizPanel })));
@@ -140,6 +141,8 @@ export function App() {
   const { stageRef, labelRef, engine, state } = useViewer(boot, dark ? 'dark' : 'light', onReport);
   useEffect(() => { engine?.setReducedMotion(reduce); }, [engine, reduce]);
   useEffect(() => { (window as unknown as { __vesalioEngine?: unknown }).__vesalioEngine = engine; }, [engine]); // web-patch8: used by the Extra menu
+  // layers that stay switched off for a long time give their graphics memory back (they load again when shown)
+  useEffect(() => (engine ? startMemoryGuard(engine) : undefined), [engine]);
 
   // ---- polish and performance settings
   useCursorGlow(!!settings?.cursorGlow && !reduce);
@@ -226,6 +229,19 @@ export function App() {
     setSettings((s) => (s ? { ...s, ...patch } : s));
     window.osteo.setSettings(patch).then(setSettings).catch((e) => window.osteo.log('error', String(e)));
   }, []);
+
+  // First start on a new installation only: the graphics quality is set to what this device reports (cores, memory, graphics card). The choice stays changeable in the settings and is never repeated.
+  useEffect(() => {
+    if (!engine || !settings || settings.onboardingDone || bootRef.current?.smokeTest) return;
+    try {
+      if (localStorage.getItem('vesalio.autoQuality') === '1') return;
+      localStorage.setItem('vesalio.autoQuality', '1');
+    } catch { return; }
+    const q = suggestQuality(readDevice());
+    if (q === 'high' || settings.quality !== 'high') return;
+    update({ quality: q });
+    setToast(settings.language === 'nl' ? `Grafische kwaliteit ingesteld op "${q}" voor dit apparaat. Te wijzigen in Instellingen.` : `Graphics quality set to "${q}" for this device. You can change it in Settings.`);
+  }, [engine, settings, update]);
 
   // ---- search and navigation
   const searchIndex = useMemo(() => (boot ? new SearchIndex(buildSearchDocs(boot.layers, boot.landmarks)) : null), [boot]);
