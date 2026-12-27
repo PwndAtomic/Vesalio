@@ -3,6 +3,23 @@ export interface Release { v: string; date: string; nl: string[]; en: string[] }
 
 export const CHANGELOG: Release[] = [
   {
+    v: '1.8.3', date: '2026-12-27',
+    nl: [
+      'Beter voor iPad en andere tablets: grotere knoppen, geen zoom van de hele pagina, smallere zijpanelen als je het scherm rechtop houdt en een nette aanpassing na het draaien.',
+      'Feedback of een klacht sturen kan nu: onder Over, en in het Extra-menu onder Hulp. Je ziet vooraf wat er wordt meegestuurd, en er gaat niets weg zonder dat je op Versturen drukt.',
+      'De MRCS-notities werken nu net als de cursus: het model blijft zichtbaar en de gekozen structuur wordt netjes in beeld gebracht.',
+      'Bij een quiz of flashcards verdwijnen de tabbladen en de laadbalk, zodat het model meer ruimte heeft. Bij de quiz blijft het infopaneel dicht, omdat daar de antwoorden in staan.',
+      'De Windows-bestanden heten nu Vesalio-Setup en Vesalio-Portable, zonder extra woord in de naam.',
+    ],
+    en: [
+      'Better for iPad and other tablets: bigger buttons, no zooming of the whole page, narrower side panels when you hold the screen upright and a neat adjustment after rotating.',
+      'You can now send feedback or a complaint: under About, and in the Extra menu under Help. You see what is sent along beforehand, and nothing leaves until you press Send.',
+      'The MRCS notes now work like the Course: the model stays visible and the chosen structure is brought neatly into view.',
+      'During a quiz or flashcards the tabs and the loading bar disappear, so the model has more room. In the quiz the info panel stays closed, because the answers are in it.',
+      'The Windows files are now called Vesalio-Setup and Vesalio-Portable, without an extra word in the name.',
+    ],
+  },
+  {
     v: '1.8.2', date: '2026-12-27',
     nl: [
       'CT- en MRI-doorsneden zijn gekoppeld aan het 3D-model: een vlak toont de hoogte van de doorsnede en je kunt het model erboven wegsnijden. Bij de MRI-reeks met namen tik je op een structuur en zie je hoe die heet, met een oefenmodus.',

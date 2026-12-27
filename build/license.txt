@@ -1,4 +1,4 @@
-Vesalio 1.8.2
+Vesalio 1.8.3
 
 Educational anatomy atlas. Not for diagnosis or treatment.
 The app works fully offline: no telemetry, no automatic updates, no network connections while it runs.
@@ -16,6 +16,9 @@ ATTRIBUTIONS AND LICENSES
   In this installer: yes
 * Terms and captions: Anatomy Standard (anatomystandard.com), CC BY-NC 4.0. Non-commercial use only.
   License: CC BY-NC 4.0 (non-commercial) - https://creativecommons.org/licenses/by-nc/4.0/
+  In this installer: yes
+* The curated structure notes (MRCS notes) and the six regional nerve maps come from Live Anatomy Atlas by musi27 and contributors, used under CC BY-SA 4.0 (the repository offers GPL-3.0-or-later or CC BY-SA 4.0 at the user's choice). The texts are English and marked as draft by their authors.
+  License: GPL-3.0-or-later or CC BY-SA 4.0, at your choice (application code and curated content); its 3D models carry their own licences - https://github.com/musi27/live-anatomy-atlas
   In this installer: yes
 * Inter font, (c) The Inter Project Authors, SIL Open Font License 1.1, via the npm package @fontsource-variable/inter.
   License: SIL Open Font License 1.1 - https://openfontlicense.org/

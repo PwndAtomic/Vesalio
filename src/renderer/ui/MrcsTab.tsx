@@ -1,9 +1,13 @@
 // MRCS-notities: the curated structure notes of Live Anatomy Atlas (course, branches, territory, surgical notes, links between structures), read in a sheet over the 3D model.
 // The notes are in English and marked "draft" by their authors; the app says so. "Toon in 3D" lights the structure (and its linked structures) on the model you are using.
+// Same rules as the Course: the left panels close while this tab is open (button at the top left to show them) and the lit structures are fitted and centred in the free part of the window (computer), see ui/courseLayout.tsx.
+// NOTE: scripts/global-patch2.mjs translates this file at build time. It adds a line that declares the language flag right after the line that casts the engine, so do not declare that flag here.
+// Also keep the exact text of that cast line out of comments: the patch looks for it in the whole file and would write into the comment.
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { Bootstrap, LayerId, Structure } from '../../shared/types';
 import type { ViewerEngine } from '../viewer/engine';
 import { Icon } from './States';
+import { CourseDockButton, scheduleFit, useCourseLayout } from './courseLayout';
 import '../course.css';
 import '../mrcs.css';
 import '../tools.css';
@@ -36,6 +40,7 @@ export function MrcsTab({ boot, engine, onClose }: { boot: Bootstrap; engine: Vi
   const [limit, setLimit] = useState(60);
   const [open, setOpen] = useState(true);
   const [changes, setChanges] = useState<string | null>(null);
+  const [dock, setDock] = useCourseLayout(engine);
   const body = useRef<HTMLDivElement>(null);
 
   useEffect(() => { void fetch('data-mrcs/structures.json').then((r) => (r.ok ? (r.json() as Promise<Pack>) : null)).catch(() => null).then(setPack); }, []);
@@ -64,7 +69,10 @@ export function MrcsTab({ boot, engine, onClose }: { boot: Bootstrap; engine: Vi
   const show = async (ids: string[]): Promise<void> => {
     const ss = ids.map((id) => structById.get(id)).filter((s): s is Structure => !!s);
     for (const l of new Set(ss.map((s) => s.layer))) await ce.ensureLayer(l);
-    if (ss.length) ce.courseShow([], ss.map((s) => s.id), ss.map((s) => s.id), null);
+    if (ss.length) {
+      ce.courseShow([], ss.map((s) => s.id), ss.map((s) => s.id), null);
+      scheduleFit(engine, ss.map((s) => s.id)); // fit and centre what is lit in the free part of the window (computer)
+    }
   };
   const go = (id: string): void => { if (byId.has(id)) { setSel(id); setView('info'); } };
   const rich = (text: string): (string | JSX.Element)[] => text.split(/(\[\[[^\]]+\]\])/g).map((part, i) => {
@@ -150,9 +158,12 @@ export function MrcsTab({ boot, engine, onClose }: { boot: Bootstrap; engine: Vi
   }
 
   return (
-    <div className={'crs-sheet' + (open ? '' : ' small')}>
-      {header(view === 'info' && note ? note.name : 'MRCS-notities', view === 'info' ? () => setView('list') : null)}
-      {content}
-    </div>
+    <>
+      <CourseDockButton dock={dock} onToggle={() => setDock((v) => !v)} en={document.documentElement.lang === 'en'} />
+      <div className={'crs-sheet' + (open ? '' : ' small')}>
+        {header(view === 'info' && note ? note.name : 'MRCS-notities', view === 'info' ? () => setView('list') : null)}
+        {content}
+      </div>
+    </>
   );
 }

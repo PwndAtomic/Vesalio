@@ -17,7 +17,26 @@
    "en": "Abdomen (L1\u2013L5)",
    "kind": "ct",
    "yMin": 0.965,
+   "yMax": 1.135,
+   "hidden": true
+  },
+  {
+   "id": "ct-abdomen",
+   "file": "ct/ct-abdomen.json",
+   "nl": "Buik (CT, met namen)",
+   "en": "Abdomen (CT, with names)",
+   "kind": "ct",
+   "labels": true,
+   "yMin": 0.965,
    "yMax": 1.135
+  },
+  {
+   "id": "mri-pelvis",
+   "file": "ct/mri-pelvis.json",
+   "nl": "Bekken (MRI)",
+   "en": "Pelvis (MRI)",
+   "kind": "mri",
+   "labels": true
   },
   {
    "id": "mri-shoulder",

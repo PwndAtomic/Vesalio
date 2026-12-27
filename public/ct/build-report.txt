@@ -1,29 +1,31 @@
 CT abdomen: 1229 members in Masks.zip; 1 for s1045: Masks/s1045.nii.gz
-CT abdomen: no legend found in Masks.zip; the labelled CT is skipped (names are never guessed). Members: Masks/, Masks/s0338.nii.gz, Masks/s1394.nii.gz, Masks/s0899.nii.gz, Masks/s0147.nii.gz, Masks/s0556.nii.gz, Masks/s1049.nii.gz, Masks/s1391.nii.gz, Masks/s0447.nii.gz, Masks/s0495.nii.gz, Masks/s1128.nii.gz, Masks/s1374.nii.gz, Masks/s0319.nii.gz, Masks/s1055.nii.gz, Masks/s0321.nii.gz
+CT abdomen: legend read from the dataset card (117 names)
+CT abdomen: orientation check flip=False: 20 of 28 slices have the expected vertebral level
+CT abdomen: orientation check flip=True: 0 of 28 slices have the expected vertebral level
+ct-abdomen: 28 slices, 320x219, 51 labelled structures
 MRI: 1296 cases, 50 structures per case (root folder Totalsegmentator_dataset_v300)
 mri-abdomen: 0 suitable cases
+mri-abdomen: structure files of the first case: adrenal_gland_left, adrenal_gland_right, aorta, autochthon_left, autochthon_right, brain, clavicula_left, clavicula_right, colon, duodenum, esophagus, femur_left, femur_right, gallbladder, gluteus_maximus_left, gluteus_maximus_right, gluteus_medius_left, gluteus_medius_right, gluteus_minimus_left, gluteus_minimus_right, heart, hip_left, hip_right, humerus_left, humerus_right, iliac_artery_left, iliac_artery_right, iliac_vena_left, iliac_vena_right, iliopsoas_left, iliopsoas_right, inferior_vena_cava, intervertebral_discs, kidney_left, kidney_right, liver, lung_left, lung_right, pancreas, portal_vein_and_splenic_vein, prostate, sacrum, scapula_left, scapula_right, small_bowel, spinal_cord, spleen, stomach, urinary_bladder, vertebrae
 mri-pelvis: 1204 suitable cases
-mri-pelvis failed:
-Traceback (most recent call last):
-  File "/home/runner/work/Vesalio-Old/Vesalio-Old/scripts/ct-mri-build.py", line 363, in main
-    doc = build_mri(rz, root, cases, seg_files, rid, req, anyl, any_min, ns, ytab)
-          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/Vesalio-Old/Vesalio-Old/scripts/ct-mri-build.py", line 306, in build_mri
-    lo, hi = ext
-    ^^^^^^
-TypeError: cannot unpack non-iterable NoneType object
-
+read mentator_dataset_v300/s0716/segmentations/femur_right.nii.gz failed (500 Server Error: INTERNAL SERVER ERROR for url: https://zenodo.org/records/22688334/files/Totalsegm); try 1 of 4
+mri-pelvis: case s0716 not usable (too few slices with the needed structures); trying the next one
+read entator_dataset_v300/s0803/segmentations/humerus_left.nii.gz failed (500 Server Error: INTERNAL SERVER ERROR for url: https://zenodo.org/records/22688334/files/Totalsegm); try 1 of 4
+mri-pelvis: case s0803 not usable (too few slices with the needed structures); trying the next one
+read tator_dataset_v300/s1127/segmentations/clavicula_left.nii.gz failed (500 Server Error: INTERNAL SERVER ERROR for url: https://zenodo.org/records/22688334/files/Totalsegm); try 1 of 4
+mri-pelvis: case s1127 not usable (too few slices with the needed structures); trying the next one
+mri-pelvis: case s0804 not usable (too few slices with the needed structures); trying the next one
+read ator_dataset_v300/s0968/segmentations/autochthon_left.nii.gz failed (500 Server Error: INTERNAL SERVER ERROR for url: https://zenodo.org/records/22688334/files/Totalsegm); try 1 of 4
+mri-pelvis: 24 slices, 320x215, 25 labelled structures
 mri-brain: 1230 suitable cases
-mri-brain failed:
-Traceback (most recent call last):
-  File "/home/runner/work/Vesalio-Old/Vesalio-Old/scripts/ct-mri-build.py", line 363, in main
-    doc = build_mri(rz, root, cases, seg_files, rid, req, anyl, any_min, ns, ytab)
-          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/Vesalio-Old/Vesalio-Old/scripts/ct-mri-build.py", line 306, in build_mri
-    lo, hi = ext
-    ^^^^^^
-TypeError: cannot unpack non-iterable NoneType object
-
+mri-brain: case s0298 not usable (too few slices with the needed structures); trying the next one
+mri-brain: case s1096 not usable (too few slices with the needed structures); trying the next one
+mri-brain: case s0386 not usable (too few slices with the needed structures); trying the next one
+mri-brain: case s0252 not usable (too few slices with the needed structures); trying the next one
+mri-brain: case s1115 not usable (too few slices with the needed structures); trying the next one
+mri-brain: case s0251 not usable (too few slices with the needed structures); trying the next one
+mri-brain: case s1235 not usable (too few slices with the needed structures); trying the next one
+mri-brain: case s0746 not usable (too few slices with the needed structures); trying the next one
+mri-brain: none of the tried cases was usable
 mri-shoulder: 1206 suitable cases
 mri-shoulder: 20 slices, 320x160, 29 labelled structures
-sets.json: thorax, abdomen, mri-shoulder
+sets.json: thorax, abdomen, ct-abdomen, mri-pelvis, mri-shoulder

@@ -90,6 +90,8 @@ export default function About({ lang, boot, onClose }: { lang: Lang; boot: Boots
   const nl = lang === 'nl';
   const tabs: [Tab, string][] = [['about', t(lang, 'aboutTab')], ['controls', nl ? 'Besturing' : 'Controls'], ['credits', nl ? 'Bronnen' : 'Sources'], ['licenses', t(lang, 'licensesTab')]];
   const link = (href: string, text: string): ReactNode => <a href={href} target="_blank" rel="noopener noreferrer">{text}</a>;
+  // About closes first (its focus trap would pull the cursor out of the form), then the feedback form opens over the app
+  const feedback = (): void => { onClose(); void import('../extras/feedback').then((m) => m.openFeedback()); };
 
   // Anatomy Standard is always listed, also when the credits file does not mention it
   const as = boot.anatomyStandard?.source;
@@ -114,12 +116,13 @@ export default function About({ lang, boot, onClose }: { lang: Lang; boot: Boots
           <div className="about-body">
             <p className="about-lead">{nl ? 'Vesalio is een gratis 3D-atlas van de menselijke anatomie om mee te studeren: skelet, spieren, zenuwen, vaten en organen, met quiz en flashcards. Genoemd naar Andreas Vesalius, grondlegger van de moderne anatomie.' : 'Vesalio is a free 3D atlas of human anatomy for studying: skeleton, muscles, nerves, vessels and organs, with quizzes and flashcards. Named after Andreas Vesalius, the founder of modern anatomy.'}</p>
             <dl className="about-rows">
-              <div><dt>{nl ? 'Gemaakt door' : 'Made by'}</dt><dd>{link('https://github.com/PwndAtomic/Vesalio-Old', 'PwndAtomic')} {'\u00b7'} {nl ? 'Met \u2665 in Poonch' : 'With \u2665 in Poonch'}<br />{nl ? 'Met behulp van AI.' : 'With the help of AI.'}</dd></div>
+              <div><dt>{nl ? 'Gemaakt door' : 'Made by'}</dt><dd>{link('https://github.com/PwndAtomic/Vesalio-Old', 'PwndAtomic')} {'\u00b7'} {nl ? 'Met \u2665 in ' : 'With \u2665 in '}{link('https://en.wikipedia.org/wiki/Poonch_Jagir', 'Poonch')}<br />{nl ? 'Met behulp van AI.' : 'With the help of AI.'}</dd></div>
               <div><dt>{nl ? 'Doel' : 'Purpose'}</dt><dd>{nl ? 'Alleen om te leren, niet voor diagnose of behandeling.' : 'For learning only, not for diagnosis or treatment.'}</dd></div>
               <div><dt>Privacy</dt><dd>{nl
                 ? 'Geen account, geen reclame. Alleen anonieme tellers. Uitzetten kan bij Instellingen. Je voortgang blijft op je toestel.'
                 : 'No account, no ads. Only anonymous counters. You can turn them off in Settings. Your progress stays on your device.'}</dd></div>
               <div><dt>{nl ? 'Licentie' : 'Licence'}</dt><dd>{nl ? 'Modellen en teksten zijn CC BY-SA en blijven dat bij hergebruik. ' : 'Models and texts are CC BY-SA and stay so when reused. '}<a href="#" onClick={(e) => { e.preventDefault(); setTab('licenses'); }}>{nl ? 'Alle licenties' : 'All licences'}</a></dd></div>
+              <div><dt>Feedback</dt><dd>{nl ? 'Een klacht, een fout, een idee of een compliment? Stuur het gerust. Er gaat niets weg zonder dat je zelf op Versturen drukt.' : 'A complaint, a bug, an idea or a compliment? Please send it. Nothing leaves until you press Send yourself.'}<br /><button className="primary" style={{ marginTop: 8 }} onClick={feedback}>{nl ? 'Feedback of klacht sturen' : 'Send feedback or a complaint'}</button></dd></div>
             </dl>
           </div>
         )}

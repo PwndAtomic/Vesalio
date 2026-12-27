@@ -12,7 +12,7 @@ Generated from CREDITS.json by scripts/generate-legal.mjs. Do not edit by hand.
 - License: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)
 - Source: https://www.z-anatomy.com/
 - Used for: All layers (3D models, Latin names, landmark positions)
-- Status: Exported from the Z-Anatomy Blender file into GLB files (one per body system, uncompressed). Changes: collections exported separately, curves converted to meshes, modifiers applied, text labels and pins left out (the pins give the landmark positions). A third party reports two parts of the Z-Anatomy data as non-commercial (kidney: CC BY-NC; inner ear: CC BY-NC-SA); this is not verified. See data-report.md after a build.
+- Status: Exported from the Z-Anatomy Blender file into GLB files (one per body system, compressed with Meshopt except the skeleton). Changes: collections exported separately, curves converted to meshes, modifiers applied, text labels and pins left out (the pins give the landmark positions), geometry compressed. A third party reports two parts of the Z-Anatomy data as non-commercial (kidney: CC BY-NC; inner ear: CC BY-NC-SA); this is not verified. See data-report.md after a build.
 
 ### BodyParts3D
 - Attribution: BodyParts3D, (c) The Database Center for Life Science licensed under CC Attribution-Share Alike 2.1 Japan
@@ -37,6 +37,14 @@ Generated from CREDITS.json by scripts/generate-legal.mjs. Do not edit by hand.
 - Source: https://www.anatomystandard.com/
 - Used for: Info panel (Anatomy Standard box) and the Anatomy Standard quiz
 - Status: Downloaded once when the app is built (scripts/fetch-anatomy-standard.mjs) and stored as data/anatomy-standard.json: the Latin and English terms of the lists next to their illustrations, the page titles and captions. No images. If the download fails the file stays empty and the app works without it. NON-COMMERCIAL: remove data/anatomy-standard.json before any commercial use.
+
+### Live Anatomy Atlas (MRCS notes and nerve maps)
+- Attribution: The curated structure notes (MRCS notes) and the six regional nerve maps come from Live Anatomy Atlas by musi27 and contributors, used under CC BY-SA 4.0 (the repository offers GPL-3.0-or-later or CC BY-SA 4.0 at the user's choice). The texts are English and marked as draft by their authors.
+- Author: musi27 and the Live Anatomy Atlas contributors (github.com/musi27/live-anatomy-atlas)
+- License: GPL-3.0-or-later or CC BY-SA 4.0, at your choice (application code and curated content); its 3D models carry their own licences (https://github.com/musi27/live-anatomy-atlas)
+- Source: https://github.com/musi27/live-anatomy-atlas
+- Used for: MRCS notes and nerve maps
+- Status: Imported by the workflow "MRCS import" (scripts/mrcs-import.mjs) into data-mrcs/. The Dutch interface text around them was written for this app. The texts of the notes are shown as they are, in English. The licence option CC BY-SA 4.0 was chosen here; the repository README lists it next to GPL-3.0-or-later. The licences of the 3D models inside Live Anatomy Atlas (Z-Anatomy CC BY-SA 4.0, BodyParts3D, OpenEar, Brain for Blender and others) are not used here: this app uses its own model files.
 
 ### Inter (variable)
 - Attribution: Inter font, (c) The Inter Project Authors, SIL Open Font License 1.1, via the npm package @fontsource-variable/inter.
@@ -92,7 +100,7 @@ Generated from CREDITS.json by scripts/generate-legal.mjs. Do not edit by hand.
 - License: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)
 - Source: https://huggingface.co/datasets/YongchengYAO/TotalSegmentator-CT-Lite
 - Used for: CT slices, abdomen (L1 to L5)
-- Status: The 28 paired axial abdominal CT slices (soft tissue and bone windows, 320x256 WebP) in public/ct/ were prepared by Anatomy Studio from case s1045 (male, no pathology) and registered by Anatomy Studio to L1 to L5. They are adaptations of the data. See public/ct/ATTRIBUTION.txt. The series with names (ct-abdomen) was cut again from the same case by scripts/ct-mri-build.py, with the structure masks of the dataset merged into one label picture per slice.
+- Status: The 28 paired axial abdominal CT slices (soft tissue and bone windows, 320x256 WebP) in public/ct/ were prepared by Anatomy Studio from case s1045 (male, no pathology) and registered by Anatomy Studio to L1 to L5. They are adaptations of the data. See public/ct/ATTRIBUTION.txt. The series with names (ct-abdomen) was cut again from the same case by scripts/ct-mri-build.py, with the structure masks of the dataset merged into one label picture per slice; the names come from the label list on the dataset card.
 
 ### TotalSegmentator MRI dataset, version 3.0.0 (MRI slices)
 - Attribution: TotalSegmentator MRI dataset v3.0.0, Wasserthal J, Akinci D'Antonoli T, et al., University Hospital Basel, Zenodo, doi 10.5281/zenodo.22688334, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Citation of the paper: Akinci D'Antonoli T, et al. TotalSegmentator MRI: Robust Sequence-independent Segmentation of Multiple Anatomic Structures in MRI. Radiology 2025.

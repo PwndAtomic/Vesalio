@@ -1,0 +1,28 @@
+/* iPad and other tablets (extras/tablet.ts). Everything is scoped to html.is-tablet, so phones and computers are not touched. */
+html.is-tablet { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; }
+html.is-tablet, html.is-tablet body { overscroll-behavior: none; }
+
+/* the 3D view: the finger turns the model, the page never scrolls or zooms underneath it */
+html.is-tablet .viewer, html.is-tablet .viewer canvas { touch-action: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+
+/* buttons: no 300 ms wait or double-tap zoom, and a finger-sized target in the panels and dialogs */
+html.is-tablet button, html.is-tablet a, html.is-tablet select, html.is-tablet summary, html.is-tablet [role="button"], html.is-tablet [role="tab"] { touch-action: manipulation; }
+html.is-tablet .sidebar .chip, html.is-tablet .sidebar button, html.is-tablet .tools-wrap .chip, html.is-tablet .modal button, html.is-tablet .tabs button, html.is-tablet .fb-btn, html.is-tablet .fb-chip { min-height: 44px; }
+html.is-tablet .icon-btn { min-width: 44px; min-height: 44px; }
+
+/* a font size below 16 px makes iPadOS zoom into the page when a field gets focus */
+html.is-tablet input, html.is-tablet textarea, html.is-tablet select { font-size: 16px; }
+
+/* portrait: the two side panels together must not eat the whole screen */
+html.is-tablet.is-portrait .sidebar { max-width: min(42vw, 340px); }
+html.is-tablet.is-portrait .info-wrap { max-width: min(46vw, 380px); }
+
+/* dialogs and the feedback form fit above the on-screen keyboard and the home bar */
+html.is-tablet .modal { max-height: calc(100dvh - 24px); }
+html.is-tablet .fb-box { max-height: calc(100dvh - 28px); }
+html.is-tablet .footer { padding-bottom: max(4px, env(safe-area-inset-bottom, 0px)); }
+
+/* no hover-only effects that stay stuck after a tap */
+@media (hover: none) {
+  html.is-tablet .chip:hover, html.is-tablet .icon-btn:hover { transform: none; }
+}

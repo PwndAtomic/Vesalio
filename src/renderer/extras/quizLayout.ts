@@ -5,6 +5,7 @@
 // - the whole body is fitted and centred once at the start (computer only; the quiz moves the camera itself after that).
 // The quiz panel itself (the left sidebar) stays: that is where the questions are. It hooks setQuizMode of the viewer like extras/usage.ts does, so no other file changes.
 // Phones keep their own layout (nothing is hidden there except the loading bar and hints).
+// This function is called once at the start of the app (from extras/more.tsx), so it also starts the tablet layer (extras/tablet.ts).
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { scheduleFit } from '../ui/courseLayout';
 import './quizLayout.css';
@@ -50,6 +51,7 @@ function leave(): void {
 export function startQuizLayout(): void {
   if (installed) return;
   installed = true;
+  void import('./tablet').then((m) => m.startTablet()).catch(() => undefined);
   let tries = 0;
   const timer = window.setInterval(() => {
     const e = eng();
