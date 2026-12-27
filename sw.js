@@ -1,42 +1,53 @@
 // Offline cache for the website (not used in the apps: they carry everything themselves).
 // Two kinds of cache:
 //  - one per build (vesalio-<build>): the page, scripts, styles and data. A new version starts with a fresh one and old ones are removed.
-//  - one for the 3D models (vesalio-models-<rev>): the .glb files are large (hundreds of MB) and hardly ever change, so they stay in the cache over new versions.
-//    <rev> is a fingerprint of all model files, written by scripts/web-prepare.mjs into models/manifest.json. The models are only downloaded again when a model really changed.
+//  - one for the 3D models (vesalio-models-v2): the .glb files are large (hundreds of MB) and hardly ever change, so they stay in the cache over new versions.
+//    Every model has its OWN fingerprint (revs in models/manifest.json, written by scripts/web-prepare.mjs) and is stored under it.
+//    When one model changes, only that model is downloaded again; all the others stay in the cache. (Before, one fingerprint covered all models, so one change meant downloading everything again.)
 // The start page: the network first, but when it takes longer than 1.5 s the copy of this build is used (the network answer still updates the cache).
-// The version file and this file always come from the network.
+// The version file, the model list and this file always come from the network.
 const BUILD = new URL(self.location.href).searchParams.get('b') || 'dev';
 const CACHE = 'vesalio-' + BUILD;
-const MODELS = 'vesalio-models-';
+const MODELS = 'vesalio-models-v2';
+const LEGACY_MODELS = 'vesalio-models-'; // the old caches, one per fingerprint of all models: removed
 const SLOW_MS = 1500;
 
-let revPromise = null;
-const modelRev = () => {
-  if (!revPromise) {
-    revPromise = fetch(new URL('models/manifest.json', self.registration.scope).href, { cache: 'no-store' })
+let manifestPromise = null;
+/** The model list of this deployment: per-model fingerprints (revs), and the old single fingerprint (rev) as a fallback. */
+const manifest = () => {
+  if (!manifestPromise) {
+    manifestPromise = fetch(new URL('models/manifest.json', self.registration.scope).href, { cache: 'no-store' })
       .then((r) => (r.ok ? r.json() : {}))
-      .then((j) => String((j && j.rev) || ''))
-      .catch(() => '');
+      .then((j) => ({ revs: j && j.revs && typeof j.revs === 'object' ? j.revs : {}, rev: String((j && j.rev) || '') }))
+      .catch(() => ({ revs: {}, rev: '' }));
   }
-  return revPromise;
+  return manifestPromise;
 };
 
-const modelCacheName = async () => {
-  const rev = await modelRev();
-  if (rev) return MODELS + rev;
-  // no manifest (offline): use the newest model cache that exists
-  const keys = (await caches.keys()).filter((k) => k.startsWith(MODELS));
-  return keys.length ? keys[keys.length - 1] : MODELS + '0';
-};
+/** Path of a file inside the site, for example models/z-anatomy/skeleton.glb */
+const relPath = (url) => url.pathname.slice(new URL(self.registration.scope).pathname.length);
+/** The fingerprint of one model; without per-model fingerprints the old single one is used for every model. */
+const revOf = (m, rel) => (m.revs[rel] !== undefined ? String(m.revs[rel]) : Object.keys(m.revs).length === 0 && m.rev ? m.rev : '');
+/** The key under which a model is stored: its address plus its own fingerprint. */
+const keyFor = (url, rev) => new Request(url.origin + url.pathname + '?v=' + rev);
 
 self.addEventListener('install', () => { self.skipWaiting(); });
 
 self.addEventListener('activate', (event) => {
   event.waitUntil((async () => {
-    const rev = await modelRev();
     for (const k of await caches.keys()) {
-      if (k.startsWith('vesalio-models-')) { if (rev && k !== MODELS + rev) await caches.delete(k); }
-      else if (k.startsWith('vesalio-') && k !== CACHE) await caches.delete(k);
+      if (k === MODELS) continue;
+      if (k.startsWith(LEGACY_MODELS) || (k.startsWith('vesalio-') && k !== CACHE)) await caches.delete(k);
+    }
+    // models that changed or are gone from the list are removed; the others stay
+    const m = await manifest();
+    if (Object.keys(m.revs).length > 0) {
+      const mc = await caches.open(MODELS);
+      for (const req of await mc.keys()) {
+        const u = new URL(req.url);
+        const rel = relPath(u);
+        if (m.revs[rel] === undefined || u.searchParams.get('v') !== String(m.revs[rel])) await mc.delete(req);
+      }
     }
     await self.clients.claim();
   })());
@@ -55,12 +66,19 @@ self.addEventListener('fetch', (event) => {
 
   event.respondWith((async () => {
     if (isModel) {
-      const mc = await caches.open(await modelCacheName());
-      const hit = await mc.match(req);
-      if (hit) return hit;
-      const res = await fetch(req);
-      if (res.ok && res.status === 200) put(mc, req, res.clone());
-      return res;
+      const mc = await caches.open(MODELS);
+      const rev = revOf(await manifest(), relPath(url));
+      if (rev) {
+        const key = keyFor(url, rev);
+        const hit = await mc.match(key);
+        if (hit) return hit;
+        const res = await fetch(req);
+        if (res.ok && res.status === 200) put(mc, key, res.clone());
+        return res;
+      }
+      // no fingerprint known (offline, or a model that is not in the list): a stored copy is used, otherwise the network
+      const any = await mc.match(req, { ignoreSearch: true });
+      return any || fetch(req);
     }
     const cache = await caches.open(CACHE);
     if (fresh) {
