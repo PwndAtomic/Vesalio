@@ -8,3 +8,7 @@
 .tl-name { margin: 8px 0; padding: 9px 12px; border-radius: 12px; background: color-mix(in srgb, var(--accent) 14%, transparent); font-size: 14px; line-height: 1.4; min-height: 20px; }
 .tl-quiz { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
 .tl-quiz-btns { display: flex; gap: 6px; }
+
+/* the CT tab is a panel like the Course now (class crs-sheet), not a full-screen sheet */
+.ct-sheet .tl-image { max-height: 32vh; }
+.ct-sheet .tl-slider { margin-top: 6px; }

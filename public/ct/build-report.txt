@@ -1,0 +1,29 @@
+CT abdomen: 1229 members in Masks.zip; 1 for s1045: Masks/s1045.nii.gz
+CT abdomen: no legend found in Masks.zip; the labelled CT is skipped (names are never guessed). Members: Masks/, Masks/s0338.nii.gz, Masks/s1394.nii.gz, Masks/s0899.nii.gz, Masks/s0147.nii.gz, Masks/s0556.nii.gz, Masks/s1049.nii.gz, Masks/s1391.nii.gz, Masks/s0447.nii.gz, Masks/s0495.nii.gz, Masks/s1128.nii.gz, Masks/s1374.nii.gz, Masks/s0319.nii.gz, Masks/s1055.nii.gz, Masks/s0321.nii.gz
+MRI: 1296 cases, 50 structures per case (root folder Totalsegmentator_dataset_v300)
+mri-abdomen: 0 suitable cases
+mri-pelvis: 1204 suitable cases
+mri-pelvis failed:
+Traceback (most recent call last):
+  File "/home/runner/work/Vesalio-Old/Vesalio-Old/scripts/ct-mri-build.py", line 363, in main
+    doc = build_mri(rz, root, cases, seg_files, rid, req, anyl, any_min, ns, ytab)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/Vesalio-Old/Vesalio-Old/scripts/ct-mri-build.py", line 306, in build_mri
+    lo, hi = ext
+    ^^^^^^
+TypeError: cannot unpack non-iterable NoneType object
+
+mri-brain: 1230 suitable cases
+mri-brain failed:
+Traceback (most recent call last):
+  File "/home/runner/work/Vesalio-Old/Vesalio-Old/scripts/ct-mri-build.py", line 363, in main
+    doc = build_mri(rz, root, cases, seg_files, rid, req, anyl, any_min, ns, ytab)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/Vesalio-Old/Vesalio-Old/scripts/ct-mri-build.py", line 306, in build_mri
+    lo, hi = ext
+    ^^^^^^
+TypeError: cannot unpack non-iterable NoneType object
+
+mri-shoulder: 1206 suitable cases
+mri-shoulder: 20 slices, 320x160, 29 labelled structures
+sets.json: thorax, abdomen, mri-shoulder

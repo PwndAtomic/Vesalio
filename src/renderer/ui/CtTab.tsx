@@ -3,12 +3,15 @@
 // - The list of series comes from ct/sets.json (made by scripts/ct-mri-build.py); without it the two first CT series are used.
 // - Names: when a series has a label picture per slice (lab), tapping or hovering the image names the structure under the finger or pointer, which is also coloured. Practice: the app asks for a structure and you tap it.
 // - Side by side: the CT and MRI slice at the same height (series that have a height y, in the frame of the 3D model).
+// - Same rules as the Course: the tab is a panel over the lower part of the window (the model stays visible above it, or to the left on the computer), the left panels close, and a button at the top left shows them again (ui/courseLayout.tsx).
 // - Linked to the 3D model (extras/ctLink.ts): a plane in 3D shows the height of the slice, the camera goes to that level, the cut hides everything above it,
 //   and selecting a structure in 3D jumps to the slice at its height.
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Icon } from './States';
 import { ctCut, ctHidePlane, ctSelectionHeight, ctShowPlane } from '../extras/ctLink';
+import { CourseDockButton, useCourseLayout } from './courseLayout';
 import '../tools.css';
+import '../course.css';
 import '../ctlabels.css';
 
 type Slice = { index: number; level?: string; y?: number; lab?: string } & Record<string, string | number | undefined>;
@@ -88,6 +91,13 @@ export function CtTab({ onClose }: { onClose: () => void }) {
   const lab = useRef<LabPic | null>(null);
   const ov = useRef<HTMLCanvasElement>(null);
   const box = useRef<HTMLDivElement>(null);
+  const [open, setOpen] = useState(true);
+  const engine = (window as unknown as { __vesalioEngine?: { setViewInsets?: (top: number, bottom: number) => void } }).__vesalioEngine;
+  const [dock, setDock] = useCourseLayout(engine, false);
+  useEffect(() => {
+    engine?.setViewInsets?.(70, open ? Math.round(window.innerHeight * 0.56) : 150);
+    return () => { engine?.setViewInsets?.(0, 0); };
+  }, [open]); // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
     void fetch('ct/sets.json').then((r) => (r.ok ? r.json() : null)).then((d: { sets?: SetInfo[] } | null) => {
@@ -252,12 +262,16 @@ export function CtTab({ onClose }: { onClose: () => void }) {
 
   const nameShown = quiz ? '' : nameOfId(picked || hover);
   return (
-    <div className="tl-sheet">
-      <header className="tl-top">
+    <>
+    <CourseDockButton dock={dock} onToggle={() => setDock((v) => !v)} en={en} />
+    <div className={'crs-sheet ct-sheet' + (open ? '' : ' small')}>
+      <header className="crs-top">
+        <span className="crs-gap" />
         <h1>{en ? 'CT and MRI slices' : 'CT- en MRI-doorsneden'}</h1>
+        <button className="crs-fold" onClick={() => setOpen((v) => !v)} aria-label={open ? (en ? 'Collapse' : 'Inklappen') : (en ? 'Expand' : 'Uitklappen')}>{open ? '⌄' : '⌃'}</button>
         <button className="atlas-x" onClick={onClose} aria-label={en ? 'Close' : 'Sluiten'}><Icon name="close" size={18} /></button>
       </header>
-      <div className="tl-scroll">
+      <div className="crs-scroll">
         <div className="tl-chips">{sets.map((s) => <button key={s.id} className={'chip' + (setId === s.id ? ' on' : '')} onClick={() => setSetId(s.id)}>{en ? s.en : s.nl}</button>)}</div>
         {data === null && <div className="atlas-empty"><span className="spinner" /></div>}
         {data === 'error' && <div className="atlas-empty">{en ? 'These images are not in the app yet. Run the “Course import” workflow (CT) or “CT and MRI build” in the private repository and build the app again.' : 'Deze beelden zijn nog niet in de app gezet. Start de workflow “Course import” (CT) of “CT and MRI build” in de private repository en bouw de app opnieuw.'}</div>}
@@ -326,5 +340,6 @@ export function CtTab({ onClose }: { onClose: () => void }) {
         )}
       </div>
     </div>
+    </>
   );
 }

@@ -3,14 +3,27 @@ export interface Release { v: string; date: string; nl: string[]; en: string[] }
 
 export const CHANGELOG: Release[] = [
   {
+    v: '1.8.2', date: '2026-12-27',
+    nl: [
+      'CT- en MRI-doorsneden zijn gekoppeld aan het 3D-model: een vlak toont de hoogte van de doorsnede en je kunt het model erboven wegsnijden. Bij de MRI-reeks met namen tik je op een structuur en zie je hoe die heet, met een oefenmodus.',
+      'De CT-tab en de zenuwkaarten werken nu net als de cursus: het model blijft zichtbaar, de linkerpanelen sluiten en de gekozen zenuw wordt netjes in beeld gebracht.',
+      'Kleinere modelbestanden (gecomprimeerd, behalve het skelet), zodat de lagen sneller laden.',
+    ],
+    en: [
+      'CT and MRI slices are linked to the 3D model: a plane shows the height of the slice and you can cut away the model above it. In the MRI series with names you tap a structure to see what it is called, with a practice mode.',
+      'The CT tab and the nerve maps now work like the Course: the model stays visible, the left panels close and the chosen nerve is brought neatly into view.',
+      'Smaller model files (compressed, except the skeleton), so the layers load faster.',
+    ],
+  },
+  {
     v: '1.8.1', date: '2026-12-26',
     nl: [
-      'Miniaturen van regio\u2019s en gebieden worden nu op een andere manier gemaakt en zijn weer zichtbaar.',
+      'Miniaturen van regio’s en gebieden worden nu op een andere manier gemaakt en zijn weer zichtbaar.',
       'De website laadt de lagen niet meer allemaal vooraf: een laag laadt zodra je hem aanzet. Dat bespaart data. In Instellingen kun je het voorladen weer aanzetten.',
       'Kleinere modelbestanden (gecomprimeerd), behalve het skelet, zodat de lagen sneller laden.',
       'Rustiger starten op mobiele data, met Data Saver of op een trage verbinding.',
       'Pins achter het model worden gedimd of verborgen, naar keuze.',
-      'Toetsenbordbediening van het 3D-model (pijltjes, + en \u2212, Home), hoog contrast (Alt+H) en voorlezen van de gekozen structuur voor schermlezers.',
+      'Toetsenbordbediening van het 3D-model (pijltjes, + en −, Home), hoog contrast (Alt+H) en voorlezen van de gekozen structuur voor schermlezers.',
       'Website: een melding als je offline bent, alle modellen vooraf opslaan, opgeslagen modellen wissen (Alt+O) en nieuwe versies automatisch laden als jij dat toestaat.',
       'Bijwerken vanuit de Windows- en Android-app met jouw toestemming is voorbereid en werkt zodra die apps in een nieuwe versie uitkomen.',
     ],
@@ -20,7 +33,7 @@ export const CHANGELOG: Release[] = [
       'Smaller model files (compressed), except the skeleton, so the layers load faster.',
       'A calmer start on mobile data, with Data Saver or on a slow connection.',
       'Pins on the far side of the model are dimmed or hidden, as you choose.',
-      'Keyboard control of the 3D model (arrows, + and \u2212, Home), high contrast (Alt+H) and spoken announcements of the selected structure for screen readers.',
+      'Keyboard control of the 3D model (arrows, + and −, Home), high contrast (Alt+H) and spoken announcements of the selected structure for screen readers.',
       'Website: a message when you are offline, save all models in advance, clear the saved models (Alt+O) and load new versions automatically if you allow it.',
       'Updating from the Windows and Android apps with your consent is prepared and works once those apps come out in a new version.',
     ],
@@ -36,7 +49,7 @@ export const CHANGELOG: Release[] = [
       'Meer anonieme gebruikscijfers om de app te verbeteren: welke onderdelen worden gebruikt, fouten en snelheid. Uitzetten kan bij Instellingen, Profiel.',
     ],
     en: [
-      'What\u2019s new: this list is now in the app (Alt+W or the Extra menu).',
+      'What’s new: this list is now in the app (Alt+W or the Extra menu).',
       'On a computer the app opens with an overview of the keyboard shortcuts. Open it again with Alt+K.',
       'Share a viewpoint: Alt+V copies a link to exactly what you see now.',
       'Your own notes on every structure, on your own device only (Alt+N for all your notes).',

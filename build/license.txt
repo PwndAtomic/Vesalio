@@ -1,4 +1,4 @@
-Vesalio 1.8.1
+Vesalio 1.8.2
 
 Educational anatomy atlas. Not for diagnosis or treatment.
 The app works fully offline: no telemetry, no automatic updates, no network connections while it runs.

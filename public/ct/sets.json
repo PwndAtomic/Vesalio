@@ -1,0 +1,31 @@
+{
+ "version": 2,
+ "sets": [
+  {
+   "id": "thorax",
+   "file": "ct/thorax-axial.json",
+   "nl": "Borstkas (T1\u2013T12)",
+   "en": "Thorax (T1\u2013T12)",
+   "kind": "ct",
+   "yMin": 1.135,
+   "yMax": 1.455
+  },
+  {
+   "id": "abdomen",
+   "file": "ct/abdomen-axial.json",
+   "nl": "Buik (L1\u2013L5)",
+   "en": "Abdomen (L1\u2013L5)",
+   "kind": "ct",
+   "yMin": 0.965,
+   "yMax": 1.135
+  },
+  {
+   "id": "mri-shoulder",
+   "file": "ct/mri-shoulder.json",
+   "nl": "Schouder (MRI)",
+   "en": "Shoulder (MRI)",
+   "kind": "mri",
+   "labels": true
+  }
+ ]
+}
