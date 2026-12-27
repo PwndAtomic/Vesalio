@@ -29,6 +29,8 @@ import { WebStudio } from './ui/WebStudio';
 import { PhoneCube } from './ui/PhoneCube';
 import { play, setSoundsEnabled } from './sound';
 import { useCursorGlow } from './ui/useCursorGlow';
+import { FloatingToolbar } from './ui/FloatingToolbar';
+import { DEFAULT_STEP, TEXT_STEPS, readTextStep, stepDown, stepUp, writeTextStep, zoomFor } from './textSize';
 
 // Rarely used screens are loaded on demand so the first paint stays fast.
 const QuizPanel = lazy(() => import('./quiz/QuizPanel').then((m) => ({ default: m.QuizPanel })));
@@ -59,6 +61,7 @@ export function App() {
   const [fatal, setFatal] = useState<string | null>(null);
   const [mode, setMode] = useState<'explore' | 'quiz' | 'flash'>('explore');
   const [tour, setTour] = useState(false);
+  const [textStep, setTextStep] = useState<number>(() => readTextStep());
   const scanRaf = useRef(0);
   const [quiz, setQuiz] = useState<QuizData | null>(null);
   const quizRef = useRef<QuizData | null>(null);
@@ -114,6 +117,12 @@ export function App() {
     document.title = boot.config.fullName;
   }, [settings, boot, dark, reduce]);
   useEffect(() => { document.documentElement.classList.toggle('reduce-motion', reduce); }, [reduce]);
+
+  // ---- text size of the side panels: applied as a CSS variable and kept on this device
+  useEffect(() => {
+    document.documentElement.style.setProperty('--ui-zoom', String(zoomFor(textStep)));
+    writeTextStep(textStep);
+  }, [textStep]);
 
   // ---- viewer
   const onReport = useCallback((r: ViewerReport) => {
@@ -297,6 +306,12 @@ export function App() {
     const onKey = (e: KeyboardEvent) => {
       const el = e.target as HTMLElement | null;
       const typing = !!el && (el.tagName === 'INPUT' || el.tagName === 'SELECT' || el.tagName === 'TEXTAREA' || el.isContentEditable);
+      // text size of the side panels: Ctrl + (or =), Ctrl -, Ctrl 0
+      if ((e.ctrlKey || e.metaKey) && !e.altKey && (e.key === '+' || e.key === '=' || e.key === '-' || e.key === '0')) {
+        e.preventDefault();
+        setTextStep((s) => (e.key === '0' ? DEFAULT_STEP : e.key === '-' ? stepDown(s) : stepUp(s)));
+        return;
+      }
       if (modeRef.current !== 'explore') { if (e.key === 'F1') { e.preventDefault(); setDialog('shortcuts'); } return; }
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); setDialog('palette'); return; }
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'f') { e.preventDefault(); searchRef.current?.focus(); return; }
@@ -365,6 +380,15 @@ export function App() {
           <div ref={stageRef} className="viewer" />
           <div ref={labelRef} className="label-host" />
           {!report && <div className="stage-skeleton" aria-busy="true" aria-label={t(lang, 'loading')} />}
+          {ui && !presentation && mode === 'explore' && (
+            <FloatingToolbar
+              lang={lang} labels={state.tools.labels} xray={state.tools.xray} sidebarOpen={sidebarOpen} infoOpen={panels.infoOpen}
+              canShrink={textStep > 0} canGrow={textStep < TEXT_STEPS.length - 1}
+              onHome={() => engine.backToBody()} onLabels={() => engine.setTools({ labels: !state.tools.labels })} onXray={() => engine.setTools({ xray: !state.tools.xray })} onShot={() => void shot(false)}
+              onSmaller={() => setTextStep(stepDown)} onLarger={() => setTextStep(stepUp)}
+              onSidebar={() => setSidebarOpen(!sidebarOpen)} onInfo={() => setPanels({ ...panels, infoOpen: !panels.infoOpen })}
+            />
+          )}
           {ui && !presentation && mode === 'explore' && <NavBar lang={lang} vs={state} engine={engine} />}
           {ui && mode === 'explore' && <Notices lang={lang} vs={state} engine={engine} />}
           {state && mode === 'explore' && <LoadingBar lang={lang} vs={state} />}
