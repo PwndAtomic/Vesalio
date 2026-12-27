@@ -1,8 +1,9 @@
-// More tools for the Extra menu: saved views (with a slideshow), turntable, clean view without panels, transparent PNG, brightness, floor shadow, problem report.
+// More tools for the Extra menu: saved views (with a slideshow), turntable, clean view without panels, transparent PNG, brightness, floor shadow, problem report, feedback form.
 // Also: a one-time hint that shows where the Extra menu is, and a short list of the latest errors for the problem report.
 // Everything goes through window.__vesalioEngine (scripts/web-patch8.mjs); the engine file itself is not changed.
 import { useEffect, useState } from 'react';
 import './more.css';
+import { openFeedback } from './feedback';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 declare const __OSTEO_BUILD__: string | undefined;
@@ -71,6 +72,8 @@ export function startMore(): void {
   window.addEventListener('error', (ev) => keep(String(ev.message || ev.error)));
   window.addEventListener('unhandledrejection', (ev) => keep('promise: ' + String((ev as PromiseRejectionEvent).reason)));
   window.addEventListener('keydown', (ev) => { if (ev.key === 'Escape' && document.documentElement.classList.contains('ex-clean')) setClean(false); });
+  // the same 3D rules as the Course while a quiz or the flashcards run (extras/quizLayout.ts)
+  void import('./quizLayout').then((m) => m.startQuizLayout()).catch(() => undefined);
   let tries = 0;
   const t = window.setInterval(() => {
     const e = eng();
@@ -152,7 +155,8 @@ export function MoreTools({ setMsg, need, close }: { setMsg: (m: string) => void
         <input type="range" min={0.5} max={2} step={0.1} value={bright} onChange={(ev) => { const v = Number(ev.target.value); setBright(v); const e = eng(); if (e?.renderer) { e.renderer.toneMappingExposure = v; e.invalidate?.(); } try { localStorage.setItem(K_EXPO, String(v)); } catch { /* ignore */ } }} /></label>
       <button className="chip" onClick={() => { void pngTransparent(); }}>{T('PNG zonder achtergrond', 'PNG without background')}</button>
       <h5>{T('Hulp', 'Help')}</h5>
-      <button className="chip" onClick={() => { void report(); }}>{T('Probleem melden (gegevens kopi\u00ebren)', 'Report a problem (copy details)')}</button>
+      <button className="chip" onClick={() => { openFeedback(); close(); }}>{T('Feedback of klacht sturen', 'Send feedback or a complaint')}</button>
+      <button className="chip" onClick={() => { void report(); }}>{T('Probleem melden (gegevens kopiëren)', 'Report a problem (copy details)')}</button>
       <p className="ex-build">{T('Versie van deze pagina', 'Version of this page')}: {BUILD()}</p>
     </div>
   );
