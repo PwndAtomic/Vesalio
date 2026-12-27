@@ -8,9 +8,10 @@ export type WdField = 'origin' | 'insertion' | 'innervatedBy' | 'arterialSupply'
 // Wikidata properties behind the fields (each checked on wikidata.org): P3490 muscle origin, P3491 muscle insertion, P3189 innervated by (and P3190 innervates, turned around), P2286 arterial supply, P3310 muscle action.
 export const WD_FIELDS: WdField[] = ['origin', 'insertion', 'innervatedBy', 'arterialSupply', 'action'];
 export const WD_BADGE = { nl: 'Wikidata · CC0 · Niet anatomisch geverifieerd', en: 'Wikidata · CC0 · Not anatomically verified' };
+// The block is called "Spiergegevens" / "Muscle data"; the source is named in the badge under it and in the link to the item.
 export const WD_TEXT = {
-  nl: { title: 'Aanvulling uit Wikidata', hide: 'Verberg', show: 'Tonen', off: 'Wikidata-aanvulling is verborgen', link: 'Open in Wikidata', origin: 'Origo', insertion: 'Insertio', innervatedBy: 'Innervatie', arterialSupply: 'Arteriële bloedvoorziening', action: 'Functie' },
-  en: { title: 'Addition from Wikidata', hide: 'Hide', show: 'Show', off: 'Wikidata addition is hidden', link: 'Open in Wikidata', origin: 'Origin', insertion: 'Insertion', innervatedBy: 'Innervation', arterialSupply: 'Arterial supply', action: 'Function' },
+  nl: { title: 'Spiergegevens', hide: 'Verberg', show: 'Tonen', off: 'Spiergegevens (Wikidata) verborgen', link: 'Open in Wikidata', origin: 'Origo', insertion: 'Insertio', innervatedBy: 'Innervatie', arterialSupply: 'Arteriële bloedvoorziening', action: 'Functie' },
+  en: { title: 'Muscle data', hide: 'Hide', show: 'Show', off: 'Muscle data (Wikidata) hidden', link: 'Open in Wikidata', origin: 'Origin', insertion: 'Insertion', innervatedBy: 'Innervation', arterialSupply: 'Arterial supply', action: 'Function' },
 };
 
 const QID = /^Q[1-9]\d{0,12}$/;

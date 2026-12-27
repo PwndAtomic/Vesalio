@@ -1,13 +1,14 @@
 # Wikidata import
 
-Retrieved: 2026-12-27. Source: Wikidata, CC0 1.0. Properties: P3490 origin, P3491 insertion, P3189 innervated by, P3190 innervates.
+Retrieved: 2026-12-27. Source: Wikidata, CC0 1.0. Properties: P3490 origin, P3491 insertion, P3189 innervated by, P3190 innervates, P2286 arterial supply, P3310 muscle action.
 
 - Our muscles: 669
-- Matched to exactly one Wikidata item: 283 (of which with at least one statement: 283)
+- Matched to exactly one Wikidata item: 285 (of which with at least one statement: 285)
+- Entries that have a value, per field: origin 212, insertion 205, innervatedBy 279, arterialSupply 79, action 207
 - Of those, name matched several items, exactly one without left/right in its label (used): 26
 - Name matches several items and none or more than one is side-free (not used): 0
 - Not a whole muscle (fascia, bursa, tendon, sheath, part, belly, head; not matched): 268
-- No match: 118
+- No match: 116
 
 ## Ambiguous (first 60)
 
@@ -51,7 +52,6 @@ Retrieved: 2026-12-27. Source: Wikidata, CC0 1.0. Properties: P3490 origin, P349
 - Musculus cricoarytenoideus posterior
 - Musculus puboanalis
 - Musculus pubococcygeus
-- Rotatores
 - Musculus semispinalis colli
 - Musculus semispinalis thoracis
 - Musculus spinalis capitis
