@@ -1,30 +1,100 @@
 # Wikidata import: nerves
 
-Retrieved: 2026-12-27. Source: Wikidata, CC0 1.0. Properties: P3261 anatomical branch of, P3262 has anatomical branch, P361 part of, P3190 innervates.
+Retrieved: 2026-12-27. Source: Wikidata, CC0 1.0. Properties: P3261 anatomical branch of, P3262 has anatomical branch, P361 part of, P3190 innervates; names also from P3982 TA98 Latin term.
 
-- Our nerves: 580
-- Matched to exactly one Wikidata item: 64
-- Entries that have a value, per field: branchOf 64, branches 40, partOf 14, innervates 30, muscles 28
+- Structures in the nerve layer: 580 (of which with a nerve-like name: Nervus, Ramus, Radix, Plexus, Ganglion, Truncus: 236; the rest is brain, eye and ear structures)
+- Matched to exactly one Wikidata item: 90 (nerve-like names: 90 of 236)
+- Entries that have a value, per field: branchOf 74, branches 48, partOf 18, innervates 44, muscles 34
 - Name matches several items (not used): 0
-- No match: 516
-- Nerve-muscle links (same side): 96; nerves with at least one muscle: 28; muscles with at least one nerve: 80
+- No match: 490 (nerve-like: 73, other: 195)
+- Nerve-muscle links (same side): 132; nerves with at least one muscle: 34; muscles with at least one nerve: 116
 
 ## Ambiguous (first 60)
 
-## No match (first 100)
-- Nervus abducens (VI)
-- Nervus accessorius (XI)
+## No match, nerve-like names (first 120)
+- Ramus anterior nervi obturatorii
+- Rami cutanei anteriores nervi femoralis
+- Radix anterior nervi cutanei femoris
+- Radix anterior nervi spinalis
+- Nervus axillaris
+- Nervus buccalis
+- Plexus chorioideus
+- Nervus cochlearis
+- Nervus fibularis communis
+- Rami digitales palmares communes nervi mediani
+- Rami digitales palmares communes nervi ulnaris
+- Rami digitales plantares communes nervi plantaris lateralis
+- Rami digitales plantares communes nervi plantaris medialis
+- (Ramus communicans ulnaris nervi mediani)
+- Ramus profundus nervi ulnaris
+- Nervus fibularis profundus
+- Rami digitales dorsales nervi fibularis profundi
+- Rami digitales dorsales nervi radialis
+- Rami digitales dorsales nervi fibularis superficialis
+- Rami digitales dorsales nervi ulnaris
+- Nervus dorsalis scapulae
+- Ramus femoralis nervi genitofemoralis
+- Nervus femoralis
+- Ganglia trunci sympathici
+- Ramus genitalis nervi genitofemoralis
+- Nervus alveolaris inferior
+- Nervus cutaneus lateralis inferior brachii
+- Nervus subscapularis inferior
+- Truncus inferior plexus brachialis
+- Nervus cutaneus intermedius dorsalis pedis
+- Nervus cutaneus lateralis antebrachii
+- Nervus thoracicus longus
+- Nervus maxillaris
+- Nervus cutaneus medialis antebrachii
+- Nervus cutaneus medialis dorsalis pedis
+- Nervus medianus
+- Ramus meningeus nervi maxillaris
+- Nervus mentalis
+- Truncus medius plexus brachialis
+- Radix motoria nervi trigemini
+- Rami musculares nervi axillaris
+- Rami musculares nervi fibularis profundi
+- Rami musculares nervi ulnaris
+- Nervus mylohyoideus
+- Nervus obturatorius
+- Nervus oculomotorius (III)
+- Nervus olfactorius (I)
+- Nervus opticus (II)
+- Ramus palmaris nervi ulnaris
+- Radix posterior nervi spinalis
+- Rami digitales palmares proprii nervi mediani
+- Rami digitales palmares proprii nervi ulnaris
+- Rami digitales plantares proprii nervi plantaris lateralis
+- Rami digitales plantares proprii nervi plantaris medialis
+- Nervus pudendalis
+- Nervus radialis
+- Radices plexus brachialis
+- Radix sensoria nervi trigemini
+- Ganglion spinale
+- Nervus subclavius
+- Ramus superficialis nervi ulnaris
+- Nervus fibularis superficialis
+- Nervus cutaneus lateralis posterioris femoris
+- Nervus subscapularis superior
+- Truncus superior plexus brachialis
+- Nervus suprascapularis
+- Ramus communicans suralis nervi fibularis communis
+- Nervi sympathici
+- Truncus sympathicus
+- Nervus thoracodorsalis
+- Nervus ulnaris
+- Nervus vagus (X)
+- Nervus vestibularis
+
+## No match, other (first 40)
 - Nucleus accessorius nervi oculomotorii
 - Ampulla canaliculi lacrimalis
 - Corpus amygdaloideum
 - Gyrus angularis
-- Ramus anterior nervi cutanei medialis antebrachii
-- Ramus anterior nervi obturatorii
 - Camera anterior bulbi oculi
 - Nucleus cochlearis anterior
 - Commissura anterior
 - Tractus corticospinalis anterior
-- Rami cutanei anteriores nervi femoralis
 - Divisio anterior trunci inferioris plexus brachialis
 - Divisio anterior nervi mandibularis
 - Divisio anterior trunci medii plexus brachialis
@@ -33,17 +103,13 @@ Retrieved: 2026-12-27. Source: Wikidata, CC0 1.0. Properties: P3261 anatomical b
 - Cornu anterius medullae spinalis
 - Anterior occipital sulcus
 - Lobulus quadrangularis anterior
-- Radix anterior nervi cutanei femoris
-- Radix anterior nervi spinalis
 - Segmentum anterius bulbi oculi
 - Tractus spinocerebellaris anterior
 - Tractus spinothalamicus anterior
 - Aquaeductus mesencephali
 - Tuba auditiva
-- Nervus axillaris
 - Basis pedunculi
 - Lobulus biventer
-- Nervus buccalis
 - Sulcus calcarinus
 - Cauda equina
 - Nucleus caudatus
@@ -51,7 +117,6 @@ Retrieved: 2026-12-27. Source: Wikidata, CC0 1.0. Properties: P3261 anatomical b
 - Lobulus centralis vermis
 - Sulcus centralis
 - Chorda tympani
-- Plexus chorioideus
 - Cingulate gyrus and sulcus (Middle anterior part)
 - Cingulate gyrus and sulcus (Middle posterior part)
 - Cingulate gyrus and sulcus (Posterior dorsal part)
@@ -59,56 +124,6 @@ Retrieved: 2026-12-27. Source: Wikidata, CC0 1.0. Properties: P3261 anatomical b
 - Sulcus cinguli
 - Sulcus circularis insulae
 - Cochlea
-- Nervus cochlearis
 - Sulcus collateralis
-- Nervus fibularis communis
-- Rami digitales palmares communes nervi mediani
-- Rami digitales palmares communes nervi ulnaris
-- Rami digitales plantares communes nervi plantaris lateralis
-- Rami digitales plantares communes nervi plantaris medialis
-- (Ramus communicans ulnaris nervi mediani)
 - Cornea
 - Corpus callosum
-- Culmen
-- Fasciculus cuneatus
-- Cuneus
-- Declive
-- Ramus profundus nervi ulnaris
-- Nervus fibularis profundus
-- Rami digitales dorsales nervi fibularis profundi
-- Rami digitales dorsales nervi radialis
-- Rami digitales dorsales nervi fibularis superficialis
-- Rami digitales dorsales nervi ulnaris
-- Nervus dorsalis scapulae
-- Nervus facialis (VII)
-- Falx cerebri
-- Ramus femoralis nervi genitofemoralis
-- Nervus femoralis
-- Flocculus
-- Folium vermis
-- Fornix
-- Ventriculus quartus
-- Ganglia trunci sympathici
-- Ramus genitalis nervi genitofemoralis
-- Globus pallidus
-- Nervus glossopharyngeus (IX)
-- Fasciculus gracilis
-- Lobulus gracilis
-- Habenula
-- Commissura hippocampi
-- Hippocampus
-- Nervus hypoglossus (XII)
-- Hypothalamus
-- Nervus alveolaris inferior
-- Colliculus inferior
-- Sulcus frontalis inferior
-- Nervus cutaneus lateralis inferior brachii
-- Inferior occipital gyrus and sulcus
-- Nucleus salivatorius inferior
-- Lobulus semilunaris inferior
-- Nervus subscapularis inferior
-- Gyrus temporalis inferior
-- Sulcus temporalis inferior
-- Truncus inferior plexus brachialis
-- Insula
-- Nervus cutaneus intermedius dorsalis pedis
