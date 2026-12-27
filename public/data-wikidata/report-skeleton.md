@@ -1,0 +1,121 @@
+# Wikidata import: skeleton
+
+Retrieved: 2026-12-27. Source: Wikidata, CC0 1.0. Properties: P2789 connects with, P361 part of, P3490 origin, P3491 insertion, P3310 muscle action, P3982 TA98 Latin term.
+
+- Our bones: 277, ligaments: 246, joints: 233 (left and right count separately)
+- Ligaments matched to a Wikidata ligament item: 157 of 246 (name fits several items, not used: 0; no match, each name once: 46)
+- Bones that Wikidata items resolve to: 62 of 277
+- Ligament-bone links: 209 (ligaments with a bone: 108; bones with a ligament: 55)
+- Ligament-joint links: 90 (ligaments with a joint: 86; joints with a ligament: 42)
+- Muscle-bone links: 283 (muscles with a bone: 175; bones with a muscle: 48)
+- Muscle-joint links, from the muscle action: 0 (muscles with a joint: 0; joints with a muscle: 0)
+
+## Targets that did not resolve to one of our bones (name: how often, top 60)
+- Interosseous membrane of leg: 16
+- lateral condyle of tibia: 12
+- fifth metatarsal bone: 12
+- fourth metatarsal bone: 12
+- second metatarsal bone: 12
+- third metatarsal bone: 12
+- styloid process of temporal bone: 12
+- interosseous membrane of forearm: 12
+- intervertebral disc: 10
+- second metacarpal bone: 10
+- proximal phalanx of foot: 10
+- flexor retinaculum of the hand: 10
+- rib: 9
+- cuneiform bones: 8
+- Lateral meniscus: 8
+- Medial meniscus: 8
+- axis: 8
+- third metacarpal bone: 8
+- medial surface of fibula: 8
+- C5 vertebra: 8
+- C4 vertebra: 8
+- C6 vertebra: 8
+- greater horn: 8
+- atlas: 8
+- first rib: 8
+- thyroid cartilage: 7
+- body of vertebra: 6
+- L4 vertebra: 6
+- L5 vertebra: 6
+- fourth metacarpal bone: 6
+- talar sulcus: 6
+- proximal phalanx of thumb: 6
+- first metacarpal bone: 6
+- lateral intermuscular septum of arm: 6
+- distal phalanx of little finger: 6
+- distal phalanx of foot: 6
+- distal phalanx of index finger: 6
+- linea alba: 6
+- posterior surface of tibia: 6
+- sacrotuberous ligament: 6
+- C3 vertebra: 6
+- inferior pubic ramus: 4
+- lateral process of talus: 4
+- transverse acetabular ligament: 4
+- medial tubercle: 4
+- C7 vertebra: 4
+- phalanx of foot: 4
+- lateral tubercle: 4
+- iliopubic eminence: 4
+- obturator crest: 4
+- fascia lata: 4
+- angle of the mandible: 4
+- neck of talus: 4
+- ligament of head of femur: 4
+- Palmar radioulnar ligament: 4
+- proximal phalanx of little finger: 4
+- proximal phalanx of ring finger: 4
+- proximal phalanx of index finger: 4
+- radial collateral ligament of elbow joint: 4
+- middle phalanx of little finger: 4
+
+## Ligaments without a match (first 80)
+- Ligamentum anulare radii
+- Ligamentum meniscotibiale anterior (Meniscus lateral)
+- Ligamentum meniscotibiale anterior (Meniscus medial)
+- Ligamentum talocalcaneum anterius
+- Ligamenta interphalangea collateralia pedis
+- Ligamenta interphalangea collateralia manus
+- Ligamenta metacarpophalangea collateralia
+- Ligamenta metatarsophalangea collateralia
+- Ligamentum conoideum
+- Ligamentum cricopharyngeum
+- Ligamenta cuneometatarsea interossea
+- Ligamentum metacarpeum transversum profundum
+- Ligamentum metatarseum transversum profundum
+- Pars descendens ligamenti iliofemoralis
+- Ligamenta carpometacarpea dorsalia
+- Ligamenta intercarpea dorsalia
+- Ligamenta metacarpea dorsalia
+- Ligamenta metatarsea dorsalia
+- Ligamenta tarsometatarsea dorsalia
+- Ligamentum ulnocarpeum dorsale
+- Membrana intercostalis externa
+- Ligamentum intercornuale
+- Membrana intercostalis interna
+- Membrana interossea antebrachii
+- Membrana interossea cruris
+- Ligamenta metacarpea interossea
+- Ligamentum intersesamoideum
+- Ligamenta interspinalia
+- Ligamenta flava
+- Ligamentum cricothyreoideum medianum
+- Ligamentum popliteum obliquum
+- Membrana obturatoria
+- Ligamenta carpometacarpea palmaria
+- Ligamenta metacarpea palmaria
+- Ligamentum radioulnare palmare
+- Ligamenta metatarsea plantaria
+- Ligamenta tarsometatarsea plantaria
+- Ligamentum meniscotibiale posterior (Meniscus lateral)
+- Ligamentum meniscotibiale posterior (Meniscus medial)
+- Membrana quadrangularis
+- Ligamentum collaterale radiale cubiti
+- Pars superficialis ligamenti collateralis tibialis
+- Pars transversa ligamenti iliofemoralis
+- Ligamentum trapezoideum
+- Ligamentum triquetrocapitatum
+- Ligamentum collaterale ulnare cubiti
