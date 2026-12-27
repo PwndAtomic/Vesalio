@@ -24,6 +24,11 @@ interface Props {
   onToggleFavorite: (id: string) => void;
   onToggleLearned: (id: string) => void;
   onClose: () => void;
+  /** Select and show another structure (a linked nerve or muscle). */
+  onPick?: (id: string) => void;
+  /** Light these structures up on the 3D model, and remove that marking again. */
+  onMark?: (ids: string[]) => void;
+  onClearMark?: () => void;
 }
 
 const sideWord = (lang: Lang, s: Structure): string => (s.side === 'midline' ? '' : ` (${t(lang, s.side)})`);
@@ -55,7 +60,7 @@ function DutchNameEditor({ lang, s }: { lang: Lang; s: Structure }) {
   );
 }
 
-export function InfoPanel({ lang, boot, selectionId, nameDisplay, pronunciation, voicesReady, progress, loading, onToggleFavorite, onToggleLearned, onClose }: Props) {
+export function InfoPanel({ lang, boot, selectionId, nameDisplay, pronunciation, voicesReady, progress, loading, onToggleFavorite, onToggleLearned, onClose, onPick, onMark, onClearMark }: Props) {
   const index = useMemo(() => new AnatomyIndex(boot), [boot]);
   const asIndex = useMemo(() => buildAsIndex(boot.anatomyStandard), [boot]);
   const s = selectionId ? index.structures.get(selectionId) : undefined;
@@ -65,6 +70,9 @@ export function InfoPanel({ lang, boot, selectionId, nameDisplay, pronunciation,
   // The Latin name is always shown. Below it: the Dutch name (Latin + Dutch), the English name from the Anatomy Standard term lists (Latin + English), or nothing (Latin only).
   const showDutch = !!s && (nameDisplay === 'both' || nameDisplay === 'dutch') && s.dutch !== s.latin;
   const english = s && nameDisplay === 'english' ? (asHitsFor(asIndex, s.latin)[0]?.term.english ?? '') : '';
+  // names and presence of the structures that the nerve/muscle blocks link to
+  const hasStructure = (id: string): boolean => index.structures.has(id);
+  const nameOf = (id: string): string => { const x = index.structures.get(id); return x ? x.latin + sideWord(lang, x) : id; };
 
   return (
     <aside className="info-panel glass" aria-label={t(lang, 'infoWord')}>
@@ -135,7 +143,7 @@ export function InfoPanel({ lang, boot, selectionId, nameDisplay, pronunciation,
             </>
           )}
 
-          <WikidataBlock lang={lang} structureId={s.id} isMuscle={s.layer === 'muscles'} />
+          <WikidataBlock lang={lang} structureId={s.id} isMuscle={s.layer === 'muscles'} isNerve={s.layer === 'nerves'} has={hasStructure} nameOf={nameOf} onPick={onPick} onMark={onMark} onClearMark={onClearMark} />
 
           <Field label={t(lang, 'descriptionWord')}>
             <p>{s.description[lang]}</p>

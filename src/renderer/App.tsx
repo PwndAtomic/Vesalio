@@ -1,6 +1,6 @@
 // App shell: title bar with search, tabbed left panel, 3D stage with overlays, info panel, dialogs, persistence and theming.
 import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import type { Bootstrap, Settings, SmokeResult } from '../shared/types';
+import type { Bootstrap, LayerId, Settings, SmokeResult, Structure } from '../shared/types';
 import type { Progress, ProgressOp } from '../shared/progressModel';
 import { defaultSession, type LeftTab, type Session } from '../shared/sessionModel';
 import type { QuizData } from '../shared/quizModel';
@@ -36,6 +36,13 @@ const Flashcards = lazy(() => import('./lab/Flashcards').then((m) => ({ default:
 import About from './ui/AboutGuard';
 
 type Dialog = null | 'settings' | 'palette' | 'shortcuts' | 'about';
+
+/** The part of the viewer that the nerve/muscle marking uses (the same calls as "Toon in 3D" in the MRCS notes). */
+interface MarkApi {
+  ensureLayer(id: LayerId): Promise<void>;
+  courseShow?: (only: string[], highlight: string[], focus: string[], angle: number | null) => void;
+  courseClear?: () => void;
+}
 
 export function App() {
   const [boot, setBoot] = useState<Bootstrap | null>(null);
@@ -227,6 +234,24 @@ export function App() {
     if (detail) engine.focusDetail(id); else engine.focusTarget({ kind: 'structure', id });
   }, [engine, boot, lang]);
 
+  // Light up a nerve and the muscles it innervates (or the other way round): the same calls as "Toon in 3D" in the MRCS notes. Without those calls the first structure is selected instead.
+  const markStructures = useCallback(async (ids: string[]) => {
+    if (!engine || !boot) return;
+    const byId = new Map<string, Structure>();
+    for (const l of boot.layers) for (const s of l.structures) byId.set(s.id, s);
+    const list = [...new Set(ids)].map((id) => byId.get(id)).filter((s): s is Structure => !!s);
+    if (list.length === 0) return;
+    const api = engine as unknown as MarkApi;
+    if (typeof api.courseShow !== 'function') { void goToStructure(list[0].id, false); return; }
+    for (const layer of new Set(list.map((s) => s.layer))) {
+      engine.setLayerVisible(layer, true);
+      await api.ensureLayer(layer);
+    }
+    const marked = list.map((s) => s.id);
+    api.courseShow([], marked, marked, null);
+  }, [engine, boot, goToStructure]);
+  const clearMarking = useCallback(() => { (engine as unknown as MarkApi | null)?.courseClear?.(); }, [engine]);
+
   const pickHit = useCallback((hit: SearchHit, query: string) => {
     if (query.trim()) op({ type: 'addSearch', query });
     void goToStructure(hit.doc.structureId, hit.doc.kind === 'landmark');
@@ -394,7 +419,8 @@ export function App() {
             <div style={{ width: panels.info }} className="info-wrap">
               <InfoPanel lang={lang} boot={boot} selectionId={selectionId} nameDisplay={settings.nameDisplay} pronunciation={settings.pronunciation} voicesReady={voicesReady}
                 progress={progress} loading={!ui} onToggleFavorite={(id) => op({ type: 'toggleFavorite', id })}
-                onToggleLearned={(id) => op({ type: 'setLearned', id, learned: !progress.learned[id] })} onClose={() => setPanels({ ...panels, infoOpen: false })} />
+                onToggleLearned={(id) => op({ type: 'setLearned', id, learned: !progress.learned[id] })} onClose={() => setPanels({ ...panels, infoOpen: false })}
+                onPick={(id) => void goToStructure(id, false)} onMark={(ids) => void markStructures(ids)} onClearMark={clearMarking} />
             </div>
           </>
         )}
