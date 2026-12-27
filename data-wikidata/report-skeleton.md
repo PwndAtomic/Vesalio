@@ -3,37 +3,107 @@
 Retrieved: 2026-12-27. Source: Wikidata, CC0 1.0. Properties: P2789 connects with, P361 part of, P3490 origin, P3491 insertion, P3310 muscle action, P3982 TA98 Latin term.
 
 - Our bones: 277, ligaments: 246, joints: 233 (left and right count separately)
-- Ligaments matched to a Wikidata ligament item: 157 of 246 (name fits several items, not used: 0; no match, each name once: 46)
-- Bones that Wikidata items resolve to: 77 of 277; bone parts resolved from their name ("... of talus"): 40
-- Ligament-bone links: 228 (ligaments with a bone: 112; bones with a ligament: 62)
-- Ligament-joint links: 90 (ligaments with a joint: 86; joints with a ligament: 42)
-- Muscle-bone links: 373 (muscles with a bone: 199; bones with a muscle: 63)
-- Muscle-joint links, from the muscle action: 0 (muscles with a joint: 0; joints with a muscle: 0)
+- Ligaments matched to a Wikidata ligament item: 175 of 246 (name fits several items, not used: 0; no match, each name once: 37)
+- Bones that Wikidata items resolve to: 277 of 277; bone parts resolved from their name ("... of talus"): 54
+- Ligament-bone links: 730 (ligaments with a bone: 140; bones with a ligament: 170)
+- Ligament-joint links: 104 (ligaments with a joint: 100; joints with a ligament: 46)
+- Muscle-bone links: 585 (muscles with a bone: 205; bones with a muscle: 139)
+- Muscle-joint links, from the muscle action: 104 (muscles with a joint: 88; joints with a muscle: 12)
+
+## Name fields in our data (field and how many records have it)
+- bones: meshName 277, dutch 277, dutchSynonyms 250, difficulty 277, bodyPart 277
+- ligaments: meshName 246, dutch 246, dutchSynonyms 245, difficulty 246, bodyPart 246
+- joints: meshName 233, dutch 233, dutchSynonyms 208, difficulty 233, bodyPart 233
+
+### Sample names (Latin first, then the other fields)
+- Cellulae anteriores ossis ethmoidei | Anterior_cells_of_ethmoid_boner | Cellulae anteriores ossis ethmoidei | Anterior cells of ethmoid bone
+- Cellulae anteriores ossis ethmoidei | Anterior_cells_of_ethmoid_bonel | Cellulae anteriores ossis ethmoidei | Anterior cells of ethmoid bone
+- Cartilago arytenoidea | Arytenoid_cartilager | Cartilago arytenoidea | Arytenoid cartilage
+- Cartilago arytenoidea | Arytenoid_cartilagel | Cartilago arytenoidea | Arytenoid cartilage
+- Labrum acetabuli | Acetabular_labrumr | Labrum acetabuli | Acetabular labrum
+- Labrum acetabuli | Acetabular_labruml | Labrum acetabuli | Acetabular labrum
+- Articulatio acromioclavicularis | virtual:acromioclavicular-joint.dexter | Articulatio acromioclavicularis | Acromioclavicular joint
+- Articulatio acromioclavicularis | virtual:acromioclavicular-joint.sinister | Articulatio acromioclavicularis | Acromioclavicular joint
+- Ligamentum acromioclaviculare | Acromioclavicular_ligamentr | Ligamentum acromioclaviculare | Acromioclavicular ligament
+- Ligamentum acromioclaviculare | Acromioclavicular_ligamentl | Ligamentum acromioclaviculare | Acromioclavicular ligament
+- Ligamentum anulare radii | Annular_ligament_of_radiusr | Ligamentum anulare radii | Annular ligament of radius
+- Ligamentum anulare radii | Annular_ligament_of_radiusl | Ligamentum anulare radii | Annular ligament of radius
+
+## Muscle actions that mention a joint (21 different, first 25)
+- adducting of the hip joint
+- extension of the elbow joint
+- flexion of the elbow joint
+- flexion of the arm at the shoulder joint
+- adduction of the arm at the shoulder joint
+- extension of the wrist joint
+- abduction at the wrist joint
+- dorsiflexion of the ankle joint
+- flexion of the wrist joint
+- extension of the hip joint
+- abducting of the hip joint
+- laterally rotation of the hip joint
+- medially rotating the hip joint
+- flexion of the knee joint
+- medial rotation of the tibia at the knee joint
+- flexion of the hip joint
+- abduction of the arm at the shoulder joint
+- lateral rotation of the arm at the shoulder joint
+- extension of the arm via the shoulder joint
+- medial rotation of the arm at the shoulder joint
+- extension of the knee joint
+
+## Joints without a muscle (first 40, each name once)
+- Labrum acetabuli | Acetabular_labrumr | Labrum acetabuli
+- Labrum acetabuli | Acetabular_labruml | Labrum acetabuli
+- Articulatio acromioclavicularis | virtual:acromioclavicular-joint.dexter | Articulatio acromioclavicularis
+- Articulatio acromioclavicularis | virtual:acromioclavicular-joint.sinister | Articulatio acromioclavicularis
+- Articulations of auditory ossicles | virtual:articulations-of-auditory-ossicles.dexter | Articulations of auditory ossicles
+- Articulations of auditory ossicles | virtual:articulations-of-auditory-ossicles.sinister | Articulations of auditory ossicles
+- Articulatio atlantooccipitalis | virtual:atlanto-occipital-joint | Articulatio atlantooccipitalis
+- Articulatio calcaneocuboidea | virtual:calcaneocuboid-joint.dexter | Articulatio calcaneocuboidea
+- Articulatio calcaneocuboidea | virtual:calcaneocuboid-joint.sinister | Articulatio calcaneocuboidea
+- Articulationes carpometacarpeae | virtual:carpometacarpal-joints.dexter | Articulationes carpometacarpeae
+- Articulationes carpometacarpeae | virtual:carpometacarpal-joints.sinister | Articulationes carpometacarpeae
+- Juncturae cartilagineae cinguli pelvici | virtual:cartilaginous-joints-of-pelvic-girdle.dexter | Juncturae cartilagineae cinguli pelvici
+- Juncturae cartilagineae cinguli pelvici | virtual:cartilaginous-joints-of-pelvic-girdle.sinister | Juncturae cartilagineae cinguli pelvici
+- Juncturae cartilagineae sterni | virtual:cartilaginous-joints-of-sternum | Juncturae cartilagineae sterni
+- Juncturae cartilagineae columnae vertebralis | virtual:cartilaginous-joints-of-vertebral-column | Juncturae cartilagineae columnae vertebralis
+- Articulatio costotransversaria | virtual:costotransverse-joint.dexter | Articulatio costotransversaria
+- Articulatio costotransversaria | virtual:costotransverse-joint.sinister | Articulatio costotransversaria
+- Articulationes costovertebrales | virtual:costovertebral-joints.dexter | Articulationes costovertebrales
+- Articulationes costovertebrales | virtual:costovertebral-joints.sinister | Articulationes costovertebrales
+- Juncturae fibrosae cranii | virtual:cranial-fibrous-joints.dexter | Juncturae fibrosae cranii
+- Juncturae fibrosae cranii | virtual:cranial-fibrous-joints.sinister | Juncturae fibrosae cranii
+- Cranial syndesmosis | virtual:cranial-syndesmosis.dexter | Cranial syndesmosis
+- Cranial syndesmosis | virtual:cranial-syndesmosis.sinister | Cranial syndesmosis
+- Articulationes cranii | virtual:cranial-synovial-joints.dexter | Articulationes cranii
+- Articulationes cranii | virtual:cranial-synovial-joints.sinister | Articulationes cranii
+- Crico-arythenoid joint | virtual:crico-arythenoid-joint.dexter | Crico-arythenoid joint
+- Crico-arythenoid joint | virtual:crico-arythenoid-joint.sinister | Crico-arythenoid joint
+- Articulatio cricothyreoidea | virtual:cricothyroid-joint | Articulatio cricothyreoidea
+- Cuboidonavicular joint | virtual:cuboidonavicular-joint.dexter | Cuboidonavicular joint
+- Cuboidonavicular joint | virtual:cuboidonavicular-joint.sinister | Cuboidonavicular joint
+- Articulatio cuneocuboidea | virtual:cuneocuboid-joint.dexter | Articulatio cuneocuboidea
+- Articulatio cuneocuboidea | virtual:cuneocuboid-joint.sinister | Articulatio cuneocuboidea
+- Articulatio cuneonavicularis | virtual:cuneonavicular-joint.dexter | Articulatio cuneonavicularis
+- Articulatio cuneonavicularis | virtual:cuneonavicular-joint.sinister | Articulatio cuneonavicularis
+- Articulatio radioulnaris distalis | virtual:distal-radio-ulnar-joint.dexter | Articulatio radioulnaris distalis
+- Articulatio radioulnaris distalis | virtual:distal-radio-ulnar-joint.sinister | Articulatio radioulnaris distalis
+- Juncturae fibrosae partis liberae membri inferioris | virtual:fibrous-joints-of-free-lower-limb.dexter | Juncturae fibrosae partis liberae membri inferioris
+- Juncturae fibrosae partis liberae membri inferioris | virtual:fibrous-joints-of-free-lower-limb.sinister | Juncturae fibrosae partis liberae membri inferioris
+- Juncturae fibrosae laryngis | virtual:fibrous-joints-of-larynx.dexter | Juncturae fibrosae laryngis
+- Juncturae fibrosae laryngis | virtual:fibrous-joints-of-larynx.sinister | Juncturae fibrosae laryngis
 
 ## Targets that did not resolve to one of our bones (name: how often, top 60)
 - Interosseous membrane of leg: 16
-- fifth metatarsal bone: 12
-- fourth metatarsal bone: 12
-- second metatarsal bone: 12
-- third metatarsal bone: 12
-- styloid process of temporal bone: 12
 - interosseous membrane of forearm: 12
 - intervertebral disc: 10
-- second metacarpal bone: 10
 - proximal phalanx of foot: 10
 - flexor retinaculum of the hand: 10
-- rib: 9
 - cuneiform bones: 8
-- Lateral meniscus: 8
-- Medial meniscus: 8
-- third metacarpal bone: 8
 - greater horn: 8
-- first rib: 8
 - body of vertebra: 6
-- fourth metacarpal bone: 6
-- talar sulcus: 6
 - proximal phalanx of thumb: 6
-- first metacarpal bone: 6
 - lateral intermuscular septum of arm: 6
 - distal phalanx of little finger: 6
 - distal phalanx of foot: 6
@@ -41,16 +111,10 @@ Retrieved: 2026-12-27. Source: Wikidata, CC0 1.0. Properties: P2789 connects wit
 - linea alba: 6
 - sacrotuberous ligament: 6
 - inferior pubic ramus: 4
-- lateral process of talus: 4
-- transverse acetabular ligament: 4
-- medial tubercle: 4
 - phalanx of foot: 4
-- lateral tubercle: 4
 - iliopubic eminence: 4
 - obturator crest: 4
 - fascia lata: 4
-- neck of talus: 4
-- ligament of head of femur: 4
 - Palmar radioulnar ligament: 4
 - proximal phalanx of little finger: 4
 - proximal phalanx of ring finger: 4
@@ -68,31 +132,45 @@ Retrieved: 2026-12-27. Source: Wikidata, CC0 1.0. Properties: P2789 connects wit
 - inguinal ligament: 4
 - thoracolumbar fascia: 4
 - Obturator membrane: 4
-- fifth metacarpal bone: 4
-- third rib: 4
-- fourth rib: 4
+- pubic symphysis: 4
+- lumbar vertebrae: 3
+- articular disk of distal radio-ulnar joint: 2
+- inferior subtendinous bursa of biceps femoris: 2
+- condyloid process: 2
+- phalanx of finger: 2
+- spinous process: 2
+- radioscaphocapitate ligament: 2
+- flexor retinaculum of foot: 2
+- medial intermuscular septum of arm: 2
+- superciliary arch: 2
+- metatarsal bone: 2
+- metacarpal bones: 2
+- proximal phalanx of middle finger: 2
+- extensor digitorum longus muscle: 2
+- middle phalanx of middle finger: 2
+- middle phalanx of ring finger: 2
+- anterior ligament of the head of the fibula: 2
+- orbicularis oculi muscle: 2
+- inferior mental spine: 2
+- sacrospinous ligament: 2
+- lesser horn: 2
+- pharyngeal raphe: 2
 
 ## Ligaments without a match (first 80)
 - Ligamentum anulare radii
 - Ligamentum meniscotibiale anterior (Meniscus lateral)
 - Ligamentum meniscotibiale anterior (Meniscus medial)
-- Ligamentum talocalcaneum anterius
 - Ligamenta interphalangea collateralia pedis
 - Ligamenta interphalangea collateralia manus
 - Ligamenta metacarpophalangea collateralia
 - Ligamenta metatarsophalangea collateralia
 - Ligamentum conoideum
 - Ligamentum cricopharyngeum
-- Ligamenta cuneometatarsea interossea
-- Ligamentum metacarpeum transversum profundum
 - Ligamentum metatarseum transversum profundum
 - Pars descendens ligamenti iliofemoralis
 - Ligamenta carpometacarpea dorsalia
 - Ligamenta intercarpea dorsalia
 - Ligamenta metacarpea dorsalia
-- Ligamenta metatarsea dorsalia
-- Ligamenta tarsometatarsea dorsalia
-- Ligamentum ulnocarpeum dorsale
 - Membrana intercostalis externa
 - Ligamentum intercornuale
 - Membrana intercostalis interna
@@ -108,8 +186,6 @@ Retrieved: 2026-12-27. Source: Wikidata, CC0 1.0. Properties: P2789 connects wit
 - Ligamenta carpometacarpea palmaria
 - Ligamenta metacarpea palmaria
 - Ligamentum radioulnare palmare
-- Ligamenta metatarsea plantaria
-- Ligamenta tarsometatarsea plantaria
 - Ligamentum meniscotibiale posterior (Meniscus lateral)
 - Ligamentum meniscotibiale posterior (Meniscus medial)
 - Membrana quadrangularis
@@ -117,5 +193,4 @@ Retrieved: 2026-12-27. Source: Wikidata, CC0 1.0. Properties: P2789 connects wit
 - Pars superficialis ligamenti collateralis tibialis
 - Pars transversa ligamenti iliofemoralis
 - Ligamentum trapezoideum
-- Ligamentum triquetrocapitatum
 - Ligamentum collaterale ulnare cubiti
