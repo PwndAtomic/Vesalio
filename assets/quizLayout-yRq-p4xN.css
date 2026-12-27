@@ -1,0 +1,1 @@
+body.qz-open .loading-bar,body.qz-open .web-hint{display:none!important}body.qz-open.qz-quiz:not(.qz-show) .info-wrap{display:none!important}@media (min-width: 900px){body.qz-open:not(.qz-show) .app:not(.phone) .web-rail,body.qz-open:not(.qz-show) .app:not(.phone) .navbar{display:none!important}.qz-dockbtn{left:auto;right:20px}}@media (max-width: 899px){.qz-dockbtn{display:none}}
