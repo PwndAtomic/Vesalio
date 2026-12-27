@@ -10,6 +10,7 @@ import { AnatomyIndex } from '../viewer/regionIndex';
 import { EmptyState, Icon, Skeleton } from './States';
 import { useModelSource } from './modelSource';
 import { plainNl } from '../data/plainNl';
+import { WikidataBlock } from './WikidataBlock';
 
 interface Props {
   lang: Lang;
@@ -133,6 +134,8 @@ export function InfoPanel({ lang, boot, selectionId, nameDisplay, pronunciation,
               )}
             </>
           )}
+
+          <WikidataBlock lang={lang} structureId={s.id} isMuscle={s.layer === 'muscles'} />
 
           <Field label={t(lang, 'descriptionWord')}>
             <p>{s.description[lang]}</p>

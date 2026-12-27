@@ -3,26 +3,13 @@
 Retrieved: 2026-12-27. Source: Wikidata, CC0 1.0. Properties: P3490 origin, P3491 insertion, P3189 innervated by, P3190 innervates.
 
 - Our muscles: 669
-- Matched to exactly one Wikidata item: 257 (of which with at least one statement: 257)
-- Of those, name matched several items and exactly one carries statements (used): 0
-- Name matches more than one item with statements (not used): 26
+- Matched to exactly one Wikidata item: 283 (of which with at least one statement: 283)
+- Of those, name matched several items, exactly one without left/right in its label (used): 26
+- Name matches several items and none or more than one is side-free (not used): 0
 - Not a whole muscle (fascia, bursa, tendon, sheath, part, belly, head; not matched): 268
 - No match: 118
 
 ## Ambiguous (first 60)
-- Musculus anconeus -> Q526403 (6), Q66526979 (2), Q66526980 (1)
-- Musculus brachialis -> Q752441 (10), Q66526948 (4), Q66526949 (4)
-- Musculus brachioradialis -> Q385484 (6), Q66527655 (2), Q66527656 (1)
-- Musculus coracobrachialis -> Q730359 (4), Q66526946 (2), Q66526947 (2)
-- Extensor radialis longus carpi -> Q847092 (6), Q66527659 (2), Q66527660 (1)
-- Musculus iliacus -> Q1508879 (6), Q66514390 (2), Q66514389 (2)
-- Musculus infraspinatus -> Q19087 (4), Q66523035 (2), Q66523034 (2)
-- Musculus latissimus dorsi -> Q283673 (2), Q66508042 (2), Q66508043 (2)
-- Musculus subclavius -> Q130086 (4), Q66508080 (2), Q66508079 (2)
-- Musculus subscapularis -> Q130050 (6), Q66508081 (4), Q66508082 (4)
-- Musculus supraspinatus -> Q74959 (4), Q66523033 (2), Q66523032 (2)
-- Musculus teres major -> Q56658 (4), Q66523036 (2), Q66523037 (2)
-- Musculus teres minor -> Q74963 (7), Q66523038 (2), Q66523039 (2)
 
 ## No match (first 80)
 - Bucinator

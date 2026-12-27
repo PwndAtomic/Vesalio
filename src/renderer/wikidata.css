@@ -1,0 +1,12 @@
+/* Wikidata addition in the info panel. Colours come from the theme (currentColor), so every theme and accent keeps its contrast. */
+.wd-block { margin-top: 12px; padding-top: 8px; border-top: 1px solid color-mix(in srgb, currentColor 22%, transparent); }
+.wd-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.wd-head h4 { margin: 0; }
+.wd-toggle { background: none; border: 1px solid color-mix(in srgb, currentColor 35%, transparent); color: inherit; border-radius: 999px; padding: 2px 10px; font: inherit; font-size: 0.8em; cursor: pointer; }
+.wd-toggle:hover, .wd-toggle:focus-visible { border-color: currentColor; }
+.wd-off { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 12px; }
+.wd-row { margin-top: 8px; }
+.wd-row h5 { margin: 0 0 2px; font-size: 0.85em; font-weight: 600; opacity: 0.85; }
+.wd-row .plain-list { margin: 0; }
+.wd-block a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+.wd-badge { display: inline-block; margin: 10px 0 4px; padding: 2px 8px; border: 1px solid color-mix(in srgb, currentColor 40%, transparent); border-radius: 6px; font-size: 0.78em; }
