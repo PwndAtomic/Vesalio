@@ -34,6 +34,7 @@ const LINKS = [
   ['github.com', '/PwndAtomic/'], ['pwndatomic.github.io', '/'], ['creativecommons.org', '/'], ['opensource.org', '/'],
   ['www.anatomystandard.com', '/'], ['anatomystandard.com', '/'], ['www.z-anatomy.com', '/'], ['lifesciencedb.jp', '/'],
   ['en.wikipedia.org', '/wiki/'], // the Poonch link in About
+  ['www.wikidata.org', '/wiki/'], // the Wikidata item links in the info panel (the page itself is never loaded by the app, only opened in the browser)
 ];
 function allowedLink(raw) {
   try {
