@@ -1,4 +1,4 @@
-/* Floating toolbar, text size of the side panels and the info panel tabs. Colours come from the theme (currentColor), so every theme and accent keeps its contrast. */
+/* Floating toolbar, text size of the side panels, the info panel tabs and the pictures in the search results. Colours come from the theme (currentColor), so every theme and accent keeps its contrast. */
 .float-toolbar { position: absolute; top: 10px; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 2px; padding: 4px; border-radius: 12px; z-index: 6; max-width: calc(100% - 20px); overflow-x: auto; }
 .ft-btn { display: inline-flex; align-items: center; justify-content: center; min-width: 34px; height: 34px; padding: 0 8px; border: 0; border-radius: 8px; background: transparent; color: inherit; font: inherit; cursor: pointer; }
 .ft-btn:hover:not(:disabled), .ft-btn:focus-visible { background: color-mix(in srgb, currentColor 14%, transparent); }
@@ -15,3 +15,8 @@
 .info-tab[aria-selected='true'] { opacity: 1; border-bottom-color: currentColor; }
 .info-tab:hover, .info-tab:focus-visible { opacity: 1; }
 .rel-body:has(> section) .rel-empty { display: none; }
+
+/* Search results with a small 3D picture */
+.pop-row.has-thumb { display: flex; flex-direction: row; align-items: center; gap: 10px; }
+.pop-text { display: flex; flex-direction: column; min-width: 0; flex: 1; text-align: left; }
+.pop-thumb { display: block; width: 40px; height: 40px; flex: none; border-radius: 6px; object-fit: contain; background: color-mix(in srgb, currentColor 8%, transparent); }

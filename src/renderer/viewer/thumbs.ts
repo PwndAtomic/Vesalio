@@ -52,6 +52,10 @@ interface Renderable {
   index?: { structuresOfTarget(t: FocusTarget): { id: string; layer: LayerId }[] };
 }
 
+// The service that the app made last. The search bar sits in the title bar, far from where the service is made, and asks for it here instead of through a long chain of props.
+let shared: ThumbService | null = null;
+export const sharedThumbs = (): ThumbService | null => shared;
+
 export class ThumbService {
   private readonly mem = new Map<string, string>();
   private readonly pending = new Map<string, Promise<string | null>>();
@@ -60,6 +64,7 @@ export class ThumbService {
 
   constructor(private readonly engine: ViewerEngine, signatures: Record<string, string>) {
     this.signature = hash(JSON.stringify(Object.entries(signatures).sort())) + CACHE_VERSION;
+    shared = this;
   }
 
   keyFor(target: FocusTarget, layer: LayerId): string {
@@ -68,6 +73,11 @@ export class ThumbService {
 
   cached(target: FocusTarget, layer: LayerId): string | null {
     return this.mem.get(this.keyFor(target, layer)) ?? null;
+  }
+
+  /** The layer that one structure belongs to, or undefined when the app does not know it. */
+  layerOf(id: string): LayerId | undefined {
+    return this.structuresOf({ kind: 'structure', id } as FocusTarget).find((s) => s.id === id)?.layer;
   }
 
   private structuresOf(target: FocusTarget): { id: string; layer: LayerId }[] {
