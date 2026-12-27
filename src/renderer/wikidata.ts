@@ -1,15 +1,16 @@
 // Extra muscle information from Wikidata (CC0), read from the LOCAL file data-wikidata/muscles.json (made by scripts/wikidata-import.mjs, shipped with the app).
 // No live requests to Wikidata: the file is fetched from the app itself, once, and kept in memory. Nothing here is checked by an anatomist: the panel says so.
 export interface WdRef { q: string; la: string; en: string }
-export interface WdEntry { wikidata: string; origin: WdRef[]; insertion: WdRef[]; innervatedBy: WdRef[] }
+export interface WdEntry { wikidata: string; origin: WdRef[]; insertion: WdRef[]; innervatedBy: WdRef[]; arterialSupply: WdRef[]; action: WdRef[] }
 export interface WdPack { retrieved: string; entries: Record<string, WdEntry> }
-export type WdField = 'origin' | 'insertion' | 'innervatedBy';
+export type WdField = 'origin' | 'insertion' | 'innervatedBy' | 'arterialSupply' | 'action';
 
-export const WD_FIELDS: WdField[] = ['origin', 'insertion', 'innervatedBy'];
+// Wikidata properties behind the fields (each checked on wikidata.org): P3490 muscle origin, P3491 muscle insertion, P3189 innervated by (and P3190 innervates, turned around), P2286 arterial supply, P3310 muscle action.
+export const WD_FIELDS: WdField[] = ['origin', 'insertion', 'innervatedBy', 'arterialSupply', 'action'];
 export const WD_BADGE = { nl: 'Wikidata · CC0 · Niet anatomisch geverifieerd', en: 'Wikidata · CC0 · Not anatomically verified' };
 export const WD_TEXT = {
-  nl: { title: 'Aanvulling uit Wikidata', hide: 'Verberg', show: 'Tonen', off: 'Wikidata-aanvulling is verborgen', link: 'Open in Wikidata', origin: 'Origo', insertion: 'Insertio', innervatedBy: 'Innervatie' },
-  en: { title: 'Addition from Wikidata', hide: 'Hide', show: 'Show', off: 'Wikidata addition is hidden', link: 'Open in Wikidata', origin: 'Origin', insertion: 'Insertion', innervatedBy: 'Innervation' },
+  nl: { title: 'Aanvulling uit Wikidata', hide: 'Verberg', show: 'Tonen', off: 'Wikidata-aanvulling is verborgen', link: 'Open in Wikidata', origin: 'Origo', insertion: 'Insertio', innervatedBy: 'Innervatie', arterialSupply: 'Arteriële bloedvoorziening', action: 'Functie' },
+  en: { title: 'Addition from Wikidata', hide: 'Hide', show: 'Show', off: 'Wikidata addition is hidden', link: 'Open in Wikidata', origin: 'Origin', insertion: 'Insertion', innervatedBy: 'Innervation', arterialSupply: 'Arterial supply', action: 'Function' },
 };
 
 const QID = /^Q[1-9]\d{0,12}$/;
@@ -38,7 +39,7 @@ export function validatePack(x: unknown): WdPack | null {
     const e = v as Record<string, unknown>;
     const q = str(e.wikidata);
     if (!QID.test(q) || e.license !== 'CC0-1.0') continue;
-    entries[id] = { wikidata: q, origin: refs(e.origin), insertion: refs(e.insertion), innervatedBy: refs(e.innervatedBy) };
+    entries[id] = { wikidata: q, origin: refs(e.origin), insertion: refs(e.insertion), innervatedBy: refs(e.innervatedBy), arterialSupply: refs(e.arterialSupply), action: refs(e.action) };
   }
   return { retrieved: str(o.retrieved), entries };
 }
