@@ -4,30 +4,30 @@ Retrieved: 2026-12-27. Source: Wikidata, CC0 1.0. Properties: P2789 connects wit
 
 - Our bones: 277, ligaments: 246, joints: 233 (left and right count separately)
 - Ligaments matched to a Wikidata ligament item: 175 of 246 (name fits several items, not used: 0; no match, each name once: 37)
-- Bones that Wikidata items resolve to: 277 of 277; bone parts resolved from their name ("... of talus"): 54
-- Ligament-bone links: 730 (ligaments with a bone: 140; bones with a ligament: 170)
+- Bones that Wikidata items resolve to: 119 of 277; bone parts resolved from their name ("... of talus"): 54; general terms skipped (fit more than 6 of our structures): 0
+- Ligament-bone links: 344 (ligaments with a bone: 134; bones with a ligament: 82)
 - Ligament-joint links: 104 (ligaments with a joint: 100; joints with a ligament: 46)
-- Muscle-bone links: 585 (muscles with a bone: 205; bones with a muscle: 139)
+- Muscle-bone links: 453 (muscles with a bone: 205; bones with a muscle: 101)
 - Muscle-joint links, from the muscle action: 104 (muscles with a joint: 88; joints with a muscle: 12)
 
 ## Name fields in our data (field and how many records have it)
-- bones: meshName 277, dutch 277, dutchSynonyms 250, difficulty 277, bodyPart 277
-- ligaments: meshName 246, dutch 246, dutchSynonyms 245, difficulty 246, bodyPart 246
-- joints: meshName 233, dutch 233, dutchSynonyms 208, difficulty 233, bodyPart 233
+- bones: meshName 277, dutch 277, dutchSynonyms 250
+- ligaments: meshName 246, dutch 246, dutchSynonyms 245
+- joints: meshName 233, dutch 233, dutchSynonyms 208
 
 ### Sample names (Latin first, then the other fields)
-- Cellulae anteriores ossis ethmoidei | Anterior_cells_of_ethmoid_boner | Cellulae anteriores ossis ethmoidei | Anterior cells of ethmoid bone
-- Cellulae anteriores ossis ethmoidei | Anterior_cells_of_ethmoid_bonel | Cellulae anteriores ossis ethmoidei | Anterior cells of ethmoid bone
-- Cartilago arytenoidea | Arytenoid_cartilager | Cartilago arytenoidea | Arytenoid cartilage
-- Cartilago arytenoidea | Arytenoid_cartilagel | Cartilago arytenoidea | Arytenoid cartilage
-- Labrum acetabuli | Acetabular_labrumr | Labrum acetabuli | Acetabular labrum
-- Labrum acetabuli | Acetabular_labruml | Labrum acetabuli | Acetabular labrum
-- Articulatio acromioclavicularis | virtual:acromioclavicular-joint.dexter | Articulatio acromioclavicularis | Acromioclavicular joint
-- Articulatio acromioclavicularis | virtual:acromioclavicular-joint.sinister | Articulatio acromioclavicularis | Acromioclavicular joint
-- Ligamentum acromioclaviculare | Acromioclavicular_ligamentr | Ligamentum acromioclaviculare | Acromioclavicular ligament
-- Ligamentum acromioclaviculare | Acromioclavicular_ligamentl | Ligamentum acromioclaviculare | Acromioclavicular ligament
-- Ligamentum anulare radii | Annular_ligament_of_radiusr | Ligamentum anulare radii | Annular ligament of radius
-- Ligamentum anulare radii | Annular_ligament_of_radiusl | Ligamentum anulare radii | Annular ligament of radius
+- Cellulae anteriores ossis ethmoidei | Anterior cells of ethmoid bone | Cellulae anteriores ossis ethmoidei | Anterior cells of ethmoid bone
+- Cellulae anteriores ossis ethmoidei | Anterior cells of ethmoid bone | Cellulae anteriores ossis ethmoidei | Anterior cells of ethmoid bone
+- Cartilago arytenoidea | Arytenoid cartilage | Cartilago arytenoidea | Arytenoid cartilage
+- Cartilago arytenoidea | Arytenoid cartilage | Cartilago arytenoidea | Arytenoid cartilage
+- Labrum acetabuli | Acetabular labrum | Labrum acetabuli | Acetabular labrum
+- Labrum acetabuli | Acetabular labrum | Labrum acetabuli | Acetabular labrum
+- Articulatio acromioclavicularis | acromioclavicular joint.dexter | Articulatio acromioclavicularis | Acromioclavicular joint
+- Articulatio acromioclavicularis | acromioclavicular joint.sinister | Articulatio acromioclavicularis | Acromioclavicular joint
+- Ligamentum acromioclaviculare | Acromioclavicular ligament | Ligamentum acromioclaviculare | Acromioclavicular ligament
+- Ligamentum acromioclaviculare | Acromioclavicular ligament | Ligamentum acromioclaviculare | Acromioclavicular ligament
+- Ligamentum anulare radii | Annular ligament of radius | Ligamentum anulare radii | Annular ligament of radius
+- Ligamentum anulare radii | Annular ligament of radius | Ligamentum anulare radii | Annular ligament of radius
 
 ## Muscle actions that mention a joint (21 different, first 25)
 - adducting of the hip joint
@@ -39,9 +39,9 @@ Retrieved: 2026-12-27. Source: Wikidata, CC0 1.0. Properties: P2789 connects wit
 - abduction at the wrist joint
 - dorsiflexion of the ankle joint
 - flexion of the wrist joint
+- laterally rotation of the hip joint
 - extension of the hip joint
 - abducting of the hip joint
-- laterally rotation of the hip joint
 - medially rotating the hip joint
 - flexion of the knee joint
 - medial rotation of the tibia at the knee joint
@@ -53,46 +53,46 @@ Retrieved: 2026-12-27. Source: Wikidata, CC0 1.0. Properties: P2789 connects wit
 - extension of the knee joint
 
 ## Joints without a muscle (first 40, each name once)
-- Labrum acetabuli | Acetabular_labrumr | Labrum acetabuli
-- Labrum acetabuli | Acetabular_labruml | Labrum acetabuli
-- Articulatio acromioclavicularis | virtual:acromioclavicular-joint.dexter | Articulatio acromioclavicularis
-- Articulatio acromioclavicularis | virtual:acromioclavicular-joint.sinister | Articulatio acromioclavicularis
-- Articulations of auditory ossicles | virtual:articulations-of-auditory-ossicles.dexter | Articulations of auditory ossicles
-- Articulations of auditory ossicles | virtual:articulations-of-auditory-ossicles.sinister | Articulations of auditory ossicles
-- Articulatio atlantooccipitalis | virtual:atlanto-occipital-joint | Articulatio atlantooccipitalis
-- Articulatio calcaneocuboidea | virtual:calcaneocuboid-joint.dexter | Articulatio calcaneocuboidea
-- Articulatio calcaneocuboidea | virtual:calcaneocuboid-joint.sinister | Articulatio calcaneocuboidea
-- Articulationes carpometacarpeae | virtual:carpometacarpal-joints.dexter | Articulationes carpometacarpeae
-- Articulationes carpometacarpeae | virtual:carpometacarpal-joints.sinister | Articulationes carpometacarpeae
-- Juncturae cartilagineae cinguli pelvici | virtual:cartilaginous-joints-of-pelvic-girdle.dexter | Juncturae cartilagineae cinguli pelvici
-- Juncturae cartilagineae cinguli pelvici | virtual:cartilaginous-joints-of-pelvic-girdle.sinister | Juncturae cartilagineae cinguli pelvici
-- Juncturae cartilagineae sterni | virtual:cartilaginous-joints-of-sternum | Juncturae cartilagineae sterni
-- Juncturae cartilagineae columnae vertebralis | virtual:cartilaginous-joints-of-vertebral-column | Juncturae cartilagineae columnae vertebralis
-- Articulatio costotransversaria | virtual:costotransverse-joint.dexter | Articulatio costotransversaria
-- Articulatio costotransversaria | virtual:costotransverse-joint.sinister | Articulatio costotransversaria
-- Articulationes costovertebrales | virtual:costovertebral-joints.dexter | Articulationes costovertebrales
-- Articulationes costovertebrales | virtual:costovertebral-joints.sinister | Articulationes costovertebrales
-- Juncturae fibrosae cranii | virtual:cranial-fibrous-joints.dexter | Juncturae fibrosae cranii
-- Juncturae fibrosae cranii | virtual:cranial-fibrous-joints.sinister | Juncturae fibrosae cranii
-- Cranial syndesmosis | virtual:cranial-syndesmosis.dexter | Cranial syndesmosis
-- Cranial syndesmosis | virtual:cranial-syndesmosis.sinister | Cranial syndesmosis
-- Articulationes cranii | virtual:cranial-synovial-joints.dexter | Articulationes cranii
-- Articulationes cranii | virtual:cranial-synovial-joints.sinister | Articulationes cranii
-- Crico-arythenoid joint | virtual:crico-arythenoid-joint.dexter | Crico-arythenoid joint
-- Crico-arythenoid joint | virtual:crico-arythenoid-joint.sinister | Crico-arythenoid joint
-- Articulatio cricothyreoidea | virtual:cricothyroid-joint | Articulatio cricothyreoidea
-- Cuboidonavicular joint | virtual:cuboidonavicular-joint.dexter | Cuboidonavicular joint
-- Cuboidonavicular joint | virtual:cuboidonavicular-joint.sinister | Cuboidonavicular joint
-- Articulatio cuneocuboidea | virtual:cuneocuboid-joint.dexter | Articulatio cuneocuboidea
-- Articulatio cuneocuboidea | virtual:cuneocuboid-joint.sinister | Articulatio cuneocuboidea
-- Articulatio cuneonavicularis | virtual:cuneonavicular-joint.dexter | Articulatio cuneonavicularis
-- Articulatio cuneonavicularis | virtual:cuneonavicular-joint.sinister | Articulatio cuneonavicularis
-- Articulatio radioulnaris distalis | virtual:distal-radio-ulnar-joint.dexter | Articulatio radioulnaris distalis
-- Articulatio radioulnaris distalis | virtual:distal-radio-ulnar-joint.sinister | Articulatio radioulnaris distalis
-- Juncturae fibrosae partis liberae membri inferioris | virtual:fibrous-joints-of-free-lower-limb.dexter | Juncturae fibrosae partis liberae membri inferioris
-- Juncturae fibrosae partis liberae membri inferioris | virtual:fibrous-joints-of-free-lower-limb.sinister | Juncturae fibrosae partis liberae membri inferioris
-- Juncturae fibrosae laryngis | virtual:fibrous-joints-of-larynx.dexter | Juncturae fibrosae laryngis
-- Juncturae fibrosae laryngis | virtual:fibrous-joints-of-larynx.sinister | Juncturae fibrosae laryngis
+- Labrum acetabuli | Acetabular labrum | Labrum acetabuli
+- Articulatio acromioclavicularis | acromioclavicular joint.dexter | Articulatio acromioclavicularis
+- Articulatio acromioclavicularis | acromioclavicular joint.sinister | Articulatio acromioclavicularis
+- Articulations of auditory ossicles | articulations of auditory ossicles.dexter | Articulations of auditory ossicles
+- Articulations of auditory ossicles | articulations of auditory ossicles.sinister | Articulations of auditory ossicles
+- Articulatio atlantooccipitalis | atlanto occipital joint | Articulatio atlantooccipitalis
+- Articulatio calcaneocuboidea | calcaneocuboid joint.dexter | Articulatio calcaneocuboidea
+- Articulatio calcaneocuboidea | calcaneocuboid joint.sinister | Articulatio calcaneocuboidea
+- Articulationes carpometacarpeae | carpometacarpal joints.dexter | Articulationes carpometacarpeae
+- Articulationes carpometacarpeae | carpometacarpal joints.sinister | Articulationes carpometacarpeae
+- Juncturae cartilagineae cinguli pelvici | cartilaginous joints of pelvic girdle.dexter | Juncturae cartilagineae cinguli pelvici
+- Juncturae cartilagineae cinguli pelvici | cartilaginous joints of pelvic girdle.sinister | Juncturae cartilagineae cinguli pelvici
+- Juncturae cartilagineae sterni | cartilaginous joints of sternum | Juncturae cartilagineae sterni
+- Juncturae cartilagineae columnae vertebralis | cartilaginous joints of vertebral column | Juncturae cartilagineae columnae vertebralis
+- Articulatio costotransversaria | costotransverse joint.dexter | Articulatio costotransversaria
+- Articulatio costotransversaria | costotransverse joint.sinister | Articulatio costotransversaria
+- Articulationes costovertebrales | costovertebral joints.dexter | Articulationes costovertebrales
+- Articulationes costovertebrales | costovertebral joints.sinister | Articulationes costovertebrales
+- Juncturae fibrosae cranii | cranial fibrous joints.dexter | Juncturae fibrosae cranii
+- Juncturae fibrosae cranii | cranial fibrous joints.sinister | Juncturae fibrosae cranii
+- Cranial syndesmosis | cranial syndesmosis.dexter | Cranial syndesmosis
+- Cranial syndesmosis | cranial syndesmosis.sinister | Cranial syndesmosis
+- Articulationes cranii | cranial synovial joints.dexter | Articulationes cranii
+- Articulationes cranii | cranial synovial joints.sinister | Articulationes cranii
+- Crico-arythenoid joint | crico arythenoid joint.dexter | Crico-arythenoid joint
+- Crico-arythenoid joint | crico arythenoid joint.sinister | Crico-arythenoid joint
+- Articulatio cricothyreoidea | cricothyroid joint | Articulatio cricothyreoidea
+- Cuboidonavicular joint | cuboidonavicular joint.dexter | Cuboidonavicular joint
+- Cuboidonavicular joint | cuboidonavicular joint.sinister | Cuboidonavicular joint
+- Articulatio cuneocuboidea | cuneocuboid joint.dexter | Articulatio cuneocuboidea
+- Articulatio cuneocuboidea | cuneocuboid joint.sinister | Articulatio cuneocuboidea
+- Articulatio cuneonavicularis | cuneonavicular joint.dexter | Articulatio cuneonavicularis
+- Articulatio cuneonavicularis | cuneonavicular joint.sinister | Articulatio cuneonavicularis
+- Articulatio radioulnaris distalis | distal radio ulnar joint.dexter | Articulatio radioulnaris distalis
+- Articulatio radioulnaris distalis | distal radio ulnar joint.sinister | Articulatio radioulnaris distalis
+- Juncturae fibrosae partis liberae membri inferioris | fibrous joints of free lower limb.dexter | Juncturae fibrosae partis liberae membri inferioris
+- Juncturae fibrosae partis liberae membri inferioris | fibrous joints of free lower limb.sinister | Juncturae fibrosae partis liberae membri inferioris
+- Juncturae fibrosae laryngis | fibrous joints of larynx.dexter | Juncturae fibrosae laryngis
+- Juncturae fibrosae laryngis | fibrous joints of larynx.sinister | Juncturae fibrosae laryngis
+- Juncturae fibrosae cinguli pelvici | fibrous joints of pelvic girdle.dexter | Juncturae fibrosae cinguli pelvici
 
 ## Targets that did not resolve to one of our bones (name: how often, top 60)
 - Interosseous membrane of leg: 16
@@ -100,7 +100,10 @@ Retrieved: 2026-12-27. Source: Wikidata, CC0 1.0. Properties: P2789 connects wit
 - intervertebral disc: 10
 - proximal phalanx of foot: 10
 - flexor retinaculum of the hand: 10
+- rib: 9
 - cuneiform bones: 8
+- Lateral meniscus: 8
+- Medial meniscus: 8
 - greater horn: 8
 - body of vertebra: 6
 - proximal phalanx of thumb: 6
@@ -152,9 +155,6 @@ Retrieved: 2026-12-27. Source: Wikidata, CC0 1.0. Properties: P2789 connects wit
 - anterior ligament of the head of the fibula: 2
 - orbicularis oculi muscle: 2
 - inferior mental spine: 2
-- sacrospinous ligament: 2
-- lesser horn: 2
-- pharyngeal raphe: 2
 
 ## Ligaments without a match (first 80)
 - Ligamentum anulare radii
