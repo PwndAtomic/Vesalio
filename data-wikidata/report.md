@@ -3,72 +3,85 @@
 Retrieved: 2026-12-27. Source: Wikidata, CC0 1.0. Properties: P3490 origin, P3491 insertion, P3189 innervated by, P3190 innervates.
 
 - Our muscles: 669
-- Matched to exactly one Wikidata item: 197 (of which with at least one statement: 197)
-- Name matches more than one item (not used): 22
-- No match: 450
+- Matched to exactly one Wikidata item: 257 (of which with at least one statement: 257)
+- Of those, name matched several items and exactly one carries statements (used): 0
+- Name matches more than one item with statements (not used): 26
+- Not a whole muscle (fascia, bursa, tendon, sheath, part, belly, head; not matched): 268
+- No match: 118
 
-## Ambiguous (first 40)
-- Musculus anconeus -> Q526403, Q66526979, Q66526980
-- Musculus anconeus -> Q526403, Q66526979, Q66526980
-- Musculus brachialis -> Q752441, Q66526948, Q66526949
-- Musculus brachialis -> Q752441, Q66526948, Q66526949
-- Musculus brachioradialis -> Q385484, Q66527655, Q66527656
-- Musculus brachioradialis -> Q385484, Q66527655, Q66527656
-- Musculus coracobrachialis -> Q730359, Q66526946, Q66526947
-- Musculus coracobrachialis -> Q730359, Q66526946, Q66526947
-- Musculus iliacus -> Q1508879, Q66514390, Q66514389
-- Musculus iliacus -> Q1508879, Q66514390, Q66514389
-- Musculus latissimus dorsi -> Q283673, Q66508042, Q66508043
-- Musculus latissimus dorsi -> Q283673, Q66508042, Q66508043
-- Musculus subclavius -> Q130086, Q66508080, Q66508079
-- Musculus subclavius -> Q130086, Q66508080, Q66508079
-- Musculus subscapularis -> Q130050, Q66508081, Q66508082
-- Musculus subscapularis -> Q130050, Q66508081, Q66508082
-- Musculus supraspinatus -> Q74959, Q66523033, Q66523032
-- Musculus supraspinatus -> Q74959, Q66523033, Q66523032
-- Musculus teres major -> Q56658, Q66523036, Q66523037
-- Musculus teres major -> Q56658, Q66523036, Q66523037
-- Musculus teres minor -> Q74963, Q66523038, Q66523039
-- Musculus teres minor -> Q74963, Q66523038, Q66523039
+## Ambiguous (first 60)
+- Musculus anconeus -> Q526403 (6), Q66526979 (2), Q66526980 (1)
+- Musculus brachialis -> Q752441 (10), Q66526948 (4), Q66526949 (4)
+- Musculus brachioradialis -> Q385484 (6), Q66527655 (2), Q66527656 (1)
+- Musculus coracobrachialis -> Q730359 (4), Q66526946 (2), Q66526947 (2)
+- Extensor radialis longus carpi -> Q847092 (6), Q66527659 (2), Q66527660 (1)
+- Musculus iliacus -> Q1508879 (6), Q66514390 (2), Q66514389 (2)
+- Musculus infraspinatus -> Q19087 (4), Q66523035 (2), Q66523034 (2)
+- Musculus latissimus dorsi -> Q283673 (2), Q66508042 (2), Q66508043 (2)
+- Musculus subclavius -> Q130086 (4), Q66508080 (2), Q66508079 (2)
+- Musculus subscapularis -> Q130050 (6), Q66508081 (4), Q66508082 (4)
+- Musculus supraspinatus -> Q74959 (4), Q66523033 (2), Q66523032 (2)
+- Musculus teres major -> Q56658 (4), Q66523036 (2), Q66523037 (2)
+- Musculus teres minor -> Q74963 (7), Q66523038 (2), Q66523039 (2)
 
-## No match (first 40)
-- (Pars abdominalis musculi pectoralis majoris)
-- (Pars abdominalis musculi pectoralis majoris)
-- Abductor brevis pollicis
-- Abductor brevis pollicis
-- Abductor longus pollicis
-- Abductor longus pollicis
-- Pars acromialis musculi deltoidei
-- Pars acromialis musculi deltoidei
-- Bursa anserina
-- Bursa anserina
-- Fascia antebrachii
-- Fascia antebrachii
-- Venter anterior musculi digastrici
-- Venter anterior musculi digastrici
-- Septum intermusculare anterius cruris
-- Septum intermusculare anterius cruris
-- Lamina anterior fasciae thoracolumbaris
-- Lamina anterior fasciae thoracolumbaris
-- Pars aryepiglottica musculi arytenoidei obliqui
-- Pars aryepiglottica musculi arytenoidei obliqui
-- Pars ascendens musculi trapezii
-- Pars ascendens musculi trapezii
-- Bursa bicipitoradialis
-- Bursa bicipitoradialis
-- Fascia brachii
-- Fascia brachii
+## No match (first 80)
 - Bucinator
-- Bucinator
-- Bursa musculi piriformis
-- Bursa musculi piriformis
-- Tendo calcaneus
-- Tendo calcaneus
-- Pars clavicularis musculi pectoralis majoris
-- Pars clavicularis musculi pectoralis majoris
-- Pars clavicularis musculi deltoidei
-- Pars clavicularis musculi deltoidei
-- Fascia clavipectoralis
-- Fascia clavipectoralis
-- Vagina communis tendinum flexorum
-- Vagina communis tendinum flexorum
+- Anulus tendineus communis
+- Coracobrachial bursa
+- Cruciform part of fibrous sheath of digit of hand
+- Partes dors. musculorum intertransversariorum lat. lumborum
+- Flexor digiti minimi pedis pedis
+- Flexor digiti minimi manus
+- Musculus genioglossus
+- Musculus hyoglossus
+- Musculus iliococcygeus
+- Musculus iliocostalis colli
+- Musculus iliocostalis lumborum
+- Musculus iliocostalis thoracis
+- Tractus iliotibialis
+- Musculus obliquus inferior bulbi oculi
+- Tarsus inferior
+- Musculi intercostales intimi
+- Bursae intermusculares gluteae
+- Musculi interspinales colli
+- Musculi interspinales lumborum
+- Musculi interspinales thoracis
+- Musculus cricoarytendoideus lateralis
+- Musculus rectus lateralis bulbi oculi
+- Levator nasolabialis
+- Levatores breves costarum
+- Levatores longi costarum
+- Linea alba
+- Musculus longissimus capitis
+- Musculus longissimus colli
+- Musculus longissimus thoracis
+- Musculi lumbricales pedis
+- Musculus rectus medialis
+- Musculus multifidus colli
+- Musculus multifidus lumborum
+- Musculus multifidus thoracis
+- (Musculus opponens digiti minimi pedis)
+- Musculus cricoarytenoideus posterior
+- Musculus puboanalis
+- Musculus pubococcygeus
+- Rotatores
+- Musculus semispinalis colli
+- Musculus semispinalis thoracis
+- Musculus spinalis capitis
+- Musculus spinalis colli
+- Musculus spinalis thoracis
+- Musculus splenius colli
+- Subcutaneous acromial bursa
+- Subfacial prepatellar bursa
+- Musculus obliquus superior bulbi oculi
+- Tarsus superior
+- Vaginae synoviales digitorum
+- Musculus temporoparietalis
+- Tendon extensoris digitorum longi
+- Tendon sheath - abd. pollicis longus - ext. pollicis brevis
+- Tendon sheath of extensor digitorum and extensor indicis
+- Tendon sheath of extensors carpi radialis
+- Tendon sheath of tibialis anterior
+- Musculus arytenoideus transversus
+- Trochanteric bursa of gluteus medius muscle
+- Partes vent. musculorum intertransversariorum lat. lumborum
