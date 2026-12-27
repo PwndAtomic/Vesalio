@@ -1,0 +1,114 @@
+# Wikidata import: nerves
+
+Retrieved: 2026-12-27. Source: Wikidata, CC0 1.0. Properties: P3261 anatomical branch of, P3262 has anatomical branch, P361 part of, P3190 innervates.
+
+- Our nerves: 580
+- Matched to exactly one Wikidata item: 64
+- Entries that have a value, per field: branchOf 64, branches 40, partOf 14, innervates 30, muscles 28
+- Name matches several items (not used): 0
+- No match: 516
+- Nerve-muscle links (same side): 96; nerves with at least one muscle: 28; muscles with at least one nerve: 80
+
+## Ambiguous (first 60)
+
+## No match (first 100)
+- Nervus abducens (VI)
+- Nervus accessorius (XI)
+- Nucleus accessorius nervi oculomotorii
+- Ampulla canaliculi lacrimalis
+- Corpus amygdaloideum
+- Gyrus angularis
+- Ramus anterior nervi cutanei medialis antebrachii
+- Ramus anterior nervi obturatorii
+- Camera anterior bulbi oculi
+- Nucleus cochlearis anterior
+- Commissura anterior
+- Tractus corticospinalis anterior
+- Rami cutanei anteriores nervi femoralis
+- Divisio anterior trunci inferioris plexus brachialis
+- Divisio anterior nervi mandibularis
+- Divisio anterior trunci medii plexus brachialis
+- Divisio anterior trunci superioris plexus brachialis
+- Fasciculus proprius anterior
+- Cornu anterius medullae spinalis
+- Anterior occipital sulcus
+- Lobulus quadrangularis anterior
+- Radix anterior nervi cutanei femoris
+- Radix anterior nervi spinalis
+- Segmentum anterius bulbi oculi
+- Tractus spinocerebellaris anterior
+- Tractus spinothalamicus anterior
+- Aquaeductus mesencephali
+- Tuba auditiva
+- Nervus axillaris
+- Basis pedunculi
+- Lobulus biventer
+- Nervus buccalis
+- Sulcus calcarinus
+- Cauda equina
+- Nucleus caudatus
+- Canalis centralis
+- Lobulus centralis vermis
+- Sulcus centralis
+- Chorda tympani
+- Plexus chorioideus
+- Cingulate gyrus and sulcus (Middle anterior part)
+- Cingulate gyrus and sulcus (Middle posterior part)
+- Cingulate gyrus and sulcus (Posterior dorsal part)
+- Gyrus cinguli
+- Sulcus cinguli
+- Sulcus circularis insulae
+- Cochlea
+- Nervus cochlearis
+- Sulcus collateralis
+- Nervus fibularis communis
+- Rami digitales palmares communes nervi mediani
+- Rami digitales palmares communes nervi ulnaris
+- Rami digitales plantares communes nervi plantaris lateralis
+- Rami digitales plantares communes nervi plantaris medialis
+- (Ramus communicans ulnaris nervi mediani)
+- Cornea
+- Corpus callosum
+- Culmen
+- Fasciculus cuneatus
+- Cuneus
+- Declive
+- Ramus profundus nervi ulnaris
+- Nervus fibularis profundus
+- Rami digitales dorsales nervi fibularis profundi
+- Rami digitales dorsales nervi radialis
+- Rami digitales dorsales nervi fibularis superficialis
+- Rami digitales dorsales nervi ulnaris
+- Nervus dorsalis scapulae
+- Nervus facialis (VII)
+- Falx cerebri
+- Ramus femoralis nervi genitofemoralis
+- Nervus femoralis
+- Flocculus
+- Folium vermis
+- Fornix
+- Ventriculus quartus
+- Ganglia trunci sympathici
+- Ramus genitalis nervi genitofemoralis
+- Globus pallidus
+- Nervus glossopharyngeus (IX)
+- Fasciculus gracilis
+- Lobulus gracilis
+- Habenula
+- Commissura hippocampi
+- Hippocampus
+- Nervus hypoglossus (XII)
+- Hypothalamus
+- Nervus alveolaris inferior
+- Colliculus inferior
+- Sulcus frontalis inferior
+- Nervus cutaneus lateralis inferior brachii
+- Inferior occipital gyrus and sulcus
+- Nucleus salivatorius inferior
+- Lobulus semilunaris inferior
+- Nervus subscapularis inferior
+- Gyrus temporalis inferior
+- Sulcus temporalis inferior
+- Truncus inferior plexus brachialis
+- Insula
+- Nervus cutaneus intermedius dorsalis pedis
