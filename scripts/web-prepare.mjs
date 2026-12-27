@@ -3,7 +3,7 @@
 // Anatomy Standard: only data-as/pages.json goes into the site (a few hundred KB); the pictures come from the public repository (see src/renderer/ui/asData.ts).
 // Also writes version.json (the id of this build and the app version): the page and the apps look at it every 90 seconds to find out whether there is something newer.
 // Also makes the PNG icons for the iPhone home screen (scripts/make-icons.mjs).
-// models/manifest.json lists the models and a fingerprint (rev) of their content: the website cache (public/sw.js) keeps the models over new versions and only fetches them again when rev changes.
+// models/manifest.json lists the models and a fingerprint of the content of EACH model (revs) plus one for all together (rev, kept for older readers): the website cache (public/sw.js) keeps every model over new versions and only fetches a model again when its own fingerprint changes.
 import { spawnSync } from 'node:child_process';
 import crypto from 'node:crypto';
 import fs from 'node:fs';
@@ -53,18 +53,23 @@ try {
   const walk = (dir) => { for (const e of fs.readdirSync(dir, { withFileTypes: true })) { const p = path.join(dir, e.name); if (e.isDirectory()) walk(p); else if (p.endsWith('.glb')) { files.push(path.relative(OUT, p).split(path.sep).join('/')); bytes += fs.statSync(p).size; } } };
   if (fs.existsSync(OUT + '/models')) walk(OUT + '/models');
   fs.mkdirSync(OUT + '/models', { recursive: true });
-  // fingerprint of the model files: the website cache keeps the models until this changes
+  // fingerprint of EACH model file (the website cache keeps a model until its own fingerprint changes), and one over all of them
+  const revs = {};
   const hash = crypto.createHash('sha1');
-  for (const f of [...files].sort()) { hash.update(f); hash.update(fs.readFileSync(path.join(OUT, f))); }
+  for (const f of [...files].sort()) {
+    const h = crypto.createHash('sha1').update(fs.readFileSync(path.join(OUT, f))).digest('hex').slice(0, 12);
+    revs[f] = h;
+    hash.update(f); hash.update(h);
+  }
   const rev = hash.digest('hex').slice(0, 12);
-  fs.writeFileSync(OUT + '/models/manifest.json', JSON.stringify({ files, rev }));
+  fs.writeFileSync(OUT + '/models/manifest.json', JSON.stringify({ files, rev, revs }));
   fs.writeFileSync(OUT + '/.nojekyll', '');
   let appVersion = '';
   try { appVersion = String(JSON.parse(fs.readFileSync('app.config.json', 'utf8')).version || ''); } catch { /* no version in app.config.json */ }
   fs.writeFileSync(OUT + '/version.json', JSON.stringify({ build: BUILD_ID, app: appVersion, at: new Date().toISOString() }));
   const bpModels = files.filter((f) => f.includes('bodyparts3d-set')).length;
-  console.log(`Browser folder ready: ${dataFiles} data files, ${bpFiles} BodyParts3D data files, ${asFiles} Anatomy Standard file, ${files.length} models (${bpModels} BodyParts3D, ${modelFiles - files.length} source files), ${(bytes / 1048576).toFixed(0)} MB, ${icons} home-screen icons, model fingerprint ${rev}.`);
-  if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, `## Browser build\n${dataFiles} data files, ${bpFiles} BodyParts3D data files, ${files.length} models (${bpModels} BodyParts3D), ${(bytes / 1048576).toFixed(0)} MB. Anatomy Standard pages.json: ${asFiles ? 'included' : 'not included'}. Home-screen icons: ${icons}. Model fingerprint ${rev}. Build id ${BUILD_ID}, app version ${appVersion}.\n`);
+  console.log(`Browser folder ready: ${dataFiles} data files, ${bpFiles} BodyParts3D data files, ${asFiles} Anatomy Standard file, ${files.length} models (${bpModels} BodyParts3D, ${modelFiles - files.length} source files), ${(bytes / 1048576).toFixed(0)} MB, ${icons} home-screen icons, model fingerprint ${rev} (${Object.keys(revs).length} separate fingerprints).`);
+  if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, `## Browser build\n${dataFiles} data files, ${bpFiles} BodyParts3D data files, ${files.length} models (${bpModels} BodyParts3D), ${(bytes / 1048576).toFixed(0)} MB. Anatomy Standard pages.json: ${asFiles ? 'included' : 'not included'}. Home-screen icons: ${icons}. Model fingerprint ${rev}, with a separate fingerprint for each of the ${Object.keys(revs).length} models. Build id ${BUILD_ID}, app version ${appVersion}.\n`);
   if (bytes > 900 * 1048576) fail('site too large', `The models are ${(bytes / 1048576).toFixed(0)} MB; GitHub Pages allows 1 GB for the whole site.`);
   if (files.length === 0) fail('no models', 'No .glb models found in models/.');
   const structures = fs.existsSync(OUT + '/data/skeleton.json') ? JSON.parse(fs.readFileSync(OUT + '/data/skeleton.json', 'utf8')).structures?.length ?? 0 : 0;
