@@ -5,6 +5,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import type { Structure } from '../../shared/types';
 import { LINK_TEXT, linkGroups, loadSkeleton, type LinkGroup, type LinkLocal, type SkeletonPack } from '../skeletonLinks';
 import { WD_BADGE, readEnabled } from '../wikidata';
+import { markGuard } from './markGuard';
 import '../wikidata.css';
 
 interface Props {
@@ -29,7 +30,6 @@ export function LinksBlock({ lang, s, structures, nameOf, onPick, onMark, onClea
   const [pack, setPack] = useState<SkeletonPack | null>(null);
   const [open, setOpen] = useState<Record<string, boolean>>({});
   const [isMarked, setIsMarked] = useState(false);
-  const marked = useRef(false);
   const clearRef = useRef(onClearMark);
   clearRef.current = onClearMark;
 
@@ -40,8 +40,12 @@ export function LinksBlock({ lang, s, structures, nameOf, onPick, onMark, onClea
     return () => { alive = false; };
   }, [relevant, wd]);
 
-  // The marking on the 3D model belongs to this panel: it is removed when another structure is chosen or the panel closes.
-  useEffect(() => () => { if (marked.current) clearRef.current?.(); }, []);
+  // The marking on the 3D model is removed when another structure is chosen or the panel closes, but not in the first moment after it was made (see markGuard.ts).
+  useEffect(() => {
+    const clear = (): void => clearRef.current?.();
+    markGuard.release(clear);
+    return () => markGuard.release(clear);
+  }, [s.id]);
 
   const local: LinkLocal = useMemo(() => {
     const jointsOf = new Map<string, string[]>();
@@ -62,8 +66,8 @@ export function LinksBlock({ lang, s, structures, nameOf, onPick, onMark, onClea
   }, [relevant, s.layer, s.id, wd, pack, local]);
 
   if (groups.length === 0) return null;
-  const mark = (ids: string[]): void => { marked.current = true; setIsMarked(true); onMark?.(ids.slice(0, MARK_MAX)); };
-  const unmark = (): void => { marked.current = false; setIsMarked(false); onClearMark?.(); };
+  const mark = (ids: string[]): void => { markGuard.set(); setIsMarked(true); onMark?.(ids.slice(0, MARK_MAX)); };
+  const unmark = (): void => { markGuard.unset(); setIsMarked(false); onClearMark?.(); };
   const sourceText = (g: LinkGroup): string => (g.source === 'model' ? tx.fromModel : g.source === 'wikidata' ? tx.fromWikidata : tx.fromBoth);
   const anyWikidata = groups.some((g) => g.source !== 'model');
 

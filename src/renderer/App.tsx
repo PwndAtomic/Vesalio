@@ -272,8 +272,9 @@ export function App() {
       engine.setLayerVisible(layer, true);
       await api.ensureLayer(layer);
     }
-    const marked = list.map((s) => s.id);
-    api.courseShow([], marked, marked, null);
+    const marked = list.map((s) => s.id).filter((id) => engine.hasEntry(id));
+    if (marked.length === 0) { setToast(lang === 'nl' ? 'Deze structuren zijn niet beschikbaar in het 3D-model.' : 'These structures are not available in the 3D model.'); return; }
+    api.courseShow(marked, marked, marked, null);
   }, [engine, boot, goToStructure]);
   const clearMarking = useCallback(() => { (engine as unknown as MarkApi | null)?.courseClear?.(); }, [engine]);
 

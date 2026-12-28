@@ -3,6 +3,7 @@
 // Two-way links: a nerve lists the muscles it innervates in this model, a muscle lists its nerve(s); every name selects that structure, and one button lights them all up on the model.
 import { useEffect, useRef, useState } from 'react';
 import { NERVE_TEXT, WD_BADGE, WD_TEXT, loadNerves, loadWikidata, readEnabled, refLabel, refLang, visibleFields, visibleNerveFields, wikidataUrl, writeEnabled, type NervePack, type WdPack, type WdRef } from '../wikidata';
+import { markGuard } from './markGuard';
 import '../wikidata.css';
 
 interface Props {
@@ -30,7 +31,6 @@ export function WikidataBlock({ lang, structureId, isMuscle, isNerve, has, nameO
   const [on, setOn] = useState<boolean>(() => readEnabled());
   const [pack, setPack] = useState<WdPack | null>(null);
   const [nerves, setNerves] = useState<NervePack | null>(null);
-  const marked = useRef(false);
   const clearRef = useRef(onClearMark);
   clearRef.current = onClearMark;
 
@@ -43,12 +43,16 @@ export function WikidataBlock({ lang, structureId, isMuscle, isNerve, has, nameO
     return () => { alive = false; };
   }, [on, relevant, isMuscle]);
 
-  // The marking on the 3D model belongs to this panel: it is removed when another structure is chosen or the panel closes.
-  useEffect(() => () => { if (marked.current) clearRef.current?.(); }, []);
+  // The marking on the 3D model is removed when another structure is chosen or the panel closes, but not in the first moment after it was made (see markGuard.ts).
+  useEffect(() => {
+    const clear = (): void => clearRef.current?.();
+    markGuard.release(clear);
+    return () => markGuard.release(clear);
+  }, [structureId]);
 
   const choose = (v: boolean): void => { setOn(v); writeEnabled(v); };
-  const mark = (ids: string[]): void => { marked.current = true; onMark?.(ids); };
-  const unmark = (): void => { marked.current = false; onClearMark?.(); };
+  const mark = (ids: string[]): void => { markGuard.set(); onMark?.(ids); };
+  const unmark = (): void => { markGuard.unset(); onClearMark?.(); };
 
   if (!relevant) return null;
   if (!on) {
