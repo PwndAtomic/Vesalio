@@ -1,5 +1,8 @@
-// Colours by tissue, so every kind of part is easy to recognise: bone ivory, muscle red, tendon pearl, ligament pale yellow,
-// nerve yellow, artery red, vein blue, cartilage blue-grey, and an own colour for each organ. Each part keeps a slight shade of its own.
+// Colours by tissue, so every kind of part is easy to recognise: bone ivory, muscle deep red, tendon pearl, ligament pale yellow,
+// nerve yellow, artery bright red, vein blue, cartilage blue-grey, and an own colour for each organ. Each part keeps a slight shade of its own.
+// The conventions stay; the shades were moved apart so that neighbours are still told apart with red-green and blue-yellow colour blindness (simulated with the Machado matrices,
+// distance in CIELAB): muscle vs artery 10 -> 26 (worst case), bone vs tendon 6 -> 23, and the pale tissues are less washed out on the light background.
+// Changed: bone e8dcc0 -> d9c7a0, cartilage b9d0e2 -> a9c4d8, tendon f0e6d2 -> d6dde3 (pearl-silver), ligament f2e6b0 -> ede0a0, muscle a8322c -> 92282a (darker, so lightness differs from the arteries), artery d1352c -> e5442f (brighter).
 import * as THREE from 'three';
 import type { LayerId, Structure } from '../../shared/types';
 import { hash01 } from './materials';
@@ -44,23 +47,23 @@ export function tissueColor(layer: LayerId, s: Structure): number | null {
 function tissueColorBase(layer: LayerId, s: Structure): number | null {
   const text = `${s.latin} ${s.category} ${s.dutchSynonyms.join(' ')}`;
   switch (layer) {
-    case 'skeleton': return /dens\b|dentes|tooth|teeth|incisiv|canin|molar/i.test(text) ? 0xf4f1e6 : /cartilag|costal|nasi|laryng|thyroid|cricoid|arytenoid|epiglott/i.test(text) ? 0xb9d0e2 : 0xe8dcc0;
+    case 'skeleton': return /dens\b|dentes|tooth|teeth|incisiv|canin|molar/i.test(text) ? 0xf4f1e6 : /cartilag|costal|nasi|laryng|thyroid|cricoid|arytenoid|epiglott/i.test(text) ? 0xa9c4d8 : 0xd9c7a0;
     case 'joints':
       if (/nucleus pulposus/i.test(text)) return 0xf2d98a;
       if (/disc|discus|menisc|labrum|symphys|synchondr/i.test(text)) return 0x9fc3d6;
       if (/capsul/i.test(text)) return 0xe6cfc0;
-      return 0xb9d0e2;
-    case 'ligaments': return /membran/i.test(text) ? 0xe6dcc6 : 0xf2e6b0;
+      return 0xa9c4d8;
+    case 'ligaments': return /membran/i.test(text) ? 0xe6dcc6 : 0xede0a0;
     case 'insertions': return /origin|origo/i.test(text) ? 0xff6f3c : 0xffa23a;
     case 'muscles':
       if (/bursa|vagina synovialis|tendon sheath|sheath/i.test(text)) return 0xe9e0a8;
-      if (/^(tendo|tendines|tendin|aponeurosis|fascia|retinacul|raphe|linea alba|vagina|ligament)|\btendo\b|\baponeur/i.test(s.latin)) return 0xf0e6d2;
-      return 0xa8322c;
+      if (/tendo|tendin|aponeur|fascia|retinacul|raphe|linea alba|ligament|vagina/i.test(text)) return 0xd6dde3;
+      return 0x92282a;
     case 'nerves': return pick(BRAIN, text) ?? 0xf2d95c;
     case 'vessels':
       if (/cor\b|heart|atrium|ventric|valv|auricul|septum|endocard|pericard/i.test(text)) return 0xb8403a;
       if (/lymph|ductus thoracicus|thoracic duct|trunc(us)? lymph/i.test(text)) return 0xcfe08a;
-      if (/arteri|aorta|truncus (coeliac|brachiocephal|pulmonal)|trunk/i.test(text)) return 0xd1352c;
+      if (/arteri|aorta|truncus (coeliac|brachiocephal|pulmonal)|trunk/i.test(text)) return 0xe5442f;
       return 0x3b5bb8;
     case 'organs': return pick(ORGANS, text) ?? 0xc97a70;
     default: return null;

@@ -50,3 +50,22 @@
 /* ---- text on a filled accent button: the accent is light in the dark theme (coral, teal ...), so white text on it fails contrast; --on-accent is dark there and white in the light theme */
 .chip.on, .chip.sys.on, .app.phone .chip[aria-pressed="true"], .app.phone .chip.selected, .app.phone .segmented button.selected, .app.phone .segmented button[aria-checked="true"], .study-test, .modal.about .tabs button.selected { color: var(--on-accent, #fff); }
 .chip.sys.on { color: var(--text); }
+
+/* ---- layer colours of the layer list (browser): the same shades as the 3D tissues (viewer/tissue.ts), tuned so neighbours stay apart with colour blindness.
+   Muscles and vessels were nearly the same coral (e0735a / e0705b); vessels now show both halves, arterial red and venous blue. Light theme: darker shades, so the dots stay visible on white. */
+.app:not(.phone) .layer-row[data-layer="skeleton"] { --glyph: #d9c7a0; }
+.app:not(.phone) .layer-row[data-layer="joints"] { --glyph: #a9c4d8; }
+.app:not(.phone) .layer-row[data-layer="ligaments"] { --glyph: #ede0a0; }
+.app:not(.phone) .layer-row[data-layer="muscles"] { --glyph: #92282a; }
+.app:not(.phone) .layer-row[data-layer="vessels"] { --glyph: #e5442f; }
+.app:not(.phone) .layer-row[data-layer="nerves"] { --glyph: #f2d95c; }
+.app:not(.phone) .layer-row[data-layer="organs"] { --glyph: #c97a70; }
+.app:not(.phone) .layer-row[data-layer="vessels"] .layer-title::before { background: linear-gradient(90deg, #e5442f 50%, #3b5bb8 50%); }
+:root[data-theme="light"] .app:not(.phone) .layer-row[data-layer="skeleton"] { --glyph: #9d9072; }
+:root[data-theme="light"] .app:not(.phone) .layer-row[data-layer="joints"] { --glyph: #6f98b3; }
+:root[data-theme="light"] .app:not(.phone) .layer-row[data-layer="ligaments"] { --glyph: #d0c27a; }
+:root[data-theme="light"] .app:not(.phone) .layer-row[data-layer="muscles"] { --glyph: #7e1f22; }
+:root[data-theme="light"] .app:not(.phone) .layer-row[data-layer="vessels"] { --glyph: #d63a26; }
+:root[data-theme="light"] .app:not(.phone) .layer-row[data-layer="nerves"] { --glyph: #c9a227; }
+:root[data-theme="light"] .app:not(.phone) .layer-row[data-layer="organs"] { --glyph: #b0614f; }
+:root[data-theme="light"] .app:not(.phone) .layer-row[data-layer="vessels"] .layer-title::before { background: linear-gradient(90deg, #d63a26 50%, #3b5bb8 50%); }
