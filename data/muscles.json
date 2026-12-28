@@ -1167,7 +1167,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Ascending part of trapezius muscle.r",
-   "bodyPart": "caput"
+   "bodyPart": "collum"
   },
   {
    "id": "muscles.ascending-part-of-trapezius-muscle.sinister",
@@ -1199,7 +1199,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Ascending part of trapezius muscle.l",
-   "bodyPart": "caput"
+   "bodyPart": "collum"
   },
   {
    "id": "muscles.bicipitoradial-bursa.dexter",
@@ -2935,7 +2935,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Descending part of trapezius muscle.r",
-   "bodyPart": "caput"
+   "bodyPart": "thorax"
   },
   {
    "id": "muscles.descending-part-of-trapezius-muscle.sinister",
@@ -2967,7 +2967,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Descending part of trapezius muscle.l",
-   "bodyPart": "caput"
+   "bodyPart": "thorax"
   },
   {
    "id": "muscles.diaphragm",
@@ -3255,7 +3255,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Dorsal parts of lateral intertransversarii lumborum muscles.r",
-   "bodyPart": "caput"
+   "bodyPart": "abdomen"
   },
   {
    "id": "muscles.dorsal-parts-of-lateral-intertransversarii-lumborum-muscles.sinister",
@@ -3287,7 +3287,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Dorsal parts of lateral intertransversarii lumborum muscles.l",
-   "bodyPart": "caput"
+   "bodyPart": "abdomen"
   },
   {
    "id": "muscles.epicranial-aponeurosis.dexter",
@@ -7591,7 +7591,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Interspinales colli muscles.r",
-   "bodyPart": "caput"
+   "bodyPart": "collum"
   },
   {
    "id": "muscles.interspinales-colli-muscles.sinister",
@@ -7623,7 +7623,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Interspinales colli muscles.l",
-   "bodyPart": "caput"
+   "bodyPart": "collum"
   },
   {
    "id": "muscles.interspinales-lumborum-muscles.dexter",
@@ -7655,7 +7655,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Interspinales lumborum muscles.r",
-   "bodyPart": "caput"
+   "bodyPart": "abdomen"
   },
   {
    "id": "muscles.interspinales-lumborum-muscles.sinister",
@@ -7687,7 +7687,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Interspinales lumborum muscles.l",
-   "bodyPart": "caput"
+   "bodyPart": "abdomen"
   },
   {
    "id": "muscles.interspinales-thoracis-muscles.dexter",
@@ -8423,7 +8423,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Latissimus dorsi muscle.r",
-   "bodyPart": "caput"
+   "bodyPart": "thorax"
   },
   {
    "id": "muscles.latissimus-dorsi-muscle.sinister",
@@ -8455,7 +8455,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Latissimus dorsi muscle.l",
-   "bodyPart": "caput"
+   "bodyPart": "thorax"
   },
   {
    "id": "muscles.levator-anguli-oris.dexter",
@@ -9129,7 +9129,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Longissimus capitis muscle.r",
-   "bodyPart": "caput"
+   "bodyPart": "collum"
   },
   {
    "id": "muscles.longissimus-capitis-muscle.sinister",
@@ -9161,7 +9161,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Longissimus capitis muscle.l",
-   "bodyPart": "caput"
+   "bodyPart": "collum"
   },
   {
    "id": "muscles.longissimus-colli-muscle.dexter",
@@ -9193,7 +9193,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Longissimus colli muscle.r",
-   "bodyPart": "caput"
+   "bodyPart": "thorax"
   },
   {
    "id": "muscles.longissimus-colli-muscle.sinister",
@@ -9225,7 +9225,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Longissimus colli muscle.l",
-   "bodyPart": "caput"
+   "bodyPart": "thorax"
   },
   {
    "id": "muscles.longissimus-thoracis-muscle.dexter",
@@ -10409,7 +10409,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Multifidus colli muscle.r",
-   "bodyPart": "caput"
+   "bodyPart": "collum"
   },
   {
    "id": "muscles.multifidus-colli-muscle.sinister",
@@ -10441,7 +10441,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Multifidus colli muscle.l",
-   "bodyPart": "caput"
+   "bodyPart": "collum"
   },
   {
    "id": "muscles.multifidus-lumborum-muscle.dexter",
@@ -10473,7 +10473,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Multifidus lumborum muscle.r",
-   "bodyPart": "caput"
+   "bodyPart": "abdomen"
   },
   {
    "id": "muscles.multifidus-lumborum-muscle.sinister",
@@ -10505,7 +10505,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Multifidus lumborum muscle.l",
-   "bodyPart": "caput"
+   "bodyPart": "abdomen"
   },
   {
    "id": "muscles.multifidus-thoracis-muscle.dexter",
@@ -13973,7 +13973,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Rhomboid major muscle.r",
-   "bodyPart": "caput"
+   "bodyPart": "thorax"
   },
   {
    "id": "muscles.rhomboid-major-muscle.sinister",
@@ -14005,7 +14005,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Rhomboid major muscle.l",
-   "bodyPart": "caput"
+   "bodyPart": "thorax"
   },
   {
    "id": "muscles.rhomboid-minor-muscle.dexter",
@@ -14037,7 +14037,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Rhomboid minor muscle.r",
-   "bodyPart": "caput"
+   "bodyPart": "thorax"
   },
   {
    "id": "muscles.rhomboid-minor-muscle.sinister",
@@ -14069,7 +14069,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Rhomboid minor muscle.l",
-   "bodyPart": "caput"
+   "bodyPart": "thorax"
   },
   {
    "id": "muscles.risorius-muscle.dexter",
@@ -14163,7 +14163,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Rotatores.r",
-   "bodyPart": "caput"
+   "bodyPart": "thorax"
   },
   {
    "id": "muscles.rotatores.sinister",
@@ -14193,7 +14193,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Rotatores.l",
-   "bodyPart": "caput"
+   "bodyPart": "thorax"
   },
   {
    "id": "muscles.sartorius-muscle.dexter",
@@ -14801,7 +14801,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Semispinalis colli muscle.r",
-   "bodyPart": "caput"
+   "bodyPart": "thorax"
   },
   {
    "id": "muscles.semispinalis-colli-muscle.sinister",
@@ -14833,7 +14833,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Semispinalis colli muscle.l",
-   "bodyPart": "caput"
+   "bodyPart": "thorax"
   },
   {
    "id": "muscles.semispinalis-thoracis-muscle.dexter",
@@ -15057,7 +15057,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Serratus posterior inferior muscle.r",
-   "bodyPart": "caput"
+   "bodyPart": "abdomen"
   },
   {
    "id": "muscles.serratus-posterior-inferior-muscle.sinister",
@@ -15089,7 +15089,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Serratus posterior inferior muscle.l",
-   "bodyPart": "caput"
+   "bodyPart": "abdomen"
   },
   {
    "id": "muscles.serratus-posterior-superior-muscle.dexter",
@@ -15121,7 +15121,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Serratus posterior superior muscle.r",
-   "bodyPart": "caput"
+   "bodyPart": "thorax"
   },
   {
    "id": "muscles.serratus-posterior-superior-muscle.sinister",
@@ -15153,7 +15153,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Serratus posterior superior muscle.l",
-   "bodyPart": "caput"
+   "bodyPart": "thorax"
   },
   {
    "id": "muscles.short-head-of-biceps-brachii.dexter",
@@ -15377,7 +15377,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Spinalis capitis muscle.r",
-   "bodyPart": "caput"
+   "bodyPart": "collum"
   },
   {
    "id": "muscles.spinalis-capitis-muscle.sinister",
@@ -15409,7 +15409,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Spinalis capitis muscle.l",
-   "bodyPart": "caput"
+   "bodyPart": "collum"
   },
   {
    "id": "muscles.spinalis-colli-muscle.dexter",
@@ -15441,7 +15441,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Spinalis colli muscle.r",
-   "bodyPart": "caput"
+   "bodyPart": "collum"
   },
   {
    "id": "muscles.spinalis-colli-muscle.sinister",
@@ -15473,7 +15473,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Spinalis colli muscle.l",
-   "bodyPart": "caput"
+   "bodyPart": "collum"
   },
   {
    "id": "muscles.spinalis-thoracis-muscle.dexter",
@@ -15569,7 +15569,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Splenius capitis muscle.r",
-   "bodyPart": "caput"
+   "bodyPart": "collum"
   },
   {
    "id": "muscles.splenius-capitis-muscle.sinister",
@@ -15601,7 +15601,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Splenius capitis muscle.l",
-   "bodyPart": "caput"
+   "bodyPart": "collum"
   },
   {
    "id": "muscles.splenius-colli-muscle.dexter",
@@ -15633,7 +15633,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Splenius colli muscle.r",
-   "bodyPart": "caput"
+   "bodyPart": "thorax"
   },
   {
    "id": "muscles.splenius-colli-muscle.sinister",
@@ -15665,7 +15665,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Splenius colli muscle.l",
-   "bodyPart": "caput"
+   "bodyPart": "thorax"
   },
   {
    "id": "muscles.sternocleidomastoid-muscle.dexter",
@@ -20337,7 +20337,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Transverse part of trapezius muscle.r",
-   "bodyPart": "caput"
+   "bodyPart": "thorax"
   },
   {
    "id": "muscles.transverse-part-of-trapezius-muscle.sinister",
@@ -20369,7 +20369,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Transverse part of trapezius muscle.l",
-   "bodyPart": "caput"
+   "bodyPart": "thorax"
   },
   {
    "id": "muscles.transversus-abdominis-muscle.dexter",
@@ -21101,7 +21101,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Ventral parts of lateral intertransversarii lumborum muscles.r",
-   "bodyPart": "caput"
+   "bodyPart": "abdomen"
   },
   {
    "id": "muscles.ventral-parts-of-lateral-intertransversarii-lumborum-muscles.sinister",
@@ -21133,7 +21133,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Ventral parts of lateral intertransversarii lumborum muscles.l",
-   "bodyPart": "caput"
+   "bodyPart": "abdomen"
   },
   {
    "id": "muscles.zygomaticus-major-muscle.dexter",

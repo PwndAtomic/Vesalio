@@ -291,7 +291,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Anterior longitudinal ligament",
-   "bodyPart": "caput"
+   "bodyPart": "thorax"
   },
   {
    "id": "ligaments.anterior-meniscotibial-ligament-lateral-meniscus.dexter",
@@ -1027,7 +1027,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Capitohamate interosseous ligament.r",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-superius"
   },
   {
    "id": "ligaments.capitohamate-interosseous-ligament.sinister",
@@ -1059,7 +1059,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Capitohamate interosseous ligament.l",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-superius"
   },
   {
    "id": "ligaments.collateral-interphalangeal-ligaments-of-foot.dexter",
@@ -1411,7 +1411,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Coraco-acromial ligament.r",
-   "bodyPart": "caput"
+   "bodyPart": "thorax"
   },
   {
    "id": "ligaments.coraco-acromial-ligament.sinister",
@@ -1443,7 +1443,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Coraco-acromial ligament.l",
-   "bodyPart": "caput"
+   "bodyPart": "thorax"
   },
   {
    "id": "ligaments.coracohumeral-ligament.dexter",
@@ -2243,7 +2243,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Dorsal cuboideonavicular ligament.r",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-inferius"
   },
   {
    "id": "ligaments.dorsal-cuboideonavicular-ligament.sinister",
@@ -2275,7 +2275,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Dorsal cuboideonavicular ligament.l",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-inferius"
   },
   {
    "id": "ligaments.dorsal-cuneocuboid-ligament.dexter",
@@ -2307,7 +2307,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Dorsal cuneocuboid ligament.r",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-inferius"
   },
   {
    "id": "ligaments.dorsal-cuneocuboid-ligament.sinister",
@@ -2339,7 +2339,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Dorsal cuneocuboid ligament.l",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-inferius"
   },
   {
    "id": "ligaments.dorsal-cuneonavicular-ligaments.dexter",
@@ -3427,7 +3427,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Intercornual ligament.r",
-   "bodyPart": "caput"
+   "bodyPart": "pelvis"
   },
   {
    "id": "ligaments.intercornual-ligament.sinister",
@@ -3459,7 +3459,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Intercornual ligament.l",
-   "bodyPart": "caput"
+   "bodyPart": "pelvis"
   },
   {
    "id": "ligaments.intercuneiform-interosseous-ligaments.dexter",
@@ -3939,7 +3939,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Interspinous ligaments",
-   "bodyPart": "caput"
+   "bodyPart": "thorax"
   },
   {
    "id": "ligaments.intra-articular-ligament-of-head-of-rib.dexter",
@@ -4353,7 +4353,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Ligamenta flava",
-   "bodyPart": "caput"
+   "bodyPart": "thorax"
   },
   {
    "id": "ligaments.long-plantar-ligament.dexter",
@@ -4449,7 +4449,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Lunotriquetral interosseous ligament.r",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-superius"
   },
   {
    "id": "ligaments.lunotriquetral-interosseous-ligament.sinister",
@@ -4481,7 +4481,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Lunotriquetral interosseous ligament.l",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-superius"
   },
   {
    "id": "ligaments.medial-talocalcaneal-ligament.dexter",
@@ -4833,7 +4833,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Nuchal ligament",
-   "bodyPart": "caput"
+   "bodyPart": "collum"
   },
   {
    "id": "ligaments.oblique-popliteal-ligament.dexter",
@@ -4993,7 +4993,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Palmar capitohamate ligament.r",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-superius"
   },
   {
    "id": "ligaments.palmar-capitohamate-ligament.sinister",
@@ -5025,7 +5025,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Palmar capitohamate ligament.l",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-superius"
   },
   {
    "id": "ligaments.palmar-carpometacarpal-ligaments.dexter",
@@ -5185,7 +5185,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Palmar lunotriquetral ligament.r",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-superius"
   },
   {
    "id": "ligaments.palmar-lunotriquetral-ligament.sinister",
@@ -5217,7 +5217,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Palmar lunotriquetral ligament.l",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-superius"
   },
   {
    "id": "ligaments.palmar-metacarpal-ligaments.dexter",
@@ -5441,7 +5441,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Palmar trapezoideocapitate ligament.r",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-superius"
   },
   {
    "id": "ligaments.palmar-trapezoideocapitate-ligament.sinister",
@@ -5473,7 +5473,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Palmar trapezoideocapitate ligament.l",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-superius"
   },
   {
    "id": "ligaments.pisohamate-ligament.dexter",
@@ -5505,7 +5505,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Pisohamate ligament.r",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-superius"
   },
   {
    "id": "ligaments.pisohamate-ligament.sinister",
@@ -5537,7 +5537,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Pisohamate ligament.l",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-superius"
   },
   {
    "id": "ligaments.pisometacarpal-ligament.dexter",
@@ -6529,7 +6529,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Posterior longitudinal ligament",
-   "bodyPart": "caput"
+   "bodyPart": "thorax"
   },
   {
    "id": "ligaments.posterior-meniscotibial-ligament-lateral-meniscus.dexter",
@@ -7265,7 +7265,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Quadrate ligament.r",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-superius"
   },
   {
    "id": "ligaments.quadrate-ligament.sinister",
@@ -7297,7 +7297,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Quadrate ligament.l",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-superius"
   },
   {
    "id": "ligaments.radial-collateral-ligament-of-wrist-joint.dexter",
@@ -7585,7 +7585,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Radiocapitate ligament.r",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-superius"
   },
   {
    "id": "ligaments.radiocapitate-ligament.sinister",
@@ -7617,7 +7617,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Radiocapitate ligament.l",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-superius"
   },
   {
    "id": "ligaments.radioscaphocapitate-ligament.dexter",
@@ -7841,7 +7841,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Scaphocapitate ligament.r",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-superius"
   },
   {
    "id": "ligaments.scaphocapitate-ligament.sinister",
@@ -7873,7 +7873,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Scaphocapitate ligament.l",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-superius"
   },
   {
    "id": "ligaments.scapholunate-interosseous-ligament.dexter",
@@ -7905,7 +7905,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Scapholunate interosseous ligament.r",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-superius"
   },
   {
    "id": "ligaments.scapholunate-interosseous-ligament.sinister",
@@ -7937,7 +7937,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Scapholunate interosseous ligament.l",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-superius"
   },
   {
    "id": "ligaments.scaphotrapeziotrapezoidal-ligament.dexter",
@@ -8449,7 +8449,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Supraspinous ligament",
-   "bodyPart": "caput"
+   "bodyPart": "thorax"
   },
   {
    "id": "ligaments.talocalcaneal-interosseous-ligament.dexter",
@@ -9057,7 +9057,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Trapeziotrapezoidal interosseous ligament.r",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-superius"
   },
   {
    "id": "ligaments.trapeziotrapezoidal-interosseous-ligament.sinister",
@@ -9089,7 +9089,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Trapeziotrapezoidal interosseous ligament.l",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-superius"
   },
   {
    "id": "ligaments.trapezoid-ligament.dexter",
@@ -9185,7 +9185,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Trapezoideocapitate interosseous ligament.r",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-superius"
   },
   {
    "id": "ligaments.trapezoideocapitate-interosseous-ligament.sinister",
@@ -9217,7 +9217,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Trapezoideocapitate interosseous ligament.l",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-superius"
   },
   {
    "id": "ligaments.triquetrocapitate-ligament.dexter",
@@ -9313,7 +9313,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Triquetrohamate ligament.r",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-superius"
   },
   {
    "id": "ligaments.triquetrohamate-ligament.sinister",
@@ -9345,7 +9345,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Triquetrohamate ligament.l",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-superius"
   },
   {
    "id": "ligaments.ulnar-collateral-ligament-of-wrist-joint.dexter",
@@ -9633,7 +9633,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Ulnopisiform ligament",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-superius"
   },
   {
    "id": "ligaments.ulnopisiform-ligament.sinister",
@@ -9665,7 +9665,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Ulnopisiform ligament.l",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-superius"
   },
   {
    "id": "ligaments.ulnotriquetral-ligament.dexter",

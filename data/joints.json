@@ -821,7 +821,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Cartilaginous joints of vertebral column",
-   "bodyPart": "caput"
+   "bodyPart": "thorax"
   },
   {
    "id": "joints.art-costotransverse-joint.dexter",
@@ -2511,7 +2511,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Fibrous joints of vertebral column",
-   "bodyPart": "caput"
+   "bodyPart": "thorax"
   },
   {
    "id": "joints.art-fibrous-joints-of-vertebral-column.sinister",
@@ -2560,7 +2560,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Fibrous joints of vertebral column",
-   "bodyPart": "caput"
+   "bodyPart": "thorax"
   },
   {
    "id": "joints.art-glenohumeral-joint.dexter",
@@ -3909,7 +3909,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Intervertebral symphysis",
-   "bodyPart": "caput"
+   "bodyPart": "thorax"
   },
   {
    "id": "joints.art-joint-of-head-of-rib.dexter",
@@ -4688,7 +4688,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Joints of vertebral column",
-   "bodyPart": "caput"
+   "bodyPart": "thorax"
   },
   {
    "id": "joints.art-joints-of-vertebral-column.sinister",
@@ -4793,7 +4793,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Joints of vertebral column",
-   "bodyPart": "caput"
+   "bodyPart": "thorax"
   },
   {
    "id": "joints.art-knee-joint.dexter",
@@ -8667,7 +8667,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Intervertebral disc C2-C3",
-   "bodyPart": "caput"
+   "bodyPart": "collum"
   },
   {
    "id": "joints.intervertebral-disc-c3-c4",
@@ -8699,7 +8699,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Intervertebral disc C3-C4",
-   "bodyPart": "caput"
+   "bodyPart": "collum"
   },
   {
    "id": "joints.intervertebral-disc-c4-c5",
@@ -8731,7 +8731,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Intervertebral disc C4-C5",
-   "bodyPart": "caput"
+   "bodyPart": "collum"
   },
   {
    "id": "joints.intervertebral-disc-c5-c6",
@@ -8763,7 +8763,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Intervertebral disc C5-C6",
-   "bodyPart": "caput"
+   "bodyPart": "collum"
   },
   {
    "id": "joints.intervertebral-disc-c6-c7",
@@ -8795,7 +8795,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Intervertebral disc C6-C7",
-   "bodyPart": "caput"
+   "bodyPart": "collum"
   },
   {
    "id": "joints.intervertebral-disc-c7-t1",
@@ -8827,7 +8827,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Intervertebral disc C7-T1",
-   "bodyPart": "caput"
+   "bodyPart": "thorax"
   },
   {
    "id": "joints.intervertebral-disc-l1-l2",
@@ -8859,7 +8859,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Intervertebral disc L1-L2",
-   "bodyPart": "caput"
+   "bodyPart": "abdomen"
   },
   {
    "id": "joints.intervertebral-disc-l2-l3",
@@ -8891,7 +8891,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Intervertebral disc L2-L3",
-   "bodyPart": "caput"
+   "bodyPart": "abdomen"
   },
   {
    "id": "joints.intervertebral-disc-l3-l4",
@@ -8923,7 +8923,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Intervertebral disc L3-L4",
-   "bodyPart": "caput"
+   "bodyPart": "abdomen"
   },
   {
    "id": "joints.intervertebral-disc-l4-l5",
@@ -8955,7 +8955,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Intervertebral disc L4-L5",
-   "bodyPart": "caput"
+   "bodyPart": "abdomen"
   },
   {
    "id": "joints.intervertebral-disc-l5-s1",
@@ -8987,7 +8987,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Intervertebral disc L5-S1",
-   "bodyPart": "caput"
+   "bodyPart": "pelvis"
   },
   {
    "id": "joints.intervertebral-disc-t1-t2",
@@ -9019,7 +9019,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Intervertebral disc T1-T2",
-   "bodyPart": "caput"
+   "bodyPart": "thorax"
   },
   {
    "id": "joints.intervertebral-disc-t10-t11",
@@ -9051,7 +9051,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Intervertebral disc T10-T11",
-   "bodyPart": "caput"
+   "bodyPart": "thorax"
   },
   {
    "id": "joints.intervertebral-disc-t11-t12",
@@ -9083,7 +9083,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Intervertebral disc T11-T12",
-   "bodyPart": "caput"
+   "bodyPart": "thorax"
   },
   {
    "id": "joints.intervertebral-disc-t12-l1",
@@ -9115,7 +9115,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Intervertebral disc T12-L1",
-   "bodyPart": "caput"
+   "bodyPart": "thorax"
   },
   {
    "id": "joints.intervertebral-disc-t2-t3",
@@ -9147,7 +9147,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Intervertebral disc T2-T3",
-   "bodyPart": "caput"
+   "bodyPart": "thorax"
   },
   {
    "id": "joints.intervertebral-disc-t3-t4",
@@ -9179,7 +9179,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Intervertebral disc T3-T4",
-   "bodyPart": "caput"
+   "bodyPart": "thorax"
   },
   {
    "id": "joints.intervertebral-disc-t4-t5",
@@ -9211,7 +9211,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Intervertebral disc T4-T5",
-   "bodyPart": "caput"
+   "bodyPart": "thorax"
   },
   {
    "id": "joints.intervertebral-disc-t5-t6",
@@ -9243,7 +9243,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Intervertebral disc T5-T6",
-   "bodyPart": "caput"
+   "bodyPart": "thorax"
   },
   {
    "id": "joints.intervertebral-disc-t6-t7",
@@ -9275,7 +9275,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Intervertebral disc T6-T7",
-   "bodyPart": "caput"
+   "bodyPart": "thorax"
   },
   {
    "id": "joints.intervertebral-disc-t7-t8",
@@ -9307,7 +9307,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Intervertebral disc T7-T8",
-   "bodyPart": "caput"
+   "bodyPart": "thorax"
   },
   {
    "id": "joints.intervertebral-disc-t8-t9",
@@ -9339,7 +9339,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Intervertebral disc T8-T9",
-   "bodyPart": "caput"
+   "bodyPart": "thorax"
   },
   {
    "id": "joints.intervertebral-disc-t9-t10",
@@ -9371,7 +9371,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Intervertebral disc T9-T10",
-   "bodyPart": "caput"
+   "bodyPart": "thorax"
   },
   {
    "id": "joints.lateral-meniscus.dexter",
@@ -9529,7 +9529,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Nucleus pulposus C2-C3",
-   "bodyPart": "caput"
+   "bodyPart": "collum"
   },
   {
    "id": "joints.nucleus-pulposus-c3-c4",
@@ -9559,7 +9559,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Nucleus pulposus C3-C4",
-   "bodyPart": "caput"
+   "bodyPart": "collum"
   },
   {
    "id": "joints.nucleus-pulposus-c4-c5",
@@ -9589,7 +9589,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Nucleus pulposus C4-C5",
-   "bodyPart": "caput"
+   "bodyPart": "collum"
   },
   {
    "id": "joints.nucleus-pulposus-c5-c6",
@@ -9619,7 +9619,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Nucleus pulposus C5-C6",
-   "bodyPart": "caput"
+   "bodyPart": "collum"
   },
   {
    "id": "joints.nucleus-pulposus-c6-c7",
@@ -9649,7 +9649,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Nucleus pulposus C6-C7",
-   "bodyPart": "caput"
+   "bodyPart": "collum"
   },
   {
    "id": "joints.nucleus-pulposus-c7-t1",
@@ -9679,7 +9679,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Nucleus pulposus C7-T1",
-   "bodyPart": "caput"
+   "bodyPart": "thorax"
   },
   {
    "id": "joints.nucleus-pulposus-l1-l2",
@@ -9709,7 +9709,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Nucleus pulposus L1-L2",
-   "bodyPart": "caput"
+   "bodyPart": "abdomen"
   },
   {
    "id": "joints.nucleus-pulposus-l2-l3",
@@ -9739,7 +9739,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Nucleus pulposus L2-L3",
-   "bodyPart": "caput"
+   "bodyPart": "abdomen"
   },
   {
    "id": "joints.nucleus-pulposus-l3-l4",
@@ -9769,7 +9769,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Nucleus pulposus L3-L4",
-   "bodyPart": "caput"
+   "bodyPart": "abdomen"
   },
   {
    "id": "joints.nucleus-pulposus-l4-l5",
@@ -9799,7 +9799,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Nucleus pulposus L4-L5",
-   "bodyPart": "caput"
+   "bodyPart": "abdomen"
   },
   {
    "id": "joints.nucleus-pulposus-l5-s1",
@@ -9829,7 +9829,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Nucleus pulposus L5-S1",
-   "bodyPart": "caput"
+   "bodyPart": "pelvis"
   },
   {
    "id": "joints.nucleus-pulposus-t1-t2",
@@ -9859,7 +9859,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Nucleus pulposus T1-T2",
-   "bodyPart": "caput"
+   "bodyPart": "thorax"
   },
   {
    "id": "joints.nucleus-pulposus-t10-t11",
@@ -9889,7 +9889,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Nucleus pulposus T10-T11",
-   "bodyPart": "caput"
+   "bodyPart": "thorax"
   },
   {
    "id": "joints.nucleus-pulposus-t11-t12",
@@ -9919,7 +9919,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Nucleus pulposus T11-T12",
-   "bodyPart": "caput"
+   "bodyPart": "thorax"
   },
   {
    "id": "joints.nucleus-pulposus-t12-l1",
@@ -9949,7 +9949,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Nucleus pulposus T12-L1",
-   "bodyPart": "caput"
+   "bodyPart": "thorax"
   },
   {
    "id": "joints.nucleus-pulposus-t2-t3",
@@ -9979,7 +9979,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Nucleus pulposus T2-T3",
-   "bodyPart": "caput"
+   "bodyPart": "thorax"
   },
   {
    "id": "joints.nucleus-pulposus-t3-t4",
@@ -10009,7 +10009,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Nucleus pulposus T3-T4",
-   "bodyPart": "caput"
+   "bodyPart": "thorax"
   },
   {
    "id": "joints.nucleus-pulposus-t4-t5",
@@ -10039,7 +10039,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Nucleus pulposus T4-T5",
-   "bodyPart": "caput"
+   "bodyPart": "thorax"
   },
   {
    "id": "joints.nucleus-pulposus-t5-t6",
@@ -10069,7 +10069,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Nucleus pulposus T5-T6",
-   "bodyPart": "caput"
+   "bodyPart": "thorax"
   },
   {
    "id": "joints.nucleus-pulposus-t6-t7",
@@ -10099,7 +10099,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Nucleus pulposus T6-T7",
-   "bodyPart": "caput"
+   "bodyPart": "thorax"
   },
   {
    "id": "joints.nucleus-pulposus-t7-t8",
@@ -10129,7 +10129,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Nucleus pulposus T7-T8",
-   "bodyPart": "caput"
+   "bodyPart": "thorax"
   },
   {
    "id": "joints.nucleus-pulposus-t8-t9",
@@ -10159,7 +10159,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Nucleus pulposus T8-T9",
-   "bodyPart": "caput"
+   "bodyPart": "thorax"
   },
   {
    "id": "joints.nucleus-pulposus-t9-t10",
@@ -10189,7 +10189,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Nucleus pulposus T9-T10",
-   "bodyPart": "caput"
+   "bodyPart": "thorax"
   },
   {
    "id": "joints.oblique-cord.dexter",

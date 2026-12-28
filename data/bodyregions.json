@@ -99,7 +99,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Angle of mouth.r",
-   "bodyPart": "caput"
+   "bodyPart": "collum"
   },
   {
    "id": "bodyregions.angle-of-mouth.sinister",
@@ -131,7 +131,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Angle of mouth.l",
-   "bodyPart": "caput"
+   "bodyPart": "collum"
   },
   {
    "id": "bodyregions.anterior-notch-of-auricle.dexter",
@@ -355,7 +355,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Anterior region of elbow.r",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-superius"
   },
   {
    "id": "bodyregions.anterior-region-of-elbow.sinister",
@@ -387,7 +387,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Anterior region of elbow.l",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-superius"
   },
   {
    "id": "bodyregions.anterior-region-of-forearm.dexter",
@@ -675,7 +675,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Anterior region of wrist.r",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-superius"
   },
   {
    "id": "bodyregions.anterior-region-of-wrist.sinister",
@@ -707,7 +707,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Anterior region of wrist.l",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-superius"
   },
   {
    "id": "bodyregions.antihelix.dexter",
@@ -1051,7 +1051,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Buccal region.r",
-   "bodyPart": "caput"
+   "bodyPart": "collum"
   },
   {
    "id": "bodyregions.buccal-region.sinister",
@@ -1083,7 +1083,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Buccal region.l",
-   "bodyPart": "caput"
+   "bodyPart": "collum"
   },
   {
    "id": "bodyregions.carotid-triangle.dexter",
@@ -1371,7 +1371,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Cubital fossa.r",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-superius"
   },
   {
    "id": "bodyregions.cubital-fossa.sinister",
@@ -1403,7 +1403,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Cubital fossa.l",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-superius"
   },
   {
    "id": "bodyregions.cymba-conchae.dexter",
@@ -2791,7 +2791,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Hallucial eminence.r",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-inferius"
   },
   {
    "id": "bodyregions.hallucial-eminence.sinister",
@@ -2823,7 +2823,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Hallucial eminence.l",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-inferius"
   },
   {
    "id": "bodyregions.heel-region.dexter",
@@ -2855,7 +2855,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Heel region.r",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-inferius"
   },
   {
    "id": "bodyregions.heel-region.sinister",
@@ -2887,7 +2887,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Heel region.l",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-inferius"
   },
   {
    "id": "bodyregions.helix.dexter",
@@ -2979,7 +2979,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Hip region.r",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-superius"
   },
   {
    "id": "bodyregions.hip-region.sinister",
@@ -3011,7 +3011,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Hip region.l",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-superius"
   },
   {
    "id": "bodyregions.hypochondriac-region.dexter",
@@ -3043,7 +3043,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Hypochondriac region.r",
-   "bodyPart": "caput"
+   "bodyPart": "thorax"
   },
   {
    "id": "bodyregions.hypochondriac-region.sinister",
@@ -3075,7 +3075,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Hypochondriac region.l",
-   "bodyPart": "caput"
+   "bodyPart": "thorax"
   },
   {
    "id": "bodyregions.hypogastric-region.dexter",
@@ -3299,7 +3299,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Inframammary region.r",
-   "bodyPart": "caput"
+   "bodyPart": "thorax"
   },
   {
    "id": "bodyregions.inframammary-region.sinister",
@@ -3331,7 +3331,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Inframammary region.l",
-   "bodyPart": "caput"
+   "bodyPart": "thorax"
   },
   {
    "id": "bodyregions.infrascapular-region.dexter",
@@ -3619,7 +3619,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Labial commissure.r",
-   "bodyPart": "caput"
+   "bodyPart": "collum"
   },
   {
    "id": "bodyregions.labial-commissure.sinister",
@@ -3651,7 +3651,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Labial commissure.l",
-   "bodyPart": "caput"
+   "bodyPart": "collum"
   },
   {
    "id": "bodyregions.lateral-bicipital-groove.dexter",
@@ -3683,7 +3683,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Lateral bicipital groove.r",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-superius"
   },
   {
    "id": "bodyregions.lateral-bicipital-groove.sinister",
@@ -3715,7 +3715,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Lateral bicipital groove.l",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-superius"
   },
   {
    "id": "bodyregions.lateral-border-of-foot.dexter",
@@ -3875,7 +3875,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Lateral malleolus.r",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-inferius"
   },
   {
    "id": "bodyregions.lateral-malleolus.sinister",
@@ -3907,7 +3907,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Lateral malleolus.l",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-inferius"
   },
   {
    "id": "bodyregions.lateral-part-of-longitudinal-arch-of-foot.dexter",
@@ -4195,7 +4195,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Lateral retromalleolar region.r",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-inferius"
   },
   {
    "id": "bodyregions.lateral-retromalleolar-region.sinister",
@@ -4227,7 +4227,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Lateral retromalleolar region.l",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-inferius"
   },
   {
    "id": "bodyregions.lesser-supraclavicular-fossa.dexter",
@@ -4451,7 +4451,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Mammary region.r",
-   "bodyPart": "caput"
+   "bodyPart": "thorax"
   },
   {
    "id": "bodyregions.mammary-region.sinister",
@@ -4483,7 +4483,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Mammary region.l",
-   "bodyPart": "caput"
+   "bodyPart": "thorax"
   },
   {
    "id": "bodyregions.mastoid-region.dexter",
@@ -4579,7 +4579,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Medial bicipital groove.r",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-superius"
   },
   {
    "id": "bodyregions.medial-bicipital-groove.sinister",
@@ -4611,7 +4611,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Medial bicipital groove.l",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-superius"
   },
   {
    "id": "bodyregions.medial-border-of-foot.dexter",
@@ -4771,7 +4771,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Medial malleolus.r",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-inferius"
   },
   {
    "id": "bodyregions.medial-malleolus.sinister",
@@ -4803,7 +4803,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Medial malleolus.l",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-inferius"
   },
   {
    "id": "bodyregions.medial-part-of-longitudinal-arch-of-foot.dexter",
@@ -4899,7 +4899,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Medial retromalleolar region.r",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-inferius"
   },
   {
    "id": "bodyregions.medial-retromalleolar-region.sinister",
@@ -4931,7 +4931,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Medial retromalleolar region.l",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-inferius"
   },
   {
    "id": "bodyregions.mental-region.dexter",
@@ -4963,7 +4963,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Mental region.r",
-   "bodyPart": "caput"
+   "bodyPart": "collum"
   },
   {
    "id": "bodyregions.mental-region.sinister",
@@ -4995,7 +4995,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Mental region.l",
-   "bodyPart": "caput"
+   "bodyPart": "collum"
   },
   {
    "id": "bodyregions.mentolabial-sulcus.dexter",
@@ -5027,7 +5027,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Mentolabial sulcus.r",
-   "bodyPart": "caput"
+   "bodyPart": "collum"
   },
   {
    "id": "bodyregions.mentolabial-sulcus.sinister",
@@ -5059,7 +5059,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Mentolabial sulcus.l",
-   "bodyPart": "caput"
+   "bodyPart": "collum"
   },
   {
    "id": "bodyregions.metatarsal-region.dexter",
@@ -5155,7 +5155,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Muscular triangle.r",
-   "bodyPart": "caput"
+   "bodyPart": "thorax"
   },
   {
    "id": "bodyregions.muscular-triangle.sinister",
@@ -5187,7 +5187,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Muscular triangle.l",
-   "bodyPart": "caput"
+   "bodyPart": "thorax"
   },
   {
    "id": "bodyregions.nail-plate-foot.dexter",
@@ -5283,7 +5283,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Nail plate.r",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-superius"
   },
   {
    "id": "bodyregions.nail-plate.sinister",
@@ -5315,7 +5315,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Nail plate.l",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-superius"
   },
   {
    "id": "bodyregions.nasal-region.dexter",
@@ -5667,7 +5667,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Palm.r",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-superius"
   },
   {
    "id": "bodyregions.palm.sinister",
@@ -5699,7 +5699,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Palm.l",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-superius"
   },
   {
    "id": "bodyregions.palmar-surfaces-of-digits-of-hand.dexter",
@@ -6049,7 +6049,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Perionyx.r",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-superius"
   },
   {
    "id": "bodyregions.perionyx.sinister",
@@ -6079,7 +6079,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Perionyx.l",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-superius"
   },
   {
    "id": "bodyregions.philtrum.dexter",
@@ -6427,7 +6427,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Posterior region of elbow.r",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-superius"
   },
   {
    "id": "bodyregions.posterior-region-of-elbow.sinister",
@@ -6459,7 +6459,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Posterior region of elbow.l",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-superius"
   },
   {
    "id": "bodyregions.posterior-region-of-forearm.dexter",
@@ -6811,7 +6811,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Posterior region of wrist.r",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-superius"
   },
   {
    "id": "bodyregions.posterior-region-of-wrist.sinister",
@@ -6843,7 +6843,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Posterior region of wrist.l",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-superius"
   },
   {
    "id": "bodyregions.presternal-region.dexter",
@@ -7287,7 +7287,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Sole.r",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-inferius"
   },
   {
    "id": "bodyregions.sole.sinister",
@@ -7319,7 +7319,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Sole.l",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-inferius"
   },
   {
    "id": "bodyregions.sternocleidomastoid-region.dexter",
@@ -7479,7 +7479,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Submental triangle.r",
-   "bodyPart": "caput"
+   "bodyPart": "collum"
   },
   {
    "id": "bodyregions.submental-triangle.sinister",
@@ -7511,7 +7511,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Submental triangle.l",
-   "bodyPart": "caput"
+   "bodyPart": "collum"
   },
   {
    "id": "bodyregions.temporal-region.dexter",
@@ -7667,7 +7667,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Triangle of auscultation.r",
-   "bodyPart": "caput"
+   "bodyPart": "thorax"
   },
   {
    "id": "bodyregions.triangle-of-auscultation.sinister",
@@ -7699,7 +7699,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Triangle of auscultation.l",
-   "bodyPart": "caput"
+   "bodyPart": "thorax"
   },
   {
    "id": "bodyregions.triangular-fossa.dexter",
@@ -7859,7 +7859,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Umbilical region.r",
-   "bodyPart": "caput"
+   "bodyPart": "abdomen"
   },
   {
    "id": "bodyregions.umbilical-region.sinister",
@@ -7891,7 +7891,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Umbilical region.l",
-   "bodyPart": "caput"
+   "bodyPart": "abdomen"
   },
   {
    "id": "bodyregions.umbilicus.dexter",
@@ -7921,7 +7921,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Umbilicus.r",
-   "bodyPart": "caput"
+   "bodyPart": "abdomen"
   },
   {
    "id": "bodyregions.umbilicus.sinister",
@@ -7951,7 +7951,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Umbilicus.l",
-   "bodyPart": "caput"
+   "bodyPart": "abdomen"
   },
   {
    "id": "bodyregions.urogenital-region.dexter",
@@ -8047,7 +8047,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Vertebral region.r",
-   "bodyPart": "caput"
+   "bodyPart": "thorax"
   },
   {
    "id": "bodyregions.vertebral-region.sinister",
@@ -8079,7 +8079,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Vertebral region.l",
-   "bodyPart": "caput"
+   "bodyPart": "thorax"
   },
   {
    "id": "bodyregions.zygomatic-region.dexter",

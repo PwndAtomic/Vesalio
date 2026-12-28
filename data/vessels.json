@@ -1823,7 +1823,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Arcuate artery.r",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-inferius"
   },
   {
    "id": "vessels.arcuate-artery.sinister",
@@ -1855,7 +1855,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Arcuate artery.l",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-inferius"
   },
   {
    "id": "vessels.artery-of-central-sulcus.dexter",
@@ -3635,7 +3635,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Common interosseous artery.r",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-superius"
   },
   {
    "id": "vessels.common-interosseous-artery.sinister",
@@ -3667,7 +3667,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Common interosseous artery.l",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-superius"
   },
   {
    "id": "vessels.common-palmar-digital-arteries.dexter",
@@ -3699,7 +3699,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Common palmar digital arteries.r",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-superius"
   },
   {
    "id": "vessels.common-palmar-digital-arteries.sinister",
@@ -3731,7 +3731,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Common palmar digital arteries.l",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-superius"
   },
   {
    "id": "vessels.common-plantar-digital-arteries.dexter",
@@ -4211,7 +4211,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Deep external pudendal artery.r",
-   "bodyPart": "caput"
+   "bodyPart": "pelvis"
   },
   {
    "id": "vessels.deep-external-pudendal-artery.sinister",
@@ -4243,7 +4243,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Deep external pudendal artery.l",
-   "bodyPart": "caput"
+   "bodyPart": "pelvis"
   },
   {
    "id": "vessels.deep-femoral-artery.dexter",
@@ -4403,7 +4403,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Deep palmar arch.r",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-superius"
   },
   {
    "id": "vessels.deep-palmar-arch.sinister",
@@ -4435,7 +4435,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Deep palmar arch.l",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-superius"
   },
   {
    "id": "vessels.deep-plantar-artery.dexter",
@@ -4531,7 +4531,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Deep venous palmar arch.r",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-superius"
   },
   {
    "id": "vessels.deep-venous-palmar-arch.sinister",
@@ -4563,7 +4563,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Deep venous palmar arch.l",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-superius"
   },
   {
    "id": "vessels.descending-branch-of-lateral-circumflex-femoral-artery.dexter",
@@ -5583,7 +5583,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Dorsalis pedis artery.r",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-inferius"
   },
   {
    "id": "vessels.dorsalis-pedis-artery.sinister",
@@ -5615,7 +5615,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Dorsalis pedis artery.l",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-inferius"
   },
   {
    "id": "vessels.external-carotid-artery.dexter",
@@ -5903,7 +5903,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "External pudendal veins.r",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-inferius"
   },
   {
    "id": "vessels.external-pudendal-veins.sinister",
@@ -5935,7 +5935,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "External pudendal veins.l",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-inferius"
   },
   {
    "id": "vessels.facial-artery.dexter",
@@ -6575,7 +6575,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Genicular veins.r",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-inferius"
   },
   {
    "id": "vessels.genicular-veins.sinister",
@@ -6607,7 +6607,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Genicular veins.l",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-inferius"
   },
   {
    "id": "vessels.great-cardiac-vein",
@@ -7535,7 +7535,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Inferior labial artery.r",
-   "bodyPart": "caput"
+   "bodyPart": "collum"
   },
   {
    "id": "vessels.inferior-labial-artery.sinister",
@@ -7567,7 +7567,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Inferior labial artery.l",
-   "bodyPart": "caput"
+   "bodyPart": "collum"
   },
   {
    "id": "vessels.inferior-labial-veins.dexter",
@@ -7599,7 +7599,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Inferior labial veins.r",
-   "bodyPart": "caput"
+   "bodyPart": "collum"
   },
   {
    "id": "vessels.inferior-labial-veins.sinister",
@@ -7631,7 +7631,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Inferior labial veins.l",
-   "bodyPart": "caput"
+   "bodyPart": "collum"
   },
   {
    "id": "vessels.inferior-lateral-genicular-artery.dexter",
@@ -7663,7 +7663,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Inferior lateral genicular artery.r",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-inferius"
   },
   {
    "id": "vessels.inferior-lateral-genicular-artery.sinister",
@@ -7695,7 +7695,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Inferior lateral genicular artery.l",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-inferius"
   },
   {
    "id": "vessels.inferior-leaflet-of-right-atrioventricular-valve",
@@ -7855,7 +7855,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Inferior medial genicular artery.r",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-inferius"
   },
   {
    "id": "vessels.inferior-medial-genicular-artery.sinister",
@@ -7887,7 +7887,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Inferior medial genicular artery.l",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-inferius"
   },
   {
    "id": "vessels.inferior-mesenteric-artery",
@@ -9101,7 +9101,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Internal pudendal vein.r",
-   "bodyPart": "caput"
+   "bodyPart": "pelvis"
   },
   {
    "id": "vessels.internal-pudendal-vein.sinister",
@@ -9133,7 +9133,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Internal pudendal vein.l",
-   "bodyPart": "caput"
+   "bodyPart": "pelvis"
   },
   {
    "id": "vessels.internal-thoracic-artery.dexter",
@@ -10761,7 +10761,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Left subclavian artery",
-   "bodyPart": "caput"
+   "bodyPart": "thorax"
   },
   {
    "id": "vessels.left-subclavian-vein",
@@ -10793,7 +10793,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Left subclavian vein",
-   "bodyPart": "caput"
+   "bodyPart": "thorax"
   },
   {
    "id": "vessels.left-subcostal-vein",
@@ -12041,7 +12041,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Median antebrachial vein.r",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-superius"
   },
   {
    "id": "vessels.median-antebrachial-vein.sinister",
@@ -12073,7 +12073,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Median antebrachial vein.l",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-superius"
   },
   {
    "id": "vessels.median-cubital-vein.dexter",
@@ -12105,7 +12105,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Median cubital vein.r",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-superius"
   },
   {
    "id": "vessels.median-cubital-vein.sinister",
@@ -12137,7 +12137,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Median cubital vein.l",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-superius"
   },
   {
    "id": "vessels.median-sacral-artery",
@@ -12201,7 +12201,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Mental branch of inferior alveolar artery.r",
-   "bodyPart": "caput"
+   "bodyPart": "collum"
   },
   {
    "id": "vessels.mental-branch-of-inferior-alveolar-artery.sinister",
@@ -12233,7 +12233,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Mental branch of inferior alveolar artery.l",
-   "bodyPart": "caput"
+   "bodyPart": "collum"
   },
   {
    "id": "vessels.middle-cardiac-vein",
@@ -12487,7 +12487,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Middle collateral artery.r",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-superius"
   },
   {
    "id": "vessels.middle-collateral-artery.sinister",
@@ -12519,7 +12519,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Middle collateral artery.l",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-superius"
   },
   {
    "id": "vessels.middle-genicular-artery.dexter",
@@ -12549,7 +12549,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Middle genicular artery.r",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-inferius"
   },
   {
    "id": "vessels.middle-genicular-artery.sinister",
@@ -12579,7 +12579,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Middle genicular artery.l",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-inferius"
   },
   {
    "id": "vessels.middle-lobar-artery-of-right-lung",
@@ -12707,7 +12707,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Musculophrenic artery.r",
-   "bodyPart": "caput"
+   "bodyPart": "thorax"
   },
   {
    "id": "vessels.musculophrenic-artery.sinister",
@@ -12739,7 +12739,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Musculophrenic artery.l",
-   "bodyPart": "caput"
+   "bodyPart": "thorax"
   },
   {
    "id": "vessels.musculophrenic-veins.dexter",
@@ -12771,7 +12771,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Musculophrenic veins.r",
-   "bodyPart": "caput"
+   "bodyPart": "thorax"
   },
   {
    "id": "vessels.musculophrenic-veins.sinister",
@@ -12803,7 +12803,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Musculophrenic veins.l",
-   "bodyPart": "caput"
+   "bodyPart": "thorax"
   },
   {
    "id": "vessels.mylohyoid-branch-of-inferior-alveolar-artery.dexter",
@@ -13347,7 +13347,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Palmar digital veins.r",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-superius"
   },
   {
    "id": "vessels.palmar-digital-veins.sinister",
@@ -13379,7 +13379,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Palmar digital veins.l",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-superius"
   },
   {
    "id": "vessels.palmar-metacarpal-arteries.dexter",
@@ -13859,7 +13859,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Perforating veins.r",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-inferius"
   },
   {
    "id": "vessels.perforating-veins.sinister",
@@ -13891,7 +13891,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Perforating veins.l",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-inferius"
   },
   {
    "id": "vessels.pericallosal-artery.dexter",
@@ -15363,7 +15363,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Posterior interosseous artery.r",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-superius"
   },
   {
    "id": "vessels.posterior-interosseous-artery.sinister",
@@ -15395,7 +15395,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Posterior interosseous artery.l",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-superius"
   },
   {
    "id": "vessels.posterior-lateral-nasal-branches-of-sphenopalatine-artery.dexter",
@@ -16083,7 +16083,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Proper palmar digital arteries.r",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-superius"
   },
   {
    "id": "vessels.proper-palmar-digital-arteries.sinister",
@@ -16115,7 +16115,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Proper palmar digital arteries.l",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-superius"
   },
   {
    "id": "vessels.proper-plantar-digital-arteries.dexter",
@@ -16495,7 +16495,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Recurrent interosseous artery.r",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-superius"
   },
   {
    "id": "vessels.recurrent-interosseous-artery.sinister",
@@ -16527,7 +16527,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Recurrent interosseous artery.l",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-superius"
   },
   {
    "id": "vessels.retromandibular-vein.dexter",
@@ -17103,7 +17103,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Right subclavian artery",
-   "bodyPart": "caput"
+   "bodyPart": "thorax"
   },
   {
    "id": "vessels.right-subclavian-vein",
@@ -17135,7 +17135,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Right subclavian vein",
-   "bodyPart": "caput"
+   "bodyPart": "thorax"
   },
   {
    "id": "vessels.right-subcostal-vein",
@@ -17231,7 +17231,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Right superior phrenic vein",
-   "bodyPart": "caput"
+   "bodyPart": "thorax"
   },
   {
    "id": "vessels.right-superior-pulmonary-vein",
@@ -18095,7 +18095,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Submental artery.r",
-   "bodyPart": "caput"
+   "bodyPart": "collum"
   },
   {
    "id": "vessels.submental-artery.sinister",
@@ -18127,7 +18127,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Submental artery.l",
-   "bodyPart": "caput"
+   "bodyPart": "collum"
   },
   {
    "id": "vessels.submental-vein.dexter",
@@ -18159,7 +18159,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Submental vein.r",
-   "bodyPart": "caput"
+   "bodyPart": "collum"
   },
   {
    "id": "vessels.submental-vein.sinister",
@@ -18191,7 +18191,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Submental vein.l",
-   "bodyPart": "caput"
+   "bodyPart": "collum"
   },
   {
    "id": "vessels.subscapular-artery.dexter",
@@ -18639,7 +18639,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Superficial external pudendal artery.r",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-inferius"
   },
   {
    "id": "vessels.superficial-external-pudendal-artery.sinister",
@@ -18671,7 +18671,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Superficial external pudendal artery.l",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-inferius"
   },
   {
    "id": "vessels.superficial-palmar-arch.dexter",
@@ -18703,7 +18703,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Superficial palmar arch.r",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-superius"
   },
   {
    "id": "vessels.superficial-palmar-arch.sinister",
@@ -18735,7 +18735,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Superficial palmar arch.l",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-superius"
   },
   {
    "id": "vessels.superficial-temporal-artery.dexter",
@@ -18895,7 +18895,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Superficial venous palmar arch.r",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-superius"
   },
   {
    "id": "vessels.superficial-venous-palmar-arch.sinister",
@@ -18927,7 +18927,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Superficial venous palmar arch.l",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-superius"
   },
   {
    "id": "vessels.superior-anorectal-artery",
@@ -19503,7 +19503,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Superior lateral genicular artery.r",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-inferius"
   },
   {
    "id": "vessels.superior-lateral-genicular-artery.sinister",
@@ -19535,7 +19535,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Superior lateral genicular artery.l",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-inferius"
   },
   {
    "id": "vessels.superior-lingular-artery-of-left-lung",
@@ -19663,7 +19663,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Superior medial genicular artery.r",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-inferius"
   },
   {
    "id": "vessels.superior-medial-genicular-artery.sinister",
@@ -19695,7 +19695,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Superior medial genicular artery.l",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-inferius"
   },
   {
    "id": "vessels.superior-mesenteric-artery",
@@ -21451,7 +21451,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Vertebral vein.r",
-   "bodyPart": "caput"
+   "bodyPart": "collum"
   },
   {
    "id": "vessels.vertebral-vein.sinister",
@@ -21483,7 +21483,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Vertebral vein.l",
-   "bodyPart": "caput"
+   "bodyPart": "collum"
   },
   {
    "id": "vessels.x",

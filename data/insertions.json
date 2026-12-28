@@ -273,7 +273,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Abductor hallucis.el",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-inferius"
   },
   {
    "id": "insertions.abductor-hallucis-er",
@@ -303,7 +303,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Abductor hallucis.er",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-inferius"
   },
   {
    "id": "insertions.abductor-hallucis-ol",
@@ -333,7 +333,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Abductor hallucis.ol",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-inferius"
   },
   {
    "id": "insertions.abductor-hallucis-or",
@@ -363,7 +363,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Abductor hallucis.or",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-inferius"
   },
   {
    "id": "insertions.abductor-pollicis-longus-el",
@@ -933,7 +933,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Anconeus muscle.el",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-superius"
   },
   {
    "id": "insertions.anconeus-muscle-er",
@@ -963,7 +963,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Anconeus muscle.er",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-superius"
   },
   {
    "id": "insertions.anconeus-muscle-ol",
@@ -993,7 +993,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Anconeus muscle.ol",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-superius"
   },
   {
    "id": "insertions.anconeus-muscle-or",
@@ -1023,7 +1023,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Anconeus muscle.or",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-superius"
   },
   {
    "id": "insertions.anterior-belly-of-digastric-muscle-el",
@@ -1113,7 +1113,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Articularis genus muscle.ol",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-inferius"
   },
   {
    "id": "insertions.articularis-genus-muscle-or",
@@ -1143,7 +1143,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Articularis genus muscle.or",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-inferius"
   },
   {
    "id": "insertions.ascending-part-of-trapezius-muscle-el",
@@ -1233,7 +1233,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Ascending part of trapezius muscle.ol",
-   "bodyPart": "caput"
+   "bodyPart": "thorax"
   },
   {
    "id": "insertions.ascending-part-of-trapezius-muscle-or",
@@ -1263,7 +1263,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Ascending part of trapezius muscle.or",
-   "bodyPart": "caput"
+   "bodyPart": "thorax"
   },
   {
    "id": "insertions.biceps-brachii-muscle-el",
@@ -1353,7 +1353,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Biceps femoris muscle.el",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-inferius"
   },
   {
    "id": "insertions.biceps-femoris-muscle-er",
@@ -1383,7 +1383,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Biceps femoris muscle.er",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-inferius"
   },
   {
    "id": "insertions.brachialis-muscle-el",
@@ -1413,7 +1413,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Brachialis muscle.el",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-superius"
   },
   {
    "id": "insertions.brachialis-muscle-er",
@@ -1443,7 +1443,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Brachialis muscle.er",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-superius"
   },
   {
    "id": "insertions.brachialis-muscle-ol",
@@ -1473,7 +1473,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Brachialis muscle.ol",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-superius"
   },
   {
    "id": "insertions.brachialis-muscle-or",
@@ -1503,7 +1503,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Brachialis muscle.or",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-superius"
   },
   {
    "id": "insertions.brachioradialis-muscle-el",
@@ -1653,7 +1653,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Bucinator.o1l",
-   "bodyPart": "caput"
+   "bodyPart": "collum"
   },
   {
    "id": "insertions.bucinator-o1r",
@@ -1683,7 +1683,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Bucinator.o1r",
-   "bodyPart": "caput"
+   "bodyPart": "collum"
   },
   {
    "id": "insertions.bucinator-ol",
@@ -1833,7 +1833,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Common extensor tendon.ol",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-superius"
   },
   {
    "id": "insertions.common-extensor-tendon-or",
@@ -1863,7 +1863,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Common extensor tendon.or",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-superius"
   },
   {
    "id": "insertions.common-flexor-tendon-ol",
@@ -1893,7 +1893,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Common flexor tendon.ol",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-superius"
   },
   {
    "id": "insertions.common-flexor-tendon-or",
@@ -1923,7 +1923,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Common flexor tendon.or",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-superius"
   },
   {
    "id": "insertions.coracobrachialis-muscle-ol",
@@ -1953,7 +1953,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Coracobrachialis muscle.ol",
-   "bodyPart": "caput"
+   "bodyPart": "thorax"
   },
   {
    "id": "insertions.coracobrachialis-muscle-or",
@@ -1983,7 +1983,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Coracobrachialis muscle.or",
-   "bodyPart": "caput"
+   "bodyPart": "thorax"
   },
   {
    "id": "insertions.deep-head-of-flexor-pollicis-brevis-o1l",
@@ -2193,7 +2193,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Depressor anguli oris.ol",
-   "bodyPart": "caput"
+   "bodyPart": "collum"
   },
   {
    "id": "insertions.depressor-anguli-oris-or",
@@ -2223,7 +2223,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Depressor anguli oris.or",
-   "bodyPart": "caput"
+   "bodyPart": "collum"
   },
   {
    "id": "insertions.depressor-labii-inferioris-ol",
@@ -2253,7 +2253,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Depressor labii inferioris.ol",
-   "bodyPart": "caput"
+   "bodyPart": "collum"
   },
   {
    "id": "insertions.depressor-labii-inferioris-or",
@@ -2283,7 +2283,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Depressor labii inferioris.or",
-   "bodyPart": "caput"
+   "bodyPart": "collum"
   },
   {
    "id": "insertions.depressor-septi-nasi-ol",
@@ -2373,7 +2373,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Descending part of trapezius muscle.ol",
-   "bodyPart": "caput"
+   "bodyPart": "thorax"
   },
   {
    "id": "insertions.descending-part-of-trapezius-muscle-or",
@@ -2403,7 +2403,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Descending part of trapezius muscle.or",
-   "bodyPart": "caput"
+   "bodyPart": "thorax"
   },
   {
    "id": "insertions.diaphragm-o1l",
@@ -3093,7 +3093,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Erector spinae.ol",
-   "bodyPart": "caput"
+   "bodyPart": "pelvis"
   },
   {
    "id": "insertions.erector-spinae-or",
@@ -3123,7 +3123,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Erector spinae.or",
-   "bodyPart": "caput"
+   "bodyPart": "pelvis"
   },
   {
    "id": "insertions.extensor-carpi-radialis-brevis-el",
@@ -3453,7 +3453,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Extensor digitorum brevis.e1l",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-inferius"
   },
   {
    "id": "insertions.extensor-digitorum-brevis-e1r",
@@ -3483,7 +3483,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Extensor digitorum brevis.e1r",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-inferius"
   },
   {
    "id": "insertions.extensor-digitorum-brevis-e2l",
@@ -3513,7 +3513,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Extensor digitorum brevis.e2l",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-inferius"
   },
   {
    "id": "insertions.extensor-digitorum-brevis-e2r",
@@ -3543,7 +3543,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Extensor digitorum brevis.e2r",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-inferius"
   },
   {
    "id": "insertions.extensor-digitorum-brevis-el",
@@ -3573,7 +3573,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Extensor digitorum brevis.el",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-inferius"
   },
   {
    "id": "insertions.extensor-digitorum-brevis-er",
@@ -3603,7 +3603,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Extensor digitorum brevis.er",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-inferius"
   },
   {
    "id": "insertions.extensor-digitorum-e1l",
@@ -3633,7 +3633,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Extensor digitorum.e1l",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-superius"
   },
   {
    "id": "insertions.extensor-digitorum-e1r",
@@ -3663,7 +3663,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Extensor digitorum.e1r",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-superius"
   },
   {
    "id": "insertions.extensor-digitorum-e2l",
@@ -3693,7 +3693,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Extensor digitorum.e2l",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-superius"
   },
   {
    "id": "insertions.extensor-digitorum-e2r",
@@ -3723,7 +3723,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Extensor digitorum.e2r",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-superius"
   },
   {
    "id": "insertions.extensor-digitorum-e3l",
@@ -3753,7 +3753,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Extensor digitorum.e3l",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-superius"
   },
   {
    "id": "insertions.extensor-digitorum-e3r",
@@ -3783,7 +3783,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Extensor digitorum.e3r",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-superius"
   },
   {
    "id": "insertions.extensor-digitorum-e4l",
@@ -3813,7 +3813,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Extensor digitorum.e4l",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-superius"
   },
   {
    "id": "insertions.extensor-digitorum-e4r",
@@ -3843,7 +3843,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Extensor digitorum.e4r",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-superius"
   },
   {
    "id": "insertions.extensor-digitorum-e5l",
@@ -3873,7 +3873,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Extensor digitorum.e5l",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-superius"
   },
   {
    "id": "insertions.extensor-digitorum-e5r",
@@ -3903,7 +3903,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Extensor digitorum.e5r",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-superius"
   },
   {
    "id": "insertions.extensor-digitorum-e6l",
@@ -3933,7 +3933,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Extensor digitorum.e6l",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-superius"
   },
   {
    "id": "insertions.extensor-digitorum-e6r",
@@ -3963,7 +3963,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Extensor digitorum.e6r",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-superius"
   },
   {
    "id": "insertions.extensor-digitorum-e7l",
@@ -3993,7 +3993,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Extensor digitorum.e7l",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-superius"
   },
   {
    "id": "insertions.extensor-digitorum-e7r",
@@ -4023,7 +4023,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Extensor digitorum.e7r",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-superius"
   },
   {
    "id": "insertions.extensor-digitorum-el",
@@ -4053,7 +4053,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Extensor digitorum.el",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-superius"
   },
   {
    "id": "insertions.extensor-digitorum-er",
@@ -4083,7 +4083,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Extensor digitorum.er",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-superius"
   },
   {
    "id": "insertions.extensor-digitorum-longus-e1l",
@@ -4113,7 +4113,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Extensor digitorum longus.e1l",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-inferius"
   },
   {
    "id": "insertions.extensor-digitorum-longus-e1r",
@@ -4143,7 +4143,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Extensor digitorum longus.e1r",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-inferius"
   },
   {
    "id": "insertions.extensor-digitorum-longus-e2l",
@@ -4173,7 +4173,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Extensor digitorum longus.e2l",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-inferius"
   },
   {
    "id": "insertions.extensor-digitorum-longus-e2r",
@@ -4203,7 +4203,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Extensor digitorum longus.e2r",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-inferius"
   },
   {
    "id": "insertions.extensor-digitorum-longus-e3l",
@@ -4233,7 +4233,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Extensor digitorum longus.e3l",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-inferius"
   },
   {
    "id": "insertions.extensor-digitorum-longus-e3r",
@@ -4263,7 +4263,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Extensor digitorum longus.e3r",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-inferius"
   },
   {
    "id": "insertions.extensor-digitorum-longus-e4l",
@@ -4293,7 +4293,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Extensor digitorum longus.e4l",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-inferius"
   },
   {
    "id": "insertions.extensor-digitorum-longus-e4r",
@@ -4323,7 +4323,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Extensor digitorum longus.e4r",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-inferius"
   },
   {
    "id": "insertions.extensor-digitorum-longus-el",
@@ -4353,7 +4353,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Extensor digitorum longus.el",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-inferius"
   },
   {
    "id": "insertions.extensor-digitorum-longus-er",
@@ -4383,7 +4383,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Extensor digitorum longus.er",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-inferius"
   },
   {
    "id": "insertions.extensor-digitorum-longus-o1l",
@@ -4413,7 +4413,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Extensor digitorum longus.o1l",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-inferius"
   },
   {
    "id": "insertions.extensor-digitorum-longus-o1r",
@@ -4443,7 +4443,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Extensor digitorum longus.o1r",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-inferius"
   },
   {
    "id": "insertions.extensor-digitorum-longus-ol",
@@ -4473,7 +4473,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Extensor digitorum longus.ol",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-inferius"
   },
   {
    "id": "insertions.extensor-digitorum-longus-or",
@@ -4503,7 +4503,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Extensor digitorum longus.or",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-inferius"
   },
   {
    "id": "insertions.extensor-hallucis-brevis-ol",
@@ -4533,7 +4533,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Extensor hallucis brevis.ol",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-inferius"
   },
   {
    "id": "insertions.extensor-hallucis-brevis-or",
@@ -4563,7 +4563,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Extensor hallucis brevis.or",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-inferius"
   },
   {
    "id": "insertions.extensor-hallucis-longus-el",
@@ -4593,7 +4593,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Extensor hallucis longus.el",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-inferius"
   },
   {
    "id": "insertions.extensor-hallucis-longus-er",
@@ -4623,7 +4623,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Extensor hallucis longus.er",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-inferius"
   },
   {
    "id": "insertions.extensor-hallucis-longus-ol",
@@ -4653,7 +4653,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Extensor hallucis longus.ol",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-inferius"
   },
   {
    "id": "insertions.extensor-hallucis-longus-or",
@@ -4683,7 +4683,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Extensor hallucis longus.or",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-inferius"
   },
   {
    "id": "insertions.extensor-indicis-el",
@@ -4713,7 +4713,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Extensor indicis.el",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-superius"
   },
   {
    "id": "insertions.extensor-indicis-er",
@@ -4743,7 +4743,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Extensor indicis.er",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-superius"
   },
   {
    "id": "insertions.extensor-indicis-ol",
@@ -4773,7 +4773,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Extensor indicis.ol",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-superius"
   },
   {
    "id": "insertions.extensor-indicis-or",
@@ -4803,7 +4803,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Extensor indicis.or",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-superius"
   },
   {
    "id": "insertions.extensor-pollicis-brevis-el",
@@ -5973,7 +5973,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Flexor digitorum brevis.e1l",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-inferius"
   },
   {
    "id": "insertions.flexor-digitorum-brevis-e1r",
@@ -6003,7 +6003,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Flexor digitorum brevis.e1r",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-inferius"
   },
   {
    "id": "insertions.flexor-digitorum-brevis-e2l",
@@ -6033,7 +6033,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Flexor digitorum brevis.e2l",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-inferius"
   },
   {
    "id": "insertions.flexor-digitorum-brevis-e2r",
@@ -6063,7 +6063,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Flexor digitorum brevis.e2r",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-inferius"
   },
   {
    "id": "insertions.flexor-digitorum-brevis-el",
@@ -6093,7 +6093,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Flexor digitorum brevis.el",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-inferius"
   },
   {
    "id": "insertions.flexor-digitorum-brevis-er",
@@ -6123,7 +6123,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Flexor digitorum brevis.er",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-inferius"
   },
   {
    "id": "insertions.flexor-digitorum-brevis-ol",
@@ -6153,7 +6153,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Flexor digitorum brevis.ol",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-inferius"
   },
   {
    "id": "insertions.flexor-digitorum-brevis-or",
@@ -6183,7 +6183,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Flexor digitorum brevis.or",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-inferius"
   },
   {
    "id": "insertions.flexor-digitorum-longus-e1l",
@@ -6213,7 +6213,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Flexor digitorum longus.e1l",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-inferius"
   },
   {
    "id": "insertions.flexor-digitorum-longus-e1r",
@@ -6243,7 +6243,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Flexor digitorum longus.e1r",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-inferius"
   },
   {
    "id": "insertions.flexor-digitorum-longus-e2l",
@@ -6273,7 +6273,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Flexor digitorum longus.e2l",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-inferius"
   },
   {
    "id": "insertions.flexor-digitorum-longus-e2r",
@@ -6303,7 +6303,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Flexor digitorum longus.e2r",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-inferius"
   },
   {
    "id": "insertions.flexor-digitorum-longus-e3l",
@@ -6333,7 +6333,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Flexor digitorum longus.e3l",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-inferius"
   },
   {
    "id": "insertions.flexor-digitorum-longus-e3r",
@@ -6363,7 +6363,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Flexor digitorum longus.e3r",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-inferius"
   },
   {
    "id": "insertions.flexor-digitorum-longus-el",
@@ -6393,7 +6393,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Flexor digitorum longus.el",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-inferius"
   },
   {
    "id": "insertions.flexor-digitorum-longus-er",
@@ -6423,7 +6423,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Flexor digitorum longus.er",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-inferius"
   },
   {
    "id": "insertions.flexor-digitorum-longus-ol",
@@ -6453,7 +6453,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Flexor digitorum longus.ol",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-inferius"
   },
   {
    "id": "insertions.flexor-digitorum-longus-or",
@@ -6483,7 +6483,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Flexor digitorum longus.or",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-inferius"
   },
   {
    "id": "insertions.flexor-digitorum-profundus-e1l",
@@ -6513,7 +6513,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Flexor digitorum profundus.e1l",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-superius"
   },
   {
    "id": "insertions.flexor-digitorum-profundus-e1r",
@@ -6543,7 +6543,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Flexor digitorum profundus.e1r",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-superius"
   },
   {
    "id": "insertions.flexor-digitorum-profundus-e2l",
@@ -6573,7 +6573,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Flexor digitorum profundus.e2l",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-superius"
   },
   {
    "id": "insertions.flexor-digitorum-profundus-e2r",
@@ -6603,7 +6603,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Flexor digitorum profundus.e2r",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-superius"
   },
   {
    "id": "insertions.flexor-digitorum-profundus-e3l",
@@ -6633,7 +6633,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Flexor digitorum profundus.e3l",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-superius"
   },
   {
    "id": "insertions.flexor-digitorum-profundus-e3r",
@@ -6663,7 +6663,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Flexor digitorum profundus.e3r",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-superius"
   },
   {
    "id": "insertions.flexor-digitorum-profundus-el",
@@ -6693,7 +6693,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Flexor digitorum profundus.el",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-superius"
   },
   {
    "id": "insertions.flexor-digitorum-profundus-er",
@@ -6723,7 +6723,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Flexor digitorum profundus.er",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-superius"
   },
   {
    "id": "insertions.flexor-digitorum-superficialis-e1l",
@@ -6753,7 +6753,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Flexor digitorum superficialis.e1l",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-superius"
   },
   {
    "id": "insertions.flexor-digitorum-superficialis-e1r",
@@ -6783,7 +6783,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Flexor digitorum superficialis.e1r",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-superius"
   },
   {
    "id": "insertions.flexor-digitorum-superficialis-e2l",
@@ -6813,7 +6813,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Flexor digitorum superficialis.e2l",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-superius"
   },
   {
    "id": "insertions.flexor-digitorum-superficialis-e2r",
@@ -6843,7 +6843,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Flexor digitorum superficialis.e2r",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-superius"
   },
   {
    "id": "insertions.flexor-digitorum-superficialis-e3l",
@@ -6873,7 +6873,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Flexor digitorum superficialis.e3l",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-superius"
   },
   {
    "id": "insertions.flexor-digitorum-superficialis-e3r",
@@ -6903,7 +6903,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Flexor digitorum superficialis.e3r",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-superius"
   },
   {
    "id": "insertions.flexor-digitorum-superficialis-el",
@@ -6933,7 +6933,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Flexor digitorum superficialis.el",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-superius"
   },
   {
    "id": "insertions.flexor-digitorum-superficialis-er",
@@ -6963,7 +6963,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Flexor digitorum superficialis.er",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-superius"
   },
   {
    "id": "insertions.flexor-digitorum-superficialis-ol",
@@ -6993,7 +6993,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Flexor digitorum superficialis.ol",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-superius"
   },
   {
    "id": "insertions.flexor-digitorum-superficialis-or",
@@ -7023,7 +7023,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Flexor digitorum superficialis.or",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-superius"
   },
   {
    "id": "insertions.flexor-hallucis-longus-el",
@@ -7053,7 +7053,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Flexor hallucis longus.el",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-inferius"
   },
   {
    "id": "insertions.flexor-hallucis-longus-er",
@@ -7083,7 +7083,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Flexor hallucis longus.er",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-inferius"
   },
   {
    "id": "insertions.flexor-hallucis-longus-ol",
@@ -7113,7 +7113,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Flexor hallucis longus.ol",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-inferius"
   },
   {
    "id": "insertions.flexor-hallucis-longus-or",
@@ -7143,7 +7143,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Flexor hallucis longus.or",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-inferius"
   },
   {
    "id": "insertions.flexor-pollicis-longus-el",
@@ -7953,7 +7953,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Iliacus muscle.ol",
-   "bodyPart": "caput"
+   "bodyPart": "pelvis"
   },
   {
    "id": "insertions.iliacus-muscle-or",
@@ -7983,7 +7983,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Iliacus muscle.or",
-   "bodyPart": "caput"
+   "bodyPart": "pelvis"
   },
   {
    "id": "insertions.iliocostalis-colli-muscle-el",
@@ -8133,7 +8133,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Inferior gemellus muscle.ol",
-   "bodyPart": "caput"
+   "bodyPart": "pelvis"
   },
   {
    "id": "insertions.inferior-gemellus-muscle-or",
@@ -8163,7 +8163,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Inferior gemellus muscle.or",
-   "bodyPart": "caput"
+   "bodyPart": "pelvis"
   },
   {
    "id": "insertions.infraspinatus-muscle-el",
@@ -8193,7 +8193,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Infraspinatus muscle.el",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-superius"
   },
   {
    "id": "insertions.infraspinatus-muscle-er",
@@ -8223,7 +8223,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Infraspinatus muscle.er",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-superius"
   },
   {
    "id": "insertions.infraspinatus-muscle-ol",
@@ -8253,7 +8253,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Infraspinatus muscle.ol",
-   "bodyPart": "caput"
+   "bodyPart": "thorax"
   },
   {
    "id": "insertions.infraspinatus-muscle-or",
@@ -8283,7 +8283,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Infraspinatus muscle.or",
-   "bodyPart": "caput"
+   "bodyPart": "thorax"
   },
   {
    "id": "insertions.internal-abdominal-oblique-muscle-o1l",
@@ -8613,7 +8613,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Lateral head of flexor hallucis brevis.el",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-inferius"
   },
   {
    "id": "insertions.lateral-head-of-flexor-hallucis-brevis-er",
@@ -8643,7 +8643,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Lateral head of flexor hallucis brevis.er",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-inferius"
   },
   {
    "id": "insertions.lateral-head-of-flexor-hallucis-brevis-o1l",
@@ -8673,7 +8673,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Lateral head of flexor hallucis brevis.o1l",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-inferius"
   },
   {
    "id": "insertions.lateral-head-of-flexor-hallucis-brevis-o1r",
@@ -8703,7 +8703,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Lateral head of flexor hallucis brevis.o1r",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-inferius"
   },
   {
    "id": "insertions.lateral-head-of-flexor-hallucis-brevis-ol",
@@ -8733,7 +8733,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Lateral head of flexor hallucis brevis.ol",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-inferius"
   },
   {
    "id": "insertions.lateral-head-of-flexor-hallucis-brevis-or",
@@ -8763,7 +8763,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Lateral head of flexor hallucis brevis.or",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-inferius"
   },
   {
    "id": "insertions.lateral-head-of-gastrocnemius-ol",
@@ -9033,7 +9033,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Latissimus dorsi muscle.el",
-   "bodyPart": "caput"
+   "bodyPart": "thorax"
   },
   {
    "id": "insertions.latissimus-dorsi-muscle-er",
@@ -9063,7 +9063,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Latissimus dorsi muscle.er",
-   "bodyPart": "caput"
+   "bodyPart": "thorax"
   },
   {
    "id": "insertions.latissimus-dorsi-muscle-ol",
@@ -9093,7 +9093,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Latissimus dorsi muscle.ol",
-   "bodyPart": "caput"
+   "bodyPart": "pelvis"
   },
   {
    "id": "insertions.latissimus-dorsi-muscle-or",
@@ -9123,7 +9123,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Latissimus dorsi muscle.or",
-   "bodyPart": "caput"
+   "bodyPart": "pelvis"
   },
   {
    "id": "insertions.levator-anguli-oris-ol",
@@ -9693,7 +9693,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Levatores longi costarum.e10l",
-   "bodyPart": "caput"
+   "bodyPart": "thorax"
   },
   {
    "id": "insertions.levatores-longi-costarum-e10r",
@@ -9723,7 +9723,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Levatores longi costarum.e10r",
-   "bodyPart": "caput"
+   "bodyPart": "thorax"
   },
   {
    "id": "insertions.levatores-longi-costarum-e1l",
@@ -9753,7 +9753,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Levatores longi costarum.e1l",
-   "bodyPart": "caput"
+   "bodyPart": "thorax"
   },
   {
    "id": "insertions.levatores-longi-costarum-e1r",
@@ -9783,7 +9783,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Levatores longi costarum.e1r",
-   "bodyPart": "caput"
+   "bodyPart": "thorax"
   },
   {
    "id": "insertions.levatores-longi-costarum-e2l",
@@ -9813,7 +9813,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Levatores longi costarum.e2l",
-   "bodyPart": "caput"
+   "bodyPart": "thorax"
   },
   {
    "id": "insertions.levatores-longi-costarum-e2r",
@@ -9843,7 +9843,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Levatores longi costarum.e2r",
-   "bodyPart": "caput"
+   "bodyPart": "thorax"
   },
   {
    "id": "insertions.levatores-longi-costarum-e3l",
@@ -9873,7 +9873,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Levatores longi costarum.e3l",
-   "bodyPart": "caput"
+   "bodyPart": "thorax"
   },
   {
    "id": "insertions.levatores-longi-costarum-e3r",
@@ -9903,7 +9903,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Levatores longi costarum.e3r",
-   "bodyPart": "caput"
+   "bodyPart": "thorax"
   },
   {
    "id": "insertions.levatores-longi-costarum-e4l",
@@ -9933,7 +9933,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Levatores longi costarum.e4l",
-   "bodyPart": "caput"
+   "bodyPart": "thorax"
   },
   {
    "id": "insertions.levatores-longi-costarum-e4r",
@@ -9963,7 +9963,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Levatores longi costarum.e4r",
-   "bodyPart": "caput"
+   "bodyPart": "thorax"
   },
   {
    "id": "insertions.levatores-longi-costarum-e5l",
@@ -9993,7 +9993,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Levatores longi costarum.e5l",
-   "bodyPart": "caput"
+   "bodyPart": "thorax"
   },
   {
    "id": "insertions.levatores-longi-costarum-e5r",
@@ -10023,7 +10023,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Levatores longi costarum.e5r",
-   "bodyPart": "caput"
+   "bodyPart": "thorax"
   },
   {
    "id": "insertions.levatores-longi-costarum-e6l",
@@ -10053,7 +10053,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Levatores longi costarum.e6l",
-   "bodyPart": "caput"
+   "bodyPart": "thorax"
   },
   {
    "id": "insertions.levatores-longi-costarum-e6r",
@@ -10083,7 +10083,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Levatores longi costarum.e6r",
-   "bodyPart": "caput"
+   "bodyPart": "thorax"
   },
   {
    "id": "insertions.levatores-longi-costarum-e7l",
@@ -10113,7 +10113,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Levatores longi costarum.e7l",
-   "bodyPart": "caput"
+   "bodyPart": "thorax"
   },
   {
    "id": "insertions.levatores-longi-costarum-e7r",
@@ -10143,7 +10143,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Levatores longi costarum.e7r",
-   "bodyPart": "caput"
+   "bodyPart": "thorax"
   },
   {
    "id": "insertions.levatores-longi-costarum-e8l",
@@ -10173,7 +10173,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Levatores longi costarum.e8l",
-   "bodyPart": "caput"
+   "bodyPart": "thorax"
   },
   {
    "id": "insertions.levatores-longi-costarum-e8r",
@@ -10203,7 +10203,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Levatores longi costarum.e8r",
-   "bodyPart": "caput"
+   "bodyPart": "thorax"
   },
   {
    "id": "insertions.levatores-longi-costarum-e9l",
@@ -10233,7 +10233,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Levatores longi costarum.e9l",
-   "bodyPart": "caput"
+   "bodyPart": "thorax"
   },
   {
    "id": "insertions.levatores-longi-costarum-e9r",
@@ -10263,7 +10263,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Levatores longi costarum.e9r",
-   "bodyPart": "caput"
+   "bodyPart": "thorax"
   },
   {
    "id": "insertions.levatores-longi-costarum-el",
@@ -10293,7 +10293,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Levatores longi costarum.el",
-   "bodyPart": "caput"
+   "bodyPart": "thorax"
   },
   {
    "id": "insertions.levatores-longi-costarum-er",
@@ -10323,7 +10323,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Levatores longi costarum.er",
-   "bodyPart": "caput"
+   "bodyPart": "thorax"
   },
   {
    "id": "insertions.long-head-of-biceps-brachii-ol",
@@ -10413,7 +10413,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Long head of biceps femoris.ol",
-   "bodyPart": "caput"
+   "bodyPart": "pelvis"
   },
   {
    "id": "insertions.long-head-of-biceps-femoris-or",
@@ -10443,7 +10443,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Long head of biceps femoris.or",
-   "bodyPart": "caput"
+   "bodyPart": "pelvis"
   },
   {
    "id": "insertions.long-head-of-triceps-brachii-ol",
@@ -12693,7 +12693,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Medial head of flexor hallucis brevis.el",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-inferius"
   },
   {
    "id": "insertions.medial-head-of-flexor-hallucis-brevis-er",
@@ -12723,7 +12723,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Medial head of flexor hallucis brevis.er",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-inferius"
   },
   {
    "id": "insertions.medial-head-of-gastrocnemius-ol",
@@ -12993,7 +12993,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Mentalis muscle.ol",
-   "bodyPart": "caput"
+   "bodyPart": "collum"
   },
   {
    "id": "insertions.mentalis-muscle-or",
@@ -13023,7 +13023,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Mentalis muscle.or",
-   "bodyPart": "caput"
+   "bodyPart": "collum"
   },
   {
    "id": "insertions.mylohyoid-muscle-ol",
@@ -13353,7 +13353,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Obliquus inferior capitis muscle.el",
-   "bodyPart": "caput"
+   "bodyPart": "collum"
   },
   {
    "id": "insertions.obliquus-inferior-capitis-muscle-er",
@@ -13383,7 +13383,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Obliquus inferior capitis muscle.er",
-   "bodyPart": "caput"
+   "bodyPart": "collum"
   },
   {
    "id": "insertions.obliquus-inferior-capitis-muscle-ol",
@@ -13533,7 +13533,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Obturator externus.ol",
-   "bodyPart": "caput"
+   "bodyPart": "pelvis"
   },
   {
    "id": "insertions.obturator-externus-or",
@@ -13563,7 +13563,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Obturator externus.or",
-   "bodyPart": "caput"
+   "bodyPart": "pelvis"
   },
   {
    "id": "insertions.obturator-internus-ol",
@@ -13953,7 +13953,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Orbicularis oris muscle.ol",
-   "bodyPart": "caput"
+   "bodyPart": "collum"
   },
   {
    "id": "insertions.orbicularis-oris-muscle-or",
@@ -13983,7 +13983,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Orbicularis oris muscle.or",
-   "bodyPart": "caput"
+   "bodyPart": "collum"
   },
   {
    "id": "insertions.orbital-part-of-orbicularis-oculi-ol",
@@ -14193,7 +14193,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Pectineus muscle.el",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-inferius"
   },
   {
    "id": "insertions.pectineus-muscle-ol",
@@ -14223,7 +14223,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Pectineus muscle.ol",
-   "bodyPart": "caput"
+   "bodyPart": "pelvis"
   },
   {
    "id": "insertions.pectineus-muscle-or",
@@ -14253,7 +14253,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Pectineus muscle.or",
-   "bodyPart": "caput"
+   "bodyPart": "pelvis"
   },
   {
    "id": "insertions.pectoralis-major-muscle-el",
@@ -14283,7 +14283,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Pectoralis major muscle.el",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-superius"
   },
   {
    "id": "insertions.pectoralis-major-muscle-er",
@@ -14313,7 +14313,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Pectoralis major muscle.er",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-superius"
   },
   {
    "id": "insertions.pectoralis-major-muscle-ol",
@@ -14343,7 +14343,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Pectoralis major muscle.ol",
-   "bodyPart": "caput"
+   "bodyPart": "thorax"
   },
   {
    "id": "insertions.pectoralis-major-muscle-or",
@@ -14373,7 +14373,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Pectoralis major muscle.or",
-   "bodyPart": "caput"
+   "bodyPart": "thorax"
   },
   {
    "id": "insertions.pectoralis-minor-muscle-e1l",
@@ -14403,7 +14403,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Pectoralis minor muscle.e1l",
-   "bodyPart": "caput"
+   "bodyPart": "thorax"
   },
   {
    "id": "insertions.pectoralis-minor-muscle-e1r",
@@ -14433,7 +14433,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Pectoralis minor muscle.e1r",
-   "bodyPart": "caput"
+   "bodyPart": "thorax"
   },
   {
    "id": "insertions.pectoralis-minor-muscle-e2l",
@@ -14463,7 +14463,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Pectoralis minor muscle.e2l",
-   "bodyPart": "caput"
+   "bodyPart": "thorax"
   },
   {
    "id": "insertions.pectoralis-minor-muscle-e2r",
@@ -14493,7 +14493,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Pectoralis minor muscle.e2r",
-   "bodyPart": "caput"
+   "bodyPart": "thorax"
   },
   {
    "id": "insertions.pectoralis-minor-muscle-el",
@@ -14523,7 +14523,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Pectoralis minor muscle.el",
-   "bodyPart": "caput"
+   "bodyPart": "thorax"
   },
   {
    "id": "insertions.pectoralis-minor-muscle-er",
@@ -14553,7 +14553,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Pectoralis minor muscle.er",
-   "bodyPart": "caput"
+   "bodyPart": "thorax"
   },
   {
    "id": "insertions.pectoralis-minor-muscle-ol",
@@ -14583,7 +14583,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Pectoralis minor muscle.ol",
-   "bodyPart": "caput"
+   "bodyPart": "thorax"
   },
   {
    "id": "insertions.pectoralis-minor-muscle-or",
@@ -14613,7 +14613,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Pectoralis minor muscle.or",
-   "bodyPart": "caput"
+   "bodyPart": "thorax"
   },
   {
    "id": "insertions.piriformis-muscle-el",
@@ -14643,7 +14643,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Piriformis muscle.el",
-   "bodyPart": "caput"
+   "bodyPart": "pelvis"
   },
   {
    "id": "insertions.piriformis-muscle-ol",
@@ -14673,7 +14673,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Piriformis muscle.ol",
-   "bodyPart": "caput"
+   "bodyPart": "pelvis"
   },
   {
    "id": "insertions.piriformis-muscle-or",
@@ -14703,7 +14703,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Piriformis muscle.or",
-   "bodyPart": "caput"
+   "bodyPart": "pelvis"
   },
   {
    "id": "insertions.plantar-interossei-muscles-e1l",
@@ -14973,7 +14973,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Popliteus muscle.el",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-inferius"
   },
   {
    "id": "insertions.popliteus-muscle-er",
@@ -15003,7 +15003,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Popliteus muscle.er",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-inferius"
   },
   {
    "id": "insertions.popliteus-muscle-ol",
@@ -15033,7 +15033,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Popliteus muscle.ol",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-inferius"
   },
   {
    "id": "insertions.popliteus-muscle-or",
@@ -15063,7 +15063,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Popliteus muscle.or",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-inferius"
   },
   {
    "id": "insertions.procerus-muscle-el",
@@ -15363,7 +15363,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Quadratus femoris muscle.el",
-   "bodyPart": "caput"
+   "bodyPart": "pelvis"
   },
   {
    "id": "insertions.quadratus-femoris-muscle-er",
@@ -15393,7 +15393,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Quadratus femoris muscle.er",
-   "bodyPart": "caput"
+   "bodyPart": "pelvis"
   },
   {
    "id": "insertions.quadratus-femoris-muscle-ol",
@@ -15423,7 +15423,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Quadratus femoris muscle.ol",
-   "bodyPart": "caput"
+   "bodyPart": "pelvis"
   },
   {
    "id": "insertions.quadratus-femoris-muscle-or",
@@ -15453,7 +15453,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Quadratus femoris muscle.or",
-   "bodyPart": "caput"
+   "bodyPart": "pelvis"
   },
   {
    "id": "insertions.quadriceps-femoris-muscle-el",
@@ -15783,7 +15783,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Rectus femoris muscle.ol",
-   "bodyPart": "caput"
+   "bodyPart": "pelvis"
   },
   {
    "id": "insertions.rectus-femoris-muscle-or",
@@ -15813,7 +15813,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Rectus femoris muscle.or",
-   "bodyPart": "caput"
+   "bodyPart": "pelvis"
   },
   {
    "id": "insertions.rectus-lateralis-capitis-muscle-ol",
@@ -15903,7 +15903,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Rectus posterior major capitis muscle.el",
-   "bodyPart": "caput"
+   "bodyPart": "collum"
   },
   {
    "id": "insertions.rectus-posterior-major-capitis-muscle-er",
@@ -15933,7 +15933,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Rectus posterior major capitis muscle.er",
-   "bodyPart": "caput"
+   "bodyPart": "collum"
   },
   {
    "id": "insertions.rectus-posterior-major-capitis-muscle-ol",
@@ -16143,7 +16143,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Rhomboid major muscle.el",
-   "bodyPart": "caput"
+   "bodyPart": "thorax"
   },
   {
    "id": "insertions.rhomboid-major-muscle-er",
@@ -16173,7 +16173,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Rhomboid major muscle.er",
-   "bodyPart": "caput"
+   "bodyPart": "thorax"
   },
   {
    "id": "insertions.rhomboid-minor-muscle-el",
@@ -16203,7 +16203,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Rhomboid minor muscle.el",
-   "bodyPart": "caput"
+   "bodyPart": "thorax"
   },
   {
    "id": "insertions.rhomboid-minor-muscle-er",
@@ -16233,7 +16233,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Rhomboid minor muscle.er",
-   "bodyPart": "caput"
+   "bodyPart": "thorax"
   },
   {
    "id": "insertions.sartorius-muscle-el",
@@ -16923,7 +16923,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Semimembranosus muscle.el",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-inferius"
   },
   {
    "id": "insertions.semimembranosus-muscle-er",
@@ -16953,7 +16953,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Semimembranosus muscle.er",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-inferius"
   },
   {
    "id": "insertions.semimembranosus-muscle-ol",
@@ -16983,7 +16983,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Semimembranosus muscle.ol",
-   "bodyPart": "caput"
+   "bodyPart": "pelvis"
   },
   {
    "id": "insertions.semimembranosus-muscle-or",
@@ -17013,7 +17013,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Semimembranosus muscle.or",
-   "bodyPart": "caput"
+   "bodyPart": "pelvis"
   },
   {
    "id": "insertions.semitendinosus-muscle-el",
@@ -17043,7 +17043,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Semitendinosus muscle.el",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-inferius"
   },
   {
    "id": "insertions.semitendinosus-muscle-er",
@@ -17073,7 +17073,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Semitendinosus muscle.er",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-inferius"
   },
   {
    "id": "insertions.semitendinosus-muscle-ol",
@@ -17103,7 +17103,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Semitendinosus muscle.ol",
-   "bodyPart": "caput"
+   "bodyPart": "pelvis"
   },
   {
    "id": "insertions.semitendinosus-muscle-or",
@@ -17133,7 +17133,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Semitendinosus muscle.or",
-   "bodyPart": "caput"
+   "bodyPart": "pelvis"
   },
   {
    "id": "insertions.serratus-anterior-muscle-e1l",
@@ -17163,7 +17163,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Serratus anterior muscle.e1l",
-   "bodyPart": "caput"
+   "bodyPart": "thorax"
   },
   {
    "id": "insertions.serratus-anterior-muscle-e2l",
@@ -17193,7 +17193,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Serratus anterior muscle.e2l",
-   "bodyPart": "caput"
+   "bodyPart": "thorax"
   },
   {
    "id": "insertions.serratus-anterior-muscle-e2r",
@@ -17223,7 +17223,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Serratus anterior muscle.e2r",
-   "bodyPart": "caput"
+   "bodyPart": "thorax"
   },
   {
    "id": "insertions.serratus-anterior-muscle-e3l",
@@ -17253,7 +17253,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Serratus anterior muscle.e3l",
-   "bodyPart": "caput"
+   "bodyPart": "thorax"
   },
   {
    "id": "insertions.serratus-anterior-muscle-e3r",
@@ -17283,7 +17283,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Serratus anterior muscle.e3r",
-   "bodyPart": "caput"
+   "bodyPart": "thorax"
   },
   {
    "id": "insertions.serratus-anterior-muscle-e4l",
@@ -17313,7 +17313,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Serratus anterior muscle.e4l",
-   "bodyPart": "caput"
+   "bodyPart": "thorax"
   },
   {
    "id": "insertions.serratus-anterior-muscle-e4r",
@@ -17343,7 +17343,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Serratus anterior muscle.e4r",
-   "bodyPart": "caput"
+   "bodyPart": "thorax"
   },
   {
    "id": "insertions.serratus-anterior-muscle-e5l",
@@ -17373,7 +17373,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Serratus anterior muscle.e5l",
-   "bodyPart": "caput"
+   "bodyPart": "thorax"
   },
   {
    "id": "insertions.serratus-anterior-muscle-e5r",
@@ -17403,7 +17403,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Serratus anterior muscle.e5r",
-   "bodyPart": "caput"
+   "bodyPart": "thorax"
   },
   {
    "id": "insertions.serratus-anterior-muscle-e6l",
@@ -17433,7 +17433,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Serratus anterior muscle.e6l",
-   "bodyPart": "caput"
+   "bodyPart": "thorax"
   },
   {
    "id": "insertions.serratus-anterior-muscle-e6r",
@@ -17463,7 +17463,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Serratus anterior muscle.e6r",
-   "bodyPart": "caput"
+   "bodyPart": "thorax"
   },
   {
    "id": "insertions.serratus-anterior-muscle-e7l",
@@ -17493,7 +17493,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Serratus anterior muscle.e7l",
-   "bodyPart": "caput"
+   "bodyPart": "thorax"
   },
   {
    "id": "insertions.serratus-anterior-muscle-e7r",
@@ -17523,7 +17523,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Serratus anterior muscle.e7r",
-   "bodyPart": "caput"
+   "bodyPart": "thorax"
   },
   {
    "id": "insertions.serratus-anterior-muscle-e8l",
@@ -17553,7 +17553,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Serratus anterior muscle.e8l",
-   "bodyPart": "caput"
+   "bodyPart": "thorax"
   },
   {
    "id": "insertions.serratus-anterior-muscle-el",
@@ -17583,7 +17583,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Serratus anterior muscle.el",
-   "bodyPart": "caput"
+   "bodyPart": "thorax"
   },
   {
    "id": "insertions.serratus-anterior-muscle-er",
@@ -17613,7 +17613,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Serratus anterior muscle.er",
-   "bodyPart": "caput"
+   "bodyPart": "thorax"
   },
   {
    "id": "insertions.serratus-anterior-muscle-ol",
@@ -17643,7 +17643,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Serratus anterior muscle.ol",
-   "bodyPart": "caput"
+   "bodyPart": "thorax"
   },
   {
    "id": "insertions.serratus-anterior-muscle-or",
@@ -17673,7 +17673,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Serratus anterior muscle.or",
-   "bodyPart": "caput"
+   "bodyPart": "thorax"
   },
   {
    "id": "insertions.serratus-posterior-inferior-muscle-e1l",
@@ -17703,7 +17703,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Serratus posterior inferior muscle.e1l",
-   "bodyPart": "caput"
+   "bodyPart": "thorax"
   },
   {
    "id": "insertions.serratus-posterior-inferior-muscle-e2l",
@@ -17733,7 +17733,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Serratus posterior inferior muscle.e2l",
-   "bodyPart": "caput"
+   "bodyPart": "thorax"
   },
   {
    "id": "insertions.serratus-posterior-inferior-muscle-e3l",
@@ -17763,7 +17763,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Serratus posterior inferior muscle.e3l",
-   "bodyPart": "caput"
+   "bodyPart": "abdomen"
   },
   {
    "id": "insertions.serratus-posterior-inferior-muscle-el",
@@ -17793,7 +17793,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Serratus posterior inferior muscle.el",
-   "bodyPart": "caput"
+   "bodyPart": "thorax"
   },
   {
    "id": "insertions.serratus-posterior-superior-muscle-e1l",
@@ -17823,7 +17823,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Serratus posterior superior muscle.e1l",
-   "bodyPart": "caput"
+   "bodyPart": "thorax"
   },
   {
    "id": "insertions.serratus-posterior-superior-muscle-e2l",
@@ -17853,7 +17853,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Serratus posterior superior muscle.e2l",
-   "bodyPart": "caput"
+   "bodyPart": "thorax"
   },
   {
    "id": "insertions.serratus-posterior-superior-muscle-e3l",
@@ -17883,7 +17883,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Serratus posterior superior muscle.e3l",
-   "bodyPart": "caput"
+   "bodyPart": "thorax"
   },
   {
    "id": "insertions.serratus-posterior-superior-muscle-el",
@@ -17913,7 +17913,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Serratus posterior superior muscle.el",
-   "bodyPart": "caput"
+   "bodyPart": "thorax"
   },
   {
    "id": "insertions.short-head-of-biceps-brachii-ol",
@@ -17973,7 +17973,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Short head of biceps femoris.el",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-inferius"
   },
   {
    "id": "insertions.soleus-muscle-o1l",
@@ -18243,7 +18243,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Splenius colli muscle.el",
-   "bodyPart": "caput"
+   "bodyPart": "collum"
   },
   {
    "id": "insertions.splenius-colli-muscle-er",
@@ -18273,7 +18273,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Splenius colli muscle.er",
-   "bodyPart": "caput"
+   "bodyPart": "collum"
   },
   {
    "id": "insertions.sternocleidomastoid-muscle-el",
@@ -18783,7 +18783,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Subclavius muscle.ol",
-   "bodyPart": "caput"
+   "bodyPart": "thorax"
   },
   {
    "id": "insertions.subclavius-muscle-or",
@@ -18813,7 +18813,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Subclavius muscle.or",
-   "bodyPart": "caput"
+   "bodyPart": "thorax"
   },
   {
    "id": "insertions.subscapularis-muscle-el",
@@ -18963,7 +18963,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Superior gemellus muscle.ol",
-   "bodyPart": "caput"
+   "bodyPart": "pelvis"
   },
   {
    "id": "insertions.superior-gemellus-muscle-or",
@@ -18993,7 +18993,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Superior gemellus muscle.or",
-   "bodyPart": "caput"
+   "bodyPart": "pelvis"
   },
   {
    "id": "insertions.supinator-el",
@@ -19143,7 +19143,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Supraspinatus muscle.el",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-superius"
   },
   {
    "id": "insertions.supraspinatus-muscle-er",
@@ -19173,7 +19173,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Supraspinatus muscle.er",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-superius"
   },
   {
    "id": "insertions.supraspinatus-muscle-ol",
@@ -19203,7 +19203,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Supraspinatus muscle.ol",
-   "bodyPart": "caput"
+   "bodyPart": "thorax"
   },
   {
    "id": "insertions.supraspinatus-muscle-or",
@@ -19233,7 +19233,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Supraspinatus muscle.or",
-   "bodyPart": "caput"
+   "bodyPart": "thorax"
   },
   {
    "id": "insertions.temporalis-muscle-el",
@@ -19563,7 +19563,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Tensor fasciae latae.ol",
-   "bodyPart": "caput"
+   "bodyPart": "pelvis"
   },
   {
    "id": "insertions.tensor-fasciae-latae-or",
@@ -19593,7 +19593,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Tensor fasciae latae.or",
-   "bodyPart": "caput"
+   "bodyPart": "pelvis"
   },
   {
    "id": "insertions.teres-major-muscle-ol",
@@ -19623,7 +19623,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Teres major muscle.ol",
-   "bodyPart": "caput"
+   "bodyPart": "thorax"
   },
   {
    "id": "insertions.teres-major-muscle-or",
@@ -19653,7 +19653,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Teres major muscle.or",
-   "bodyPart": "caput"
+   "bodyPart": "thorax"
   },
   {
    "id": "insertions.teres-minor-muscle-el",
@@ -19683,7 +19683,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Teres minor muscle.el",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-superius"
   },
   {
    "id": "insertions.teres-minor-muscle-er",
@@ -19713,7 +19713,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Teres minor muscle.er",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-superius"
   },
   {
    "id": "insertions.teres-minor-muscle-ol",
@@ -19743,7 +19743,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Teres minor muscle.ol",
-   "bodyPart": "caput"
+   "bodyPart": "thorax"
   },
   {
    "id": "insertions.teres-minor-muscle-or",
@@ -19773,7 +19773,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Teres minor muscle.or",
-   "bodyPart": "caput"
+   "bodyPart": "thorax"
   },
   {
    "id": "insertions.thyrohyoid-muscle-el",
@@ -20403,7 +20403,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Transverse part of trapezius muscle.ol",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-superius"
   },
   {
    "id": "insertions.transverse-part-of-trapezius-muscle-or",
@@ -20433,7 +20433,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Transverse part of trapezius muscle.or",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-superius"
   },
   {
    "id": "insertions.transversus-abdominis-muscle-ol",
@@ -20703,7 +20703,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Triceps surae muscle.el",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-inferius"
   },
   {
    "id": "insertions.triceps-surae-muscle-er",
@@ -20733,7 +20733,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Triceps surae muscle.er",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-inferius"
   },
   {
    "id": "insertions.trochanteric-insertion-el",
@@ -20763,7 +20763,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Trochanteric insertion.el",
-   "bodyPart": "caput"
+   "bodyPart": "pelvis"
   },
   {
    "id": "insertions.trochanteric-insertion-er",
@@ -20793,7 +20793,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Trochanteric insertion.er",
-   "bodyPart": "caput"
+   "bodyPart": "pelvis"
   },
   {
    "id": "insertions.ulnar-head-of-flexor-carpi-ulnaris-ol",
@@ -20883,7 +20883,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Vastus intermedius muscle.ol",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-inferius"
   },
   {
    "id": "insertions.vastus-intermedius-muscle-or",
@@ -20913,7 +20913,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Vastus intermedius muscle.or",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-inferius"
   },
   {
    "id": "insertions.vastus-lateralis-muscle-ol",
@@ -20943,7 +20943,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Vastus lateralis muscle.ol",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-inferius"
   },
   {
    "id": "insertions.vastus-lateralis-muscle-or",
@@ -20973,7 +20973,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Vastus lateralis muscle.or",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-inferius"
   },
   {
    "id": "insertions.vastus-medialis-muscle-ol",
@@ -21003,7 +21003,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Vastus medialis muscle.ol",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-inferius"
   },
   {
    "id": "insertions.vastus-medialis-muscle-or",
@@ -21033,7 +21033,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "english-name-no-latin-found",
    "sourceName": "Vastus medialis muscle.or",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-inferius"
   },
   {
    "id": "insertions.zygomaticus-major-muscle-ol",

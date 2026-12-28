@@ -35,7 +35,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Abduction",
-   "bodyPart": "caput"
+   "bodyPart": "thorax"
   },
   {
    "id": "reference.adduction",
@@ -67,7 +67,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Adduction",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-superius"
   },
   {
    "id": "reference.anterior-axillary-line.dexter",
@@ -163,7 +163,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Anterior median line",
-   "bodyPart": "caput"
+   "bodyPart": "thorax"
   },
   {
    "id": "reference.caudal",
@@ -227,7 +227,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Circumduction",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-superius"
   },
   {
    "id": "reference.coronal-planes",
@@ -259,7 +259,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Coronal planes",
-   "bodyPart": "caput"
+   "bodyPart": "pelvis"
   },
   {
    "id": "reference.cranial",
@@ -323,7 +323,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Distal",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-superius"
   },
   {
    "id": "reference.dorsal",
@@ -355,7 +355,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Dorsal",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-inferius"
   },
   {
    "id": "reference.dorsiflexion",
@@ -387,7 +387,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Dorsiflexion",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-inferius"
   },
   {
    "id": "reference.eversion",
@@ -419,7 +419,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Eversion",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-inferius"
   },
   {
    "id": "reference.fibular",
@@ -515,7 +515,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Inversion",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-inferius"
   },
   {
    "id": "reference.lateral-rotation",
@@ -547,7 +547,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Lateral rotation",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-superius"
   },
   {
    "id": "reference.mamillary-line.dexter",
@@ -579,7 +579,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Mamillary line.r",
-   "bodyPart": "caput"
+   "bodyPart": "thorax"
   },
   {
    "id": "reference.mamillary-line.sinister",
@@ -611,7 +611,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Mamillary line.l",
-   "bodyPart": "caput"
+   "bodyPart": "thorax"
   },
   {
    "id": "reference.medial-rotation",
@@ -643,7 +643,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Medial rotation",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-superius"
   },
   {
    "id": "reference.median-plane",
@@ -675,7 +675,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Median plane",
-   "bodyPart": "caput"
+   "bodyPart": "pelvis"
   },
   {
    "id": "reference.midclavicular-line.dexter",
@@ -803,7 +803,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Palmar",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-superius"
   },
   {
    "id": "reference.paramedian-plane",
@@ -835,7 +835,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Paramedian plane",
-   "bodyPart": "caput"
+   "bodyPart": "pelvis"
   },
   {
    "id": "reference.parasternal-line.dexter",
@@ -931,7 +931,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Paravertebral line.r",
-   "bodyPart": "caput"
+   "bodyPart": "thorax"
   },
   {
    "id": "reference.paravertebral-line.sinister",
@@ -963,7 +963,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Paravertebral line.l",
-   "bodyPart": "caput"
+   "bodyPart": "thorax"
   },
   {
    "id": "reference.plantar",
@@ -1123,7 +1123,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Posterior median line",
-   "bodyPart": "caput"
+   "bodyPart": "thorax"
   },
   {
    "id": "reference.pronation",
@@ -1155,7 +1155,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Pronation",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-superius"
   },
   {
    "id": "reference.proximal",
@@ -1187,7 +1187,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Proximal",
-   "bodyPart": "caput"
+   "bodyPart": "pelvis"
   },
   {
    "id": "reference.radial",
@@ -1379,7 +1379,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Supination",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-superius"
   },
   {
    "id": "reference.tibial",
@@ -1443,7 +1443,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Transverse planes",
-   "bodyPart": "caput"
+   "bodyPart": "membrum-inferius"
   },
   {
    "id": "reference.ulnar",
@@ -1507,7 +1507,7 @@
    "verification": "UNVERIFIED",
    "latinSource": "z-anatomy-translations",
    "sourceName": "Ventral",
-   "bodyPart": "caput"
+   "bodyPart": "abdomen"
   }
  ]
 }
