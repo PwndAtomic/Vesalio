@@ -59,13 +59,7 @@ export function SettingsDialog({ lang, settings, dark, update, onClose, onToast,
           <label className="form-row"><span>{nl ? 'Zoomsnelheid (touchpad knijpen)' : 'Zoom speed (touchpad pinch)'}: {(settings.pinchSpeed ?? 3.6).toFixed(1)}×</span><input type="range" min={0.5} max={10} step={0.1} value={settings.pinchSpeed ?? 3.6} onChange={(e) => update({ pinchSpeed: Number(e.target.value) })} /></label>
         </>)}
         <label className="form-row"><span>{nl ? 'Zwart (OLED, donker thema)' : 'Black (OLED, dark theme)'}</span><input type="checkbox" checked={settings.oled !== false} onChange={(e) => update({ oled: e.target.checked })} /></label>
-        <div className="form-row"><span>{nl ? 'Weergave' : 'Density'}</span>
-          <div className="segmented" role="radiogroup" aria-label={nl ? 'Weergave' : 'Density'}>
-            {(['compact', 'normal', 'roomy'] as const).map((v) => { const on = (settings.density ?? (settings.compact ? 'compact' : 'normal')) === v; return (
-              <button key={v} type="button" role="radio" aria-checked={on} className={on ? 'selected' : ''} onClick={() => update({ density: v, compact: v === 'compact' })}>{v === 'compact' ? (nl ? 'Compact' : 'Compact') : v === 'roomy' ? (nl ? 'Ruim' : 'Roomy') : (nl ? 'Normaal' : 'Normal')}</button>
-            ); })}
-          </div>
-        </div>
+        <label className="form-row"><span>{nl ? 'Compacte weergave' : 'Compact layout'}</span><input type="checkbox" checked={!!settings.compact} onChange={(e) => update({ compact: e.target.checked })} /></label>
         <label className="form-row"><span>{t(lang, 'preloadOpt')}</span><input type="checkbox" checked={settings.preloadAll} onChange={(e) => update({ preloadAll: e.target.checked })} /></label>
         <label className="form-row"><span>{t(lang, 'fpsOpt')}</span><input type="checkbox" checked={settings.showFps} onChange={(e) => update({ showFps: e.target.checked })} /></label>
         <label className="form-row"><span>{t(lang, 'parallaxOpt')}</span><input type="checkbox" checked={settings.parallax} onChange={(e) => update({ parallax: e.target.checked })} /></label>

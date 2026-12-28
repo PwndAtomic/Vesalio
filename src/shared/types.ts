@@ -97,7 +97,6 @@ export interface Settings {
   compact?: boolean;    // tighter layout (patch 10)
   zoomSpeed?: number;   // computer: zoom speed of the mouse wheel (web-patch9)
   pinchSpeed?: number;  // computer: zoom speed of the touchpad pinch (web-patch9)
-  density?: 'compact' | 'normal' | 'roomy'; // view mode (phase 5)
   parallax: boolean;
   cursorGlow: boolean;
   preloadAll: boolean;       // load every layer at start behind the progress bar
