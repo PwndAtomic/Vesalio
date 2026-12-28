@@ -1,6 +1,8 @@
 /* ONE switch design. Three older style sheets each drew the same on/off switch on the phone (51x31 with a 27 px knob in polish.css, 46x28 with a 22 px knob in phone3.css,
    40x24 with an 18 px knob in tools2.css), and they were applied on top of each other: a small knob showed up inside the big one.
-   Here the big design wins and only one knob is drawn. On a computer the Tools panel and the right-hand menu keep their own size, with one knob as well. Loaded last.
+   Here the big design wins and only one knob is drawn. Loaded last.
+   Phase 4 of the design system: on a computer there is now ONE size as well (40x24, knob 20 px) in the Tools panel, the quiz setup, dialogs and the right-hand menu (before: 38x22 in web2.css and 40x24 in tools2.css),
+   switches show the same focus ring as every other control, and text fields and selects share one look (corner, border, fill, minimum height; 44 px on a touch screen).
    The corner uses the shared token --vs-radius-pill of theme/theme.ts, with the old value as fallback. */
 
 /* phone: every switch is 51x31 with one 27 px white knob */
@@ -20,7 +22,38 @@
 }
 .app.phone input[type="checkbox"]:checked { background: var(--accent, #59d2e0) !important; }
 .app.phone input[type="checkbox"]:checked::after { transform: translateX(20px) !important; }
-.app.phone input[type="checkbox"]:disabled { opacity: .4 !important; }
 
-/* computer: the Tools panel (40x24) and the right-hand menu (38x22): one knob each, no second layer */
-.tools-panel input[type="checkbox"]::before, .web-pop input[type="checkbox"]::before { content: none !important; display: none !important; }
+/* computer: one switch of 40x24 with one 20 px knob, everywhere a switch is used (Tools panel, quiz setup, dialogs, right-hand menu) */
+.app:not(.phone) :is(.tools-panel, .quiz-setup, .modal, .web-pop) input[type="checkbox"] {
+  -webkit-appearance: none !important; appearance: none !important;
+  position: relative !important; flex: none !important; box-sizing: border-box !important;
+  width: 40px !important; min-width: 40px !important; height: 24px !important; min-height: 24px !important; margin: 0 !important; padding: 0 !important;
+  border: 0 !important; border-radius: var(--vs-radius-pill, 999px) !important; cursor: pointer;
+  background: color-mix(in srgb, var(--text, #fff) 22%, transparent) !important;
+  transition: background-color var(--vs-dur-fast, 150ms) !important;
+}
+.app:not(.phone) :is(.tools-panel, .quiz-setup, .modal, .web-pop) input[type="checkbox"]::before { content: none !important; display: none !important; }
+.app:not(.phone) :is(.tools-panel, .quiz-setup, .modal, .web-pop) input[type="checkbox"]::after {
+  content: "" !important; display: block !important; position: absolute !important; top: 2px !important; left: 2px !important;
+  width: 20px !important; height: 20px !important; border-radius: 50% !important; background: #fff !important;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, .32) !important; transform: none !important; transition: transform var(--vs-dur-fast, 150ms) cubic-bezier(.2, .9, .3, 1.3) !important;
+}
+.app:not(.phone) :is(.tools-panel, .quiz-setup, .modal, .web-pop) input[type="checkbox"]:checked { background: var(--accent, #59d2e0) !important; }
+.app:not(.phone) :is(.tools-panel, .quiz-setup, .modal, .web-pop) input[type="checkbox"]:checked::after { transform: translateX(16px) !important; }
+
+/* the same focus ring on every switch (keyboard), the disabled look comes from the one rule at the end of polish2.css */
+.app input[type="checkbox"]:focus-visible { outline: 2px solid var(--accent, #59d2e0) !important; outline-offset: 2px !important; }
+
+/* ---- text fields and selects: one look. Corner, a thin border, a light fill and a minimum height (36 px; 44 px on a touch screen). Padding, width and icons of special fields (search with an icon, the quiz answer) are left to their own style sheets. */
+.app :is(input[type="text"], input[type="search"], input[type="number"], input[type="email"], input[type="password"], textarea, select) {
+  border-radius: var(--vs-radius-md, 12px); border: 1px solid var(--line, rgba(127, 127, 127, .3));
+  background-color: color-mix(in srgb, var(--text, #fff) 6%, transparent); color: var(--text, inherit); box-sizing: border-box;
+  transition: border-color var(--vs-dur-fast, 150ms), background-color var(--vs-dur-fast, 150ms);
+}
+.app :is(input[type="text"], input[type="search"], input[type="number"], input[type="email"], input[type="password"], select):not(textarea) { min-height: 36px; }
+.app :is(input[type="text"], input[type="search"], input[type="number"], input[type="email"], input[type="password"], textarea, select):hover:not(:disabled) { border-color: color-mix(in srgb, var(--text, #fff) 28%, transparent); }
+.app :is(input[type="text"], input[type="search"], input[type="number"], input[type="email"], input[type="password"], textarea, select):focus-visible { border-color: var(--accent, #59d2e0); }
+.app :is(input::placeholder, textarea::placeholder) { color: var(--muted, #888); opacity: 1; }
+@media (pointer: coarse) {
+  .app :is(input[type="text"], input[type="search"], input[type="number"], input[type="email"], input[type="password"]) { min-height: var(--vs-hit, 44px) !important; }
+}
