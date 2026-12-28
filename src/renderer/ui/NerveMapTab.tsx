@@ -81,7 +81,7 @@ export function NerveMapTab({ boot, engine, onClose }: { boot: Bootstrap; engine
     <header className="crs-top">
       {back ? <button className="atlas-x" onClick={back} aria-label={T('Terug', 'Back')}><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="m15 5-7 7 7 7" /></svg></button> : <span className="crs-gap" />}
       <h1>{title}</h1>
-      <button className="crs-fold" onClick={() => setOpen((v) => !v)} aria-label={open ? T('Inklappen', 'Collapse') : T('Uitklappen', 'Expand')}>{open ? '⌄' : '⌃'}</button>
+      <button className="crs-fold" onClick={() => setOpen((v) => !v)} aria-label={open ? T('Inklappen', 'Collapse') : T('Uitklappen', 'Expand')}>{open ? <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg> : <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m6 15 6-6 6 6" /></svg>}</button>
       <button className="atlas-x" onClick={onClose} aria-label={T('Sluiten', 'Close')}><Icon name="close" size={18} /></button>
     </header>
   );

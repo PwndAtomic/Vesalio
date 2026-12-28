@@ -1,0 +1,15 @@
+/* Design system phase 6: ONE icon style. Every line icon (an svg with fill="none" and stroke="currentColor": States, the floating toolbar, the Extra menu, the back arrows, the dock buttons, the install hint)
+   gets round ends and joins, and the SAME visual line thickness at every size. Before, the stroke width was 1.6, 1.8, 1.9, 2 and 2.2 in different places, and the same number looks thicker on a small icon
+   than on a big one (a stroke is drawn in the 24-unit grid of the icon, so it scales with the icon). Now the thickness is about 1.35 px at every size: 1.8 units at 18 px, 1.62 at 20, 1.47 at 22 and so on.
+   CSS wins over the stroke-width written on each icon, so no icon has to be edited. Not touched: the compass (own colours), the sparkline and the lines of the 3D labels. */
+:root { --vs-icon-stroke: 1.8; }
+svg[fill="none"][stroke="currentColor"] { stroke-width: var(--vs-icon-stroke); stroke-linecap: round; stroke-linejoin: round; }
+svg[fill="none"][stroke="currentColor"][width="14"] { stroke-width: 2.3; }
+svg[fill="none"][stroke="currentColor"][width="16"] { stroke-width: 2; }
+svg[fill="none"][stroke="currentColor"][width="20"] { stroke-width: 1.62; }
+svg[fill="none"][stroke="currentColor"][width="22"] { stroke-width: 1.47; }
+svg[fill="none"][stroke="currentColor"][width="24"] { stroke-width: 1.35; }
+svg[fill="none"][stroke="currentColor"][width="28"] { stroke-width: 1.15; }
+/* the arrows that used to be typed characters are icons now: centred in their button */
+.atlas-nav button, .crs-fold { display: inline-grid; place-items: center; }
+.atlas-nav button svg, .crs-fold svg { display: block; }

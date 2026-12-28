@@ -268,7 +268,7 @@ export function CtTab({ onClose }: { onClose: () => void }) {
       <header className="crs-top">
         <span className="crs-gap" />
         <h1>{en ? 'CT and MRI slices' : 'CT- en MRI-doorsneden'}</h1>
-        <button className="crs-fold" onClick={() => setOpen((v) => !v)} aria-label={open ? (en ? 'Collapse' : 'Inklappen') : (en ? 'Expand' : 'Uitklappen')}>{open ? '⌄' : '⌃'}</button>
+        <button className="crs-fold" onClick={() => setOpen((v) => !v)} aria-label={open ? (en ? 'Collapse' : 'Inklappen') : (en ? 'Expand' : 'Uitklappen')}>{open ? <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg> : <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m6 15 6-6 6 6" /></svg>}</button>
         <button className="atlas-x" onClick={onClose} aria-label={en ? 'Close' : 'Sluiten'}><Icon name="close" size={18} /></button>
       </header>
       <div className="crs-scroll">
