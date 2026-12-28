@@ -5,7 +5,7 @@
 //
 // THE SHARED SCALE (CSS variables on the root element, the same in every theme; use these instead of loose numbers in the stylesheets, always with the old value as the fallback: var(--vs-radius-md, 12px)):
 //   spacing   --vs-space-1 4px, -2 8px, -3 12px, -4 16px, -5 24px, -6 32px
-//   corners   --vs-radius-sm 8px, -md 12px, -lg 16px, -xl 22px, -pill 999px
+//   corners   --vs-radius-sm 6px, -md 8px, -lg 10px, -xl 12px, -pill 999px   (calm interface: small, tool-like corners; before 8, 12, 16, 22; the pill stays for switches and round buttons)
 //   type      --vs-fs-xs 12px, -sm 13px, -md 14px, -lg 16px, -xl 20px, -2xl 26px; weights --vs-fw-regular, -medium, -bold; line heights --vs-lh-tight, --vs-lh-base
 //   motion    --vs-dur-fast 150ms (hover, press, small switches), --vs-dur-base 200ms (standard transitions), --vs-dur-slow 300ms (panels, sheets); --vs-ease-out, --vs-ease-in-out.
 //             scripts/motion-patch.mjs moves every transition and animation of the style sheets onto these three (long, looping and picture cross-fade animations excepted).
@@ -54,7 +54,7 @@ export const ACCENT_IDS = Object.keys(ACCENTS) as AccentId[];
 /** The shared scale. The same in every theme. */
 export const SCALE: Record<string, string> = {
   '--vs-space-1': '4px', '--vs-space-2': '8px', '--vs-space-3': '12px', '--vs-space-4': '16px', '--vs-space-5': '24px', '--vs-space-6': '32px',
-  '--vs-radius-sm': '8px', '--vs-radius-md': '12px', '--vs-radius-lg': '16px', '--vs-radius-xl': '22px', '--vs-radius-pill': '999px',
+  '--vs-radius-sm': '6px', '--vs-radius-md': '8px', '--vs-radius-lg': '10px', '--vs-radius-xl': '12px', '--vs-radius-pill': '999px',
   '--vs-fs-xs': '12px', '--vs-fs-sm': '13px', '--vs-fs-md': '14px', '--vs-fs-lg': '16px', '--vs-fs-xl': '20px', '--vs-fs-2xl': '26px',
   '--vs-fw-regular': '400', '--vs-fw-medium': '500', '--vs-fw-bold': '700',
   '--vs-lh-tight': '1.25', '--vs-lh-base': '1.45',

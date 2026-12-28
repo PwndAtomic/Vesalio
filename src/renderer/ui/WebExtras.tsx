@@ -73,6 +73,7 @@ const ICONS: Record<string, string> = {
   spread: 'M15 3h6v6|M9 21H3v-6|M21 3l-7 7|M3 21l7-7',
   move: 'M5 9l-3 3 3 3|M9 5l3-3 3 3|M15 19l-3 3-3-3|M19 9l3 3-3 3|M2 12h20|M12 2v20',
   putback: 'M1 4v6h6|M3.51 15a9 9 0 1 0 2.13-9.36L1 10',
+  more: 'M5 12h.01|M12 12h.01|M19 12h.01',
 };
 function Ico({ name, size = 20 }: { name: string; size?: number }) {
   return (
@@ -231,6 +232,7 @@ function WebRight({ lang, engine, vs }: { lang: Lang; engine: ViewerEngine; vs: 
     window.addEventListener('resize', measure);
     return () => { window.clearTimeout(t); window.removeEventListener('resize', measure); };
   }, [vs?.preload.active]);
+  const [adv, setAdv] = useState(false);
   const set = (p: Parameters<ViewerEngine['setTools']>[0]): void => engine.setTools(p);
   const axes: ('x' | 'y' | 'z')[] = ['x', 'y', 'z'];
   const axisName = (a: string): string => (a === 'x' ? (nl ? 'Links-rechts' : 'Left-right') : a === 'y' ? (nl ? 'Boven-onder' : 'Up-down') : (nl ? 'Voor-achter' : 'Front-back'));
@@ -270,14 +272,22 @@ function WebRight({ lang, engine, vs }: { lang: Lang; engine: ViewerEngine; vs: 
             {D('xray', nl ? 'R\u00f6ntgenweergave' : 'X-ray', !!t?.xray, () => set({ xray: !t?.xray }))}
             {D('labels', nl ? 'Namen aan/uit' : 'Names on/off', !!t?.labels, () => set({ labels: !t?.labels }))}
             {D('showAll', nl ? 'Alles tonen' : 'Show all', undefined, () => engine.showAll())}
-            {D('cut', nl ? 'Doorsnede' : 'Section', pop === 'cut', () => setPop(pop === 'cut' ? null : 'cut'))}
-            {D('opacity', nl ? 'Doorzichtigheid' : 'Opacity', pop === 'opacity', () => setPop(pop === 'opacity' ? null : 'opacity'))}
-            {D('spread', nl ? 'Uit elkaar' : 'Spread', pop === 'spread', () => setPop(pop === 'spread' ? null : 'spread'))}
+            
+            
+            
             {D('move', nl ? 'Onderdelen verplaatsen: sleep een onderdeel los' : 'Move parts: drag a part loose', moveOn, () => { const on = !moveOn; setMoveOn(on); moveApi.setMoveMode(on); })}
             {D('putback', nl ? 'Verplaatste onderdelen terugzetten' : 'Put moved parts back', undefined, () => moveApi.resetMoves())}
             {D('back', nl ? 'Vorige weergave' : 'Previous view', undefined, () => engine.goBack(), !vs?.canBack)}
             {D('forward', nl ? 'Volgende weergave' : 'Next view', undefined, () => engine.goForward(), !vs?.canForward)}
-            {D('print', nl ? '3D-print (STL)' : '3D print (STL)', undefined, print)}
+            {D('more', nl ? 'Meer gereedschap' : 'More tools', adv || pop !== null, () => { if (adv || pop !== null) { setAdv(false); setPop(null); } else setAdv(true); })}
+            {(adv || pop !== null) && (
+              <>
+                {D('cut', nl ? 'Doorsnede' : 'Section', pop === 'cut', () => setPop(pop === 'cut' ? null : 'cut'))}
+                {D('opacity', nl ? 'Doorzichtigheid' : 'Opacity', pop === 'opacity', () => setPop(pop === 'opacity' ? null : 'opacity'))}
+                {D('spread', nl ? 'Uit elkaar' : 'Spread', pop === 'spread', () => setPop(pop === 'spread' ? null : 'spread'))}
+                {D('print', nl ? '3D-print (STL)' : '3D print (STL)', undefined, print)}
+              </>
+            )}
           </div>
         </div>
       </div>

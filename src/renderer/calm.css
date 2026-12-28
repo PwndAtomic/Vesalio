@@ -1,0 +1,56 @@
+/* THE CALM INTERFACE. The 3D model is the subject; the interface serves it. This sheet loads last and does five things:
+   1. FLAT SURFACES: no frosted glass (no blur), panels are nearly solid, so the model behind them is not smeared into the panel.
+   2. SMALL CORNERS: panels, menus and buttons use the tool-like corners of the tokens (6-12 px). Round only where round means something: switches, the pill chips, the round layer button.
+   3. NO CARDS IN CARDS: the rows and groups inside a panel are flat, separated by one hairline instead of their own box.
+   4. ONE ACCENT: only the primary action is filled with the accent colour. What is selected or on shows as a quiet tint with an accent line, so no row of accent buttons.
+   5. LESS NOISE: no decorative count badges, no press-and-hover movement on buttons, controls of something that is switched off are hidden, the duplicate language button of the rail is gone.
+   To get the glass back, put the class vs-glass on <html>. Tokens (--vs-*) with the old values as fallback. */
+
+/* 1 ---- flat surfaces */
+html:not(.vs-glass) :is(.glass, .web-card, .web-rail, .web-dock, .web-bar, .web-tools, .web-pop, .web-fly, .tools-panel, .navbar, .modal, .web-layers-dock, .web-layers-fab, .crs-dockbtn, .sheet, .ptop, .vs-menu) {
+  -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
+  background-color: color-mix(in srgb, var(--bg, #1d2020) 96%, transparent) !important;
+}
+html:not(.vs-glass) .modal-backdrop { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+
+/* 2 ---- small corners */
+:is(.glass, .web-card, .web-rail, .web-pop, .web-fly, .tools-panel, .navbar, .modal, .web-layers-dock, .info-panel, .vs-menu) { border-radius: var(--vs-radius-xl, 12px) !important; }
+:is(.web-layers-fab, .crs-dockbtn) { border-radius: var(--vs-radius-lg, 10px) !important; }
+.app.phone .sheet { border-radius: var(--vs-radius-xl, 12px) var(--vs-radius-xl, 12px) 0 0 !important; }
+
+/* 3 ---- no cards in cards */
+.app:not(.phone) .tools-panel .row, .app:not(.phone) .tools-panel fieldset, .app:not(.phone) .tools-panel details { background: transparent !important; }
+.app:not(.phone) .tools-panel fieldset, .app:not(.phone) .tools-panel details { border: 0 !important; border-top: 1px solid var(--line, rgba(127, 127, 127, .3)) !important; border-radius: 0 !important; }
+html .app.phone .modal .form-row, html .app.phone .modal label.form-row, html .app.phone .tools-panel .row { background: transparent !important; border-radius: 0 !important; border-bottom: 1px solid var(--line, rgba(127, 127, 127, .3)) !important; }
+.left-panel .layer-row { background: transparent !important; border-radius: 0 !important; box-shadow: none !important; border-bottom: 1px solid var(--line, rgba(127, 127, 127, .3)); }
+.left-panel .day-card { background: transparent !important; border: 0 !important; box-shadow: none !important; padding-inline: 0 !important; }
+.info-panel .field { background: transparent !important; border: 0 !important; box-shadow: none !important; }
+.web-cube-card, .web-right .web-card { box-shadow: none !important; }
+
+/* 4 ---- one accent: only .primary is filled; selected and on are a tint with an accent line */
+.chip.on, .chip.sys.on, .app.phone .chip.selected, .app.phone .chip[aria-pressed="true"], .segmented button.selected, .segmented button[aria-checked="true"], .tabs button.selected, .atlas-seg button.on,
+.web-rail button.on, .web-pad button.on, .web-seg button.on, .web-layers-fab.on, .icon-btn.on, .web-fly button.on {
+  background: color-mix(in srgb, var(--accent, #59d2e0) 16%, transparent) !important; color: var(--text, #fff) !important; box-shadow: inset 0 -2px 0 var(--accent, #59d2e0) !important;
+}
+
+/* 5 ---- less noise */
+.count { background: none !important; padding: 0 !important; color: var(--muted, #999) !important; font-weight: 500 !important; }
+.chip:active:not(:disabled), .primary:active:not(:disabled), .icon-btn:active:not(:disabled), .web-layers-fab:active, .chip:hover, .tree-btn:hover { transform: none !important; }
+/* the language button of the rail repeats Settings > Language */
+.web-rail button.text { display: none !important; }
+/* a layer that is off shows one line: no opacity slider, no status, no depth slider */
+.left-panel .layer-row:has(> .layer-head input[type="checkbox"]:not(:checked)) > :is(input[type="range"], .layer-meta, .depth) { display: none; }
+/* a group of the Tools panel with a switch in its title (section, labels ...) shows its controls only while the switch is on */
+.tools-panel fieldset:has(> legend input[type="checkbox"]:not(:checked)) > :not(legend) { display: none; }
+
+/* the info panel: no title bar text, one meta line, the rest behind "More details" */
+.info-head { display: flex; justify-content: flex-end; padding-block: 4px 0; }
+.info-meta { margin: 2px 0 12px; color: var(--muted, #999); font-size: 13px; line-height: 1.4; }
+.info-desc { margin: 12px 0; }
+details.info-more { margin-top: 12px; border-top: 1px solid var(--line, rgba(127, 127, 127, .3)); }
+details.info-more > summary { display: flex; align-items: center; gap: 8px; padding: 12px 0; cursor: pointer; list-style: none; color: var(--muted, #999); font-size: 13px; font-weight: 600; }
+details.info-more > summary::-webkit-details-marker { display: none; }
+details.info-more > summary::after { content: ""; width: 7px; height: 7px; margin-left: auto; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(-45deg); transition: transform var(--vs-dur-fast, 150ms); }
+details.info-more[open] > summary::after { transform: rotate(45deg); }
+details.info-more > summary:focus-visible { outline: 2px solid var(--accent, #59d2e0); outline-offset: 2px; }
+details.info-source { font-size: 12px; }

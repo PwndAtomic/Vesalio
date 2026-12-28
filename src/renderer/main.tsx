@@ -26,6 +26,7 @@ import './icons.css'; // one icon style: the same line thickness at every size
 import './ui/kit/kit.css'; // the shared UI kit: menu surface, ghost button, popup rows
 import './panels.css'; // left layer list and right info panel: whole words, no sideways scrolling
 import './crumbs.css'; // location bar: the most precise place in full, earlier levels behind an arrow
+import './calm.css'; // the calm interface: flat surfaces, small corners, one accent, less noise (class vs-glass on <html> brings the glass back)
 import './standalone.css'; // home-screen web app: no rubber-band scrolling (last)
 
 declare const __OSTEO_BUILD__: string | undefined;

@@ -1,5 +1,7 @@
-// Info panel: everything the data knows about the selected structure, plus favorites, learned tracker and pronunciation.
-// Three tabs: anatomy (names, position, attachments, description), relations (Wikidata data, connections between bones, joints, ligaments, muscles and nerves) and clinical.
+// Info panel: what the data knows about the selected structure, with favorites, learned tracker and pronunciation. CALM version: it shows little at first and the rest on request.
+// Three tabs: anatomy (names, one meta line, attachments of a muscle, description), relations (Wikidata data, connections between bones, joints, ligaments, muscles and nerves) and clinical.
+// Behind "More details" (remembered, localStorage osteo.ui.infoMore): innervation, blood supply, articulations, course, Anatomy Standard, mnemonic, the box for the Dutch name. Behind "Source": the model and text sources.
+// Empty fields ("no data") are not shown at all. The header has no title text, only the close button (the panel has an accessible name already).
 import { useMemo, useState } from 'react';
 import type { Bootstrap, Settings, Structure } from '../../shared/types';
 import type { Progress } from '../../shared/progressModel';
@@ -37,9 +39,13 @@ interface Props {
 type Tab = 'anatomy' | 'relations' | 'clinical';
 const TABS: readonly Tab[] = ['anatomy', 'relations', 'clinical'];
 const TAB_TEXT = {
-  nl: { anatomy: 'Anatomie', relations: 'Relaties', clinical: 'Kliniek', label: 'Onderdelen van de informatie' },
-  en: { anatomy: 'Anatomy', relations: 'Relations', clinical: 'Clinical', label: 'Parts of the information' },
+  nl: { anatomy: 'Anatomie', relations: 'Relaties', clinical: 'Kliniek', label: 'Onderdelen van de informatie', more: 'Meer details' },
+  en: { anatomy: 'Anatomy', relations: 'Relations', clinical: 'Clinical', label: 'Parts of the information', more: 'More details' },
 };
+
+const MORE_KEY = 'osteo.ui.infoMore';
+const readMore = (): boolean => { try { return localStorage.getItem(MORE_KEY) === '1'; } catch { return false; } };
+const writeMore = (v: boolean): void => { try { localStorage.setItem(MORE_KEY, v ? '1' : '0'); } catch { /* storage not available: kept for this session only */ } };
 
 const sideWord = (lang: Lang, s: Structure): string => (s.side === 'midline' ? '' : ` (${t(lang, s.side)})`);
 
@@ -75,6 +81,7 @@ export function InfoPanel({ lang, boot, selectionId, nameDisplay, pronunciation,
   const asIndex = useMemo(() => buildAsIndex(boot.anatomyStandard), [boot]);
   // the chosen tab stays when another structure is selected
   const [tab, setTab] = useState<Tab>('anatomy');
+  const [more, setMore] = useState<boolean>(readMore);
   const tt = lang === 'nl' ? TAB_TEXT.nl : TAB_TEXT.en;
   const s = selectionId ? index.structures.get(selectionId) : undefined;
   const layer = s ? boot.layers.find((l) => l.id === s.layer) : undefined;
@@ -93,11 +100,14 @@ export function InfoPanel({ lang, boot, selectionId, nameDisplay, pronunciation,
     setTab(next);
     document.getElementById('info-tab-' + next)?.focus();
   };
+  const toggleMore = (open: boolean): void => { setMore(open); writeMore(open); };
+
+  const asHits = s && boot.anatomyStandard ? asHitsFor(asIndex, s.latin) : [];
+  const meta = s ? [layer ? (lang === 'nl' ? layer.dutch : layer.english) : s.layer, s.category, region ? (lang === 'nl' ? region.dutch : region.english) : s.region, s.side === 'midline' ? '' : t(lang, s.side)].filter(Boolean).join(' · ') : '';
 
   return (
     <aside className="info-panel glass" aria-label={t(lang, 'infoWord')}>
       <header className="info-head">
-        <span className="kicker">{t(lang, 'infoWord')}</span>
         <button className="icon-btn" onClick={onClose} aria-label={t(lang, 'closeInfo')} title={t(lang, 'closeInfo')}><Icon name="close" /></button>
       </header>
 
@@ -122,10 +132,6 @@ export function InfoPanel({ lang, boot, selectionId, nameDisplay, pronunciation,
             </div>
           </div>
 
-          <DutchNameEditor lang={lang} s={s} key={s.id} />
-
-          {lang === 'nl' && plainNl(s) && <Field label="In gewone taal">{plainNl(s)}</Field>}
-
           {(s.dutchSynonyms.length > 0 || s.verification === 'UNVERIFIED') && (
             <div className="chips-row">
               {s.dutchSynonyms.map((x) => <span key={x} className="tag" title={t(lang, 'synonyms')}>{x}</span>)}
@@ -142,54 +148,54 @@ export function InfoPanel({ lang, boot, selectionId, nameDisplay, pronunciation,
           <div role="tabpanel" id="info-tabpanel" aria-labelledby={'info-tab-' + tab}>
             {tab === 'anatomy' && (
               <>
-                <div className="meta-grid">
-                  <Field label={t(lang, 'layerWord')}>{layer ? `${layer.latin} · ${lang === 'nl' ? layer.dutch : layer.english}` : s.layer}</Field>
-                  <Field label={t(lang, 'category')}>{s.category}</Field>
-                  <Field label={t(lang, 'location')}>{region ? `${region.latin} · ${lang === 'nl' ? region.dutch : region.english}` : s.region}</Field>
-                  <Field label={t(lang, 'side')}>{t(lang, s.side)}</Field>
-                </div>
+                <p className="info-meta">{meta}</p>
 
-                {s.attachments ? (
+                {s.attachments && (
                   <>
                     <Field label={t(lang, 'origin')}>{s.attachments.origin}</Field>
                     <Field label={t(lang, 'insertion')}>{s.attachments.insertion}</Field>
-                    <Field label={t(lang, 'action')}>{s.attachments.action ?? <span className="muted">{t(lang, 'noData')}</span>}</Field>
-                    <Field label={t(lang, 'innervation')}>{s.innervation ?? <span className="muted">{t(lang, 'noData')}</span>}</Field>
-                    <Field label={t(lang, 'bloodSupply')}>{s.bloodSupply ?? <span className="muted">{t(lang, 'noData')}</span>}</Field>
-                  </>
-                ) : (
-                  <>
-                    <Field label={t(lang, 'articulations')}>
-                      {s.articulations.length > 0 ? <ul className="plain-list">{s.articulations.map((a) => <li key={a}>{a}</li>)}</ul> : <span className="muted">{t(lang, 'noData')}</span>}
-                    </Field>
-                    {(s.innervation || s.bloodSupply || s.course) && (
-                      <>
-                        {s.course && <Field label={t(lang, 'course')}>{s.course}</Field>}
-                        {s.innervation && <Field label={t(lang, 'innervation')}>{s.innervation}</Field>}
-                        {s.bloodSupply && <Field label={t(lang, 'bloodSupply')}>{s.bloodSupply}</Field>}
-                      </>
-                    )}
+                    {s.attachments.action && <Field label={t(lang, 'action')}>{s.attachments.action}</Field>}
                   </>
                 )}
 
-                <Field label={t(lang, 'descriptionWord')}>
+                <div className="info-desc">
                   <p>{s.description[lang]}</p>
                   {s.descriptionSource === 'template' && <span className="muted small">{t(lang, 'templateText')}</span>}
-                </Field>
-                {boot.anatomyStandard && asHitsFor(asIndex, s.latin).length > 0 && (
-                  <Field label="Anatomy Standard">
-                    {asHitsFor(asIndex, s.latin).map((h) => (
-                      <div key={h.page.url} className="as-hit">
-                        <strong>{h.page.title}</strong>{h.section.bodyPart ? <span className="tag">{BODY_PARTS.find((p) => p.id === h.section.bodyPart)?.[lang === 'nl' ? 'dutch' : 'english'] ?? h.section.bodyPart}</span> : null}
-                        {h.section.caption && <p className="muted small">{h.section.caption}</p>}
-                        <p><span lang="la">{h.term.latin}</span> – {h.term.english}</p>
-                        {h.section.terms.length > 1 && <div className="chips-row">{h.section.terms.filter((x) => x !== h.term).slice(0, 8).map((x) => <span key={x.latin} className="tag" title={x.english}>{x.latin}</span>)}</div>}
-                      </div>
-                    ))}
-                    <span className="muted small">{boot.anatomyStandard.source.attribution}</span>
-                  </Field>
-                )}
-                <Field label={t(lang, 'mnemonic')}>{s.mnemonic ? <p>{s.mnemonic}{s.mnemonicLanguage ? <span className="muted small"> [{s.mnemonicLanguage}]</span> : null}</p> : <span className="muted">{t(lang, 'noData')}</span>}</Field>
+                </div>
+
+                <details className="info-more" open={more} onToggle={(e) => toggleMore((e.currentTarget as HTMLDetailsElement).open)}>
+                  <summary>{tt.more}</summary>
+                  {s.attachments ? (
+                    <>
+                      {s.innervation && <Field label={t(lang, 'innervation')}>{s.innervation}</Field>}
+                      {s.bloodSupply && <Field label={t(lang, 'bloodSupply')}>{s.bloodSupply}</Field>}
+                    </>
+                  ) : (
+                    <>
+                      {s.articulations.length > 0 && <Field label={t(lang, 'articulations')}><ul className="plain-list">{s.articulations.map((a) => <li key={a}>{a}</li>)}</ul></Field>}
+                      {s.course && <Field label={t(lang, 'course')}>{s.course}</Field>}
+                      {s.innervation && <Field label={t(lang, 'innervation')}>{s.innervation}</Field>}
+                      {s.bloodSupply && <Field label={t(lang, 'bloodSupply')}>{s.bloodSupply}</Field>}
+                    </>
+                  )}
+                  {boot.anatomyStandard && asHits.length > 0 && (
+                    <Field label="Anatomy Standard">
+                      {asHits.map((h) => (
+                        <div key={h.page.url} className="as-hit">
+                          <strong>{h.page.title}</strong>{h.section.bodyPart ? <span className="tag">{BODY_PARTS.find((p) => p.id === h.section.bodyPart)?.[lang === 'nl' ? 'dutch' : 'english'] ?? h.section.bodyPart}</span> : null}
+                          {h.section.caption && <p className="muted small">{h.section.caption}</p>}
+                          <p><span lang="la">{h.term.latin}</span> – {h.term.english}</p>
+                          {h.section.terms.length > 1 && <div className="chips-row">{h.section.terms.filter((x) => x !== h.term).slice(0, 8).map((x) => <span key={x.latin} className="tag" title={x.english}>{x.latin}</span>)}</div>}
+                        </div>
+                      ))}
+                      <span className="muted small">{boot.anatomyStandard.source.attribution}</span>
+                    </Field>
+                  )}
+                  {s.mnemonic && <Field label={t(lang, 'mnemonic')}><p>{s.mnemonic}{s.mnemonicLanguage ? <span className="muted small"> [{s.mnemonicLanguage}]</span> : null}</p></Field>}
+                  <DutchNameEditor lang={lang} s={s} key={s.id} />
+
+          {lang === 'nl' && plainNl(s) && <Field label="In gewone taal">{plainNl(s)}</Field>}
+                </details>
               </>
             )}
 
@@ -206,13 +212,13 @@ export function InfoPanel({ lang, boot, selectionId, nameDisplay, pronunciation,
             )}
           </div>
 
-          <footer className="source-line">
-            <strong>{t(lang, 'sourceWord')}</strong>
+          <details className="info-more info-source">
+            <summary>{t(lang, 'sourceWord')}</summary>
             <div>{t(lang, 'sourceModel')}: {source === undefined ? '…' : source && (source.model || source.author || source.license)
               ? [source.model, source.author, source.license].filter(Boolean).join(' · ')
               : t(lang, 'sourceNone')}</div>
             <div>{t(lang, 'sourceText')}: {t(lang, 'sourceTextValue')}</div>
-          </footer>
+          </details>
         </div>
       )}
     </aside>
