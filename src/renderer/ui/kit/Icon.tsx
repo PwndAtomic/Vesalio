@@ -12,6 +12,7 @@ const PATHS = {
   tag: ['M20 13 13 20a2 2 0 0 1-3 0L3 13V4h9l8 8a2 2 0 0 1 0 1z', 'M7.5 8h.01'],
   scan: ['M4 8V5a1 1 0 0 1 1-1h3', 'M16 4h3a1 1 0 0 1 1 1v3', 'M20 16v3a1 1 0 0 1-1 1h-3', 'M8 20H5a1 1 0 0 1-1-1v-3', 'M8 12h8'],
   pointer: ['M5 3l14 7-6 2-2 6z'],
+  layers: ['M12 2 2 7l10 5 10-5-10-5z', 'M2 17l10 5 10-5', 'M2 12l10 5 10-5'],
 } satisfies Record<string, string[]>;
 
 export type KitIconName = keyof typeof PATHS;
