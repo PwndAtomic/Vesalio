@@ -25,7 +25,7 @@ button:disabled { cursor: default; }
 /* dialogs and messages: soft entrance, blurred backdrop, scroll inside the dialog (dvh = the part of the screen that is really visible on a phone) */
 @keyframes shFade { from { opacity: 0; } to { opacity: 1; } }
 @keyframes shPop { from { opacity: 0; transform: translateY(8px) scale(.98); } to { opacity: 1; transform: none; } }
-.modal-backdrop { -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); animation: shFade .18s ease both; }
+.modal-backdrop { -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); animation: shFade var(--vs-dur-base, 200ms) ease both; }
 .modal { max-height: min(92vh, 920px); overflow-y: auto; overscroll-behavior: contain; animation: shPop var(--vs-dur-base, 220ms) cubic-bezier(.2, .9, .3, 1.1) both; }
 @supports (height: 100dvh) { .modal { max-height: min(calc(100dvh - 24px), 920px); } }
 .toast { animation: shPop var(--vs-dur-base, 220ms) ease both; }

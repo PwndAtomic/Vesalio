@@ -7,10 +7,12 @@
 //   spacing   --vs-space-1 4px, -2 8px, -3 12px, -4 16px, -5 24px, -6 32px
 //   corners   --vs-radius-sm 8px, -md 12px, -lg 16px, -xl 22px, -pill 999px
 //   type      --vs-fs-xs 12px, -sm 13px, -md 14px, -lg 16px, -xl 20px, -2xl 26px; weights --vs-fw-regular, -medium, -bold; line heights --vs-lh-tight, --vs-lh-base
-//   motion    --vs-dur-fast 120ms, --vs-dur-base 220ms, --vs-dur-slow 400ms; --vs-ease-out, --vs-ease-in-out
+//   motion    --vs-dur-fast 150ms (hover, press, small switches), --vs-dur-base 200ms (standard transitions), --vs-dur-slow 300ms (panels, sheets); --vs-ease-out, --vs-ease-in-out.
+//             scripts/motion-patch.mjs moves every transition and animation of the style sheets onto these three (long, looping and picture cross-fade animations excepted).
 //   layers    --vs-z-panel, -toolbar, -overlay, -modal, -toast
 //   shadows   --vs-elev-1, -2, -3 (made from the theme's --shadow)
 //   touch     --vs-hit 44px (smallest comfortable size of something you tap)
+//   states    --vs-disabled-opacity 0.4 (one look for everything that is disabled, see the end of polish2.css)
 // The old stylesheets are moved over to these one file at a time (done so far: polish, polish2, phone, phone2, phone3, web, web2, web3); nothing is renamed or removed by adding them.
 export type ThemeMode = 'dark' | 'light';
 export type AccentId = 'coral' | 'teal' | 'blue' | 'violet' | 'rose' | 'amber' | 'green';
@@ -56,11 +58,12 @@ export const SCALE: Record<string, string> = {
   '--vs-fs-xs': '12px', '--vs-fs-sm': '13px', '--vs-fs-md': '14px', '--vs-fs-lg': '16px', '--vs-fs-xl': '20px', '--vs-fs-2xl': '26px',
   '--vs-fw-regular': '400', '--vs-fw-medium': '500', '--vs-fw-bold': '700',
   '--vs-lh-tight': '1.25', '--vs-lh-base': '1.45',
-  '--vs-dur-fast': '120ms', '--vs-dur-base': '220ms', '--vs-dur-slow': '400ms',
+  '--vs-dur-fast': '150ms', '--vs-dur-base': '200ms', '--vs-dur-slow': '300ms',
   '--vs-ease-out': 'cubic-bezier(.2,.8,.2,1)', '--vs-ease-in-out': 'cubic-bezier(.4,0,.2,1)',
   '--vs-z-panel': '100', '--vs-z-toolbar': '200', '--vs-z-overlay': '280', '--vs-z-modal': '1000', '--vs-z-toast': '1400',
   '--vs-elev-1': '0 2px 8px var(--shadow)', '--vs-elev-2': '0 8px 24px var(--shadow)', '--vs-elev-3': '0 14px 40px var(--shadow)',
   '--vs-hit': '44px',
+  '--vs-disabled-opacity': '0.4',
 };
 
 /** Writes the tokens as CSS variables on the root element. */

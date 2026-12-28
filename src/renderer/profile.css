@@ -6,7 +6,7 @@
 .prof-head span { color: var(--muted); font-size: var(--vs-fs-sm, 13px); }
 .prof-head strong { font-size: 18px; font-weight: 650; letter-spacing: -.01em; }
 .prof-track { height: 8px; border-radius: var(--vs-radius-pill, 999px); overflow: hidden; background: color-mix(in srgb, var(--text) 14%, transparent); }
-.prof-fill { height: 100%; border-radius: var(--vs-radius-pill, 999px); background: var(--accent); transition: width .3s; }
+.prof-fill { height: 100%; border-radius: var(--vs-radius-pill, 999px); background: var(--accent); transition: width var(--vs-dur-base, 200ms); }
 .prof-tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--vs-space-2, 8px); margin-top: 12px; }
 .prof-tile { padding: 8px 8px; border-radius: var(--vs-radius-md, 12px); text-align: center; background: color-mix(in srgb, var(--text) 6%, transparent); }
 .prof-tile b { display: block; font-size: 18px; font-weight: 650; line-height: 1.2; }

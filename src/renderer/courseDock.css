@@ -22,5 +22,5 @@ body.crs-open .web-hint { display: none !important; }
   /* with the dock shown the rail moves down, below the button */
   body.crs-open.crs-dock .app:not(.phone) .web-rail { top: 76px; }
   /* the course panel sits at right: 160px with width min(500px, 38vw); the view ends just left of it */
-  body.crs-open .app:not(.phone) .stage { right: calc(160px + min(500px, 38vw) + 14px); transition: right .25s ease; }
+  body.crs-open .app:not(.phone) .stage { right: calc(160px + min(500px, 38vw) + 14px); transition: right var(--vs-dur-base, 200ms) ease; }
 }

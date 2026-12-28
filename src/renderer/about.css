@@ -4,7 +4,7 @@
 .modal.about .modal-head { padding: 20px 24px 8px; }
 .modal.about .modal-head h3 { font-size: 20px; letter-spacing: -.01em; }
 .modal.about .tabs { flex: none; display: flex; gap: var(--vs-space-1, 4px); margin: 0 20px 8px; padding: 3px; border-radius: var(--vs-radius-md, 12px); background: color-mix(in srgb, var(--text) 7%, transparent); }
-.modal.about .tabs button { flex: 1; min-height: 34px; padding: 4px 12px; border: 0; border-radius: 8px; background: none; color: var(--muted); font-weight: 600; cursor: pointer; transition: background-color .15s, color .15s; }
+.modal.about .tabs button { flex: 1; min-height: 34px; padding: 4px 12px; border: 0; border-radius: 8px; background: none; color: var(--muted); font-weight: 600; cursor: pointer; transition: background-color var(--vs-dur-fast, 150ms), color var(--vs-dur-fast, 150ms); }
 .modal.about .tabs button:hover { color: var(--text); }
 .modal.about .tabs button.selected { background: var(--accent); color: var(--on-accent, #fff); }
 .modal.about .modal-foot { flex: none; padding: 12px 20px 16px; }

@@ -1,6 +1,6 @@
 /* Cursus tab: a sheet at the bottom, the model stays visible above it.
    Corners, spacing and type use the shared tokens of theme/theme.ts (--vs-*), each with the old value as fallback. */
-.crs-sheet { position: fixed; left: 0; right: 0; bottom: 0; height: 58vh; z-index: 125; display: flex; flex-direction: column; background: color-mix(in srgb, var(--bg, #16181d) 94%, transparent); backdrop-filter: blur(22px) saturate(1.3); -webkit-backdrop-filter: blur(22px) saturate(1.3); border-radius: var(--vs-radius-xl, 22px) var(--vs-radius-xl, 22px) 0 0; box-shadow: 0 -10px 40px rgba(0,0,0,.35); padding-bottom: env(safe-area-inset-bottom); animation: fadeIn .25s ease both; }
+.crs-sheet { position: fixed; left: 0; right: 0; bottom: 0; height: 58vh; z-index: 125; display: flex; flex-direction: column; background: color-mix(in srgb, var(--bg, #16181d) 94%, transparent); backdrop-filter: blur(22px) saturate(1.3); -webkit-backdrop-filter: blur(22px) saturate(1.3); border-radius: var(--vs-radius-xl, 22px) var(--vs-radius-xl, 22px) 0 0; box-shadow: 0 -10px 40px rgba(0,0,0,.35); padding-bottom: env(safe-area-inset-bottom); animation: fadeIn var(--vs-dur-base, 200ms) ease both; }
 .crs-sheet.small { height: 150px; }
 .crs-top { flex: none; display: flex; align-items: center; gap: var(--vs-space-2, 8px); padding: 12px 12px 8px 16px; }
 .crs-top h1 { flex: 1; margin: 0; font-size: 16px; font-weight: 700; letter-spacing: -.01em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

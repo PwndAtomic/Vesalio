@@ -8,8 +8,8 @@
 .app.phone .modal .muted.small { margin: 0 8px 8px; }
 .app.phone .segmented { display: flex; width: 100%; padding: 3px; box-sizing: border-box; }
 .app.phone .segmented button { flex: 1; min-height: 40px; padding: 4px 8px; font-size: var(--vs-fs-md, 14px); }
-.app.phone .modal input[type=checkbox], .app.phone .quiz-setup input[type=checkbox] { -webkit-appearance: none; appearance: none; position: relative; flex: none; width: 51px; height: 31px; margin: 0; border: none; border-radius: var(--vs-radius-pill, 999px); background: color-mix(in srgb, var(--text) 22%, transparent); transition: background .2s; }
-.app.phone .modal input[type=checkbox]::after, .app.phone .quiz-setup input[type=checkbox]::after { content: ""; position: absolute; top: 2px; left: 2px; width: 27px; height: 27px; border-radius: 50%; background: #fff; box-shadow: 0 2px 5px rgba(0,0,0,.3); transition: transform .2s; }
+.app.phone .modal input[type=checkbox], .app.phone .quiz-setup input[type=checkbox] { -webkit-appearance: none; appearance: none; position: relative; flex: none; width: 51px; height: 31px; margin: 0; border: none; border-radius: var(--vs-radius-pill, 999px); background: color-mix(in srgb, var(--text) 22%, transparent); transition: background var(--vs-dur-fast, 150ms); }
+.app.phone .modal input[type=checkbox]::after, .app.phone .quiz-setup input[type=checkbox]::after { content: ""; position: absolute; top: 2px; left: 2px; width: 27px; height: 27px; border-radius: 50%; background: #fff; box-shadow: 0 2px 5px rgba(0,0,0,.3); transition: transform var(--vs-dur-fast, 150ms); }
 .app.phone .modal input[type=checkbox]:checked, .app.phone .quiz-setup input[type=checkbox]:checked { background: var(--accent); }
 .app.phone .modal input[type=checkbox]:checked::after, .app.phone .quiz-setup input[type=checkbox]:checked::after { transform: translateX(20px); }
 .app.phone .quiz-setup input[type=checkbox]:disabled { opacity: .4; }
