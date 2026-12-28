@@ -81,7 +81,8 @@ export function SettingsDialog({ lang, settings, dark, update, onClose, onToast,
           <button className="chip" onClick={() => { onClose(); void import('../extras/rate').then((m) => m.openRate()); }}>{nl ? 'Beoordelen' : 'Rate'}</button>
           <button className="chip" onClick={() => { onClose(); void import('../extras/feedback').then((m) => m.openFeedback()); }}>{nl ? 'Feedback sturen' : 'Send feedback'}</button>
           <button className="chip" onClick={() => { void import('../extras/rate').then((m) => m.shareApp()); }}>{nl ? 'App delen' : 'Share the app'}</button>
-          <button className="chip" onClick={() => { onClose(); void import('../extras/installHint').then((m) => m.showInstallHelp()); }}>{nl ? 'App downloaden' : 'Get the app'}</button></span></div>
+          <button className="chip" onClick={() => { onClose(); void import('../extras/installHint').then((m) => m.showInstallHelp()); }}>{nl ? 'App downloaden' : 'Get the app'}</button>
+          <button className="chip" onClick={() => { onClose(); void import('../extras/tour3d').then((m) => m.startTour3d(true)); }}>{nl ? 'Rondleiding' : 'Tour'}</button></span></div>
         <div className="modal-foot"><button className="primary" onClick={onClose}>{t(lang, 'doneWord')}</button></div>
       </div>
     </div>

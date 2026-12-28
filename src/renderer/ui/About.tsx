@@ -95,6 +95,7 @@ export default function About({ lang, boot, onClose }: { lang: Lang; boot: Boots
   const rate = (): void => { onClose(); void import('../extras/rate').then((m) => m.openRate()); };
   const share = (): void => { void import('../extras/rate').then((m) => m.shareApp()); };
   const install = (): void => { onClose(); void import('../extras/installHint').then((m) => m.showInstallHelp()); };
+  const tour = (): void => { onClose(); void import('../extras/tour3d').then((m) => m.startTour3d(true)); };
 
   // Anatomy Standard is always listed, also when the credits file does not mention it
   const as = boot.anatomyStandard?.source;
@@ -125,7 +126,7 @@ export default function About({ lang, boot, onClose }: { lang: Lang; boot: Boots
                 ? 'Geen account, geen reclame. Alleen anonieme tellers. Uitzetten kan bij Instellingen. Je voortgang blijft op je toestel.'
                 : 'No account, no ads. Only anonymous counters. You can turn them off in Settings. Your progress stays on your device.'}</dd></div>
               <div><dt>{nl ? 'Licentie' : 'Licence'}</dt><dd>{nl ? 'Modellen en teksten zijn CC BY-SA en blijven dat bij hergebruik. ' : 'Models and texts are CC BY-SA and stay so when reused. '}<a href="#" onClick={(e) => { e.preventDefault(); setTab('licenses'); }}>{nl ? 'Alle licenties' : 'All licences'}</a></dd></div>
-              <div><dt>Feedback</dt><dd>{nl ? 'Een klacht, een fout, een idee of een compliment? Stuur het gerust. Er gaat niets weg zonder dat je zelf op Versturen drukt.' : 'A complaint, a bug, an idea or a compliment? Please send it. Nothing leaves until you press Send yourself.'}<br /><button className="primary" style={{ marginTop: 8 }} onClick={feedback}>{nl ? 'Feedback of klacht sturen' : 'Send feedback or a complaint'}</button> <button className="chip" style={{ marginTop: 8 }} onClick={rate}>{nl ? 'Wat vind je van de app?' : 'What do you think of the app?'}</button> <button className="chip" style={{ marginTop: 8 }} onClick={share}>{nl ? 'App delen' : 'Share the app'}</button> <button className="chip" style={{ marginTop: 8 }} onClick={install}>{nl ? 'App downloaden of installeren' : 'Get or install the app'}</button></dd></div>
+              <div><dt>Feedback</dt><dd>{nl ? 'Een klacht, een fout, een idee of een compliment? Stuur het gerust. Er gaat niets weg zonder dat je zelf op Versturen drukt.' : 'A complaint, a bug, an idea or a compliment? Please send it. Nothing leaves until you press Send yourself.'}<br /><button className="primary" style={{ marginTop: 8 }} onClick={feedback}>{nl ? 'Feedback of klacht sturen' : 'Send feedback or a complaint'}</button> <button className="chip" style={{ marginTop: 8 }} onClick={rate}>{nl ? 'Wat vind je van de app?' : 'What do you think of the app?'}</button> <button className="chip" style={{ marginTop: 8 }} onClick={share}>{nl ? 'App delen' : 'Share the app'}</button> <button className="chip" style={{ marginTop: 8 }} onClick={install}>{nl ? 'App downloaden of installeren' : 'Get or install the app'}</button> <button className="chip" style={{ marginTop: 8 }} onClick={tour}>{nl ? 'Rondleiding 3D-model' : 'Tour of the 3D model'}</button></dd></div>
             </dl>
           </div>
         )}

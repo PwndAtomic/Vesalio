@@ -119,7 +119,7 @@ export function startRatePrompt(): void {
   if (s.shownAt && (s.answered || Date.now() - s.shownAt < AGAIN_MS)) return;
   const t0 = Date.now();
   const attempt = (): void => {
-    const busy = document.hidden || !!document.querySelector('.modal-backdrop, .fb-back, .app.presentation');
+    const busy = document.hidden || !!document.querySelector('.modal-backdrop, .fb-back, .app.presentation, .tr3-card');
     if (busy && Date.now() - t0 < DELAY_MS + GIVE_UP_MS) { window.setTimeout(attempt, RETRY_MS); return; }
     if (busy) return;
     write({ shownAt: Date.now() });
