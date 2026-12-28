@@ -1,9 +1,11 @@
 // Offline use of the website (not in the apps: they carry everything themselves).
 // - A small chip and a message when the connection is gone: what was opened before still works, a model that was never opened cannot be fetched.
-// - A window (Extra menu, Alt+O): how much is saved, a button that saves ALL models for offline use (with progress and a stop button), and a button that clears the saved models.
+// - A window (Extra menu, Alt+O): how much is saved, a button that saves the models of the anatomy model in use for offline use (with progress and a stop button), and a button that clears the saved models.
+//   Only the files of the model that is in use are saved (Z-Anatomy or BodyParts3D, see modelSet.ts): the other set is the biggest part of the site and is not downloaded.
 // - The switch for updating automatically at a quiet moment (needs your consent; off by default). See updates.ts.
 // The cache is the one that public/sw.js uses (vesalio-models-<rev>); the page reads and fills it directly, so the service worker file does not change.
 import { el, toast, modal, T } from './ui18';
+import { activeModelSet, filesForSet } from './modelSet';
 
 const K_AUTO = 'osteo.update.auto';
 const PREFIX = 'vesalio-models-';
@@ -21,9 +23,13 @@ async function manifest(): Promise<Manifest | null> {
     return { files: Array.isArray(j.files) ? j.files.map(String) : [], rev: String(j.rev ?? '') };
   } catch { return null; }
 }
-async function savedCount(): Promise<number> {
+/** How many of the given model files are saved (any version of the cache). */
+async function savedCount(files: string[]): Promise<number> {
+  const wanted = new Set(files.map((f) => new URL(f, document.baseURI).pathname));
   let n = 0;
-  for (const name of (await caches.keys()).filter((k) => k.startsWith(PREFIX))) n += (await (await caches.open(name)).keys()).length;
+  for (const name of (await caches.keys()).filter((k) => k.startsWith(PREFIX))) {
+    for (const req of await (await caches.open(name)).keys()) { try { if (wanted.has(new URL(req.url).pathname)) n++; } catch { /* not a normal address */ } }
+  }
   return n;
 }
 const mb = (n: number): string => (n >= 1073741824 ? (n / 1073741824).toFixed(1) + ' GB' : Math.round(n / 1048576) + ' MB');
@@ -48,7 +54,8 @@ export function startOfflineWatch(): void {
 export async function showOfflineModal(): Promise<void> {
   if (!offlineSupported()) { toast(T('Offline gebruik is er alleen op de website; de apps hebben alles al bij zich.', 'Offline use is for the website only; the apps already carry everything.')); return; }
   const mf = await manifest();
-  const saved = await savedCount();
+  const files = mf ? filesForSet(mf.files, activeModelSet()) : []; // only the model that is in use
+  const saved = await savedCount(files);
   let usage = 0, quota = 0;
   try { const est = await navigator.storage?.estimate?.(); usage = est?.usage ?? 0; quota = est?.quota ?? 0; } catch { /* unknown */ }
   let abort: AbortController | null = null;
@@ -57,10 +64,10 @@ export async function showOfflineModal(): Promise<void> {
     const row = (a: string, b: string): HTMLElement => { grid.appendChild(el('b', '', a)); const v = el('span', '', b); grid.appendChild(v); return v; };
     row(T('Verbinding', 'Connection'), navigator.onLine ? T('online', 'online') : T('offline', 'offline'));
     row(T('Offline-geheugen', 'Offline storage'), navigator.serviceWorker.controller ? T('actief', 'active') : T('nog niet actief (herlaad de pagina een keer)', 'not active yet (reload the page once)'));
-    const savedEl = row(T('Modellen opgeslagen', 'Models saved'), saved + (mf?.files.length ? ' / ' + mf.files.length : ''));
+    const savedEl = row(T('Modellen opgeslagen', 'Models saved'), saved + (files.length ? ' / ' + files.length : ''));
     row(T('Ruimte in gebruik door deze site', 'Space used by this site'), usage ? mb(usage) + (quota ? ' / ' + mb(quota) : '') : '-');
     body.appendChild(grid);
-    body.appendChild(el('p', '', T('De pagina en de gegevens worden vanzelf bewaard. De 3D-modellen worden bewaard zodra je ze opent. Met de knop hieronder haal je ze allemaal in een keer binnen, zodat alles ook zonder internet werkt.', 'The page and the data are saved automatically. The 3D models are saved once you open them. The button below fetches all of them at once, so everything also works without internet.')));
+    body.appendChild(el('p', '', T('De pagina en de gegevens worden vanzelf bewaard. De 3D-modellen worden bewaard zodra je ze opent. Met de knop hieronder haal je alle modellen van het anatomiemodel dat je gebruikt in een keer binnen, zodat alles ook zonder internet werkt. Het andere anatomiemodel (Instellingen) wordt niet gedownload.', 'The page and the data are saved automatically. The 3D models are saved once you open them. The button below fetches all the models of the anatomy model you use at once, so everything also works without internet. The other anatomy model (Settings) is not downloaded.')));
 
     const msg = el('p', '', ''); msg.setAttribute('role', 'status');
     const barWrap = el('div', 'ex18-bar-progress'); const bar = el('i'); barWrap.appendChild(bar); barWrap.hidden = true;
@@ -69,7 +76,7 @@ export async function showOfflineModal(): Promise<void> {
     let armed = false;
     all.addEventListener('click', () => {
       if (abort) { abort.abort(); return; }
-      if (!mf || !mf.files.length) { msg.textContent = T('De lijst met modellen is nu niet te laden. Probeer het later.', 'The model list cannot be loaded now. Try again later.'); return; }
+      if (!mf || !files.length) { msg.textContent = T('De lijst met modellen is nu niet te laden. Probeer het later.', 'The model list cannot be loaded now. Try again later.'); return; }
       const cellular = (navigator as Navigator & { connection?: { type?: string; saveData?: boolean } }).connection;
       if (!armed) {
         armed = true;
@@ -81,7 +88,7 @@ export async function showOfflineModal(): Promise<void> {
       all.textContent = T('Stoppen', 'Stop'); barWrap.hidden = false; bar.style.width = '0';
       void (async () => {
         const cache = await caches.open(PREFIX + mf.rev);
-        const queue = [...mf.files]; const total = queue.length; let done = 0, failed = 0;
+        const queue = [...files]; const total = queue.length; let done = 0, failed = 0;
         const worker = async (): Promise<void> => {
           while (queue.length && !ctl.signal.aborted) {
             const f = queue.shift()!; const url = new URL(f, document.baseURI).href;
@@ -92,7 +99,7 @@ export async function showOfflineModal(): Promise<void> {
         };
         await Promise.all([worker(), worker(), worker()]);
         abort = null; all.textContent = T('Alles opslaan voor offline gebruik', 'Save everything for offline use');
-        savedEl.textContent = (await savedCount()) + ' / ' + total;
+        savedEl.textContent = (await savedCount(files)) + ' / ' + total;
         msg.textContent = ctl.signal.aborted ? T('Gestopt. Wat al binnen is blijft bewaard.', 'Stopped. What is already saved stays.') : failed ? T('Klaar, maar ' + failed + ' bestanden zijn niet gelukt. Probeer het nog een keer.', 'Done, but ' + failed + ' files failed. Try again.') : T('Klaar: alles is opgeslagen.', 'Done: everything is saved.');
       })();
     });
@@ -104,7 +111,7 @@ export async function showOfflineModal(): Promise<void> {
       sure = false;
       void (async () => {
         for (const name of (await caches.keys()).filter((k) => k.startsWith(PREFIX))) await caches.delete(name);
-        savedEl.textContent = '0' + (mf?.files.length ? ' / ' + mf.files.length : '');
+        savedEl.textContent = '0' + (files.length ? ' / ' + files.length : '');
         clear.textContent = T('Opgeslagen modellen wissen', 'Clear saved models');
         msg.textContent = T('Gewist. Je notities, pins en instellingen blijven bewaard; de modellen worden opnieuw opgehaald als je ze opent.', 'Cleared. Your notes, pins and settings stay; the models are fetched again when you open them.');
       })();
