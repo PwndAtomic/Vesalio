@@ -1,8 +1,10 @@
 // "What do you think of the app?": a small popup that appears 60 seconds after the app has started, with a star rating, a Share button and a button for the feedback form.
 // The same three actions sit permanently in Settings and in About (see scripts/rate-patch.mjs), and call openRate() and shareApp() from here.
-// Nothing is sent from this file: the stars stay on this device (localStorage 'osteo.rate'). The feedback form (feedback.tsx) sends a message only when the person presses Send.
+// The stars are kept on this device (localStorage 'osteo.rate') and are also counted, anonymously, in the statistics service (osteoatlas-stats) as usage events: rate_1 ... rate_5 (the final star after the person stopped tapping),
+// rate_shown (the popup came up by itself) and share_app (the Share button was used). Only a count goes out with the next beat of the statistics, nothing that identifies a person, and nothing at all when the statistics are switched off (Settings, Profile).
+// The feedback form (feedback.tsx) sends a message only when the person presses Send.
 // The popup comes once per device. If the person closed it without answering, it comes back once after 30 days. It waits while a dialog is open, the page is hidden or the presentation view is on.
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { openFeedback } from './feedback';
 import './rate.css';
@@ -13,10 +15,14 @@ const DELAY_MS = 60000;
 const RETRY_MS = 15000;
 const GIVE_UP_MS = 600000;
 const AGAIN_MS = 30 * 86400000;
+const SETTLE_MS = 3000;
 
 interface Saved { shownAt?: number; rating?: number; answered?: boolean }
 const read = (): Saved => { try { return JSON.parse(localStorage.getItem(KEY) || '{}') as Saved; } catch { return {}; } };
 const write = (p: Partial<Saved>): void => { try { localStorage.setItem(KEY, JSON.stringify({ ...read(), ...p })); } catch { /* storage not available */ } };
+
+/** Counts one anonymous usage event (only while the statistics are on; see profile.ts). */
+const count = (name: string): void => { void import('../profile').then((m) => m.track(name)).catch(() => undefined); };
 
 const isNl = (): boolean => (document.documentElement.lang || navigator.language || 'en').toLowerCase().startsWith('nl');
 const T = (a: string, b: string): string => (isNl() ? a : b);
@@ -41,6 +47,7 @@ export async function shareApp(): Promise<void> {
   const url = appUrl();
   const text = T('Vesalio: een gratis 3D-atlas van de menselijke anatomie om mee te studeren. Geen account en geen reclame.', 'Vesalio: a free 3D atlas of human anatomy for studying. No account and no ads.');
   write({ answered: true });
+  count('share_app');
   const nav = navigator as Navigator & { share?: (d: ShareData) => Promise<void> };
   if (typeof nav.share === 'function') {
     try { await nav.share({ title: 'Vesalio', text, url }); return; } catch (e) { if ((e as Error | undefined)?.name === 'AbortError') return; }
@@ -50,11 +57,25 @@ export async function shareApp(): Promise<void> {
 
 function RatePopup({ onClose }: { onClose: () => void }) {
   const [rating, setRating] = useState(0);
-  const pick = (n: number): void => { setRating(n); write({ rating: n, answered: true }); };
+  const latest = useRef(0);
+  const sent = useRef(0);
+  const timer = useRef(0);
+  // the final star is counted once: a moment after the last tap, or when the popup closes
+  const flush = (): void => {
+    window.clearTimeout(timer.current);
+    if (latest.current > 0 && sent.current !== latest.current) { sent.current = latest.current; count('rate_' + latest.current); }
+  };
+  const pick = (n: number): void => {
+    setRating(n); latest.current = n; write({ rating: n, answered: true });
+    window.clearTimeout(timer.current);
+    timer.current = window.setTimeout(flush, SETTLE_MS);
+  };
   useEffect(() => {
     const key = (e: KeyboardEvent): void => { if (e.key === 'Escape') onClose(); };
     window.addEventListener('keydown', key);
-    return () => window.removeEventListener('keydown', key);
+    return () => { window.removeEventListener('keydown', key); flush(); };
+    // flush only reads refs
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [onClose]);
   return (
     <div className="rt-pop glass" role="dialog" aria-label={T('Wat vind je van Vesalio?', 'What do you think of Vesalio?')}>
@@ -63,7 +84,7 @@ function RatePopup({ onClose }: { onClose: () => void }) {
       <div className="rt-stars" role="radiogroup" aria-label={T('Beoordeling', 'Rating')}>
         {[1, 2, 3, 4, 5].map((n) => <button key={n} role="radio" aria-checked={rating === n} aria-label={n + ' / 5'} className={'rt-star' + (n <= rating ? ' on' : '')} onClick={() => pick(n)}>★</button>)}
       </div>
-      {rating === 0 && <p className="rt-note">{T('Tik op een ster. Je beoordeling blijft op je eigen toestel.', 'Tap a star. Your rating stays on your own device.')}</p>}
+      {rating === 0 && <p className="rt-note">{T('Tik op een ster. Alleen het aantal sterren wordt anoniem geteld, zonder naam of adres.', 'Tap a star. Only the number of stars is counted, anonymously, with no name or address.')}</p>}
       {rating >= 4 && <p className="rt-note">{T('Fijn om te horen! Help andere studenten Vesalio te vinden en deel de app.', 'Great to hear! Help other students find Vesalio and share the app.')}</p>}
       {rating > 0 && rating <= 3 && <p className="rt-note">{T('Bedankt voor je eerlijkheid. Vertel ons wat beter kan.', 'Thanks for being honest. Tell us what could be better.')}</p>}
       <div className="rt-actions">
@@ -102,6 +123,7 @@ export function startRatePrompt(): void {
     if (busy && Date.now() - t0 < DELAY_MS + GIVE_UP_MS) { window.setTimeout(attempt, RETRY_MS); return; }
     if (busy) return;
     write({ shownAt: Date.now() });
+    count('rate_shown');
     openRate();
   };
   window.setTimeout(attempt, DELAY_MS);
