@@ -13,6 +13,7 @@ import { CtTab } from './CtTab';
 import { EarTab } from './EarTab';
 import { MrcsTab } from './MrcsTab';
 import { NerveMapTab } from './NerveMapTab';
+import { LayersDock, toggleLayersDock, useLayersDock } from './LayersDock';
 import { Compass } from './Compass';
 import '../web.css';
 import '../web4.css';
@@ -101,6 +102,7 @@ export function WebRail(p: {
   onSettings?: () => void; onLanguage?: () => void; onAbout?: () => void;
 }) {
   const nl = p.lang === 'nl';
+  const dockOpen = useLayersDock();
   const [fly, setFly] = useState(false);
   const [bpReady, setBpReady] = useState(false);
   const flyRef = useRef<HTMLDivElement>(null);
@@ -127,7 +129,7 @@ export function WebRail(p: {
   return (
     <nav className="web-rail" aria-label={nl ? 'Panelen' : 'Panels'}>
       {tabs.map(([id, label]) => (
-        <button key={id} className={p.open && p.tab === id && !p.quizActive ? 'on' : ''} aria-pressed={p.open && p.tab === id} aria-label={label} data-tip={label} disabled={p.quizActive} onClick={() => p.onTab(id)}><Ico name={id} /></button>
+        <button key={id} className={(id === 'layers' ? dockOpen : p.open && p.tab === id) && !p.quizActive ? 'on' : ''} aria-pressed={id === 'layers' ? dockOpen : p.open && p.tab === id} aria-label={label} data-tip={label} disabled={p.quizActive} onClick={() => (id === 'layers' ? toggleLayersDock() : p.onTab(id))}><Ico name={id} /></button>
       ))}
       <span className="web-rail-sep" />
       {B('search', nl ? 'Zoeken (Ctrl+K)' : 'Search (Ctrl+K)', false, p.onSearch)}
@@ -360,6 +362,7 @@ export function WebExtras({ lang, boot, engine, vs }: { lang: Lang; boot: Bootst
   return (
     <>
       <WebRight lang={lang} engine={engine} vs={vs} />
+      <LayersDock lang={lang} boot={boot} engine={engine} vs={vs} />
       {panel === 'atlas' && <div className="web-atlas"><AtlasHub lang={lang} boot={boot} engine={engine} onClose={close} onShow3D={(id) => { close(); engine.focusTarget({ kind: 'structure', id }); }} /></div>}
       {panel === 'course' && <CourseTab lang={lang} boot={boot} engine={engine} onClose={close} />}
       {panel === 'ct' && <CtTab onClose={close} />}

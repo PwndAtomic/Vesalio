@@ -1,15 +1,17 @@
 // Left panel with three tabs: layers (presets, toggles, opacity), regions (thumbnails) and my list (favorites, recent, learned).
+// The Layers tab is the shared LayersPanel (also used by the Layers dock on the right in the browser PC layout, see LayersDock.tsx).
 import { useMemo, useState } from 'react';
-import type { Bootstrap, LayerInfo, Structure } from '../../shared/types';
+import type { Bootstrap, Structure } from '../../shared/types';
 import type { Progress } from '../../shared/progressModel';
 import type { LeftTab } from '../../shared/sessionModel';
 import { t, type Key, type Lang } from '../i18n';
 import type { ViewerEngine } from '../viewer/engine';
 import { AnatomyIndex, difficultyAllowed } from '../viewer/regionIndex';
-import type { LayerState, PresetId, ViewerState } from '../viewer/state';
+import type { ViewerState } from '../viewer/state';
 import type { ThumbService } from '../viewer/thumbs';
 import { EmptyState, Skeleton } from './States';
 import { Thumb } from './Thumb';
+import { LayersPanel } from './LayersPanel';
 import { structureOfTheDay } from '../lab/dayPick';
 
 interface Props {
@@ -18,37 +20,6 @@ interface Props {
 }
 
 const sideTag = (side: string): string => (side === 'dexter' ? ' (dext.)' : side === 'sinister' ? ' (sin.)' : '');
-
-function LayerRow({ lang, info, st, engine, vs }: { lang: Lang; info: LayerInfo; st: LayerState; engine: ViewerEngine; vs: ViewerState }) {
-  const unavailable = st.load === 'unavailable';
-  const status = unavailable ? (info.status === 'not-available' ? t(lang, 'notAvailable') : t(lang, 'modelsMissing'))
-    : st.load === 'loading' ? t(lang, 'loading')
-    : st.load === 'loaded' ? `${st.structures} ${t(lang, 'structures')}`
-    : st.load === 'error' ? (st.error ?? 'Error') : t(lang, 'ready');
-  return (
-    <li data-layer={info.id} className={'layer-row' + (unavailable ? ' disabled' : '') + (st.load === 'loading' ? ' busy' : '')} title={unavailable ? (info.unavailableReason ?? '') : ''}>
-      <label className="layer-head">
-        <input type="checkbox" checked={st.visible} disabled={unavailable} onChange={(e) => engine.setLayerVisible(info.id, e.target.checked)} />
-        <span className="layer-title">{info.latin}<small>{lang === 'nl' ? info.dutch : info.english}</small></span>
-        <button className="mini" disabled={unavailable} onClick={(e) => { e.preventDefault(); engine.soloLayer(info.id); }} aria-label={`${t(lang, 'solo')}: ${info.latin}`} title={t(lang, 'solo')}>◎</button>
-      </label>
-      <input type="range" min={0} max={1} step={0.01} value={st.opacity} disabled={unavailable || !st.visible} aria-label={`${t(lang, 'opacity')}: ${info.latin}`}
-        onChange={(e) => engine.setLayerOpacity(info.id, Number(e.target.value))} />
-      <div className="layer-meta">{status}</div>
-      {unavailable && info.unavailableReason && <div className="layer-reason">{info.unavailableReason}</div>}
-      {st.unmapped > 0 && <div className="layer-reason warn">{st.unmapped} {t(lang, 'unmappedWarn')}</div>}
-      {info.id === 'muscles' && !unavailable && <FasciaToggle lang={lang} engine={engine} on={vs.tools.fascia} />}
-      {info.id === 'muscles' && !unavailable && (
-        <label className="depth">
-          {t(lang, 'muscleDepth')}
-          <input type="range" min={1} max={vs.maxMuscleDepth} step={1} value={Math.min(vs.tools.muscleDepth, vs.maxMuscleDepth)} disabled={!st.hasDepthLevels}
-            onChange={(e) => engine.setTools({ muscleDepth: Number(e.target.value) })} />
-          {!st.hasDepthLevels && <small>{t(lang, 'muscleDepthNone')}</small>}
-        </label>
-      )}
-    </li>
-  );
-}
 
 function FasciaToggle({ lang, engine, on }: { lang: string; engine: { setTools(p: { fascia: boolean }): void }; on: boolean }) {
   return (
@@ -73,13 +44,11 @@ export function LeftPanel({ lang, boot, vs, engine, progress, thumbs, tab, onTab
   const [openRegion, setOpenRegion] = useState<string | null>(null);
   const [listLimit, setListLimit] = useState(60);
   const tabs: [LeftTab, Key][] = [['layers', 'tabLayers'], ['regions', 'tabRegions'], ['mylist', 'tabMy']];
-  const presets: [PresetId, Key][] = [['skeleton', 'presetSkeleton'], ['muscles', 'presetMuscles'], ['neurovascular', 'presetNeuro'], ['full', 'presetFull']];
   const diff = vs?.tools.difficulty ?? 'expert';
   const allStructures = useMemo(() => boot.layers.flatMap((l) => l.structures), [boot]);
   const byId = useMemo(() => new Map(allStructures.map((s) => [s.id, s])), [allStructures]);
   const pick = (ids: string[]): Structure[] => ids.map((id) => byId.get(id)).filter((s): s is Structure => !!s);
   const dayPick = useMemo(() => structureOfTheDay(allStructures.filter((s) => s.layer === 'skeleton' || engine?.hasEntry(s.id)), new Date()), [allStructures, engine]);
-  const anyUnavailable = boot.layers.some((l) => l.status === 'not-available');
 
   return (
     <div className="left-panel">
@@ -90,27 +59,7 @@ export function LeftPanel({ lang, boot, vs, engine, progress, thumbs, tab, onTab
       </div>
 
       <div className="tab-panel" role="tabpanel" id={'tabpanel-' + tab} aria-labelledby={'tab-' + tab} key={tab}>
-        {tab === 'layers' && (
-          !vs || !engine ? <Skeleton lines={7} label={t(lang, 'loading')} /> : (
-            <>
-              {dayPick && (
-                <section className="day-card" aria-label={t(lang, 'dayTitle')}>
-                  <div className="kicker">{t(lang, 'dayTitle')}</div>
-                  <div className="day-name" lang="la">{dayPick.latin}{sideTag(dayPick.side)}</div>
-                  <div className="sub">{dayPick.category}</div>
-                  <button className="chip" onClick={() => onPick(dayPick.id)}>{t(lang, 'dayShow')}</button>
-                </section>
-              )}
-              <h2>{t(lang, 'presets')}</h2>
-              <div className="preset-row">{presets.map(([id, key]) => <button key={id} className="chip" onClick={() => engine.applyPreset(id)}>{t(lang, key)}</button>)}</div>
-              <h2>{t(lang, 'layers')}</h2>
-              <ul className="layer-list">
-                {boot.layers.map((info) => { const st = vs.layers.find((l) => l.id === info.id); return st ? <LayerRow key={info.id} lang={lang} info={info} st={st} engine={engine} vs={vs} /> : null; })}
-              </ul>
-              {anyUnavailable && <EmptyState compact icon="layers" title={t(lang, 'layerUnavailableTitle')} text={t(lang, 'layerUnavailableText')} />}
-            </>
-          )
-        )}
+        {tab === 'layers' && <LayersPanel lang={lang} boot={boot} vs={vs} engine={engine} dayPick={dayPick} onPick={onPick} />}
 
         {tab === 'regions' && (
           !vs || !engine ? <Skeleton lines={8} label={t(lang, 'loading')} /> : (
