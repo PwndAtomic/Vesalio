@@ -23,6 +23,7 @@ import './polish2.css'; // polish pass: shared rules, themes, accessibility
 import './switches.css'; // one on/off switch design
 import './roomy.css'; // the roomy view mode (compact is in polish2.css)
 import './icons.css'; // one icon style: the same line thickness at every size
+import './ui/kit/kit.css'; // the shared UI kit: menu surface, ghost button, popup rows
 import './panels.css'; // left layer list and right info panel: whole words, no sideways scrolling
 import './crumbs.css'; // location bar: the most precise place in full, earlier levels behind an arrow
 import './standalone.css'; // home-screen web app: no rubber-band scrolling (last)
@@ -54,6 +55,8 @@ const idle = (fn: () => void): void => {
 };
 idle(() => { startProfile(); startUpdates(); startZoomSettings(); startInstallHint(); void import('./extras/rate').then((m) => m.startRatePrompt()); void import('./extras/tour3d').then((m) => m.startTour3d()); }); // anonymous statistics, update check, zoom speed, home-screen hint on iPhone
 idle(() => { void import('./extras/undo').then((m) => m.startUndo()).catch(() => undefined); }); // undo and redo of viewer changes (Ctrl/Cmd+Z)
+idle(() => { void import('./extras/structureMenu').then((m) => m.startStructureMenu()).catch(() => undefined); }); // context menu for structures (right-click, press and hold)
+idle(() => { void import('./extras/panelResize').then((m) => m.startPanelResize()).catch(() => undefined); }); // resizable side panels with a saved width
 
 // Study+ is a separate part of the code, loaded the first time it is opened (button in the Extra menu or Ctrl+Shift+L).
 let studyLoading = false;

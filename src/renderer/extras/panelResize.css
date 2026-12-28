@@ -1,0 +1,19 @@
+/* Resizable side panels (extras/panelResize.ts): the handle, and what sits next to a panel that was resized. Only active after a panel has a saved or dragged width (the html classes vs-side-resized and vs-info-resized),
+   so nothing changes for people who never drag. The numbers 30 and 10 are the gaps the layout already used (the top bar started 10 px after the panel, and ended 30 px left of the info panel width). */
+.vs-resize { position: fixed; z-index: 8; width: 10px; cursor: col-resize; touch-action: none; background: transparent; }
+.vs-resize::after { content: ""; position: absolute; left: 50%; top: 50%; width: 4px; height: 48px; transform: translate(-50%, -50%); border-radius: 2px; background: var(--text, #fff); opacity: 0; transition: opacity var(--vs-dur-fast, 150ms); }
+.vs-resize:hover::after, .vs-resize.drag::after, .vs-resize:focus-visible::after { opacity: .35; }
+.vs-resize:focus-visible { outline: 2px solid var(--accent, #59d2e0); outline-offset: -2px; }
+body.vs-resizing { cursor: col-resize; -webkit-user-select: none; user-select: none; }
+
+/* a panel with its own width: the content follows it */
+.info-wrap.vs-sized > * { width: 100%; max-width: none; box-sizing: border-box; }
+.sidebar.vs-sized > * { max-width: none; }
+
+/* next to the left panel: the top bar, the Tools panel, the label area */
+html.vs-side-resized .app:not(.phone) .body:has(.sidebar) .navbar,
+html.vs-side-resized .app:not(.phone) .body:has(.sidebar) .tools-wrap { left: var(--vs-side-right, 340px); }
+html.vs-side-resized .app:not(.phone) .body:has(.sidebar) .label-host { --lab-left: var(--vs-side-right, 340px); }
+
+/* next to the info panel: the top bar ends before it */
+html.vs-info-resized .app:not(.phone) .navbar { right: calc(var(--vs-info-w, 300px) + 30px); }

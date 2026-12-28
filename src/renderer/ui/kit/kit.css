@@ -1,0 +1,26 @@
+/* The UI kit: the menu surface (context menus and dropdowns), the quiet ghost button, and one look for the rows of the popup lists (search and the command palette).
+   Tokens (--vs-*) with the old values as fallback. Loaded from main.tsx, so the pop-row rules apply everywhere. */
+
+/* one menu surface */
+.vs-menu { position: fixed; z-index: var(--vs-z-toast, 1400); min-width: 224px; max-width: min(320px, calc(100vw - 16px)); padding: 6px; border-radius: var(--vs-radius-lg, 16px);
+  background: var(--bg, #1d2020); color: var(--text, #fff); border: 1px solid var(--line, rgba(127, 127, 127, .3)); box-shadow: var(--vs-elev-3, 0 14px 40px rgba(0, 0, 0, .4));
+  font-size: var(--vs-fs-md, 14px); animation: vsMenuIn var(--vs-dur-fast, 150ms) ease both; }
+@keyframes vsMenuIn { from { opacity: 0; transform: scale(.97); } to { opacity: 1; transform: none; } }
+.vs-menu-title { padding: 8px 12px 6px; font-size: 12px; font-weight: 700; letter-spacing: .04em; color: var(--muted, #aaa); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.vs-menu-item { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 36px; padding: 0 12px; border: 0; border-radius: var(--vs-radius-md, 12px); background: transparent; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.vs-menu-item:hover:not(:disabled), .vs-menu-item:focus-visible { background: color-mix(in srgb, var(--accent, #59d2e0) 14%, transparent); outline: none; }
+.vs-menu-item.danger { color: var(--bad, #ff9e94); }
+.vs-menu-gap { width: 16px; flex: none; }
+.vs-menu-label { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.vs-hint { margin-left: auto; padding-left: 12px; color: var(--muted, #aaa); font-size: 12px; }
+.vs-menu-sep { height: 1px; margin: 6px 8px; background: var(--line, rgba(127, 127, 127, .3)); }
+@media (pointer: coarse) { .vs-menu-item { min-height: var(--vs-hit, 44px); } }
+
+/* the quiet button of the kit */
+.chip.ghost { background: transparent; border-color: transparent; }
+.chip.ghost:hover:not(:disabled) { background: color-mix(in srgb, var(--text, #fff) 9%, transparent); }
+
+/* the rows of the popup lists (search results, command palette): one hover, active and focus look */
+.pop-row { border-radius: var(--vs-radius-md, 12px); }
+.pop-row:hover:not(:disabled), .pop-row.active { background: color-mix(in srgb, var(--accent, #59d2e0) 14%, transparent); }
+.pop-row:focus-visible { outline: 2px solid var(--accent, #59d2e0); outline-offset: -2px; }
