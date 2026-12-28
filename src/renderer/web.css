@@ -53,7 +53,7 @@
 
 /* compact top bar */
 .app:not(.phone) .titlebar { height: 40px; }
-.app:not(.phone) .titlebar-inner { height: 40px; padding: 0 12px; gap: 6px; }
+.app:not(.phone) .titlebar-inner { height: 40px; padding: 0 12px; gap: 8px; }
 .app:not(.phone) .titlebar .icon-btn[title="?"], .app:not(.phone) .titlebar .icon-btn[title="F11"], .app:not(.phone) .titlebar .icon-btn[title="[ "], .app:not(.phone) .titlebar .icon-btn[title="I"] { display: none; }
 .app:not(.phone) .titlebar .icon-btn { min-width: 32px; height: 32px; border-radius: 8px; transition: background-color .2s, transform .2s, color .2s; }
 .app:not(.phone) .titlebar .icon-btn:hover { transform: translateY(-1px); }
@@ -61,7 +61,7 @@
 .app:not(.phone) .brand .app-title { font-size: var(--vs-fs-md, 14px); }
 
 /* rail + floating panels */
-.app:not(.phone) .body { position: relative; padding: 0 10px 4px; gap: 10px; }
+.app:not(.phone) .body { position: relative; padding: 0 12px 4px; gap: 12px; }
 .app:not(.phone) .sidebar { width: 244px !important; border-radius: 22px; border: 1px solid var(--line); animation: railIn .35s cubic-bezier(.2, .9, .3, 1.1) both; }
 .app:not(.phone) .info-wrap { position: absolute; right: 10px; top: 0; bottom: 130px; z-index: 6; width: 292px !important; border-radius: 22px; overflow: hidden; border: 1px solid var(--line); box-shadow: 0 14px 40px rgba(0, 0, 0, .35); animation: panelIn .35s cubic-bezier(.2, .9, .3, 1.1) both; }
 .app:not(.phone) .info-wrap:has(.empty-icon) { display: none; }
@@ -71,7 +71,7 @@
 
 /* quieter panels */
 .app:not(.phone) .day-card, .app:not(.phone) .layer-meta, .app:not(.phone) .layer-title small { display: none; }
-.app:not(.phone) .layer-row { padding: 8px 10px; }
+.app:not(.phone) .layer-row { padding: 8px 12px; }
 .app:not(.phone) .left-panel h2 { font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
 .app:not(.phone) .left-panel .tabs { display: none; }
 .app:not(.phone) .chip, .app:not(.phone) .tree-btn, .app:not(.phone) .layer-row { transition: background-color .2s, border-color .2s, transform .25s cubic-bezier(.2, .9, .3, 1.3); }

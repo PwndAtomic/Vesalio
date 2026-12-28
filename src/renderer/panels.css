@@ -7,7 +7,7 @@
 .info-panel .field-body, .info-panel .latin-name, .info-panel .dutch-name, .info-panel .as-hit, .info-panel .source-line { overflow-wrap: break-word; word-break: normal; }
 
 /* layer list: switch, name (whole words, wraps between words), eye button; the button was far wider than its symbol */
-.left-panel .layer-head { display: flex !important; align-items: center; flex-wrap: nowrap; gap: 10px; width: 100%; box-sizing: border-box; }
+.left-panel .layer-head { display: flex !important; align-items: center; flex-wrap: nowrap; gap: 12px; width: 100%; box-sizing: border-box; }
 .left-panel .layer-head > input[type="checkbox"] { flex: none; }
 .left-panel .layer-title { flex: 1 1 0; min-width: 0; display: block; font-size: var(--vs-fs-md, 14px); line-height: 1.25; overflow-wrap: normal; word-break: normal; hyphens: none; }
 .left-panel .layer-title small { display: block; font-size: 12px; line-height: 1.25; overflow-wrap: normal; word-break: normal; }
@@ -18,7 +18,7 @@
 .left-panel .preset-row { flex-wrap: wrap; }
 
 /* info panel: the buttons (favourite, learned, speak) sit in a row above the name, so the name has the whole width: written out horizontally, left-aligned, wrapping only between words */
-.info-panel .title-row { display: flex !important; flex-direction: column; align-items: stretch !important; justify-content: flex-start; gap: 6px; }
+.info-panel .title-row { display: flex !important; flex-direction: column; align-items: stretch !important; justify-content: flex-start; gap: 8px; }
 .info-panel .title-actions { order: 1; align-self: flex-end; flex: none; display: flex; gap: 2px; }
 .info-panel .title-row > div:first-child { order: 2; flex: none; width: 100%; text-align: left; }
 .info-panel .latin-name, .info-panel .dutch-name { writing-mode: horizontal-tb !important; text-orientation: mixed; text-align: left !important; white-space: normal; hyphens: none; overflow-wrap: break-word; word-break: normal; margin-left: 0; margin-right: 0; line-height: 1.15; }
@@ -30,5 +30,5 @@
 .info-panel .dutch-edit-row input { flex: 1 1 0; min-width: 0; width: auto; box-sizing: border-box; text-overflow: ellipsis; }
 .info-panel .dutch-edit-row .chip { flex: none; white-space: nowrap; }
 .info-panel .meta-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--vs-space-3, 12px) var(--vs-space-4, 16px); }
-.info-panel .chips-row { display: flex; flex-wrap: wrap; gap: 6px; }
+.info-panel .chips-row { display: flex; flex-wrap: wrap; gap: 8px; }
 .info-panel img, .info-panel svg, .info-panel table { max-width: 100%; }

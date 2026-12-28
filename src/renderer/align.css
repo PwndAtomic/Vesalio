@@ -9,10 +9,10 @@ button > .icon, a > .icon, .icon { flex: none; vertical-align: -0.125em; }
 .tab-panel, .info-body, .quiz-body, .about-body, .sheet-body, .tools-panel, .palette-list { scrollbar-gutter: stable; }
 
 /* buttons: one height, text and icons centred */
-.chip, .primary, .start-btn, .study-test, .icon-btn, .segmented button, .tabs button { display: inline-flex; align-items: center; justify-content: center; gap: 6px; text-align: center; }
+.chip, .primary, .start-btn, .study-test, .icon-btn, .segmented button, .tabs button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; text-align: center; }
 .chip, .primary, .start-btn { min-height: var(--ctl-h); }
-.chip { padding-block: 4px; padding-inline: 14px; }
-.primary, .start-btn { padding-inline: 18px; }
+.chip { padding-block: 4px; padding-inline: 16px; }
+.primary, .start-btn { padding-inline: 20px; }
 .icon-btn { min-width: var(--ctl-h); height: var(--ctl-h); }
 .mini { display: inline-grid; place-items: center; }
 .segmented { align-items: center; }
@@ -31,8 +31,8 @@ button > .icon, a > .icon, .icon { flex: none; vertical-align: -0.125em; }
 /* headings: one eyebrow style for every small section title */
 .left-panel h2, .tools-panel > h2, .modal h4, .field h4, .pop-head, .kicker { font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); line-height: 1.3; }
 .left-panel h2 { margin: 16px 0 8px; }
-.modal h4 { margin: 18px 0 6px; }
-.field { margin: 14px 0; }
+.modal h4 { margin: 20px 0 8px; }
+.field { margin: 16px 0; }
 .modal-head { align-items: center; gap: var(--vs-space-3, 12px); margin-bottom: 12px; }
 .modal-head h3, .info-head h3 { margin: 0; font-size: 18px; }
 .modal-foot { align-items: center; }

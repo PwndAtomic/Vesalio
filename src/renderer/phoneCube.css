@@ -11,7 +11,7 @@
 .pcompass text { font-size: 12px; }
 .web-compass-dock { width: 84px; height: 84px; margin: 4px auto 0; }
 
-.made-by { font-size: 13px; font-weight: 600; margin: 4px 0 10px; }
+.made-by { font-size: 13px; font-weight: 600; margin: 4px 0 12px; }
 .made-by a { color: var(--accent); text-decoration: none; border-bottom: 1px solid color-mix(in srgb, var(--accent) 50%, transparent); }
 .made-by a:hover { border-bottom-color: var(--accent); }
 .made-by .heart { display: inline-block; color: #e0455f; animation: heartbeat 1.8s ease-in-out infinite; }
