@@ -1,10 +1,14 @@
 // Appearance settings: OLED black (on by default in the dark theme) and compact layout (two switches in Settings, saved as settings.oled and settings.compact).
 // They change classes on <html> (see polish2.css); OLED also paints the 3D background black through window.__vesalioEngine.
+// Without OLED the 3D background takes the scene colour of the palette in theme/theme.ts (THEMES), so the viewer matches the panels around it.
 /* eslint-disable @typescript-eslint/no-explicit-any */
+import { THEMES } from '../theme/theme';
+
+const hexOf = (css: string): number => parseInt(css.replace('#', ''), 16);
+
 export function startAppearance(): void {
   const root = document.documentElement;
   let oled = true;
-  let painted = false;
 
   const apply = (s?: Record<string, unknown> | null): void => {
     let o = s;
@@ -14,18 +18,14 @@ export function startAppearance(): void {
     root.classList.toggle('compact', !!o.compact);
   };
 
-  // the 3D background follows: black in OLED mode (dark theme only), and back to the normal colour when it is switched off
+  // the 3D background follows: black in OLED mode (dark theme only), otherwise the scene colour of the palette
   const paint = (): void => {
     const e = (window as any).__vesalioEngine;
     const bg = e?.scene?.background;
     if (!bg || typeof bg.getHex !== 'function') return;
     const dark = root.getAttribute('data-theme') !== 'light';
-    if (oled && dark) {
-      if (bg.getHex() !== 0) { bg.setHex(0x000000); e.invalidate?.(); }
-      painted = true;
-    } else if (painted) {
-      bg.setHex(dark ? 0x1a1d22 : 0xe8eaed); e.invalidate?.(); painted = false;
-    }
+    const want = oled && dark ? 0x000000 : hexOf(THEMES[dark ? 'dark' : 'light'].scene);
+    if (bg.getHex() !== want) { bg.setHex(want); e.invalidate?.(); }
   };
 
   apply();
