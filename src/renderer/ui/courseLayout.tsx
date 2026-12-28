@@ -1,14 +1,18 @@
 // The layout rules of the Course, for other tabs that show parts in 3D with a panel over the model (used by the nerve maps and the CT tab):
 // - while the tab is open the body gets the class crs-open (src/renderer/courseDock.css): the left panels are closed and, on the computer, the 3D view shrinks to the free left part of the window;
-// - a button at the top left shows or hides the left dock (class crs-dock);
+// - a button at the top left shows or hides the left dock (class crs-dock). The choice is remembered (localStorage osteo.ui.dock), so the tab opens the way you left it;
 // - on the computer the camera is moved so that the shown parts (or the whole body) fit and are centred in that free part. It waits until the viewer's own camera flight is over,
 //   keeps the viewing direction and only changes the distance and the centre.
-// Same behaviour as CourseTab.tsx (which keeps its own copy).
+// Same behaviour as CourseTab.tsx (which keeps its own copy, and does not remember the dock yet).
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 import * as THREE from 'three';
 import '../courseDock.css';
+
+const DOCK_KEY = 'osteo.ui.dock';
+const readDock = (): boolean => { try { return localStorage.getItem(DOCK_KEY) === '1'; } catch { return false; } };
+const writeDock = (v: boolean): void => { try { localStorage.setItem(DOCK_KEY, v ? '1' : '0'); } catch { /* storage not available: the choice is kept for this session only */ } };
 
 let fitToken = 0;
 function applyFit(e: any, ids: string[], token: number): void {
@@ -61,7 +65,7 @@ export const cancelFit = (): void => { fitToken++; };
 
 /** Left panels closed and the 3D view made room for while the tab is open; returns the state of the dock button. fitBody: also fit the whole body when the tab opens (the CT tab moves the camera to the slice itself). */
 export function useCourseLayout(engine: unknown, fitBody = true): [boolean, (v: boolean | ((x: boolean) => boolean)) => void] {
-  const [dock, setDock] = useState(false);
+  const [dock, setDock] = useState<boolean>(readDock);
   useEffect(() => {
     document.body.classList.add('crs-open');
     const kick = (): void => { window.dispatchEvent(new Event('resize')); };
@@ -79,7 +83,7 @@ export function useCourseLayout(engine: unknown, fitBody = true): [boolean, (v: 
       window.setTimeout(kick, 340);
     };
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
-  useEffect(() => { document.body.classList.toggle('crs-dock', dock); }, [dock]);
+  useEffect(() => { document.body.classList.toggle('crs-dock', dock); writeDock(dock); }, [dock]);
   return [dock, setDock];
 }
 

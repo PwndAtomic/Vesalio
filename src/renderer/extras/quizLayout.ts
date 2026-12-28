@@ -1,6 +1,6 @@
 // Quiz and flashcards get the same kind of 3D rules as the Course and the nerve maps: while a session runs
 // - the loading bar and hints are hidden;
-// - on the computer the tabs of the rail and the top bar are hidden (so the model has room), and a button at the top right shows or hides them;
+// - on the computer the tabs of the rail and the top bar are hidden (so the model has room), and a button at the top right shows or hides them (the choice is remembered, localStorage osteo.ui.qzShow);
 // - during a QUIZ (not the flashcards) the info panel is hidden too, because it shows the names of the structures and would give the answers away;
 // - the whole body is fitted and centred once at the start (computer only; the quiz moves the camera itself after that).
 // The quiz panel itself (the left sidebar) stays: that is where the questions are. It hooks setQuizMode of the viewer like extras/usage.ts does, so no other file changes.
@@ -12,6 +12,9 @@ import './quizLayout.css';
 
 const eng = (): any => (window as any).__vesalioEngine ?? null;
 const isNl = (): boolean => (document.documentElement.lang || navigator.language || 'en').toLowerCase().startsWith('nl');
+const SHOW_KEY = 'osteo.ui.qzShow';
+const readShow = (): boolean => { try { return localStorage.getItem(SHOW_KEY) === '1'; } catch { return false; } };
+const writeShow = (v: boolean): void => { try { localStorage.setItem(SHOW_KEY, v ? '1' : '0'); } catch { /* storage not available: kept for this session only */ } };
 let installed = false;
 
 function button(): void {
@@ -25,7 +28,8 @@ function button(): void {
     const label = on ? (isNl() ? 'Tabbladen verbergen' : 'Hide the tabs') : (isNl() ? 'Tabbladen tonen' : 'Show the tabs');
     b.setAttribute('aria-label', label); b.title = label; b.setAttribute('aria-pressed', String(on)); b.classList.toggle('on', on);
   };
-  b.addEventListener('click', () => { document.body.classList.toggle('qz-show'); sync(); });
+  b.addEventListener('click', () => { document.body.classList.toggle('qz-show'); writeShow(document.body.classList.contains('qz-show')); sync(); });
+  if (readShow()) document.body.classList.add('qz-show'); // the way you left it last time
   sync();
   document.body.appendChild(b);
 }
