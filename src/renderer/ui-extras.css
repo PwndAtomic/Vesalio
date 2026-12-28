@@ -1,7 +1,7 @@
 /* Floating toolbar, text size of the side panels, the info panel tabs and the pictures in the search results. Colours come from the theme (currentColor), so every theme and accent keeps its contrast. */
 /* The floating toolbar is hidden: it covered the model. Its functions stay available in the top bar, the command palette (Ctrl+K) and the keyboard shortcuts. */
 .float-toolbar { display: none !important; }
-.ft-btn { display: inline-flex; align-items: center; justify-content: center; min-width: 26px; height: 26px; padding: 0 4px; border: 0; border-radius: 7px; background: transparent; color: inherit; font: inherit; cursor: pointer; }
+.ft-btn { display: inline-flex; align-items: center; justify-content: center; min-width: 26px; height: 26px; padding: 0 4px; border: 0; border-radius: 8px; background: transparent; color: inherit; font: inherit; cursor: pointer; }
 .ft-btn svg { width: 14px; height: 14px; }
 .ft-btn:hover:not(:disabled), .ft-btn:focus-visible { background: color-mix(in srgb, currentColor 14%, transparent); }
 .ft-btn.on { background: color-mix(in srgb, currentColor 22%, transparent); }
@@ -21,4 +21,4 @@
 /* Search results with a small 3D picture */
 .pop-row.has-thumb { display: flex; flex-direction: row; align-items: center; gap: 10px; }
 .pop-text { display: flex; flex-direction: column; min-width: 0; flex: 1; text-align: left; }
-.pop-thumb { display: block; width: 40px; height: 40px; flex: none; border-radius: 6px; object-fit: contain; background: color-mix(in srgb, currentColor 8%, transparent); }
+.pop-thumb { display: block; width: 40px; height: 40px; flex: none; border-radius: 8px; object-fit: contain; background: color-mix(in srgb, currentColor 8%, transparent); }

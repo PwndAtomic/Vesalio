@@ -12,7 +12,7 @@
 .app:not(.phone) .crumb { display: inline-block; max-width: 150px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; vertical-align: middle; }
 .app:not(.phone) .sidebar, .app:not(.phone) .sidebar * { scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--text) 25%, transparent) transparent; }
 .app:not(.phone) .sidebar ::-webkit-scrollbar { width: 6px; height: 6px; }
-.app:not(.phone) .sidebar ::-webkit-scrollbar-thumb { border: 0; border-radius: 6px; }
+.app:not(.phone) .sidebar ::-webkit-scrollbar-thumb { border: 0; border-radius: 8px; }
 
 /* Labels stay out from under the rail, the panel on the left and the dock on the right (read by labels.ts) */
 .app:not(.phone) .label-host { --lab-left: 76px; --lab-right: 140px; }
@@ -30,5 +30,5 @@
 
 /* Tooltips of the controls: one layer (see WebStudio), so the scrolling dock and the panels cannot clip them */
 .app:not(.phone) [data-tip]::after { display: none !important; }
-.web-tip { position: fixed; left: 0; top: 0; z-index: 600; padding: 5px 10px; border-radius: 10px; background: var(--bg, #14161b); color: var(--text); border: 1px solid var(--line); box-shadow: 0 6px 20px rgba(0, 0, 0, .3); font: 600 12px/1.3 system-ui, -apple-system, sans-serif; white-space: nowrap; pointer-events: none; opacity: 0; transition: opacity .12s ease; }
+.web-tip { position: fixed; left: 0; top: 0; z-index: 600; padding: 5px 10px; border-radius: 8px; background: var(--bg, #14161b); color: var(--text); border: 1px solid var(--line); box-shadow: 0 6px 20px rgba(0, 0, 0, .3); font: 600 12px/1.3 system-ui, -apple-system, sans-serif; white-space: nowrap; pointer-events: none; opacity: 0; transition: opacity .12s ease; }
 .web-tip.on { opacity: 1; }

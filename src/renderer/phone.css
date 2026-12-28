@@ -16,7 +16,7 @@
 .app.phone .navbar { top: calc(var(--safe-top) + 8px); left: 12px; right: 64px; padding: 2px 4px; min-height: 40px; gap: var(--vs-space-1, 4px); flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; border-radius: var(--vs-radius-lg, 16px); background: color-mix(in srgb, var(--glass) 88%, transparent); backdrop-filter: blur(24px) saturate(180%); -webkit-backdrop-filter: blur(24px) saturate(180%); border: .5px solid var(--line); }
 .app.phone .navbar::-webkit-scrollbar { display: none; }
 .app.phone .navbar .zoom-badge, .app.phone .navbar .chip { display: none; }
-.app.phone .navbar .mini { min-width: 36px; height: 36px; border-radius: 10px; }
+.app.phone .navbar .mini { min-width: 36px; height: 36px; border-radius: 8px; }
 .app.phone .crumbs { display: flex; white-space: nowrap; min-width: 0; } .app.phone .crumb { min-height: 34px; padding: 0 8px; }
 .app.phone .crumbs .sep, .app.phone .crumb:not(.current) { display: none; } .app.phone .crumb.current { font-weight: 650; max-width: 52vw; overflow: hidden; text-overflow: ellipsis; }
 .app.phone .navbar .mini:nth-of-type(2) { display: none; }
@@ -48,26 +48,26 @@
 .sheet .tools-panel { margin-top: 8px; }
 
 /* selected structure card */
-.peek { position: fixed; left: 12px; right: 12px; bottom: calc(var(--tab-h) + 10px); z-index: 55; display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-radius: 18px; cursor: pointer;
+.peek { position: fixed; left: 12px; right: 12px; bottom: calc(var(--tab-h) + 10px); z-index: 55; display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-radius: 16px; cursor: pointer;
   background: color-mix(in srgb, var(--glass) 94%, transparent); backdrop-filter: blur(26px) saturate(180%); -webkit-backdrop-filter: blur(26px) saturate(180%); border: .5px solid var(--line); box-shadow: 0 10px 34px rgba(0,0,0,.35); animation: sheet-up .3s var(--ease-out); }
 .peek-text { flex: 1; min-width: 0; display: grid; gap: 1px; } .peek-text strong { font-size: 17px; font-weight: 650; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .peek-text span { font-size: var(--vs-fs-sm, 13px); color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .peek-chevron { color: var(--muted); font-size: 18px; } .peek .sheet-close { position: static; margin: 0; flex: none; }
 
 /* more list: grouped rows like iOS settings */
-.more-list { display: grid; margin: 4px 0 12px; border-radius: 14px; overflow: hidden; background: color-mix(in srgb, var(--text) 7%, transparent); }
+.more-list { display: grid; margin: 4px 0 12px; border-radius: 12px; overflow: hidden; background: color-mix(in srgb, var(--text) 7%, transparent); }
 .more-list button { text-align: left; background: none; border: none; color: var(--text); font: inherit; font-size: var(--vs-fs-lg, 16px); padding: 14px 16px; min-height: 50px; border-bottom: .5px solid var(--line); cursor: pointer; } .more-list button:last-child { border-bottom: none; } .more-list button:active { background: var(--hover); }
 
 /* bigger touch targets and calmer controls inside the sheets */
 .app.phone .tree-btn, .app.phone .structure-list button { min-height: 48px; }
-.app.phone .tabs { border-bottom: none; padding: 0 0 8px; } .app.phone .tabs button { min-height: 38px; border-radius: 10px; font-size: var(--vs-fs-md, 14px); }
-.app.phone .chip { min-height: 38px; padding: 6px 16px; font-size: var(--vs-fs-md, 14px); } .app.phone .primary { min-height: 46px; font-size: var(--vs-fs-lg, 16px); border-radius: 14px; }
+.app.phone .tabs { border-bottom: none; padding: 0 0 8px; } .app.phone .tabs button { min-height: 38px; border-radius: 8px; font-size: var(--vs-fs-md, 14px); }
+.app.phone .chip { min-height: 38px; padding: 6px 16px; font-size: var(--vs-fs-md, 14px); } .app.phone .primary { min-height: 46px; font-size: var(--vs-fs-lg, 16px); border-radius: 12px; }
 .app.phone .modal { width: min(560px, 94vw); max-height: calc(100vh - var(--safe-top) - 24px); border-radius: var(--vs-radius-xl, 22px); } .app.phone .modal-backdrop { align-items: flex-end; padding-bottom: calc(var(--tab-h) + 6px); }
 .app.phone .palette { width: 94vw; top: calc(var(--safe-top) + 12px); }
 .app.phone .info-panel h2.latin-name { font-size: 24px; letter-spacing: -.02em; }
 .app.phone .form-row { min-height: 48px; }
 
 /* search button, compact sheets, selection card actions, study mode */
-.phone-search { position: fixed; z-index: 58; top: calc(var(--safe-top) + 8px); right: 12px; width: 44px; height: 40px; display: grid; place-items: center; border-radius: 14px; border: .5px solid var(--line); color: var(--text); cursor: pointer;
+.phone-search { position: fixed; z-index: 58; top: calc(var(--safe-top) + 8px); right: 12px; width: 44px; height: 40px; display: grid; place-items: center; border-radius: 12px; border: .5px solid var(--line); color: var(--text); cursor: pointer;
   background: color-mix(in srgb, var(--glass) 88%, transparent); backdrop-filter: blur(24px) saturate(180%); -webkit-backdrop-filter: blur(24px) saturate(180%); }
 .phone-search:active { transform: scale(.94); }
 .sheet.compact { height: min(38vh, 360px); }
@@ -76,7 +76,7 @@
 .peek-main { display: flex; align-items: center; gap: 10px; } .peek-actions { display: flex; flex-wrap: wrap; gap: 6px; }
 .peek-actions .chip { min-height: 34px; padding: 4px 14px; font-size: var(--vs-fs-md, 14px); }
 .study { display: grid; gap: var(--vs-space-2, 8px); } .study-label { font-size: var(--vs-fs-xs, 12px); text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin-top: 4px; }
-.study-card { display: grid; gap: var(--vs-space-1, 4px); padding: 12px 14px; margin-top: 4px; border-radius: 14px; background: color-mix(in srgb, var(--text) 7%, transparent); } .study-card strong { font-size: 17px; }
+.study-card { display: grid; gap: var(--vs-space-1, 4px); padding: 12px 14px; margin-top: 4px; border-radius: 12px; background: color-mix(in srgb, var(--text) 7%, transparent); } .study-card strong { font-size: 17px; }
 .orient { position: fixed; inset: 0; z-index: 40; pointer-events: none; }
 .orient span { position: absolute; padding: 3px 9px; border-radius: var(--vs-radius-pill, 999px); font-size: var(--vs-fs-xs, 12px); font-weight: 600; letter-spacing: .02em; color: var(--text); background: color-mix(in srgb, var(--glass) 80%, transparent); border: .5px solid var(--line); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
 .orient .o-top { top: calc(var(--safe-top) + 56px); left: 50%; transform: translateX(-50%); } .orient .o-bottom { bottom: calc(var(--tab-h) + min(38vh, 360px) + 8px); left: 50%; transform: translateX(-50%); }

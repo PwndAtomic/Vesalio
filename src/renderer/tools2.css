@@ -13,11 +13,11 @@
 .tools-panel .row.small { min-height: 34px; font-size: 12.5px; }
 .tools-panel .row.col { flex-direction: column; align-items: stretch; justify-content: flex-start; gap: 6px; padding: 8px 12px 10px; cursor: default; }
 .tools-panel .row.col > input[type="range"] { width: 100%; margin: 0; }
-.tools-panel select { min-height: 34px; max-width: 150px; padding: 4px 10px; border-radius: 10px; border: 1px solid var(--line); background: color-mix(in srgb, var(--text) 6%, transparent); color: var(--text); font: inherit; }
+.tools-panel select { min-height: 34px; max-width: 150px; padding: 4px 10px; border-radius: 8px; border: 1px solid var(--line); background: color-mix(in srgb, var(--text) 6%, transparent); color: var(--text); font: inherit; }
 .tools-panel > select, .tools-panel fieldset > select, .tools-panel details > select { max-width: 100%; width: 100%; }
 
 /* groups */
-.tools-panel fieldset, .tools-panel details { box-sizing: border-box; display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; width: 100%; min-width: 0; margin: 0; padding: 8px 10px 10px; border: .5px solid var(--line); border-radius: 14px; background: color-mix(in srgb, var(--text) 4%, transparent); }
+.tools-panel fieldset, .tools-panel details { box-sizing: border-box; display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; width: 100%; min-width: 0; margin: 0; padding: 8px 10px 10px; border: .5px solid var(--line); border-radius: 12px; background: color-mix(in srgb, var(--text) 4%, transparent); }
 .tools-panel legend { padding: 0 6px; font-size: 11px; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; color: var(--muted); }
 .tools-panel legend label { display: inline-flex; align-items: center; gap: var(--vs-space-2, 8px); cursor: pointer; text-transform: none; letter-spacing: 0; font-size: 13.5px; font-weight: 600; color: var(--text); }
 .tools-panel summary { display: flex; align-items: center; min-height: 34px; cursor: pointer; font-weight: 600; font-size: 13.5px; list-style: none; }

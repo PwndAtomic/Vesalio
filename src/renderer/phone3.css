@@ -2,7 +2,7 @@
    Corners, spacing and type use the shared tokens of theme/theme.ts (--vs-*), each with the old value as fallback. */
 
 /* quiz: the sheet is small, so most of the screen stays 3D */
-.app.phone .sheet.quiz { height: min(34vh, 300px); border-radius: 18px 18px 0 0; }
+.app.phone .sheet.quiz { height: min(34vh, 300px); border-radius: 16px 16px 0 0; }
 @supports (height: 100dvh) { .app.phone .sheet.quiz { height: min(34dvh, 300px); } }
 .app.phone .sheet.quiz.full { height: calc(100vh - var(--tab-h) - var(--safe-top) - 8px); }
 @supports (height: 100dvh) { .app.phone .sheet.quiz.full { height: calc(100dvh - var(--tab-h) - var(--safe-top) - 8px); } }
@@ -31,7 +31,7 @@
 
 /* Segmented buttons (Aan / Uit, language, theme, quality ...): one row that wraps, big targets, the chosen one in the accent colour */
 .app.phone .segmented { display: flex; flex-wrap: wrap; gap: var(--vs-space-1, 4px); padding: 3px; border-radius: var(--vs-radius-md, 12px); background: color-mix(in srgb, var(--text) 8%, transparent); }
-.app.phone .segmented button { flex: 1 1 auto; min-height: 36px; padding: 6px 12px; border-radius: 9px; border: none; background: none; color: var(--text); font: 600 14px var(--font); cursor: pointer; }
+.app.phone .segmented button { flex: 1 1 auto; min-height: 36px; padding: 6px 12px; border-radius: 8px; border: none; background: none; color: var(--text); font: 600 14px var(--font); cursor: pointer; }
 .app.phone .segmented button.selected, .app.phone .segmented button[aria-checked="true"] { background: var(--accent); color: #fff; }
 
 /* rows in settings and in the More tab */
@@ -42,8 +42,8 @@
 .app.phone .sheet .more-list { margin: 4px 0 14px; }
 .app.phone .sheet .tools-panel { display: grid; gap: 6px; padding: 0; margin-top: 10px; }
 .app.phone .tools-panel h2 { margin: 14px 4px 2px; font-size: 11.5px; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; color: var(--muted); }
-.app.phone .tools-panel .row { padding: 8px 14px; margin: 0; border-radius: 14px; background: color-mix(in srgb, var(--text) 7%, transparent); }
-.app.phone .tools-panel fieldset, .app.phone .tools-panel details { border: none; margin: 0; padding: 4px 14px 10px; border-radius: 14px; background: color-mix(in srgb, var(--text) 7%, transparent); }
+.app.phone .tools-panel .row { padding: 8px 14px; margin: 0; border-radius: 12px; background: color-mix(in srgb, var(--text) 7%, transparent); }
+.app.phone .tools-panel fieldset, .app.phone .tools-panel details { border: none; margin: 0; padding: 4px 14px 10px; border-radius: 12px; background: color-mix(in srgb, var(--text) 7%, transparent); }
 .app.phone .tools-panel summary { min-height: 44px; display: flex; align-items: center; font-weight: 600; cursor: pointer; }
 .app.phone .tools-panel label { display: flex; align-items: center; justify-content: space-between; gap: var(--vs-space-3, 12px); min-height: 44px; }
 .app.phone .tools-panel button { min-height: 40px; }
