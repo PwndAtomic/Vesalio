@@ -1,9 +1,10 @@
-// A short, skippable, interactive tour of the 3D model for a new user. Five steps: turn, zoom, pick a part, look at the points of a bone, take layers away.
+// A short, skippable, interactive tour of the 3D model for a new user, built around ONE bone: the right shoulder blade (scapula dextra).
+// The tour finds it in the data, shows it on its own (the same call as the Course: courseShow), and walks through: turn, zoom, pick it, look at its points (acromion, processus coracoideus ...), the names of those points, and taking layers away.
 // While it runs, everything except the place where the person has to act is blurred and darkened; that place gets a glowing frame, an animated demo (a finger that drags, pinches or taps) and rings around the buttons that do the same thing.
-// The card lists ALL the ways to do the step (mouse, finger, keys, buttons). Each step waits for the real action and then moves on with a small burst; "Next" and "Skip" (or Escape) are always there.
-// Shown once, for a person on the first or second visit (osteo.profile.visits), after the welcome dialog and the keyboard overview have gone. A shared link (#...) never starts it.
+// The card lists ALL the ways to do each step (mouse, finger, keys, buttons). Each step waits for the real action and then moves on with a small burst; "Next", "Skip" (or Escape) are always there. At the end (or on skip) the model goes back to the whole body.
+// If the shoulder blade cannot be found, the tour still works with the whole body. Shown once, for a person on the first or second visit (osteo.profile.visits), after the welcome dialog and the keyboard overview have gone. A shared link (#...) never starts it.
 // Settings and About have a button that starts it again (scripts/rate-patch.mjs). Starts, finishes and skips are counted anonymously (tour3d_start, tour3d_done, tour3d_skip), only while the statistics are on.
-// Nothing here changes the viewer: it only reads the page (buttons by their label, the name in the info panel, the zoom badge) and listens for input. Without animation (reduced motion) the frame and the card stay, the movement goes.
+// The viewer is only driven through the calls the app itself uses (ensureLayer, courseShow, courseClear, focusDetail, setTools, backToBody); the rest of the tour reads the page and listens for input. Without animation (reduced motion) the frame and the card stay, the movement goes.
 const KEY = 'osteo.tour3d';
 const VISITS = 'osteo.profile.visits';
 
@@ -17,6 +18,57 @@ const latinNow = (): string => (document.querySelector('.info-panel .latin-name'
 const badgeNow = (): string => (document.querySelector('.zoom-badge')?.textContent ?? '').trim();
 const typing = (): boolean => { const el = document.activeElement as HTMLElement | null; return !!el && (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA' || el.tagName === 'SELECT' || el.isContentEditable); };
 
+// ---- the viewer, through the calls the app itself uses
+interface Eng {
+  ensureLayer?(id: string): Promise<void>;
+  setLayerVisible?(id: string, on: boolean): void;
+  hasEntry?(id: string): boolean;
+  courseShow?(only: string[], highlight: string[], focus: string[], angle: number | null): void;
+  courseClear?(): void;
+  backToBody?(): void;
+  focusTarget?(t: unknown): void;
+  focusDetail?(id: string): void;
+  setTools?(p: Record<string, unknown>): void;
+}
+const eng = (): Eng | null => (window as unknown as { __vesalioEngine?: Eng }).__vesalioEngine ?? null;
+
+let subject: { id: string } | null = null;
+let points: string[] = [];
+
+/** Finds the right shoulder blade and its points in the data, and shows the bone on its own. */
+async function prepare(): Promise<void> {
+  subject = null; points = [];
+  try {
+    const boot = await window.osteo.bootstrap();
+    const skel = boot.layers.find((l) => l.id === 'skeleton')?.structures ?? [];
+    const scap = skel.filter((s) => !(s.members && s.members.length) && /scapula/i.test(s.latin + ' ' + s.meshName));
+    const right = scap.filter((s) => s.side === 'dexter');
+    const pool = right.length ? right : scap.filter((s) => /dextr|right|rechts|[._\- ]r$/i.test(s.latin + ' ' + s.dutch + ' ' + s.meshName + ' ' + s.id));
+    pool.sort((a, b) => a.latin.length - b.latin.length);
+    const pick = pool[0];
+    if (pick) subject = { id: pick.id };
+    const seen = new Set<string>();
+    for (const l of boot.landmarks) {
+      if (!/scapula/i.test(l.structureLatin)) continue;
+      const name = (nl() ? (l.dutch && l.dutch.toLowerCase() !== l.latin.toLowerCase() ? l.dutch + ' (' + l.latin + ')' : l.latin) : l.latin).trim();
+      const key = l.latin.toLowerCase().replace(/\s*(dextr\w*|sinistr\w*)\s*/g, ' ').trim();
+      if (!name || seen.has(key)) continue;
+      seen.add(key); points.push(name);
+      if (points.length >= 10) break;
+    }
+  } catch { subject = null; }
+  const e = eng();
+  if (subject && e?.ensureLayer) {
+    try { e.setLayerVisible?.('skeleton', true); await e.ensureLayer('skeleton'); } catch { /* the layer may not load */ }
+    if (e.hasEntry?.(subject.id)) { if (e.courseShow) e.courseShow([subject.id], [], [subject.id], 0); else e.focusTarget?.({ kind: 'structure', id: subject.id }); } else subject = null;
+  } else subject = null;
+}
+function restore(): void { const e = eng(); try { e?.courseClear?.(); e?.backToBody?.(); } catch { /* ignore */ } }
+function showPoints(): void {
+  const e = eng();
+  try { if (subject) e?.focusDetail?.(subject.id); e?.setTools?.({ labels: true }); } catch { /* ignore */ }
+}
+
 /** Buttons found by their label (aria-label or title), in Dutch or English. */
 function byLabel(...names: string[]): Element[] {
   const want = names.map((n) => n.toLowerCase());
@@ -29,15 +81,19 @@ const viewer = (): Element[] => { const v = document.querySelector('.viewer'); r
 const infoPanel = (): Element[] => { const p = document.querySelector('.info-wrap, .info-panel'); return p ? [p] : []; };
 const labelsBtn = (): Element[] => { const b = document.querySelectorAll('.float-toolbar .ft-btn')[2]; return b ? [b] : []; };
 
-type StepId = 'rotate' | 'zoom' | 'select' | 'detail' | 'layers';
+type StepId = 'rotate' | 'zoom' | 'select' | 'detail' | 'points' | 'layers';
 type Demo = 'rot' | 'zoom' | 'tap' | 'tap2' | 'none';
 interface Opt { icon: string; nl: string; en: string }
-interface Step { id: StepId; demo: Demo; title: () => string; text: () => string; opts: Opt[]; focus: () => Element[]; rings: () => Element[] }
+interface Step {
+  id: StepId; demo: Demo; title: () => string; text: () => string; opts: Opt[];
+  focus: () => Element[]; rings: () => Element[];
+  enter?: () => void; action?: { label: () => string; run: () => void }; chips?: () => string[];
+}
 
 const STEPS: Step[] = [
   {
     id: 'rotate', demo: 'rot', title: () => T('Draaien', 'Turn the model'),
-    text: () => T('Draai het model om het van alle kanten te zien. Kies zelf wat bij jou past:', 'Turn the model to see it from every side. Pick whatever suits you:'),
+    text: () => subject ? T('Dit is het rechter schouderblad (scapula dextra), los van de rest van het lichaam. Draai het om het van alle kanten te zien:', 'This is the right shoulder blade (scapula dextra), on its own. Turn it to see it from every side:') : T('Draai het model om het van alle kanten te zien. Kies zelf wat bij jou past:', 'Turn the model to see it from every side. Pick whatever suits you:'),
     opts: [
       { icon: '\u{1F5B1}\uFE0F', nl: 'Sleep met de muis', en: 'Drag with the mouse' },
       { icon: '\u{1F446}', nl: 'Sleep met \u00e9\u00e9n vinger', en: 'Drag with one finger' },
@@ -49,7 +105,7 @@ const STEPS: Step[] = [
   },
   {
     id: 'zoom', demo: 'zoom', title: () => T('Zoomen', 'Zoom'),
-    text: () => T('Ga dichterbij of verder weg. Dat kan op vier manieren:', 'Get closer or move away. There are four ways:'),
+    text: () => subject ? T('Ga dichter op het schouderblad zitten, of verder weg. Dat kan op vier manieren:', 'Get closer to the shoulder blade, or move away. There are four ways:') : T('Ga dichterbij of verder weg. Dat kan op vier manieren:', 'Get closer or move away. There are four ways:'),
     opts: [
       { icon: '\u{1F5B1}\uFE0F', nl: 'Muiswiel', en: 'Mouse wheel' },
       { icon: '\u{1F90F}', nl: 'Twee vingers knijpen of spreiden', en: 'Pinch or spread two fingers' },
@@ -60,36 +116,49 @@ const STEPS: Step[] = [
     rings: () => byLabel('Inzoomen', 'Zoom in', 'Uitzoomen', 'Zoom out'),
   },
   {
-    id: 'select', demo: 'tap', title: () => T('Een onderdeel kiezen', 'Pick a part'),
-    text: () => T('Kies een onderdeel om de naam en uitleg te zien:', 'Pick a part to see its name and explanation:'),
+    id: 'select', demo: 'tap', title: () => T('Het bot kiezen', 'Pick the bone'),
+    text: () => subject ? T('Kies het schouderblad zelf om zijn naam en uitleg te zien:', 'Pick the shoulder blade itself to see its name and explanation:') : T('Kies een onderdeel om de naam en uitleg te zien:', 'Pick a part to see its name and explanation:'),
     opts: [
       { icon: '\u{1F5B1}\uFE0F', nl: 'Klik op het model', en: 'Click the model' },
       { icon: '\u{1F446}', nl: 'Tik op het model', en: 'Tap the model' },
-      { icon: '\u{1F50D}', nl: 'Zoek een naam (Ctrl+K)', en: 'Search a name (Ctrl+K)' },
-      { icon: '\u{1F4CB}', nl: 'Kies uit de lijst links', en: 'Pick from the list on the left' },
+      { icon: '\u{1F50D}', nl: 'Zoek een naam, bijvoorbeeld \u201cscapula\u201d (Ctrl+K)', en: 'Search a name, for example \u201cscapula\u201d (Ctrl+K)' },
     ],
     focus: () => [...viewer(), ...infoPanel()],
     rings: () => [],
   },
   {
     id: 'detail', demo: 'tap2', title: () => T('De punten van een bot', 'The points of a bone'),
-    text: () => T('Kies een bot (bijvoorbeeld het opperarmbeen of het schouderblad) en bekijk zijn punten, zoals knobbels en randen:', 'Pick a bone (for example the humerus or the shoulder blade) and look at its points, such as tubercles and borders:'),
+    text: () => T('Een bot heeft punten: knobbels, randen en kuiltjes. Het schouderblad heeft er veel, zoals het acromion en de processus coracoideus. Zo laat je ze zien:', 'A bone has points: knobs, borders and hollows. The shoulder blade has many, such as the acromion and the coracoid process. Here is how to show them:'),
     opts: [
-      { icon: '\u{1F446}\u{1F446}', nl: 'Klik of tik nog een keer op dezelfde bot: hij komt apart in beeld', en: 'Click or tap the same bone again: it shows on its own' },
+      { icon: '\u{1F446}\u{1F446}', nl: 'Klik of tik nog een keer op het schouderblad: het komt groot in beeld', en: 'Click or tap the shoulder blade again: it fills the view' },
       { icon: '\u{1F3F7}\uFE0F', nl: 'Zet Namen aan (knop of L): de punten krijgen een naam', en: 'Switch Names on (button or L): the points get a name' },
-      { icon: '\u{1F50D}', nl: 'Zoek een punt, bijvoorbeeld \u201ctuberositas\u201d (Ctrl+K)', en: 'Search a point, for example \u201ctuberosity\u201d (Ctrl+K)' },
+      { icon: '\u{1F50D}', nl: 'Zoek een punt, bijvoorbeeld \u201cacromion\u201d (Ctrl+K)', en: 'Search a point, for example \u201cacromion\u201d (Ctrl+K)' },
     ],
+    action: { label: () => T('Toon de punten voor mij', 'Show the points for me'), run: showPoints },
     focus: () => [...viewer(), ...infoPanel(), ...labelsBtn()],
     rings: () => labelsBtn(),
   },
   {
+    id: 'points', demo: 'none', title: () => T('Dit zijn de punten', 'These are the points'),
+    text: () => points.length ? T('Zo ziet het rechter schouderblad eruit met zijn punten. Klik of tik op een punt op het model om zijn naam te zien. Deze punten horen bij het schouderblad:', 'This is the right shoulder blade with its points. Click or tap a point on the model to see its name. These points belong to the shoulder blade:') : T('Zo ziet het bot eruit met zijn punten. Klik of tik op een punt op het model om zijn naam te zien.', 'This is the bone with its points. Click or tap a point on the model to see its name.'),
+    opts: [
+      { icon: '\u{1F446}', nl: 'Klik of tik op een punt: de naam verschijnt', en: 'Click or tap a point: the name appears' },
+      { icon: '\u{1F504}', nl: 'Draai het bot om de punten van alle kanten te zien', en: 'Turn the bone to see the points from every side' },
+    ],
+    chips: () => points,
+    enter: showPoints,
+    focus: () => [...viewer(), ...infoPanel()],
+    rings: () => [],
+  },
+  {
     id: 'layers', demo: 'none', title: () => T('Lagen weghalen', 'Peel the layers'),
-    text: () => T('Kijk dieper door lagen weg te halen, bijvoorbeeld de spieren:', 'Look deeper by taking layers away, for example the muscles:'),
+    text: () => T('Nu zie je weer het hele lichaam. Kijk dieper door lagen weg te halen, bijvoorbeeld de spieren:', 'Now you see the whole body again. Look deeper by taking layers away, for example the muscles:'),
     opts: [
       { icon: '\u{1F4DA}', nl: 'Open Lagen links (op een telefoon: onderaan)', en: 'Open Layers on the left (on a phone: at the bottom)' },
       { icon: '\u{1F441}\uFE0F', nl: 'Zet een laag aan of uit', en: 'Switch a layer on or off' },
       { icon: '\u{1F3E0}', nl: 'Home: terug naar het hele lichaam', en: 'Home: back to the whole body' },
     ],
+    enter: restore,
     focus: () => { const s = document.querySelector('.sidebar'); return s ? [s] : [...document.querySelectorAll('.float-toolbar .ft-btn')].slice(0, 1); },
     rings: () => { const s = document.querySelector('.sidebar'); return s ? [] : [...document.querySelectorAll('.float-toolbar .ft-btn')].slice(0, 1); },
   },
@@ -110,8 +179,11 @@ const CSS = [
   '.tr3-opts{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:5px}',
   '.tr3-opts li{display:flex;align-items:center;gap:9px;padding:6px 9px;border-radius:10px;background:rgba(160,190,255,.1);font-size:13px}',
   '.tr3-opts li b{flex:none;min-width:26px;text-align:center;font-weight:400;font-size:15px}',
+  '.tr3-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}',
+  '.tr3-chips span{padding:4px 9px;border-radius:999px;background:rgba(89,210,224,.16);border:1px solid rgba(89,210,224,.4);font-size:12.5px;animation:tr3pop .4s ease-out backwards}',
   '@keyframes tr3fade{from{opacity:0}to{opacity:1}}',
   '@keyframes tr3in{from{opacity:0;transform:translate(-50%,-10px)}to{opacity:1;transform:translate(-50%,0)}}',
+  '@keyframes tr3pop{from{opacity:0;transform:scale(.7)}to{opacity:1;transform:scale(1)}}',
   '@keyframes tr3glow{0%,100%{box-shadow:0 0 22px rgba(89,210,224,.4),inset 0 0 18px rgba(89,210,224,.12)}50%{box-shadow:0 0 42px rgba(89,210,224,.7),inset 0 0 28px rgba(89,210,224,.2)}}',
   '@keyframes tr3pulse{0%,100%{box-shadow:0 0 0 0 rgba(89,210,224,.6)}50%{box-shadow:0 0 0 9px rgba(89,210,224,0)}}',
   '@keyframes tr3rot{from{transform:translateX(-90px)}to{transform:translateX(90px)}}',
@@ -119,7 +191,7 @@ const CSS = [
   '@keyframes tr3zr{from{transform:translate(12px,-12px)}to{transform:translate(62px,-62px)}}',
   '@keyframes tr3tap{0%{transform:scale(.7);opacity:1}70%{transform:scale(1.05);opacity:.9}100%{transform:scale(1.9);opacity:0}}',
   '@keyframes tr3tap2{0%{transform:scale(.7);opacity:1}25%{transform:scale(1.5);opacity:.2}35%{transform:scale(.7);opacity:1}60%{transform:scale(1.5);opacity:.2}100%{transform:scale(1.9);opacity:0}}',
-  '@media (prefers-reduced-motion:reduce){.tr3-dim,.tr3-spot,.tr3-ring,.tr3-fing,.tr3-card{animation:none!important;transition:none!important}.tr3-demo{display:none}}',
+  '@media (prefers-reduced-motion:reduce){.tr3-dim,.tr3-spot,.tr3-ring,.tr3-fing,.tr3-card,.tr3-chips span{animation:none!important;transition:none!important}.tr3-demo{display:none}}',
 ].join('');
 
 interface Rect { x: number; y: number; w: number; h: number }
@@ -253,6 +325,7 @@ function close(finished: boolean): void {
   window.removeEventListener('keydown', onEsc, true);
   ui?.root.remove(); ui = null;
   document.getElementById('tr3-css')?.remove();
+  restore();
   try { localStorage.setItem(KEY, '1'); } catch { /* storage not available */ }
   count(finished ? 'tour3d_done' : 'tour3d_skip');
 }
@@ -263,8 +336,9 @@ function go(n: number): void {
   window.clearTimeout(moveTimer);
   if (n >= STEPS.length) { close(true); return; }
   step = n;
-  render(false);
   const s = STEPS[step]!;
+  try { s.enter?.(); } catch { /* the viewer may not be ready */ }
+  render(false);
   stop = watch(s.id, () => {
     if (stop) { stop(); stop = null; }
     render(true);
@@ -300,6 +374,14 @@ function render(ok: boolean): void {
     const text = document.createElement('div');
     text.style.cssText = 'opacity:.92';
     text.textContent = s.text();
+    card.appendChild(text);
+    const names = s.chips ? s.chips() : [];
+    if (names.length) {
+      const chips = document.createElement('div');
+      chips.className = 'tr3-chips';
+      names.forEach((n, i) => { const c = document.createElement('span'); c.textContent = n; c.style.animationDelay = (i * 60) + 'ms'; chips.appendChild(c); });
+      card.appendChild(chips);
+    }
     const list = document.createElement('ul');
     list.className = 'tr3-opts';
     for (const o of s.opts) {
@@ -308,10 +390,18 @@ function render(ok: boolean): void {
       const tx = document.createElement('span'); tx.textContent = T(o.nl, o.en);
       li.append(ic, tx); list.appendChild(li);
     }
-    card.append(text, list);
+    card.appendChild(list);
   }
   const row = document.createElement('div');
-  row.style.cssText = 'display:flex;gap:8px;justify-content:flex-end;margin-top:10px';
+  row.style.cssText = 'display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:10px';
+  if (!ok && s.action) {
+    const act = document.createElement('button');
+    act.type = 'button'; act.textContent = s.action.label();
+    act.style.cssText = 'margin-right:auto;padding:7px 12px;border-radius:12px;border:1px solid var(--accent, #59d2e0);background:rgba(89,210,224,.14);color:inherit;font:inherit';
+    const run = s.action.run;
+    act.addEventListener('click', () => { try { run(); } catch { /* ignore */ } });
+    row.appendChild(act);
+  }
   const skip = document.createElement('button');
   skip.type = 'button'; skip.textContent = T('Overslaan', 'Skip');
   skip.style.cssText = 'padding:7px 12px;border-radius:12px;border:1px solid var(--line, rgba(160,190,255,.25));background:transparent;color:inherit;font:inherit';
@@ -349,7 +439,11 @@ function begin(): void {
   window.addEventListener('keydown', onEsc, true);
   layoutTimer = window.setInterval(layout, 500);
   count('tour3d_start');
-  go(0);
+  // the shoulder blade is found and shown first (at most 4 seconds), then the first step starts
+  let started = false;
+  const first = (): void => { if (started || !ui) return; started = true; go(0); };
+  window.setTimeout(first, 4000);
+  void prepare().then(first, first);
 }
 
 /** Starts the tour. Without `force` only for a new user, once; with `force` (Settings, About) always. */
@@ -363,9 +457,9 @@ export function startTour3d(force = false): void {
   const t0 = Date.now();
   const attempt = (): void => {
     const busy = !!document.querySelector('.modal-backdrop, .ex18-back, .fb-back');
-    const ready = !!document.querySelector('.viewer canvas');
-    if (busy || !ready) { if (Date.now() - t0 < 90000) window.setTimeout(attempt, 1500); return; }
+    const ready = !!document.querySelector('.viewer canvas') && !!eng();
+    if (busy || !ready) { if (Date.now() - t0 < 90000) window.setTimeout(attempt, 1500); else if (!busy && document.querySelector('.viewer canvas')) begin(); return; }
     begin();
   };
-  window.setTimeout(attempt, force ? 300 : 4000);
+  window.setTimeout(attempt, force ? 300 : 5000);
 }
