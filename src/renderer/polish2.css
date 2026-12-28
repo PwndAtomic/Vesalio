@@ -1,6 +1,9 @@
 /* Polish pass 2 over every screen (site, Windows app, phone apps). Loaded last, after align.css. Conservative: it refines, it does not re-layout.
    Spacing, corners, type, motion and touch size use the shared tokens of theme/theme.ts (--vs-*), each with the old value as fallback. */
 
+/* the older scale of styles.css (--s1..--s4, --r-sm, --r-md, --ease-out) now follows the shared tokens: same values, one source. --r-lg (24px) has no exact token (--vs-radius-xl is 22px) and stays for the rounding round. */
+:root { --s1: var(--vs-space-2, 8px); --s2: var(--vs-space-4, 16px); --s3: var(--vs-space-5, 24px); --s4: var(--vs-space-6, 32px); --r-sm: var(--vs-radius-md, 12px); --r-md: var(--vs-radius-lg, 16px); --ease-out: var(--vs-ease-out, cubic-bezier(.2, .8, .2, 1)); }
+
 /* native controls, scrollbars and text follow the theme */
 :root[data-theme="light"] { color-scheme: light; }
 :root:not([data-theme="light"]) { color-scheme: dark; }
