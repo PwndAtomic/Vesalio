@@ -1,7 +1,8 @@
-// Design tokens: two tuned themes, six accent colours, an OLED black option for the dark theme, and one shared scale for spacing, corners, type, motion, layers and shadows.
+// Design tokens: two tuned themes, six accent colours, and one shared scale for spacing, corners, type, motion, layers and shadows.
 // All text pairs meet WCAG AA (4.5:1), which scripts/test-logic.mjs verifies against the worst backgrounds a glass panel can sit on.
+// OLED black is NOT here: it already exists as a setting (settings.oled, on by default in the dark theme) in extras/appearance.ts and the end of polish2.css.
 //
-// THE SHARED SCALE (CSS variables on the root element, the same in every theme; use these instead of loose numbers in the stylesheets):
+// THE SHARED SCALE (CSS variables on the root element, the same in every theme; use these instead of loose numbers in the stylesheets, always with the old value as the fallback: var(--vs-radius-md, 12px)):
 //   spacing   --vs-space-1 4px, -2 8px, -3 12px, -4 16px, -5 24px, -6 32px
 //   corners   --vs-radius-sm 8px, -md 12px, -lg 16px, -xl 22px, -pill 999px
 //   type      --vs-fs-xs 12px, -sm 13px, -md 14px, -lg 16px, -xl 20px, -2xl 26px; weights --vs-fw-regular, -medium, -bold; line heights --vs-lh-tight, --vs-lh-base
@@ -9,7 +10,7 @@
 //   layers    --vs-z-panel, -toolbar, -overlay, -modal, -toast
 //   shadows   --vs-elev-1, -2, -3 (made from the theme's --shadow)
 //   touch     --vs-hit 44px (smallest comfortable size of something you tap)
-// The old stylesheets are moved over to these one file at a time; nothing is renamed or removed by adding them.
+// The old stylesheets are moved over to these one file at a time (done so far: polish.css, polish2.css); nothing is renamed or removed by adding them.
 export type ThemeMode = 'dark' | 'light';
 export type AccentId = 'teal' | 'blue' | 'violet' | 'rose' | 'amber' | 'green';
 
@@ -29,11 +30,6 @@ export interface ThemeDef {
 export const THEMES: Record<ThemeMode, ThemeDef> = {
   dark: { scene: '#131822', glass: [20, 26, 38, 0.86], text: '#f3f6fc', muted: '#b6c1d4', onAccent: '#0b1018', line: 'rgba(160,190,255,0.14)', highlight: 'rgba(200,220,255,0.18)', shadow: 'rgba(2,6,16,0.55)', good: '#86e3a3', bad: '#ff9e94' },
   light: { scene: '#ece8df', glass: [255, 253, 249, 0.88], text: '#111826', muted: '#424d60', onAccent: '#ffffff', line: 'rgba(70,55,30,0.14)', highlight: 'rgba(255,255,255,0.95)', shadow: 'rgba(70,50,20,0.16)', good: '#17683a', bad: '#a8231b' },
-};
-
-/** OLED black: laid over the dark theme (true black background, nearly opaque black panels, brighter lines). Only the colours that differ. */
-export const OLED: Partial<ThemeDef> = {
-  scene: '#000000', glass: [6, 8, 12, 0.92], text: '#f6f8fc', muted: '#bcc6d8', line: 'rgba(160,190,255,0.18)', highlight: 'rgba(200,220,255,0.1)', shadow: 'rgba(0,0,0,0.75)',
 };
 
 export const ACCENTS: Record<AccentId, { label: string; dark: string; light: string }> = {
@@ -61,25 +57,9 @@ export const SCALE: Record<string, string> = {
   '--vs-hit': '44px',
 };
 
-const OLED_KEY = 'osteo.oled';
-/** True when the person chose OLED black (kept on this device). It only has an effect in the dark theme. */
-export function isOled(): boolean {
-  try { return typeof localStorage !== 'undefined' && localStorage.getItem(OLED_KEY) === '1'; } catch { return false; }
-}
-
-let last: { root: HTMLElement; mode: ThemeMode; accent: AccentId } | null = null;
-
-/** Switches OLED black on or off and applies the theme again at once. */
-export function setOled(on: boolean): void {
-  try { localStorage.setItem(OLED_KEY, on ? '1' : '0'); } catch { /* storage not available: the choice lasts until the page is closed */ }
-  if (last) applyTheme(last.root, last.mode, last.accent);
-}
-
 /** Writes the tokens as CSS variables on the root element. */
 export function applyTheme(root: HTMLElement, mode: ThemeMode, accent: AccentId): void {
-  last = { root, mode, accent };
-  const oled = mode === 'dark' && isOled();
-  const th: ThemeDef = oled ? { ...THEMES.dark, ...OLED } : THEMES[mode];
+  const th = THEMES[mode];
   const acc = ACCENTS[accent][mode];
   const [r, g, b, a] = th.glass;
   const s = root.style;
@@ -98,5 +78,4 @@ export function applyTheme(root: HTMLElement, mode: ThemeMode, accent: AccentId)
   s.setProperty('--accent', acc);
   s.setProperty('--accent-soft', mode === 'dark' ? acc + '2e' : acc + '1f');
   root.dataset.theme = mode;
-  if (oled) root.dataset.oled = '1'; else delete root.dataset.oled;
 }
