@@ -1,13 +1,14 @@
 /* ONE switch design. Three older style sheets each drew the same on/off switch on the phone (51x31 with a 27 px knob in polish.css, 46x28 with a 22 px knob in phone3.css,
    40x24 with an 18 px knob in tools2.css), and they were applied on top of each other: a small knob showed up inside the big one.
-   Here the big design wins and only one knob is drawn. On a computer the Tools panel and the right-hand menu keep their own size, with one knob as well. Loaded last. */
+   Here the big design wins and only one knob is drawn. On a computer the Tools panel and the right-hand menu keep their own size, with one knob as well. Loaded last.
+   The corner uses the shared token --vs-radius-pill of theme/theme.ts, with the old value as fallback. */
 
 /* phone: every switch is 51x31 with one 27 px white knob */
 .app.phone input[type="checkbox"] {
   -webkit-appearance: none !important; appearance: none !important;
   position: relative !important; flex: none !important; box-sizing: border-box !important;
   width: 51px !important; min-width: 51px !important; height: 31px !important; min-height: 31px !important; margin: 0 !important; padding: 0 !important;
-  border: 0 !important; border-radius: 999px !important; cursor: pointer;
+  border: 0 !important; border-radius: var(--vs-radius-pill, 999px) !important; cursor: pointer;
   background: color-mix(in srgb, var(--text, #fff) 22%, transparent) !important;
   transition: background-color .2s !important;
 }
