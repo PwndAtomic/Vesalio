@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState } from 'react';
 import type { Settings } from '../../shared/types';
 import { t, type Key, type Lang } from '../i18n';
-import { ACCENTS, ACCENT_IDS, type AccentId } from '../theme/theme';
+import { ACCENTS, ACCENT_IDS, isOled, setOled, type AccentId } from '../theme/theme';
 import { Icon } from './States';
 import { useDialog } from './useDialog';
 import { ProfileSection } from './ProfileSection';
@@ -48,6 +48,7 @@ export function SettingsDialog({ lang, settings, dark, update, onClose, onToast,
         <h4>{t(lang, 'appearance')}</h4>
         <div className="form-row"><span>{t(lang, 'language')}</span><Segmented<Settings['language']> label={t(lang, 'language')} value={settings.language} options={[['nl', 'Nederlands'], ['en', 'English']]} onChange={(v) => update({ language: v })} /></div>
         <div className="form-row"><span>{t(lang, 'theme')}</span><Segmented<Settings['theme']> label={t(lang, 'theme')} value={settings.theme} options={[['system', t(lang, 'systemWord')], ['dark', t(lang, 'darkWord')], ['light', t(lang, 'lightWord')]]} onChange={(v) => update({ theme: v })} /></div>
+        <label className="form-row"><span>{nl ? 'OLED-zwart (in het donkere thema)' : 'OLED black (in the dark theme)'}</span><input type="checkbox" defaultChecked={isOled()} onChange={(e) => setOled(e.target.checked)} /></label>
         <div className="form-row"><span>{t(lang, 'accentColour')}</span><AccentPicker lang={lang} value={settings.accent} dark={dark} onChange={(a) => update({ accent: a })} /></div>
         {desktopApp && <div className="form-row"><span>{t(lang, 'backdrop')}</span><Segmented<Settings['backdrop']> label={t(lang, 'backdrop')} value={settings.backdrop} options={[['mica', 'Mica'], ['acrylic', 'Acrylic'], ['none', t(lang, 'off')]]} onChange={(v) => update({ backdrop: v })} /></div>}
         <div className="form-row"><span>{t(lang, 'reduceMotion')}</span><Segmented<Settings['reduceMotion']> label={t(lang, 'reduceMotion')} value={settings.reduceMotion} options={[['system', t(lang, 'systemWord')], ['on', t(lang, 'on')], ['off', t(lang, 'off')]]} onChange={(v) => update({ reduceMotion: v })} /></div>
