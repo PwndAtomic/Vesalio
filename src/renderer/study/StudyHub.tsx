@@ -212,8 +212,10 @@ function Exam({ cards, update, layers, label, T }: { cards: Card[]; update: (f: 
   const [i, setI] = useState(0);
   const [left, setLeft] = useState(0);
   const [finished, setFinished] = useState(false);
+  const [empty, setEmpty] = useState(false);
   const finish = (list: Q[], layerName: string): void => {
     setFinished(true);
+    if (list.length === 0) return;
     const score = list.filter((q) => q.picked === q.answer).length;
     update((s) => ({ ...s, exams: [...s.exams, { at: new Date().toISOString(), score, total: list.length, layer: layerName }].slice(-30) }));
   };
@@ -225,17 +227,25 @@ function Exam({ cards, update, layers, label, T }: { cards: Card[]; update: (f: 
   useEffect(() => { if (qs && !finished && left <= 0) finish(qs, layer === 'all' ? T('alles', 'all') : label(layer as LayerId)); }, [left]); // eslint-disable-line react-hooks/exhaustive-deps
   const start = (): void => {
     const pool = cards.filter((c) => layer === 'all' || c.layer === layer);
+    const byKind = new Map<Kind, Card[]>();
+    const mixed = shuffle(pool);
+    for (const c of mixed) { const a = byKind.get(c.kind); if (a) a.push(c); else byKind.set(c.kind, [c]); }
     const list: Q[] = [];
-    for (const card of shuffle(pool)) {
+    for (const card of mixed) {
       if (list.length >= n) break;
-      const same = shuffle(pool.filter((c) => c.kind === card.kind && c.back !== card.back && c.id !== card.id));
+      const same = byKind.get(card.kind) ?? [];
+      const off = same.length ? Math.floor(Math.random() * same.length) : 0;
       const wrong: string[] = [];
-      for (const c of same) if (wrong.length < 3 && !wrong.includes(c.back)) wrong.push(c.back);
+      for (let t = 0; t < same.length && wrong.length < 3; t++) {
+        const c = same[(off + t) % same.length]!;
+        if (c.id !== card.id && c.back !== card.back && !wrong.includes(c.back)) wrong.push(c.back);
+      }
       if (wrong.length < 2) continue;
       const options = shuffle([card.back, ...wrong]);
       list.push({ card, options, answer: options.indexOf(card.back), picked: null });
     }
-    setQs(list); setI(0); setFinished(false); setLeft(list.length * 30);
+    if (list.length === 0) { setQs(null); setEmpty(true); return; }
+    setEmpty(false); setQs(list); setI(0); setFinished(false); setLeft(list.length * 30);
   };
   const pick = (k: number): void => {
     if (!qs || finished) return;
@@ -243,7 +253,7 @@ function Exam({ cards, update, layers, label, T }: { cards: Card[]; update: (f: 
     setQs(next);
     if (i + 1 >= next.length) finish(next, layer === 'all' ? T('alles', 'all') : label(layer as LayerId)); else setI(i + 1);
   };
-  if (qs && !finished) {
+  if (qs && !finished && qs[i]) {
     const q = qs[i]!;
     return (
       <div className="sh-card-wrap">
@@ -267,6 +277,7 @@ function Exam({ cards, update, layers, label, T }: { cards: Card[]; update: (f: 
   return (
     <div className="sh-pane">
       <p className="sh-note">{T('Meerkeuzetoets zonder hints, 30 seconden per vraag.', 'Multiple-choice test without hints, 30 seconds per question.')}</p>
+      {empty && <p className="sh-done" role="alert">{T('Te weinig kaarten voor een toets met deze keuze. Kies "Alles" bij Laag.', 'Not enough cards for an exam with this choice. Pick "All" for Layer.')}</p>}
       <div className="sh-row">
         <label>{T('Laag', 'Layer')}<select value={layer} onChange={(e) => setLayer(e.target.value)}><option value="all">{T('Alles', 'All')}</option>{layers.map((l) => <option key={l} value={l}>{label(l)}</option>)}</select></label>
         <label>{T('Vragen', 'Questions')}<select value={n} onChange={(e) => setN(Number(e.target.value))}><option value={10}>10</option><option value={20}>20</option><option value={40}>40</option></select></label>
