@@ -1,11 +1,14 @@
 // Study+: spaced repetition (SM-2), weak spots, streak and daily goal, exam mode and personal notes.
 // Cards are made from the data the app already has: Latin to Dutch (or English) names, and for muscles origin, insertion, action and innervation.
+// Those four come from the structure itself when it has them, and otherwise from the local Wikidata muscle data (data-wikidata/muscles.json, CC0, see ../wikidata.ts): the Z-Anatomy structures carry
+// little of their own, so without Wikidata there were almost no cards and the exams could not be made.
 // English names come from the Anatomy Standard term lists (Latin and English side by side); where a term is not listed there, the Dutch name is used.
 // Everything is kept on the device (localStorage 'osteo.study'); the backup button saves it to a file. Opens from the Extra menu or with Ctrl+Shift+L.
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import type { Bootstrap, LayerId } from '../../shared/types';
 import { useDialog } from '../ui/useDialog';
+import { loadWikidata, refLabel, type WdPack, type WdRef } from '../wikidata';
 import './study.css';
 
 type Kind = 'name' | 'origin' | 'insertion' | 'action' | 'nerve';
@@ -42,8 +45,12 @@ function englishMap(boot: Bootstrap): Map<string, string> {
   return m;
 }
 
-function buildCards(boot: Bootstrap, nl: boolean): Card[] {
+/** The names of a list of Wikidata references, each once, as one answer. */
+const joinRefs = (list: WdRef[]): string => clean([...new Set(list.map(refLabel))].join('; '));
+
+function buildCards(boot: Bootstrap, nl: boolean, wd: WdPack | null): Card[] {
   const out: Card[] = [];
+  const seen = new Set<string>();
   const en = nl ? new Map<string, string>() : englishMap(boot);
   for (const layer of boot.layers) {
     for (const s of layer.structures) {
@@ -51,12 +58,19 @@ function buildCards(boot: Bootstrap, nl: boolean): Card[] {
       const latin = clean(s.latin);
       if (!latin) continue;
       const dutch = clean(s.dutch);
-      const add = (kind: Kind, back: string, nameLang?: 'nl' | 'en'): void => { if (back) out.push({ id: kind + ':' + s.id, sid: s.id, kind, layer: layer.id, latin, back, nameLang }); };
+      const add = (kind: Kind, back: string, nameLang?: 'nl' | 'en'): void => {
+        const id = kind + ':' + s.id;
+        if (!back || seen.has(id)) return;
+        seen.add(id);
+        out.push({ id, sid: s.id, kind, layer: layer.id, latin, back, nameLang });
+      };
       const english = en.get(latin.toLowerCase());
       if (!nl && english && english.toLowerCase() !== latin.toLowerCase()) add('name', english, 'en');
       else if (dutch && dutch.toLowerCase() !== latin.toLowerCase()) add('name', dutch, 'nl');
       if (s.attachments) { add('origin', clean(s.attachments.origin)); add('insertion', clean(s.attachments.insertion)); add('action', clean(s.attachments.action)); }
       add('nerve', clean(s.innervation));
+      const w = wd?.entries[s.id];
+      if (w) { add('origin', joinRefs(w.origin)); add('insertion', joinRefs(w.insertion)); add('action', joinRefs(w.action)); add('nerve', joinRefs(w.innervatedBy)); }
     }
   }
   return out;
@@ -159,7 +173,8 @@ function Practice({ cards, store, update, layers, label, T }: { cards: Card[]; s
           <option value="insertion">{T('Aanhechting', 'Insertion')}</option><option value="action">{T('Werking', 'Action')}</option><option value="nerve">{T('Innervatie', 'Innervation')}</option></select></label>
         <label>{T('Wat', 'Mode')}<select value={mode} onChange={(e) => setMode(e.target.value as 'smart' | 'weak')}><option value="smart">{T('Slim herhalen', 'Smart review')}</option><option value="weak">{T('Zwakke plekken', 'Weak spots')}</option></select></label>
       </div>
-      <p className="sh-stats"><b>{due}</b> {T('te herhalen', 'due')} · <b>{fresh}</b> {T('nieuw', 'new')} · <b>{weak}</b> {T('zwak', 'weak')}</p>
+      <p className="sh-stats"><b>{pool.length}</b> {T('kaarten', 'cards')} · <b>{due}</b> {T('te herhalen', 'due')} · <b>{fresh}</b> {T('nieuw', 'new')} · <b>{weak}</b> {T('zwak', 'weak')}</p>
+      {pool.length === 0 && <p className="sh-note">{T('Er zijn geen kaarten voor deze keuze. Namen komen uit de Nederlandse of Engelse namen in de data; oorsprong, aanhechting, werking en innervatie uit de spiergegevens (Wikidata).', 'There are no cards for this choice. Names come from the Dutch or English names in the data; origin, insertion, action and innervation come from the muscle data (Wikidata).')}</p>}
       <button className="primary" onClick={start}>{T('Start', 'Start')}</button>
     </div>
   );
@@ -277,6 +292,7 @@ function Exam({ cards, update, layers, label, T }: { cards: Card[]; update: (f: 
   return (
     <div className="sh-pane">
       <p className="sh-note">{T('Meerkeuzetoets zonder hints, 30 seconden per vraag.', 'Multiple-choice test without hints, 30 seconds per question.')}</p>
+      <p className="sh-stats"><b>{cards.filter((c) => layer === 'all' || c.layer === layer).length}</b> {T('kaarten beschikbaar', 'cards available')}</p>
       {empty && <p className="sh-done" role="alert">{T('Te weinig kaarten voor een toets met deze keuze. Kies "Alles" bij Laag.', 'Not enough cards for an exam with this choice. Pick "All" for Layer.')}</p>}
       <div className="sh-row">
         <label>{T('Laag', 'Layer')}<select value={layer} onChange={(e) => setLayer(e.target.value)}><option value="all">{T('Alles', 'All')}</option>{layers.map((l) => <option key={l} value={l}>{label(l)}</option>)}</select></label>
@@ -319,12 +335,14 @@ function StudyHub({ onClose }: { onClose: () => void }) {
   const nl = (document.documentElement.lang || navigator.language || 'en').toLowerCase().startsWith('nl');
   const T: TFn = (a, b) => (nl ? a : b);
   const [boot, setBoot] = useState<Bootstrap | null>(null);
+  const [wd, setWd] = useState<WdPack | null>(null);
   const [failed, setFailed] = useState(false);
   const [tab, setTab] = useState<'practice' | 'overview' | 'exam' | 'notes'>('practice');
   const [store, setStore] = useState<Store>(loadStore);
   const [msg, setMsg] = useState('');
   useEffect(() => { void window.osteo.bootstrap().then(setBoot).catch(() => setFailed(true)); }, []);
-  const cards = useMemo(() => (boot ? buildCards(boot, nl) : []), [boot, nl]);
+  useEffect(() => { let alive = true; void loadWikidata().then((p) => { if (alive) setWd(p); }); return () => { alive = false; }; }, []);
+  const cards = useMemo(() => (boot ? buildCards(boot, nl, wd) : []), [boot, nl, wd]);
   const layers = useMemo(() => [...new Set(cards.map((c) => c.layer))], [cards]);
   const label = (l: LayerId): string => { const x = boot?.layers.find((y) => y.id === l); return x ? (nl ? x.dutch : x.english) : l; };
   const update = (f: (s: Store) => Store): void => setStore((s) => { const n = f(s); saveStore(n); return n; });
