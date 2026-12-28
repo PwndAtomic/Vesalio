@@ -1,5 +1,6 @@
-/* The layer picker (ui/LayersDock.tsx): a round button at the bottom left and a small panel that grows out of it. The panel is the same component as the Layers tab of the left panel, inside a box with the class left-panel,
-   so the layer list keeps the rules of panels.css. Tokens (--vs-*) with the old values as fallback. The place of the panel (left, bottom, width, maximum height) is set from the script, so that it overlaps nothing. */
+/* The layer picker (ui/LayersDock.tsx and LayersPicker.tsx): a round button at the bottom left and a small panel that opens horizontally out of it, to the right, level with the bottom of the button.
+   One list of layers: a colour dot and a name. The place of the panel (left, bottom, width, maximum height) is set from the script, so that it overlaps nothing. Tokens (--vs-*) with the old values as fallback. */
+
 /* the button: fixed at the bottom left, whatever other rules (the class glass, the rail) say about position */
 html .web-layers-fab { position: fixed !important; left: 20px !important; bottom: 16px !important; top: auto !important; right: auto !important; margin: 0 !important; z-index: 7; width: 44px; height: 44px; display: grid; place-items: center; padding: 0; border-radius: var(--vs-radius-lg, 10px); border: 1px solid var(--line, rgba(127, 127, 127, .3)); color: var(--text, #fff); cursor: pointer;
   box-shadow: inset 0 1px 0 var(--highlight, rgba(255, 255, 255, .14)), 0 8px 24px rgba(0, 0, 0, .28); transition: background-color var(--vs-dur-fast, 150ms), color var(--vs-dur-fast, 150ms); }
@@ -13,15 +14,53 @@ body.qz-open .web-layers-fab, body.crs-open .web-layers-fab, html.ex-clean .web-
    (the script then puts the class vs-fab-off on <html>) the rail button is there again. */
 html:not(.vs-fab-off) .web-rail button[aria-label="Lagen"], html:not(.vs-fab-off) .web-rail button[aria-label="Layers"] { display: none !important; }
 
-.web-layers-dock { position: fixed; z-index: 7; display: flex; flex-direction: column; box-sizing: border-box; overflow: hidden; border-radius: var(--vs-radius-xl, 22px); transform-origin: left bottom;
-  opacity: 0; transform: translateY(10px) scale(.96); pointer-events: none;
+/* the panel: it opens sideways out of the button (a clip that widens, plus a short slide and fade); the clip leaves room around it so the shadow is not cut off */
+.web-layers-dock { position: fixed; z-index: 7; display: flex; flex-direction: column; box-sizing: border-box; overflow: hidden; padding: 8px; border-radius: var(--vs-radius-xl, 12px);
+  clip-path: inset(0 100% 0 0); opacity: 0; transform: translateX(-8px); pointer-events: none;
   box-shadow: inset 0 1px 0 var(--highlight, rgba(255, 255, 255, .14)), 0 1px 2px rgba(0, 0, 0, .08), 0 14px 32px -10px rgba(0, 0, 0, .3);
-  transition: opacity var(--vs-dur-base, 200ms) ease, transform var(--vs-dur-base, 200ms) cubic-bezier(.2, .9, .3, 1.1), left var(--vs-dur-fast, 150ms) ease, bottom var(--vs-dur-fast, 150ms) ease; }
-.web-layers-dock.is-open { opacity: 1; transform: none; pointer-events: auto; }
-.web-layers-head { display: flex; align-items: center; justify-content: space-between; gap: var(--vs-space-2, 8px); padding: 12px 8px 4px 16px; }
-.web-layers-head h3 { margin: 0; font-size: var(--vs-fs-lg, 16px); }
-.web-layers-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: 0 12px 16px; }
+  transition: clip-path var(--vs-dur-base, 200ms) cubic-bezier(.2, .8, .2, 1), opacity var(--vs-dur-fast, 150ms) ease, transform var(--vs-dur-base, 200ms) cubic-bezier(.2, .8, .2, 1), left var(--vs-dur-fast, 150ms) ease; }
+.web-layers-dock.is-open { clip-path: inset(-24px -40px -24px 0); opacity: 1; transform: none; pointer-events: auto; }
+.web-layers-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; }
 body.qz-open .web-layers-dock, body.crs-open .web-layers-dock, html.ex-clean .web-layers-dock { display: none !important; }
+
+/* the quick views */
+.vs-pick-presets { display: flex; gap: 2px; padding: 0 0 8px; margin-bottom: 4px; border-bottom: 1px solid var(--line, rgba(127, 127, 127, .3)); }
+.vs-pick-presets button { flex: 1 1 0; min-width: 0; min-height: 28px; padding: 0 4px; border: 0; border-radius: var(--vs-radius-sm, 6px); background: transparent; color: var(--muted, #999); font: inherit; font-size: 12px; cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.vs-pick-presets button:hover { background: color-mix(in srgb, var(--text, #fff) 9%, transparent); color: var(--text, #fff); }
+
+/* the list: a dot and a name per layer */
+.vs-pick-list { list-style: none; margin: 0; padding: 0; }
+.vs-pick-main { display: flex; align-items: center; }
+.vs-pick-toggle { flex: 1 1 auto; min-width: 0; display: flex; align-items: center; gap: 12px; min-height: 34px; padding: 0 8px; border: 0; border-radius: var(--vs-radius-sm, 6px); background: transparent; color: var(--text, #fff); font: inherit; font-size: 13px; text-align: left; cursor: pointer; }
+.vs-pick-toggle > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.vs-pick-toggle:hover:not(:disabled) { background: color-mix(in srgb, var(--text, #fff) 9%, transparent); }
+.vs-pick-toggle[aria-pressed="false"] { color: var(--muted, #999); }
+.vs-pick-toggle[aria-pressed="false"] .vs-pick-dot { background: transparent !important; box-shadow: inset 0 0 0 1.5px var(--muted, #999); }
+.vs-pick-toggle:focus-visible, .vs-pick-more:focus-visible, .vs-pick-presets button:focus-visible { outline: 2px solid var(--accent, #59d2e0); outline-offset: -2px; }
+.vs-pick-dot { flex: none; width: 10px; height: 10px; border-radius: 50%; background: #999; }
+.vs-pick-dot[data-layer="skeleton"] { background: #d9c7a0; }
+.vs-pick-dot[data-layer="joints"] { background: #a9c4d8; }
+.vs-pick-dot[data-layer="ligaments"] { background: #ede0a0; }
+.vs-pick-dot[data-layer="muscles"] { background: #92282a; }
+.vs-pick-dot[data-layer="vessels"] { background: linear-gradient(90deg, #e5442f 50%, #3b5bb8 50%); }
+.vs-pick-dot[data-layer="nerves"] { background: #f2d95c; }
+.vs-pick-dot[data-layer="organs"] { background: #c97a70; }
+html[data-theme="light"] .vs-pick-dot[data-layer="skeleton"] { background: #9d9072; }
+html[data-theme="light"] .vs-pick-dot[data-layer="joints"] { background: #6f98b3; }
+html[data-theme="light"] .vs-pick-dot[data-layer="ligaments"] { background: #d0c27a; }
+html[data-theme="light"] .vs-pick-dot[data-layer="muscles"] { background: #7e1f22; }
+html[data-theme="light"] .vs-pick-dot[data-layer="nerves"] { background: #c9a227; }
+html[data-theme="light"] .vs-pick-dot[data-layer="organs"] { background: #b0614f; }
+
+/* opacity (and muscle depth), only when asked for with the small arrow */
+.vs-pick-more { flex: none; width: 28px; height: 28px; display: grid; place-items: center; padding: 0; border: 0; border-radius: var(--vs-radius-sm, 6px); background: transparent; color: var(--muted, #999); cursor: pointer; }
+.vs-pick-more:hover:not(:disabled) { color: var(--text, #fff); }
+.vs-pick-more svg { transition: transform var(--vs-dur-fast, 150ms); }
+.vs-pick-more[aria-expanded="true"] svg { transform: rotate(180deg); }
+.vs-pick-extra { display: flex; flex-direction: column; gap: 8px; padding: 2px 8px 8px 28px; font-size: 12px; color: var(--muted, #999); }
+.vs-pick-extra input[type="range"] { width: 100%; box-sizing: border-box; }
+.vs-pick-extra label { display: flex; flex-direction: column; gap: 2px; }
+@media (pointer: coarse) { .vs-pick-toggle, .vs-pick-more, .vs-pick-presets button { min-height: var(--vs-hit, 44px); } }
 
 /* where the picker exists, the left panel does not repeat the layers: a short note instead, and the tab itself is hidden */
 html.vs-layers-docked #tab-layers { display: none; }
