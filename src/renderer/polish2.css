@@ -17,8 +17,6 @@ input[type="checkbox"], input[type="radio"], input[type="range"], progress { acc
 
 /* buttons: the same feedback everywhere */
 button:not(:disabled) { cursor: pointer; }
-button:disabled { cursor: default; }
-.chip:disabled, .primary:disabled, .icon-btn:disabled { opacity: .45; }
 .icon-btn:hover:not(:disabled) { background: color-mix(in srgb, var(--text, #fff) 9%, transparent); }
 .chip:active:not(:disabled), .primary:active:not(:disabled), .icon-btn:active:not(:disabled) { transform: scale(.97); }
 
@@ -77,3 +75,10 @@ html.compact .chip { padding-inline: 12px; }
 html.oled:not([data-theme="light"]) { --scene: #000 !important; --bg: #000 !important; --fill: #0c0c0c !important; --stage-1: #0b0b0b !important; --stage-2: #000 !important; --glass: rgba(8, 8, 8, .84) !important; --glass-mica: rgba(8, 8, 8, .78) !important; --line: rgba(255, 255, 255, .10) !important; }
 html.oled:not([data-theme="light"]) body, html.oled:not([data-theme="light"]) .app, html.oled:not([data-theme="light"]) .stage { background: #000 !important; }
 html.oled:not([data-theme="light"]) .app:not(.phone) .stage::before { display: none; }
+
+/* ===== disabled: ONE look for everything that cannot be used =====
+   Before, disabled controls had opacity .3, .35, .4 and .45 in different style sheets, and some kept the hover movement or a pointer cursor.
+   Now: the same opacity (--vs-disabled-opacity, 0.4), a not-allowed cursor, no hover or press movement, and no click through aria-disabled.
+   Kept as they are: the answer buttons of a quiz (.choice) keep their colours after the answer, and a layer row that says why it is unavailable (.layer-row.disabled, which stays readable). */
+:is(button, input, select, textarea):disabled:not(.choice) { opacity: var(--vs-disabled-opacity, .4) !important; cursor: not-allowed !important; transform: none !important; filter: none !important; }
+[aria-disabled="true"] { opacity: var(--vs-disabled-opacity, .4) !important; pointer-events: none; }
