@@ -161,7 +161,7 @@ export function MrcsTab({ boot, engine, onClose }: { boot: Bootstrap; engine: Vi
     <>
       <CourseDockButton dock={dock} onToggle={() => setDock((v) => !v)} en={document.documentElement.lang === 'en'} />
       <div className={'crs-sheet' + (open ? '' : ' small')}>
-        {header(view === 'info' && note ? note.name : 'MRCS-notities', view === 'info' ? () => setView('list') : null)}
+        {header(view === 'info' && note ? note.name : (document.documentElement.lang === 'en' ? 'MRCS notes' : (en ? 'MRCS notes' : 'MRCS-notities')), view === 'info' ? () => setView('list') : null)}
         {content}
       </div>
     </>

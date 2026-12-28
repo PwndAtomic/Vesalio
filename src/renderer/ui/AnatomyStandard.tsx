@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import type { Lang } from '../i18n';
 import { Icon } from './States';
+import { asProblem } from './asData';
 import { loadAS, shortName } from './asData';
 import { ASQuiz2 } from './ASQuiz';
 import '../atlas2.css';
