@@ -1,6 +1,6 @@
 /* Floating toolbar, text size of the side panels, the info panel tabs and the pictures in the search results. Colours come from the theme (currentColor), so every theme and accent keeps its contrast. */
-/* Compact toolbar, placed under the location bar (.navbar) so the location stays visible */
-.float-toolbar { position: absolute; top: 56px; left: 8px; transform: none; display: flex; align-items: center; gap: 0; padding: 2px; border-radius: 10px; z-index: 6; max-width: calc(100% - 16px); overflow-x: auto; }
+/* The floating toolbar is hidden: it covered the model. Its functions stay available in the top bar, the command palette (Ctrl+K) and the keyboard shortcuts. */
+.float-toolbar { display: none !important; }
 .ft-btn { display: inline-flex; align-items: center; justify-content: center; min-width: 26px; height: 26px; padding: 0 4px; border: 0; border-radius: 7px; background: transparent; color: inherit; font: inherit; cursor: pointer; }
 .ft-btn svg { width: 14px; height: 14px; }
 .ft-btn:hover:not(:disabled), .ft-btn:focus-visible { background: color-mix(in srgb, currentColor 14%, transparent); }
