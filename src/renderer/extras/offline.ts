@@ -3,33 +3,44 @@
 // - A window (Extra menu, Alt+O): how much is saved, a button that saves the models of the anatomy model in use for offline use (with progress and a stop button), and a button that clears the saved models.
 //   Only the files of the model that is in use are saved (Z-Anatomy or BodyParts3D, see modelSet.ts): the other set is the biggest part of the site and is not downloaded.
 // - The switch for updating automatically at a quiet moment (needs your consent; off by default). See updates.ts.
-// The cache is the one that public/sw.js uses (vesalio-models-<rev>); the page reads and fills it directly, so the service worker file does not change.
+// The cache and the keys are the ones that public/sw.js uses: the cache vesalio-models-v2, a model stored under its address plus ?v=<its own fingerprint> (revs in models/manifest.json).
+// The page fills it directly, so the service worker file does not need a message channel. The models may be served from another address (base in models/manifest.json).
 import { el, toast, modal, T } from './ui18';
 import { activeModelSet, filesForSet } from './modelSet';
 
 const K_AUTO = 'osteo.update.auto';
-const PREFIX = 'vesalio-models-';
+const MODELS = 'vesalio-models-v2';
 
 export function offlineSupported(): boolean {
   return 'serviceWorker' in navigator && 'caches' in window && location.protocol === 'https:' && !navigator.userAgent.includes('Electron');
 }
 
-interface Manifest { files: string[]; rev: string }
+interface Manifest { files: string[]; rev: string; revs: Record<string, string>; base: string }
 async function manifest(): Promise<Manifest | null> {
   try {
     const r = await fetch(new URL('models/manifest.json', document.baseURI).href, { cache: 'no-store' });
     if (!r.ok) return null;
-    const j = (await r.json()) as { files?: unknown; rev?: unknown };
-    return { files: Array.isArray(j.files) ? j.files.map(String) : [], rev: String(j.rev ?? '') };
+    const j = (await r.json()) as { files?: unknown; rev?: unknown; revs?: unknown; base?: unknown };
+    const revs: Record<string, string> = {};
+    if (j.revs && typeof j.revs === 'object') for (const [k, v] of Object.entries(j.revs as Record<string, unknown>)) revs[k] = String(v);
+    const base = typeof j.base === 'string' && /^https:\/\//.test(j.base) ? (j.base.endsWith('/') ? j.base : j.base + '/') : '';
+    return { files: Array.isArray(j.files) ? j.files.map(String) : [], rev: String(j.rev ?? ''), revs, base };
   } catch { return null; }
 }
-/** How many of the given model files are saved (any version of the cache). */
-async function savedCount(files: string[]): Promise<number> {
-  const wanted = new Set(files.map((f) => new URL(f, document.baseURI).pathname));
+/** The address of a model file: on the model host when the list has one, otherwise next to the page. */
+const urlOf = (mf: Manifest, f: string): URL => new URL(f, mf.base || document.baseURI);
+/** The key the service worker stores a model under: its address plus its own fingerprint; null when no fingerprint is known (the model is then not saved). */
+function keyOf(mf: Manifest, f: string): Request | null {
+  const u = urlOf(mf, f);
+  const rev = mf.revs[f] ?? (Object.keys(mf.revs).length === 0 ? mf.rev : '');
+  return rev ? new Request(u.origin + u.pathname + '?v=' + rev) : null;
+}
+/** How many of the given model files are saved. */
+async function savedCount(mf: Manifest | null, files: string[]): Promise<number> {
+  if (!mf) return 0;
+  const cache = await caches.open(MODELS);
   let n = 0;
-  for (const name of (await caches.keys()).filter((k) => k.startsWith(PREFIX))) {
-    for (const req of await (await caches.open(name)).keys()) { try { if (wanted.has(new URL(req.url).pathname)) n++; } catch { /* not a normal address */ } }
-  }
+  for (const f of files) { const k = keyOf(mf, f); if (k && (await cache.match(k))) n++; }
   return n;
 }
 const mb = (n: number): string => (n >= 1073741824 ? (n / 1073741824).toFixed(1) + ' GB' : Math.round(n / 1048576) + ' MB');
@@ -55,7 +66,7 @@ export async function showOfflineModal(): Promise<void> {
   if (!offlineSupported()) { toast(T('Offline gebruik is er alleen op de website; de apps hebben alles al bij zich.', 'Offline use is for the website only; the apps already carry everything.')); return; }
   const mf = await manifest();
   const files = mf ? filesForSet(mf.files, activeModelSet()) : []; // only the model that is in use
-  const saved = await savedCount(files);
+  const saved = await savedCount(mf, files);
   let usage = 0, quota = 0;
   try { const est = await navigator.storage?.estimate?.(); usage = est?.usage ?? 0; quota = est?.quota ?? 0; } catch { /* unknown */ }
   let abort: AbortController | null = null;
@@ -80,26 +91,28 @@ export async function showOfflineModal(): Promise<void> {
       const cellular = (navigator as Navigator & { connection?: { type?: string; saveData?: boolean } }).connection;
       if (!armed) {
         armed = true;
-        msg.textContent = T('Dit kan honderden megabytes zijn' + (cellular?.type === 'cellular' || cellular?.saveData ? ' en je zit op mobiel internet of datasparen' : '') + '. Gebruik bij voorkeur wifi. Klik nog een keer om te starten.', 'This can be hundreds of megabytes' + (cellular?.type === 'cellular' || cellular?.saveData ? ' and you are on mobile data or data saver' : '') + '. Wifi is best. Click once more to start.');
+        msg.textContent = T('Dit kan tientallen megabytes zijn' + (cellular?.type === 'cellular' || cellular?.saveData ? ' en je zit op mobiel internet of datasparen' : '') + '. Gebruik bij voorkeur wifi. Klik nog een keer om te starten.', 'This can be tens of megabytes' + (cellular?.type === 'cellular' || cellular?.saveData ? ' and you are on mobile data or data saver' : '') + '. Wifi is best. Click once more to start.');
         return;
       }
       armed = false;
       const ctl = new AbortController(); abort = ctl;
       all.textContent = T('Stoppen', 'Stop'); barWrap.hidden = false; bar.style.width = '0';
       void (async () => {
-        const cache = await caches.open(PREFIX + mf.rev);
+        const cache = await caches.open(MODELS);
         const queue = [...files]; const total = queue.length; let done = 0, failed = 0;
         const worker = async (): Promise<void> => {
           while (queue.length && !ctl.signal.aborted) {
-            const f = queue.shift()!; const url = new URL(f, document.baseURI).href;
-            try { if (!(await cache.match(url))) { const res = await fetch(url, { signal: ctl.signal }); if (res.ok && res.status === 200) await cache.put(url, res); else failed++; } }
-            catch { if (ctl.signal.aborted) return; failed++; }
+            const f = queue.shift()!; const key = keyOf(mf, f);
+            try {
+              if (!key) failed++;
+              else if (!(await cache.match(key))) { const res = await fetch(urlOf(mf, f).href, { signal: ctl.signal }); if (res.ok && res.status === 200) await cache.put(key, res); else failed++; }
+            } catch { if (ctl.signal.aborted) return; failed++; }
             done++; bar.style.width = Math.round((done / total) * 100) + '%'; msg.textContent = done + ' / ' + total;
           }
         };
         await Promise.all([worker(), worker(), worker()]);
         abort = null; all.textContent = T('Alles opslaan voor offline gebruik', 'Save everything for offline use');
-        savedEl.textContent = (await savedCount(files)) + ' / ' + total;
+        savedEl.textContent = (await savedCount(mf, files)) + ' / ' + total;
         msg.textContent = ctl.signal.aborted ? T('Gestopt. Wat al binnen is blijft bewaard.', 'Stopped. What is already saved stays.') : failed ? T('Klaar, maar ' + failed + ' bestanden zijn niet gelukt. Probeer het nog een keer.', 'Done, but ' + failed + ' files failed. Try again.') : T('Klaar: alles is opgeslagen.', 'Done: everything is saved.');
       })();
     });
@@ -110,7 +123,7 @@ export async function showOfflineModal(): Promise<void> {
       if (!sure) { sure = true; clear.textContent = T('Zeker weten? Klik nog een keer', 'Sure? Click again'); window.setTimeout(() => { sure = false; clear.textContent = T('Opgeslagen modellen wissen', 'Clear saved models'); }, 5000); return; }
       sure = false;
       void (async () => {
-        for (const name of (await caches.keys()).filter((k) => k.startsWith(PREFIX))) await caches.delete(name);
+        await caches.delete(MODELS);
         savedEl.textContent = '0' + (files.length ? ' / ' + files.length : '');
         clear.textContent = T('Opgeslagen modellen wissen', 'Clear saved models');
         msg.textContent = T('Gewist. Je notities, pins en instellingen blijven bewaard; de modellen worden opnieuw opgehaald als je ze opent.', 'Cleared. Your notes, pins and settings stay; the models are fetched again when you open them.');

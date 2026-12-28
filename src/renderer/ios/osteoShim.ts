@@ -1,5 +1,6 @@
 // window.osteo for the web, Windows and phone builds: the same API the old Electron main process offered, kept in the web view
 // (localStorage, IndexedDB for thumbnails) and the app bundle (data/*.json and models/*.glb served next to index.html).
+// The website may serve the models from another address: models/manifest.json then has a "base" (see MODEL_BASE in scripts/web-prepare.mjs) and every model address starts with it.
 import type { Bootstrap, LandmarkAnchor, LayerInfo, LayerStatus, LegalBundle, OsteoApi, Settings, Structure } from '../../shared/types';
 import { applyOp, defaultProgress, makeExport, parseImport, sanitizeOp, sanitizeProgress, type Progress } from '../../shared/progressModel';
 import { sanitizeSession, type Session } from '../../shared/sessionModel';
@@ -29,11 +30,21 @@ async function json<T>(url: string): Promise<T> {
   if (!r.ok) throw new Error(`${url}: ${r.status}`);
   return (await r.json()) as T;
 }
-let present: Set<string> | null = null;
-/** The bundle lists its model files in models/manifest.json (made by scripts/ios-prepare.mjs): no download is needed to find out what is there. */
-async function exists(url: string): Promise<boolean> {
-  if (!present) present = new Set(await json<{ files: string[] }>('models/manifest.json').then((m) => m.files).catch(() => []));
-  return present.has(url);
+interface ModelList { present: Set<string>; base: string }
+let modelList: Promise<ModelList> | null = null;
+/** The bundle lists its model files in models/manifest.json (made by scripts/ios-prepare.mjs and scripts/web-prepare.mjs): no download is needed to find out what is there.
+ * base is the address the models are served from (empty = next to index.html), with a closing slash. */
+function models(): Promise<ModelList> {
+  if (!modelList) {
+    modelList = json<{ files: string[]; base?: unknown }>('models/manifest.json').then((m) => {
+      const b = typeof m.base === 'string' && /^https:\/\//.test(m.base) ? m.base : '';
+      return { present: new Set(m.files), base: b && !b.endsWith('/') ? b + '/' : b };
+    }).catch(() => ({ present: new Set<string>(), base: '' }));
+  }
+  return modelList;
+}
+async function exists(rel: string): Promise<boolean> {
+  return (await models()).present.has(rel);
 }
 
 // ---- once, on first start of this version: a strong computer on a good connection loads every layer in the background, so switching layers on is instant.
@@ -137,15 +148,17 @@ interface LayerDef {
 async function loadLayers(): Promise<LayerInfo[]> {
   const dutch = read<Record<string, string>>(KEY.dutch, {});
   const defs = (await json<{ layers: LayerDef[] }>(dataDir() + '/layers.json')).layers.sort((a, b) => a.order - b.order);
+  const { base } = await models();
   return Promise.all(defs.map(async (def): Promise<LayerInfo> => {
     let structures: Structure[] = [];
     try { structures = (await json<{ structures: Structure[] }>(`${dataDir()}/${def.dataFile}`)).structures; } catch { /* layer without data */ }
     for (const st of structures) { const own = dutch[st.id]; if (own) st.dutch = own; }
-    const url = `models/${def.modelFolder}/${def.modelFile}`;
-    const there = await exists(url);
+    const rel = `models/${def.modelFolder}/${def.modelFile}`;
+    const url = base + rel;
+    const there = await exists(rel);
     const status: LayerStatus = there ? 'ready' : def.availability === 'not-available' ? 'not-available' : 'models-missing';
     const extra: string[] = [];
-    if (there) for (const f of def.extraModelFiles ?? []) { const u = `models/${def.modelFolder}/${f}`; if (await exists(u)) extra.push(u); }
+    if (there) for (const f of def.extraModelFiles ?? []) { const r = `models/${def.modelFolder}/${f}`; if (await exists(r)) extra.push(base + r); }
     return {
       id: def.id, latin: def.latin, dutch: def.dutch, english: def.english, order: def.order, modelFile: def.modelFile, modelFolder: def.modelFolder,
       availability: def.availability, unavailableReason: def.unavailableReason, status, modelUrl: there ? url : null, extraModelUrls: extra, structures,
