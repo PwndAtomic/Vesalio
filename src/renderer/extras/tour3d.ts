@@ -2,6 +2,7 @@
 // The tour finds it in the data, shows it on its own (the same call as the Course: courseShow), and walks through: turn, zoom, pick it, look at its points (acromion, processus coracoideus ...), the names of those points, and taking layers away.
 // While it runs, everything except the place where the person has to act is blurred and darkened; that place gets a glowing frame, an animated demo (a finger that drags, pinches or taps) and rings around the buttons that do the same thing.
 // The card lists ALL the ways to do each step (mouse, finger, keys, buttons). Each step waits for the real action and then moves on with a small burst; "Next", "Skip" (or Escape) are always there. At the end (or on skip) the model goes back to the whole body.
+// The card sits at the SIDE, not over the model: on a computer on the left, over the blurred layer panel (the right side holds the info panel and the turn and zoom buttons the tour points at); in the last step, when the layer panel is the place to act, it moves to the right. On a phone it sits at the bottom, small, above the bottom bar.
 // If the shoulder blade cannot be found, the tour still works with the whole body. Shown once, for a person on the first or second visit (osteo.profile.visits), after the welcome dialog and the keyboard overview have gone. A shared link (#...) never starts it.
 // Settings and About have a button that starts it again (scripts/rate-patch.mjs). Starts, finishes and skips are counted anonymously (tour3d_start, tour3d_done, tour3d_skip), only while the statistics are on.
 // The viewer is only driven through the calls the app itself uses (ensureLayer, courseShow, courseClear, focusDetail, setTools, backToBody); the rest of the tour reads the page and listens for input. Without animation (reduced motion) the frame and the card stay, the movement goes.
@@ -181,8 +182,9 @@ const CSS = [
   '.tr3-opts li b{flex:none;min-width:26px;text-align:center;font-weight:400;font-size:15px}',
   '.tr3-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}',
   '.tr3-chips span{padding:4px 9px;border-radius:999px;background:rgba(89,210,224,.16);border:1px solid rgba(89,210,224,.4);font-size:12.5px;animation:tr3pop .4s ease-out backwards}',
+  '@media (max-width:759px){.tr3-opts{gap:3px;margin-top:6px}.tr3-opts li{padding:4px 8px;font-size:12px}.tr3-opts li b{font-size:13px;min-width:22px}}',
   '@keyframes tr3fade{from{opacity:0}to{opacity:1}}',
-  '@keyframes tr3in{from{opacity:0;transform:translate(-50%,-10px)}to{opacity:1;transform:translate(-50%,0)}}',
+  '@keyframes tr3in{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}',
   '@keyframes tr3pop{from{opacity:0;transform:scale(.7)}to{opacity:1;transform:scale(1)}}',
   '@keyframes tr3glow{0%,100%{box-shadow:0 0 22px rgba(89,210,224,.4),inset 0 0 18px rgba(89,210,224,.12)}50%{box-shadow:0 0 42px rgba(89,210,224,.7),inset 0 0 28px rgba(89,210,224,.2)}}',
   '@keyframes tr3pulse{0%,100%{box-shadow:0 0 0 0 rgba(89,210,224,.6)}50%{box-shadow:0 0 0 9px rgba(89,210,224,0)}}',
@@ -284,6 +286,24 @@ function burst(x: number, y: number): void {
   }
 }
 
+/** Where the card sits: on a phone at the bottom, small; on a computer at the side, never over the place where the person has to act. */
+function dock(): void {
+  if (!ui) return;
+  const s = STEPS[step]!;
+  const W = window.innerWidth;
+  const c = ui.card;
+  if (W < 760) {
+    c.style.cssText += ';left:12px;right:12px;width:auto;top:auto;bottom:calc(env(safe-area-inset-bottom, 0px) + 84px);max-height:44vh;padding:10px 12px';
+    return;
+  }
+  // the layer panel on the left is blurred and not used, so the card goes there; in the last step the layer panel is the place to act, so the card goes to the right
+  const sb = document.querySelector('.sidebar');
+  const sbRight = sb ? sb.getBoundingClientRect().right : 0;
+  const left = s.id !== 'layers' && sbRight >= 280;
+  const width = Math.min(380, Math.max(300, left ? sbRight - 24 : 380));
+  c.style.cssText += ';top:calc(env(safe-area-inset-top, 0px) + 64px);bottom:auto;max-height:calc(100vh - 100px);padding:12px 14px;width:' + width + 'px;' + (left ? 'left:12px;right:auto' : 'right:12px;left:auto');
+}
+
 /** Places the hole in the blur, the glowing frame, the demo finger and the rings around the matching buttons. */
 function layout(): void {
   if (!ui) return;
@@ -312,9 +332,7 @@ function layout(): void {
     d.style.cssText = 'left:' + r.x + 'px;top:' + r.y + 'px;width:' + r.w + 'px;height:' + r.h + 'px';
     ui.rings.appendChild(d);
   }
-  const phone = W < 760;
-  ui.card.style.top = phone ? 'auto' : 'calc(env(safe-area-inset-top, 0px) + 64px)';
-  ui.card.style.bottom = phone ? 'calc(env(safe-area-inset-bottom, 0px) + 84px)' : 'auto';
+  dock();
 }
 
 function close(finished: boolean): void {
@@ -431,7 +449,7 @@ function begin(): void {
   card.className = 'tr3-card';
   card.setAttribute('role', 'status');
   card.setAttribute('aria-live', 'polite');
-  card.style.cssText = 'position:fixed;left:50%;transform:translateX(-50%);width:min(430px,calc(100vw - 24px));max-height:calc(100vh - 150px);overflow:auto;box-sizing:border-box;z-index:295;padding:12px 14px;border-radius:16px;background:var(--glass, rgba(20,26,38,.96));color:var(--text, #f3f6fc);border:1px solid var(--line, rgba(160,190,255,.2));box-shadow:0 12px 32px rgba(0,0,0,.45);font:500 13.5px/1.4 system-ui,-apple-system,sans-serif';
+  card.style.cssText = 'position:fixed;overflow:auto;box-sizing:border-box;z-index:295;border-radius:16px;background:var(--glass, rgba(20,26,38,.96));color:var(--text, #f3f6fc);border:1px solid var(--line, rgba(160,190,255,.2));box-shadow:0 12px 32px rgba(0,0,0,.45);font:500 13.5px/1.4 system-ui,-apple-system,sans-serif';
   root.append(dim, spot, rings, demo, card);
   document.body.appendChild(root);
   ui = { root, dim, spot, demo, rings, card };
