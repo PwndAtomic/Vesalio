@@ -1,10 +1,12 @@
 /* Floating toolbar, text size of the side panels, the info panel tabs and the pictures in the search results. Colours come from the theme (currentColor), so every theme and accent keeps its contrast. */
-.float-toolbar { position: absolute; top: 10px; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 2px; padding: 4px; border-radius: 12px; z-index: 6; max-width: calc(100% - 20px); overflow-x: auto; }
-.ft-btn { display: inline-flex; align-items: center; justify-content: center; min-width: 34px; height: 34px; padding: 0 8px; border: 0; border-radius: 8px; background: transparent; color: inherit; font: inherit; cursor: pointer; }
+/* Compact toolbar, placed under the location bar (.navbar) so the location stays visible */
+.float-toolbar { position: absolute; top: 56px; left: 8px; transform: none; display: flex; align-items: center; gap: 0; padding: 2px; border-radius: 10px; z-index: 6; max-width: calc(100% - 16px); overflow-x: auto; }
+.ft-btn { display: inline-flex; align-items: center; justify-content: center; min-width: 26px; height: 26px; padding: 0 4px; border: 0; border-radius: 7px; background: transparent; color: inherit; font: inherit; cursor: pointer; }
+.ft-btn svg { width: 14px; height: 14px; }
 .ft-btn:hover:not(:disabled), .ft-btn:focus-visible { background: color-mix(in srgb, currentColor 14%, transparent); }
 .ft-btn.on { background: color-mix(in srgb, currentColor 22%, transparent); }
 .ft-btn:disabled { opacity: 0.4; cursor: default; }
-.ft-sep { width: 1px; height: 20px; margin: 0 4px; background: color-mix(in srgb, currentColor 25%, transparent); }
+.ft-sep { width: 1px; height: 14px; margin: 0 2px; background: color-mix(in srgb, currentColor 25%, transparent); }
 .ft-text { font-weight: 600; line-height: 1; }
 
 /* Text size: only the content of the side panels is scaled; their width stays what the user dragged it to. */
