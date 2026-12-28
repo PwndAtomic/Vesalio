@@ -4,6 +4,7 @@
 // Also writes version.json (the id of this build and the app version): the page and the apps look at it every 90 seconds to find out whether there is something newer.
 // Also makes the PNG icons for the iPhone home screen (scripts/make-icons.mjs).
 // models/manifest.json lists the models and a fingerprint of the content of EACH model (revs) plus one for all together (rev, kept for older readers): the website cache (public/sw.js) keeps every model over new versions and only fetches a model again when its own fingerprint changes.
+// The BodyParts3D models are made by the renderer build as plain meshes; right after it they are compressed with Meshopt (scripts/compress-bp3d.mjs, switch off with BP3D_COMPRESS=0), so the fingerprints are those of the compressed files.
 import { spawnSync } from 'node:child_process';
 import crypto from 'node:crypto';
 import fs from 'node:fs';
@@ -22,6 +23,9 @@ try {
   const r = spawnSync('npx', ['vite', 'build', '--config', 'vite.web.config.ts'], { encoding: 'utf8', shell: process.platform === 'win32', maxBuffer: 256 * 1024 * 1024, env: { ...process.env, FORCE_COLOR: '0', NO_COLOR: '1', OSTEO_BUILD: BUILD_ID } });
   process.stdout.write(r.stdout ?? ''); process.stderr.write(r.stderr ?? '');
   if (r.status !== 0) fail('vite build failed', clean((r.stdout ?? '') + '\n' + (r.stderr ?? '')).trim().split('\n').slice(-25).join('\n'));
+
+  // the BodyParts3D models were just made as plain meshes: compress them before they are copied and fingerprinted (a failure keeps the plain file)
+  spawnSync(process.execPath, ['scripts/compress-bp3d.mjs', 'models/bodyparts3d-set'], { stdio: 'inherit' });
 
   const copyDir = (from, to, keep) => {
     if (!fs.existsSync(from)) return 0;
