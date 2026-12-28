@@ -44,7 +44,7 @@
 .app:not(.phone) .quiz-setup { display: grid; gap: var(--vs-space-2, 8px); }
 .app:not(.phone) .quiz-setup > .form-col, .app:not(.phone) .quiz-setup .quiz-types, .app:not(.phone) .quiz-setup > label.row { margin: 0; padding: 10px 12px; border: none; border-radius: 12px; background: color-mix(in srgb, var(--text) 6%, transparent); }
 .app:not(.phone) .quiz-setup > label.row, .app:not(.phone) .quiz-setup .quiz-types .row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-.app:not(.phone) .quiz-setup .start-btn { min-height: var(--vs-hit, 44px); border-radius: 12px; font-size: 15px; font-weight: 700; box-shadow: 0 8px 22px color-mix(in srgb, var(--accent) 38%, transparent); }
+.app:not(.phone) .quiz-setup .start-btn { min-height: var(--vs-hit, 44px); border-radius: 12px; font-size: 16px; font-weight: 700; box-shadow: 0 8px 22px color-mix(in srgb, var(--accent) 38%, transparent); }
 .app:not(.phone) .prompt-name { font-size: 22px; font-weight: 750; letter-spacing: -.01em; }
 .app:not(.phone) .choices { display: grid; gap: var(--vs-space-2, 8px); }
 .app:not(.phone) .choice { border-radius: 12px; padding: 12px 14px; text-align: left; }

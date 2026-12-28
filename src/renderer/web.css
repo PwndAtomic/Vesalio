@@ -32,7 +32,7 @@
 .web-cube i { position: absolute; inset: 0; display: grid; place-items: center; font-style: normal; font-size: 10px; font-weight: 700; letter-spacing: .02em; color: var(--text); background: color-mix(in srgb, var(--bg, #14161b) 82%, var(--accent) 12%); border: 1px solid color-mix(in srgb, var(--text) 30%, transparent); backface-visibility: hidden; -webkit-backface-visibility: hidden; cursor: pointer; transition: background-color .15s, color .15s; }
 .web-cube i:hover { background: color-mix(in srgb, var(--accent) 55%, var(--bg, #14161b)); }
 .web-cube i.on { background: var(--accent); color: var(--on-accent, #06242a); }
-.web-cube-cap { font-size: 11px; font-weight: 600; color: var(--muted); white-space: nowrap; }
+.web-cube-cap { font-size: 12px; font-weight: 600; color: var(--muted); white-space: nowrap; }
 .web-bar { display: grid; grid-template-columns: repeat(6, 38px); gap: 2px; padding: 5px; border-radius: 16px; border: 1px solid var(--line); background: color-mix(in srgb, var(--bg, #14161b) 72%, transparent); -webkit-backdrop-filter: blur(22px) saturate(1.5); backdrop-filter: blur(22px) saturate(1.5); box-shadow: 0 14px 40px rgba(0, 0, 0, .35); }
 .web-bar button { position: relative; width: 38px; height: 38px; display: grid; place-items: center; border: none; border-radius: 12px; background: none; color: var(--text); cursor: pointer; transition: background-color .2s, transform .25s cubic-bezier(.2, .9, .3, 1.3), color .2s; }
 .web-bar button:hover:not(:disabled) { background: var(--hover); transform: translateY(-2px); }
@@ -67,12 +67,12 @@
 .app:not(.phone) .info-wrap:has(.empty-icon) { display: none; }
 .app:not(.phone) .resize-handle { display: none; }
 .app:not(.phone) .stage { border-radius: var(--vs-radius-xl, 22px); background: radial-gradient(ellipse at 50% 30%, color-mix(in srgb, var(--accent) 8%, var(--scene)) 0%, var(--scene) 72%); }
-.app:not(.phone) .footer { padding: 0 0 4px; font-size: 11px; opacity: .55; }
+.app:not(.phone) .footer { padding: 0 0 4px; font-size: 12px; opacity: .55; }
 
 /* quieter panels */
 .app:not(.phone) .day-card, .app:not(.phone) .layer-meta, .app:not(.phone) .layer-title small { display: none; }
 .app:not(.phone) .layer-row { padding: 8px 10px; }
-.app:not(.phone) .left-panel h2 { font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.app:not(.phone) .left-panel h2 { font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
 .app:not(.phone) .left-panel .tabs { display: none; }
 .app:not(.phone) .chip, .app:not(.phone) .tree-btn, .app:not(.phone) .layer-row { transition: background-color .2s, border-color .2s, transform .25s cubic-bezier(.2, .9, .3, 1.3); }
 .app:not(.phone) .chip:active, .app:not(.phone) .tree-btn:active { transform: scale(.96); }

@@ -33,7 +33,7 @@ button:disabled { cursor: default; }
 /* form fields and small parts */
 input[type="text"], input[type="search"], input[type="number"], textarea, select { border-radius: 8px; }
 input:focus-visible, textarea:focus-visible, select:focus-visible { outline: 2px solid var(--accent, #59d2e0); outline-offset: 1px; }
-kbd { font: 600 11px/1 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; padding: 3px 6px; border-radius: 8px; border: 1px solid var(--line, rgba(127, 127, 127, .35)); border-bottom-width: 2px; background: color-mix(in srgb, var(--text, #fff) 6%, transparent); }
+kbd { font: 600 12px/1 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; padding: 3px 6px; border-radius: 8px; border: 1px solid var(--line, rgba(127, 127, 127, .35)); border-bottom-width: 2px; background: color-mix(in srgb, var(--text, #fff) 6%, transparent); }
 .tag { border-radius: var(--vs-radius-pill, 999px); }
 
 /* touch screens: bigger targets for the main buttons (switches keep the size their own style gives them) */

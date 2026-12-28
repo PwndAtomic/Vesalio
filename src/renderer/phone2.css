@@ -22,9 +22,9 @@
   -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 12px, #000 calc(100% - 12px), transparent 100%); mask-image: linear-gradient(90deg, transparent 0, #000 12px, #000 calc(100% - 12px), transparent 100%); }
 .ptop-crumbs::-webkit-scrollbar { display: none; }
 .ptop-crumb-wrap { display: inline-flex; align-items: center; flex: none; }
-.ptop-sep { color: var(--muted); padding: 0 1px; font-size: 15px; }
+.ptop-sep { color: var(--muted); padding: 0 1px; font-size: 16px; }
 .ptop-crumb { border: none; background: none; color: var(--muted); font: 500 14px var(--font); padding: 8px 6px; border-radius: 8px; cursor: pointer; transition: color .2s; }
-.ptop-crumb.current { color: var(--text); font-weight: 650; font-size: 15px; }
+.ptop-crumb.current { color: var(--text); font-weight: 650; font-size: 16px; }
 .ptop-model { flex: none; display: flex; align-items: center; gap: 6px; height: 34px; padding: 0 11px 0 9px; border-radius: 16px; border: .5px solid var(--line); background: color-mix(in srgb, var(--text) 8%, transparent); color: var(--text); font: 650 12px var(--font); letter-spacing: .02em; cursor: pointer; transition: transform .15s, background .2s; }
 .ptop-model:active { transform: scale(.94); }
 .ptop-dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; } .ptop-dot.big { width: 14px; height: 14px; flex: none; margin-top: 3px; }
@@ -35,7 +35,7 @@
 .msheet { position: fixed; z-index: 81; left: 8px; right: 8px; bottom: calc(env(safe-area-inset-bottom, 0px) + 8px); padding: 10px 14px 16px; border-radius: 26px; background: color-mix(in srgb, var(--glass) 96%, transparent);
   backdrop-filter: blur(30px) saturate(190%); -webkit-backdrop-filter: blur(30px) saturate(190%); border: .5px solid var(--line); box-shadow: 0 -8px 40px rgba(0,0,0,.35); animation: sheetUp .32s cubic-bezier(.2,.8,.2,1) both; }
 .msheet .grabber { display: block; width: 38px; height: 5px; border-radius: 3px; background: color-mix(in srgb, var(--text) 25%, transparent); margin: 2px auto 10px; }
-.msheet h2 { font-size: 17px; font-weight: 700; margin: 0 4px 10px; }
+.msheet h2 { font-size: 16px; font-weight: 700; margin: 0 4px 10px; }
 .mcards { display: grid; gap: var(--vs-space-2, 8px); }
 .mcard { display: flex; align-items: flex-start; gap: var(--vs-space-3, 12px); text-align: left; padding: 14px; border-radius: 16px; border: 1.5px solid var(--line); background: color-mix(in srgb, var(--text) 5%, transparent); color: var(--text); font: 400 14px var(--font); cursor: pointer; transition: transform .15s, border-color .2s, background .2s; }
 .mcard:active { transform: scale(.98); } .mcard.on { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, transparent); }
@@ -58,7 +58,7 @@
 .pact:active { transform: scale(.94); background: color-mix(in srgb, var(--accent) 22%, transparent); }
 
 /* study sheet */
-.study { gap: 6px; } .study-label { font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .09em; color: var(--muted); margin: 8px 2px 2px; }
+.study { gap: 6px; } .study-label { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .09em; color: var(--muted); margin: 8px 2px 2px; }
 .hscroll { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; padding: 2px 2px 4px; margin: 0 -14px; padding-left: 14px; padding-right: 14px; }
 .hscroll::-webkit-scrollbar { display: none; } .hscroll .chip { flex: none; }
 .chip.on { background: var(--accent); color: #fff; border-color: transparent; }
@@ -70,7 +70,7 @@
 .study-card { display: grid; gap: var(--vs-space-1, 4px); padding: 14px; margin-top: 8px; border-radius: 16px; background: color-mix(in srgb, var(--text) 7%, transparent); animation: sheetUp .25s ease both; }
 .study-card-head { display: flex; align-items: center; gap: 9px; } .study-card-head strong { font-size: 18px; }
 .study-hint { text-align: center; margin: 10px 0 2px; }
-.study-test { display: flex; align-items: center; justify-content: center; gap: var(--vs-space-2, 8px); margin-top: 10px; min-height: 46px; border-radius: 12px; border: none; background: var(--accent); color: #fff; font: 650 15px var(--font); cursor: pointer; }
+.study-test { display: flex; align-items: center; justify-content: center; gap: var(--vs-space-2, 8px); margin-top: 10px; min-height: 46px; border-radius: 12px; border: none; background: var(--accent); color: #fff; font: 650 16px var(--font); cursor: pointer; }
 .study-test:active { transform: scale(.98); }
 .more-list button { display: flex; justify-content: space-between; align-items: center; } .more-list button em { font-style: normal; color: var(--accent); font-size: var(--vs-fs-sm, 13px); font-weight: 600; }
 @media (prefers-reduced-motion: reduce) { .app.phone, .sheet, .peek, .msheet, .msheet-backdrop, .study-card { animation: none; } }

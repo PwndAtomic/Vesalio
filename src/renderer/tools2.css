@@ -2,15 +2,15 @@
    Corners, spacing and type use the shared tokens of theme/theme.ts (--vs-*), each with the old value as fallback. */
 .tools-panel { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--vs-space-2, 8px); align-content: start; box-sizing: border-box; width: 100%; max-width: 100%; min-height: 0; max-height: 100%; padding: var(--vs-space-3, 12px); overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
 .tools-panel > * { min-width: 0; margin: 0; }
-.tools-panel > h2 { margin: 0 2px 2px; font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.tools-panel > h2 { margin: 0 2px 2px; font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
 .tools-panel .sub { margin: 2px 2px 4px; font-size: var(--vs-fs-xs, 12px); color: var(--muted); }
-.tools-panel .small { font-size: 12.5px; }
+.tools-panel .small { font-size: 13px; }
 
 /* a row: text on the left, the control on the right */
-.tools-panel .row, .tools-panel label.row { display: flex; align-items: center; justify-content: space-between; gap: var(--vs-space-3, 12px); box-sizing: border-box; width: 100%; min-height: 40px; margin: 0; padding: 6px 12px; border-radius: var(--vs-radius-md, 12px); background: color-mix(in srgb, var(--text) 6%, transparent); font-size: 13.5px; line-height: 1.3; cursor: pointer; }
+.tools-panel .row, .tools-panel label.row { display: flex; align-items: center; justify-content: space-between; gap: var(--vs-space-3, 12px); box-sizing: border-box; width: 100%; min-height: 40px; margin: 0; padding: 6px 12px; border-radius: var(--vs-radius-md, 12px); background: color-mix(in srgb, var(--text) 6%, transparent); font-size: 14px; line-height: 1.3; cursor: pointer; }
 .tools-panel .row > input[type="checkbox"] { order: 2; margin: 0 0 0 auto; }
 .tools-panel .row > select { order: 2; margin-left: auto; }
-.tools-panel .row.small { min-height: 34px; font-size: 12.5px; }
+.tools-panel .row.small { min-height: 34px; font-size: 13px; }
 .tools-panel .row.col { flex-direction: column; align-items: stretch; justify-content: flex-start; gap: 6px; padding: 8px 12px 10px; cursor: default; }
 .tools-panel .row.col > input[type="range"] { width: 100%; margin: 0; }
 .tools-panel select { min-height: 34px; max-width: 150px; padding: 4px 10px; border-radius: 8px; border: 1px solid var(--line); background: color-mix(in srgb, var(--text) 6%, transparent); color: var(--text); font: inherit; }
@@ -18,9 +18,9 @@
 
 /* groups */
 .tools-panel fieldset, .tools-panel details { box-sizing: border-box; display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; width: 100%; min-width: 0; margin: 0; padding: 8px 10px 10px; border: .5px solid var(--line); border-radius: 12px; background: color-mix(in srgb, var(--text) 4%, transparent); }
-.tools-panel legend { padding: 0 6px; font-size: 11px; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; color: var(--muted); }
-.tools-panel legend label { display: inline-flex; align-items: center; gap: var(--vs-space-2, 8px); cursor: pointer; text-transform: none; letter-spacing: 0; font-size: 13.5px; font-weight: 600; color: var(--text); }
-.tools-panel summary { display: flex; align-items: center; min-height: 34px; cursor: pointer; font-weight: 600; font-size: 13.5px; list-style: none; }
+.tools-panel legend { padding: 0 6px; font-size: 12px; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; color: var(--muted); }
+.tools-panel legend label { display: inline-flex; align-items: center; gap: var(--vs-space-2, 8px); cursor: pointer; text-transform: none; letter-spacing: 0; font-size: 14px; font-weight: 600; color: var(--text); }
+.tools-panel summary { display: flex; align-items: center; min-height: 34px; cursor: pointer; font-weight: 600; font-size: 14px; list-style: none; }
 .tools-panel summary::-webkit-details-marker { display: none; }
 .tools-panel summary::after { content: "\203A"; margin-left: auto; color: var(--muted); font-size: 18px; transition: transform .2s; }
 .tools-panel details[open] > summary::after { transform: rotate(90deg); }

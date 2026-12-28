@@ -18,7 +18,7 @@
 /* group titles sit inside their card, on the same line as the row text (the browser drew them on the border, off to one side) */
 .tools-panel fieldset { padding: 8px 10px 10px; }
 .tools-panel fieldset > legend { float: left; width: 100%; box-sizing: border-box; margin: 0; padding: 2px 2px 4px; }
-.tools-panel legend:not(:has(label)) { font-size: 11px; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; color: var(--muted); }
+.tools-panel legend:not(:has(label)) { font-size: 12px; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; color: var(--muted); }
 /* a group with a switch in its title (for example Cross-section): text on the left, switch on the right, like every other row */
 .tools-panel legend label { display: flex; flex-direction: row-reverse; align-items: center; justify-content: space-between; gap: var(--vs-space-3, 12px); width: 100%; min-height: 34px; }
 .tools-panel details { padding: 4px 10px 8px; }

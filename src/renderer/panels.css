@@ -10,7 +10,7 @@
 .left-panel .layer-head { display: flex !important; align-items: center; flex-wrap: nowrap; gap: 10px; width: 100%; box-sizing: border-box; }
 .left-panel .layer-head > input[type="checkbox"] { flex: none; }
 .left-panel .layer-title { flex: 1 1 0; min-width: 0; display: block; font-size: var(--vs-fs-md, 14px); line-height: 1.25; overflow-wrap: normal; word-break: normal; hyphens: none; }
-.left-panel .layer-title small { display: block; font-size: 11.5px; line-height: 1.25; overflow-wrap: normal; word-break: normal; }
+.left-panel .layer-title small { display: block; font-size: 12px; line-height: 1.25; overflow-wrap: normal; word-break: normal; }
 .left-panel .layer-head .mini { flex: none; width: 34px !important; min-width: 34px !important; max-width: 34px; height: 30px; padding: 0 !important; margin-left: auto; display: grid; place-items: center; }
 .left-panel .layer-row > input[type="range"] { width: 100%; box-sizing: border-box; }
 .left-panel .layer-meta, .left-panel .layer-reason, .left-panel .depth { overflow-wrap: break-word; word-break: normal; }
