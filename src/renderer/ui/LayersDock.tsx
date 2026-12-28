@@ -1,7 +1,7 @@
 // The Layers dock: the layers get their own panel on the right of the screen (browser PC layout), next to the controls of the right dock, instead of being a tab of the left panel.
 // The Layers button of the rail opens and closes it; the choice is remembered (localStorage osteo.ui.layersDock). It sits to the left of the right-hand controls (and of the info panel when that is open),
-// measured on screen a few times a second, so it never covers them. It starts closed.
-import { useEffect, useLayoutEffect, useState } from 'react';
+// measured on screen a few times a second. Only things in the RIGHT half of the window count for that, and the position is limited so the whole dock always stays on screen. It starts closed.
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import type { Bootstrap } from '../../shared/types';
 import type { Lang } from '../i18n';
 import type { ViewerEngine } from '../viewer/engine';
@@ -34,6 +34,7 @@ export function useLayersDock(): boolean {
 export function LayersDock({ lang, boot, engine, vs }: { lang: Lang; boot: Bootstrap; engine: ViewerEngine; vs: ViewerState | null }) {
   const isOpen = useLayersDock();
   const [right, setRight] = useState(24);
+  const box = useRef<HTMLElement>(null);
   const nl = lang === 'nl';
 
   useEffect(() => {
@@ -44,9 +45,14 @@ export function LayersDock({ lang, boot, engine, vs }: { lang: Lang; boot: Boots
   useLayoutEffect(() => {
     if (!isOpen) return;
     const measure = (): void => {
-      const lefts = Array.from(document.querySelectorAll('.web-right .web-card, .info-wrap')).map((e) => e.getBoundingClientRect()).filter((r) => r.width > 0 && r.height > 0).map((r) => r.left);
-      const l = lefts.length ? Math.min(...lefts) : window.innerWidth - 24;
-      setRight(Math.max(8, Math.round(window.innerWidth - l + 12)));
+      const iw = window.innerWidth;
+      const w = box.current?.offsetWidth ?? 320;
+      const lefts = Array.from(document.querySelectorAll('.web-right .web-card, .info-wrap'))
+        .map((e) => e.getBoundingClientRect())
+        .filter((r) => r.width > 0 && r.height > 0 && r.left > iw * 0.5) // only what really sits on the right
+        .map((r) => r.left);
+      const wanted = Math.round(iw - (lefts.length ? Math.min(...lefts) : iw - 24) + 12);
+      setRight(Math.max(8, Math.min(wanted, iw - w - 8))); // never so far that the dock leaves the screen
     };
     measure();
     const id = window.setInterval(measure, 500);
@@ -56,7 +62,7 @@ export function LayersDock({ lang, boot, engine, vs }: { lang: Lang; boot: Boots
 
   if (!isOpen) return null;
   return (
-    <aside className="web-layers-dock glass" style={{ right }} aria-label={nl ? 'Lagen' : 'Layers'}>
+    <aside ref={box} className="web-layers-dock glass" style={{ right }} aria-label={nl ? 'Lagen' : 'Layers'}>
       <header className="web-layers-head">
         <h3>{nl ? 'Lagen' : 'Layers'}</h3>
         <IconButton icon="x" label={nl ? 'Sluiten' : 'Close'} onClick={toggleLayersDock} />
