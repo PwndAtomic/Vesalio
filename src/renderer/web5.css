@@ -1,4 +1,5 @@
-/* Browser version: the 3D window as in Anatomy Studio. Light: paper stage with a soft gradient (white centre, warm grey edges). Dark: charcoal with a lighter centre. */
+/* Browser version: the 3D window as in Anatomy Studio. Light: paper stage with a soft gradient (white centre, warm grey edges). Dark: charcoal with a lighter centre.
+   Type uses the shared tokens of theme/theme.ts (--vs-*), each with the old value as fallback. */
 :root[data-theme="light"] .app:not(.phone) .stage { background: #fbfbfa; }
 :root[data-theme="light"] .app:not(.phone) .stage::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: radial-gradient(ellipse at 53% 47%, #ffffff 0%, #ffffff 21%, #f0efeb 100%); mix-blend-mode: multiply; }
 :root[data-theme="light"] .app:not(.phone) .stage::after { box-shadow: none; opacity: .42; }
@@ -16,7 +17,7 @@
 /* Labels stay out from under the rail, the panel on the left and the dock on the right (read by labels.ts) */
 .app:not(.phone) .label-host { --lab-left: 76px; --lab-right: 140px; }
 .app:not(.phone) .body:has(.sidebar) .label-host { --lab-left: 340px; }
-.app:not(.phone) .osteo-label, .app:not(.phone) .hover-tag { height: 24px; line-height: 22px; font-size: 12px; border-radius: 12px; padding: 0 10px; box-shadow: 0 2px 8px rgba(0, 0, 0, .18); }
+.app:not(.phone) .osteo-label, .app:not(.phone) .hover-tag { height: 24px; line-height: 22px; font-size: var(--vs-fs-xs, 12px); border-radius: var(--vs-radius-md, 12px); padding: 0 10px; box-shadow: 0 2px 8px rgba(0, 0, 0, .18); }
 .app:not(.phone) .label-line { stroke-width: 1; opacity: .55; }
 
 /* Anatomy Standard pictures: the enlarged picture fits the whole window first (zoom buttons then enlarge it) */
