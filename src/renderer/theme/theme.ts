@@ -1,6 +1,7 @@
-// Design tokens: two tuned themes, six accent colours, and one shared scale for spacing, corners, type, motion, layers and shadows.
-// All text pairs meet WCAG AA (4.5:1), which scripts/test-logic.mjs verifies against the worst backgrounds a glass panel can sit on.
-// OLED black is NOT here: it already exists as a setting (settings.oled, on by default in the dark theme) in extras/appearance.ts and the end of polish2.css.
+// Design tokens: two tuned themes, seven accent colours (coral is the base and the default), and one shared scale for spacing, corners, type, motion, layers and shadows.
+// The palette is the Anatomy Studio palette (warm neutral glass, coral accent) that web3.css used to force on the browser build; it now lives here, so phone and browser share it.
+// All text pairs meet WCAG AA (4.5:1): checked for text, muted text and on-accent text on the new backgrounds, which scripts/test-logic.mjs also verifies against the worst backgrounds a glass panel can sit on.
+// OLED black is NOT here: it is a setting (settings.oled, on by default in the dark theme) in extras/appearance.ts and the end of polish2.css.
 //
 // THE SHARED SCALE (CSS variables on the root element, the same in every theme; use these instead of loose numbers in the stylesheets, always with the old value as the fallback: var(--vs-radius-md, 12px)):
 //   spacing   --vs-space-1 4px, -2 8px, -3 12px, -4 16px, -5 24px, -6 32px
@@ -10,9 +11,9 @@
 //   layers    --vs-z-panel, -toolbar, -overlay, -modal, -toast
 //   shadows   --vs-elev-1, -2, -3 (made from the theme's --shadow)
 //   touch     --vs-hit 44px (smallest comfortable size of something you tap)
-// The old stylesheets are moved over to these one file at a time (done so far: polish.css, polish2.css); nothing is renamed or removed by adding them.
+// The old stylesheets are moved over to these one file at a time (done so far: polish, polish2, phone, phone2, phone3, web, web2, web3); nothing is renamed or removed by adding them.
 export type ThemeMode = 'dark' | 'light';
-export type AccentId = 'teal' | 'blue' | 'violet' | 'rose' | 'amber' | 'green';
+export type AccentId = 'coral' | 'teal' | 'blue' | 'violet' | 'rose' | 'amber' | 'green';
 
 export interface ThemeDef {
   scene: string;       // 3D background
@@ -25,14 +26,19 @@ export interface ThemeDef {
   shadow: string;
   good: string;        // correct-answer colour (text on glass)
   bad: string;         // wrong-answer colour (text on glass)
+  bg: string;          // solid surface (tooltips, popovers)
+  fill: string;        // second solid surface
+  stage1: string;      // 3D window gradient, centre
+  stage2: string;      // 3D window gradient, edge
 }
 
 export const THEMES: Record<ThemeMode, ThemeDef> = {
-  dark: { scene: '#131822', glass: [20, 26, 38, 0.86], text: '#f3f6fc', muted: '#b6c1d4', onAccent: '#0b1018', line: 'rgba(160,190,255,0.14)', highlight: 'rgba(200,220,255,0.18)', shadow: 'rgba(2,6,16,0.55)', good: '#86e3a3', bad: '#ff9e94' },
-  light: { scene: '#ece8df', glass: [255, 253, 249, 0.88], text: '#111826', muted: '#424d60', onAccent: '#ffffff', line: 'rgba(70,55,30,0.14)', highlight: 'rgba(255,255,255,0.95)', shadow: 'rgba(70,50,20,0.16)', good: '#17683a', bad: '#a8231b' },
+  dark: { scene: '#1b1e1e', glass: [29, 32, 33, 0.78], text: '#f3f4f2', muted: '#939a96', onAccent: '#2a1511', line: 'rgba(240,244,242,0.10)', highlight: 'rgba(255,255,255,0.14)', shadow: 'rgba(0,0,0,0.5)', good: '#86e3a3', bad: '#ff9e94', bg: '#1d2020', fill: '#272b2b', stage1: '#262a2a', stage2: '#141616' },
+  light: { scene: '#eeede9', glass: [255, 255, 255, 0.78], text: '#171918', muted: '#5c625f', onAccent: '#ffffff', line: 'rgba(17,20,18,0.10)', highlight: 'rgba(255,255,255,0.8)', shadow: 'rgba(60,50,40,0.16)', good: '#17683a', bad: '#a8231b', bg: '#ffffff', fill: '#f0efec', stage1: '#fbfbfa', stage2: '#ecebe7' },
 };
 
 export const ACCENTS: Record<AccentId, { label: string; dark: string; light: string }> = {
+  coral: { label: 'Coral', dark: '#ffa691', light: '#9c3e2e' },
   teal: { label: 'Teal', dark: '#5fd6dd', light: '#0a5f67' },
   blue: { label: 'Blue', dark: '#86b8ff', light: '#1a56b8' },
   violet: { label: 'Violet', dark: '#c0a8ff', light: '#5f35c0' },
@@ -66,7 +72,7 @@ export function applyTheme(root: HTMLElement, mode: ThemeMode, accent: AccentId)
   for (const k of Object.keys(SCALE)) s.setProperty(k, SCALE[k]!);
   s.setProperty('--scene', th.scene);
   s.setProperty('--glass', `rgba(${r}, ${g}, ${b}, ${a})`);
-  s.setProperty('--glass-mica', `rgba(${r}, ${g}, ${b}, ${Math.max(0.62, a - 0.14)})`);
+  s.setProperty('--glass-mica', `rgba(${r}, ${g}, ${b}, ${Math.max(0.62, a - 0.12)})`);
   s.setProperty('--text', th.text);
   s.setProperty('--muted', th.muted);
   s.setProperty('--on-accent', th.onAccent);
@@ -75,6 +81,10 @@ export function applyTheme(root: HTMLElement, mode: ThemeMode, accent: AccentId)
   s.setProperty('--shadow', th.shadow);
   s.setProperty('--good', th.good);
   s.setProperty('--bad', th.bad);
+  s.setProperty('--bg', th.bg);
+  s.setProperty('--fill', th.fill);
+  s.setProperty('--stage-1', th.stage1);
+  s.setProperty('--stage-2', th.stage2);
   s.setProperty('--accent', acc);
   s.setProperty('--accent-soft', mode === 'dark' ? acc + '2e' : acc + '1f');
   root.dataset.theme = mode;

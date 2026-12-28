@@ -8,7 +8,7 @@ import { SafeJsonStore, type Recovery } from './safeStore';
 import type { Settings } from '../shared/types';
 
 const DEFAULTS: Settings = {
-  language: 'nl', theme: 'system', nameDisplay: 'both', backdrop: 'mica', accent: 'teal', reduceMotion: 'system', onboardingDone: false, pronunciation: true,
+  language: 'nl', theme: 'system', nameDisplay: 'both', backdrop: 'mica', accent: 'coral', reduceMotion: 'system', onboardingDone: false, pronunciation: true,
   quality: 'high', sounds: false, showFps: false, parallax: true, cursorGlow: true, preloadAll: true, qualityDefaultV2: true,
 };
 const stateFile = () => path.join(dirs.settings, 'window-state.json');

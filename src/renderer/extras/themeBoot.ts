@@ -20,7 +20,7 @@ function migrateTheme(): void {
 
 function paintAccent(s?: Record<string, unknown> | null): void {
   const o = s ?? read();
-  const id = (typeof o.accent === 'string' && o.accent in ACCENTS ? o.accent : 'teal') as AccentId;
+  const id = (typeof o.accent === 'string' && o.accent in ACCENTS ? o.accent : 'coral') as AccentId;
   const mode = document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
   const hex = ACCENTS[id][mode];
   const css = `html, html * { --accent: ${hex} !important; --accent-soft: ${hex}${mode === 'dark' ? '2e' : '1f'} !important; }`;

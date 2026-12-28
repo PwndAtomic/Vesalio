@@ -69,7 +69,7 @@ export interface LayerInfo {
   structures: Structure[];
 }
 
-export type AccentName = 'teal' | 'blue' | 'violet' | 'rose' | 'amber' | 'green';
+export type AccentName = 'coral' | 'teal' | 'blue' | 'violet' | 'rose' | 'amber' | 'green';
 
 export interface AsTerm { latin: string; english: string }
 export interface AsSection { caption: string; bodyPart: string | null; terms: AsTerm[] }

@@ -14,7 +14,7 @@ try { if (localStorage.getItem('osteo.webLight') !== '1') { const s = JSON.parse
 
 // iPhone 14 Pro: 6 GB RAM and a web view with its own memory limit, so layers load on demand (not all at once) by default.
 const DEFAULT_SETTINGS: Settings = {
-  language: 'nl', theme: 'light', nameDisplay: 'both', backdrop: 'none', accent: 'teal', reduceMotion: 'system', onboardingDone: false, pronunciation: true,
+  language: 'nl', theme: 'light', nameDisplay: 'both', backdrop: 'none', accent: 'coral', reduceMotion: 'system', onboardingDone: false, pronunciation: true,
   quality: 'balanced', sounds: false, showFps: false, parallax: false, cursorGlow: false, preloadAll: false, qualityDefaultV2: true,
 };
 
