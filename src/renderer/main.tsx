@@ -21,6 +21,7 @@ import './tools2.css'; // the Tools panel: grouped cards and switches (after eve
 import './align.css'; // alignment pass over the whole interface
 import './polish2.css'; // polish pass: shared rules, themes, accessibility
 import './switches.css'; // one on/off switch design
+import './roomy.css'; // the roomy view mode (compact is in polish2.css)
 import './panels.css'; // left layer list and right info panel: whole words, no sideways scrolling
 import './crumbs.css'; // location bar: the most precise place in full, earlier levels behind an arrow
 import './standalone.css'; // home-screen web app: no rubber-band scrolling (last)
