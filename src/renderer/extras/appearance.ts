@@ -1,5 +1,5 @@
-// Appearance settings: OLED black (on by default in the dark theme) and compact layout (two switches in Settings, saved as settings.oled and settings.compact).
-// They change classes on <html> (see polish2.css); OLED also paints the 3D background black through window.__vesalioEngine.
+// Appearance settings: OLED black (on by default in the dark theme) and the view mode: compact, normal or roomy (saved as settings.oled and settings.density; settings.compact is kept in sync for older saves).
+// They change classes on <html> (see polish2.css): compact, roomy and oled; OLED also paints the 3D background black through window.__vesalioEngine.
 // Without OLED the 3D background takes the scene colour of the palette in theme/theme.ts (THEMES), so the viewer matches the panels around it.
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { THEMES } from '../theme/theme';
@@ -14,8 +14,10 @@ export function startAppearance(): void {
     let o = s;
     if (!o) { try { o = JSON.parse(localStorage.getItem('osteo.settings') || '{}') as Record<string, unknown>; } catch { o = {}; } }
     oled = o.oled !== false; // not set yet = on; only an explicit off turns it off
+    const density = o.density === 'compact' || o.density === 'roomy' || o.density === 'normal' ? o.density : (o.compact ? 'compact' : 'normal'); // older saves only know compact
     root.classList.toggle('oled', oled);
-    root.classList.toggle('compact', !!o.compact);
+    root.classList.toggle('compact', density === 'compact');
+    root.classList.toggle('roomy', density === 'roomy');
   };
 
   // the 3D background follows: black in OLED mode (dark theme only), otherwise the scene colour of the palette

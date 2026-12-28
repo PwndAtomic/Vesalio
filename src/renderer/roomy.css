@@ -1,0 +1,10 @@
+/* Design system phase 5: the ROOMY view mode (html.roomy, Settings > Density). Compact is in polish2.css; normal is simply no class.
+   Roomy gives rows, chips and lists more air: for people who tap with a thumb on a big screen, or who like it calm. Every value is on the 4 px grid, nothing changes the font size
+   (text size is its own setting). It only widens the paddings of the rows that compact narrows, so the three modes are three steps of the same thing. */
+html.roomy .form-row { padding-block: 12px; }
+html.roomy .layer-row { padding: 12px 12px !important; }
+html.roomy .chip { padding-inline: 16px; }
+html.roomy .tools-panel .row, html.roomy .tools-panel label.row { padding-block: 12px; }
+html.roomy .structure-list button, html.roomy .pop-row { padding-block: 12px; }
+html.roomy .app.phone .modal .form-row, html.roomy .app.phone .modal label.form-row { padding-block: 16px !important; min-height: 60px; }
+html.roomy .app.phone .tools-panel .row, html.roomy .app.phone .tools-panel label.row { min-height: 56px; }
