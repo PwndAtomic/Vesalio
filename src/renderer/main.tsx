@@ -50,7 +50,7 @@ const idle = (fn: () => void): void => {
   const w = window as Window & { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number };
   if (w.requestIdleCallback) w.requestIdleCallback(fn, { timeout: 3000 }); else window.setTimeout(fn, 1200);
 };
-idle(() => { startProfile(); startUpdates(); startZoomSettings(); startInstallHint(); }); // anonymous statistics, update check, zoom speed, home-screen hint on iPhone
+idle(() => { startProfile(); startUpdates(); startZoomSettings(); startInstallHint(); void import('./extras/rate').then((m) => m.startRatePrompt()); }); // anonymous statistics, update check, zoom speed, home-screen hint on iPhone
 
 // Study+ is a separate part of the code, loaded the first time it is opened (button in the Extra menu or Ctrl+Shift+L).
 let studyLoading = false;

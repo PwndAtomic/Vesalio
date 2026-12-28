@@ -76,6 +76,11 @@ export function SettingsDialog({ lang, settings, dark, update, onClose, onToast,
           <button className="chip" onClick={async () => { const p = await window.osteo.exportProgress(); if (p) onToast(`${t(lang, 'exportedTo')} ${p}`); }}>{t(lang, 'exportProgress')}</button>
           <button className="chip" onClick={async () => { const r = await window.osteo.importProgress(); if (r.ok && r.progress) { onProgress(r.progress); onToast(t(lang, 'importedOk')); } else if (r.message !== 'cancelled') onToast(`${t(lang, 'importFailed')}: ${r.message}`); }}>{t(lang, 'importProgress')}</button></span></div>
         <div className="form-row danger-zone"><span>{t(lang, 'resetApp')}</span><button className="chip danger" onClick={() => void window.osteo.resetApp()}>{t(lang, 'resetApp')}</button></div>
+        <h4>{nl ? 'Delen en feedback' : 'Share and feedback'}</h4>
+        <div className="form-row"><span>{nl ? 'Wat vind je van de app?' : 'What do you think of the app?'}</span><span className="btn-row">
+          <button className="chip" onClick={() => { onClose(); void import('../extras/rate').then((m) => m.openRate()); }}>{nl ? 'Beoordelen' : 'Rate'}</button>
+          <button className="chip" onClick={() => { onClose(); void import('../extras/feedback').then((m) => m.openFeedback()); }}>{nl ? 'Feedback sturen' : 'Send feedback'}</button>
+          <button className="chip" onClick={() => { void import('../extras/rate').then((m) => m.shareApp()); }}>{nl ? 'App delen' : 'Share the app'}</button></span></div>
         <div className="modal-foot"><button className="primary" onClick={onClose}>{t(lang, 'doneWord')}</button></div>
       </div>
     </div>

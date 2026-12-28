@@ -1,0 +1,13 @@
+/* The rating popup (rate.tsx): a small card in the corner, above the phone's bottom bar. */
+.rt-pop { position: fixed; right: 16px; bottom: calc(env(safe-area-inset-bottom, 0px) + 16px); z-index: 1300; width: min(340px, calc(100vw - 24px)); padding: 16px 16px 14px; border-radius: 16px; box-shadow: 0 10px 34px rgba(0, 0, 0, .4); animation: rt-in .25s ease-out; }
+.rt-pop h3 { margin: 0 26px 8px 0; font-size: 16px; }
+.rt-x { position: absolute; top: 8px; right: 10px; background: none; border: 0; color: inherit; font-size: 22px; line-height: 1; padding: 4px 6px; }
+.rt-stars { display: flex; gap: 4px; margin: 4px 0 6px; }
+.rt-star { background: none; border: 0; font-size: 32px; line-height: 1; padding: 2px 4px; color: color-mix(in srgb, currentColor 35%, transparent); }
+.rt-star.on { color: #f5b301; }
+.rt-note { margin: 4px 0 0; font-size: 13px; opacity: .85; }
+.rt-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.rt-toast { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(env(safe-area-inset-bottom, 0px) + 90px); z-index: 1400; max-width: calc(100vw - 24px); padding: 10px 14px; border-radius: 12px; background: rgba(20, 24, 32, .94); color: #fff; font-size: 14px; }
+@media (max-width: 760px) { .rt-pop { left: 12px; right: 12px; width: auto; bottom: calc(env(safe-area-inset-bottom, 0px) + 76px); } }
+@keyframes rt-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .rt-pop { animation: none; } }
