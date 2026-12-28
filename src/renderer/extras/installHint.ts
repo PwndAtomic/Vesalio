@@ -52,7 +52,7 @@ function message(k: Kind): string {
 function count(name: string): void { void import('../profile').then((m) => m.track(name)).catch(() => undefined); }
 
 function show(k: Kind): void {
-  if (document.querySelector('.inst-card')) return;
+  if (document.querySelector('.inst-card, .tr3-root')) return;
   const card = document.createElement('div');
   card.className = 'inst-card';
   card.setAttribute('role', 'status');
