@@ -3,6 +3,21 @@ export interface Release { v: string; date: string; nl: string[]; en: string[] }
 
 export const CHANGELOG: Release[] = [
   {
+    v: '1.8.4', date: '2026-12-28',
+    nl: [
+      'Veel kleinere modelbestanden: de BodyParts3D-modellen zijn ongeveer 80% kleiner, dus alles laadt sneller en kost minder data.',
+      'Alles opslaan voor offline gebruik werkt weer en bewaart alleen het anatomiemodel dat je gebruikt.',
+      'Study+: de toetsen en oefenkaarten gebruiken nu ook de spiergegevens (oorsprong, aanhechting, werking, innervatie).',
+      'Telefoon: de knoppen Markeer in 3D en de namen in het infopaneel doen weer iets.',
+    ],
+    en: [
+      'Much smaller model files: the BodyParts3D models are about 80% smaller, so everything loads faster and uses less data.',
+      'Save everything for offline use works again and only keeps the anatomy model you use.',
+      'Study+: the exams and practice cards now also use the muscle data (origin, insertion, action, innervation).',
+      'Phone: the Mark in 3D buttons and the names in the info panel work again.',
+    ],
+  },
+  {
     v: '1.8.3', date: '2026-12-27',
     nl: [
       'Beter voor iPad en andere tablets: grotere knoppen, geen zoom van de hele pagina, smallere zijpanelen als je het scherm rechtop houdt en een nette aanpassing na het draaien.',
