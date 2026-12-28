@@ -69,3 +69,18 @@
 :root[data-theme="light"] .app:not(.phone) .layer-row[data-layer="nerves"] { --glyph: #c9a227; }
 :root[data-theme="light"] .app:not(.phone) .layer-row[data-layer="organs"] { --glyph: #b0614f; }
 :root[data-theme="light"] .app:not(.phone) .layer-row[data-layer="vessels"] .layer-title::before { background: linear-gradient(90deg, #d63a26 50%, #3b5bb8 50%); }
+
+/* ---- touch targets: at least 44 x 44 px (--vs-hit) on touch screens (pointer: coarse).
+   Text buttons, chips, tabs, segmented buttons and the answer buttons of the small quiz sheet GROW to 44 px high (earlier fixed heights of 34-40 px lose, hence !important).
+   Small ICON buttons keep their look and get an invisible 44 x 44 px hit area around them, so the bars and sheets do not get taller:
+   top bar buttons, the model switch, back and close buttons, the Atlas arrows, the Cursus fold button, the zoom button on pictures, the colour swatches and the twisties of the tree.
+   Left as they are: the crumbs in the top bar (the bar is 46 px, a larger area would be clipped by its scrolling row), switches (the whole row is the target) and everything 44 px or more already. */
+@media (pointer: coarse) {
+  .chip, .segmented button, .tabs button, .tools-panel button, .atlas-seg button, .atlas-views button, select,
+  .app.phone .sheet.quiz .choice, .app.phone .sheet.quiz .primary, .app.phone .sheet.quiz .chip, .app.phone .peek-actions .chip { min-height: var(--vs-hit, 44px) !important; }
+  .ptop-btn, .ptop-model, .atlas-x, .atlas-nav button, .crs-fold, .swatch, .twisty { position: relative; }
+  .app.phone .peek .sheet-close { position: relative; }
+  .ptop-btn::before, .ptop-model::before, .atlas-x::before, .atlas-nav button::before, .crs-fold::before, .swatch::before, .twisty::before, .sheet-close::before, .as-zoom::before {
+    content: ""; position: absolute; left: 50%; top: 50%; width: var(--vs-hit, 44px); height: var(--vs-hit, 44px); transform: translate(-50%, -50%);
+  }
+}
