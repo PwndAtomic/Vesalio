@@ -1,8 +1,8 @@
 // The layer picker: a separate round button at the bottom left of the screen (browser PC layout). Press it and the layers open in a small animated panel; choose a layer, a preset or solo and the panel closes itself.
-// The Layers button of the rail opens the same panel. It starts closed every time (nothing is remembered: it is a picker, not a dock).
+// It is the ONLY layers button: the Layers button of the rail is hidden (layersDock.css), unless the window is so low that this button would sit on the rail; then the script puts the class vs-fab-off on <html>,
+// this button hides and the rail button works again. It starts closed every time (nothing is remembered: it is a picker, not a dock).
 // NOTHING OVERLAPS: the panel is placed on screen where it touches no other part of the interface. The window is measured a few times a second (rail, left panel, Tools panel, top bar, right-hand controls, info panel,
 // Atlas and course panels, pop-ups, dialogs, the undo pill ...) and the panel goes above the button, or, when something is in the way, to the right of it, with a smaller height or width if needed.
-// When the button itself would sit on top of the rail (a very low window) it hides; the rail button still opens the panel.
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import type { Bootstrap } from '../../shared/types';
 import type { Lang } from '../i18n';
@@ -91,8 +91,11 @@ export function LayersDock({ lang, boot, engine, vs }: { lang: Lang; boot: Boots
 
   useEffect(() => {
     document.documentElement.classList.add('vs-layers-docked'); // the left panel then shows a note instead of its own Layers tab
-    return () => { document.documentElement.classList.remove('vs-layers-docked'); };
+    return () => { document.documentElement.classList.remove('vs-layers-docked', 'vs-fab-off'); };
   }, []);
+
+  // the rail button comes back only when this button has to hide
+  useEffect(() => { document.documentElement.classList.toggle('vs-fab-off', fabHidden); }, [fabHidden]);
 
   // open and close with an animation: mount first, show on the next frames; hide first, unmount when it has faded
   useEffect(() => {
