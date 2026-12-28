@@ -3,6 +3,7 @@
    Here the big design wins and only one knob is drawn. Loaded last.
    Phase 4 of the design system: on a computer there is now ONE size as well (40x24, knob 20 px) in the Tools panel, the quiz setup, dialogs and the right-hand menu (before: 38x22 in web2.css and 40x24 in tools2.css),
    switches show the same focus ring as every other control, and text fields and selects share one look (corner, border, fill, minimum height; 44 px on a touch screen).
+   Phase 9: one accent fill for every primary action (see the end of this file).
    The corner uses the shared token --vs-radius-pill of theme/theme.ts, with the old value as fallback. */
 
 /* phone: every switch is 51x31 with one 27 px white knob */
@@ -57,3 +58,13 @@
 @media (pointer: coarse) {
   .app :is(input[type="text"], input[type="search"], input[type="number"], input[type="email"], input[type="password"]) { min-height: var(--vs-hit, 44px) !important; }
 }
+
+/* ---- the primary action: ONE accent fill everywhere (phase 9). Before, the browser drew .primary as a plain ink colour (web3.css) and the phone as an accent gradient (phone style sheets).
+   Now: the accent colour, text in --on-accent (dark on the light accents of the dark theme, white on the dark accents of the light theme: both pass 4.5:1), no gradient, no border.
+   Secondary actions stay the quiet chips (a light fill, no accent), so the one important button of a screen is the only filled one. A disabled primary gets the one disabled look of polish2.css. */
+.primary, button.primary, .app .primary, .app.phone .primary, .app.phone .sheet .primary, .app:not(.phone) .primary {
+  background-color: var(--accent, #59d2e0) !important; background-image: none !important; color: var(--on-accent, #fff) !important; border-color: transparent !important;
+}
+.primary:hover:not(:disabled) { filter: brightness(1.07); }
+.primary:active:not(:disabled) { filter: brightness(.95); }
+.primary:focus-visible { outline: 2px solid var(--accent, #59d2e0); outline-offset: 2px; }
