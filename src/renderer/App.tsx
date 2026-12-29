@@ -417,7 +417,7 @@ export function App() {
           )}
           {report && !report.webgl && (
             <div className="stage-center"><EmptyState tone="danger" icon="chip" title={t(lang, 'gpuTitle')} text={t(lang, 'gpuText')}>
-              <div className="btn-row"><button className="chip" onClick={diag}>{t(lang, 'copyDiag')}</button><button className="chip" onClick={() => location.reload()}>↻</button></div>
+              <div className="btn-row"><button className="chip" onClick={diag}>{t(lang, 'copyDiag')}</button><button className="chip" onClick={() => location.reload()}>{lang === 'nl' ? 'Opnieuw proberen' : 'Try again'}</button></div>
             </EmptyState></div>
           )}
           {report?.webgl && skeletonMissing && (

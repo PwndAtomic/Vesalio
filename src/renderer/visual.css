@@ -17,6 +17,9 @@ html .app { border: 0 !important; box-shadow: none !important; outline: none !im
 html .app .stage, html .app:not(.phone) .stage { border-radius: 0 !important; box-shadow: none !important; border: 0 !important; margin: 0 !important; }
 html .app .stage > .viewer, html .viewer-canvas { border-radius: 0 !important; box-shadow: none !important; }
 
+/* Desktop uses an absolutely positioned stage. Preserve phone safe areas. */
+html .app:not(.phone) .stage { inset: 0 !important; }
+
 /* 2 */
 html .app:not(.phone) :is(.left-panel, .sidebar, .info-panel, .info-wrap, .tools-panel, .web-rail, .web-right .web-card, .web-layers-dock, .web-pop, .web-fly) { border-radius: var(--vs-radius-md, 8px) !important; }
 
@@ -50,6 +53,19 @@ html:has(.stage-center .empty-state.danger) :is(.stage-skeleton, .loading-bar, .
 html .stage-center:has(.empty-state.danger) { position: fixed !important; top: 0 !important; bottom: 0 !important; left: var(--vs-tb-l, 0px) !important; right: var(--vs-tb-r, 0px) !important; display: grid !important; place-items: center !important; padding: 24px !important; z-index: 5; }
 html .stage-center .empty-state.danger { max-width: min(480px, 100%) !important; margin: 0 auto !important; text-align: center; }
 
+/* A failed renderer cannot finish loading the layer list. Keep Help and Settings available. */
+html .app:has(.stage-center .empty-state.danger) .sidebar:has(.skeleton-wrap) { display: none !important; }
+html .stage-center:has(.empty-state.danger) {
+  grid-template-columns: minmax(0, 1fr);
+  overflow: auto;
+  align-items: safe center !important;
+  padding: max(16px, env(safe-area-inset-top)) 16px max(16px, env(safe-area-inset-bottom)) !important;
+}
+html .app:not(.phone) .stage-center:has(.empty-state.danger) { left: max(80px, var(--vs-tb-l, 0px)) !important; }
+html .stage-center .empty-state.danger p { line-height: 1.55; text-wrap: pretty; overflow-wrap: anywhere; }
+html .stage-center .empty-state.danger .btn-row { justify-content: center; gap: 8px; margin-top: 16px; }
+html .stage-center .empty-state.danger button { min-height: 36px; padding-inline: 16px; }
+
 /* 8 */
 html .modal h4 { margin: 20px 0 4px !important; font-size: 12px !important; font-weight: 600 !important; letter-spacing: .06em; text-transform: uppercase; color: var(--muted, #999) !important; }
 html .modal .form-row { background: transparent !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important; padding-block: 8px !important; }
@@ -71,3 +87,27 @@ html .shortcut-group > summary::after { content: ""; width: 7px; height: 7px; ma
 html .shortcut-group[open] > summary::after { transform: rotate(45deg); }
 html .shortcut-group > summary:focus-visible { outline: 2px solid var(--accent, #59d2e0); outline-offset: 2px; }
 html .shortcut-group + .shortcut-group { border-top: 0; }
+
+/* Keep the settings title and close action within reach while scrolling. */
+html .modal.wide:has(#settings-title) > .modal-head {
+  position: sticky; top: 0; z-index: 3; background: var(--bg);
+  padding-block: 8px; margin-block: 0 8px;
+}
+html .modal.wide:has(#settings-title) { scroll-padding-top: 64px; }
+html .modal.wide:has(#settings-title) .form-row { gap: 8px 16px; }
+html .modal.wide:has(#settings-title) .segmented { max-width: 100%; }
+html .modal.wide:has(#settings-title) .segmented button { min-height: 32px; white-space: normal; }
+@media (max-width: 520px) {
+  html .modal.wide:has(#settings-title) .form-row:has(.segmented) { flex-direction: column; align-items: stretch; }
+  html .modal.wide:has(#settings-title) .segmented button { flex: 1 1 auto; padding-inline: 8px !important; }
+}
+@media (pointer: coarse) {
+  html .modal.wide:has(#settings-title) .segmented button,
+  html .modal.wide:has(#settings-title) .modal-head .icon-btn,
+  html .shortcut-group > summary,
+  html .stage-center .empty-state.danger button { min-height: 44px; }
+  html .modal.wide:has(#settings-title) .modal-head .icon-btn { min-width: 44px; }
+}
+/* Keep transient feedback clear of the persistent privacy notice. */
+html body:has(.osp-note) .ex18-toast { top: calc(env(safe-area-inset-top, 0px) + 72px) !important; bottom: auto !important; }
+html body:has(.app.phone):has(.osp-note) .ex18-toast { top: auto !important; bottom: calc(env(safe-area-inset-bottom, 0px) + 80px) !important; }
