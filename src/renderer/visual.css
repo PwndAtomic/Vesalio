@@ -1,16 +1,21 @@
 /* VISUAL PASS (imported by extras/toolbarPlace.ts). Every rule starts with html and is !important, so it wins from the other style sheets whatever the order.
-   1. No big rounded frame: the app itself has square corners and no border or shadow (a rounded frame around the whole page that you see in a screenshot can also be the browser window).
+   1. No big rounded frame: the app and the stage (the 3D area) have square corners, no margin, no border and no shadow (a rounded frame around the whole page in a screenshot can also be the browser window).
    2. Side panels flatter: 8 px corners instead of 12.
    3. The info panel hides itself while nothing is selected (class vs-no-sel on <html>, set by extras/toolbarPlace.ts from the name in the info panel, .latin-name); the Info button of the rail is then disabled.
    4. Softer shadows: the elevation tokens are lighter; only floating things use them.
    5. One notification style: a small quiet chip (the same as the undo banner) for the short messages, the one-time privacy notice (.osp-note, made by profile.ts with its own colours) and neutral dialog buttons,
       with the accent colour only for the primary one.
    6. Onboarding (.onboarding, ui/Dialogs.tsx) and tours: no capitals, no letter spacing, no progress steps (.onboarding .steps).
-   7. The WebGL error screen (.stage-center .empty-state.danger, App.tsx): the loading panels are hidden and the message is centred in the free part of the window, between the side panels. */
+   7. The WebGL error screen (.stage-center .empty-state.danger, App.tsx): the loading panels are hidden and the message is centred in the free part of the window, between the side panels.
+   8. Settings as a calm list: category headings (h4) small and quiet, rows without lines or boxes, the choice groups (.segmented) flat text buttons with a tint for the chosen one instead of capsules, small flat buttons.
+   9. Statistics (Settings, Profile): the four tiles (.prof-tile) are flat, without a box of their own.
+   10. Shortcuts: groups that open on request (ui/Dialogs.tsx, .shortcut-group). */
 
 /* 1 */
 html, html body, html #root, html .app { border-radius: 0 !important; }
 html .app { border: 0 !important; box-shadow: none !important; outline: none !important; }
+html .app .stage, html .app:not(.phone) .stage { border-radius: 0 !important; box-shadow: none !important; border: 0 !important; margin: 0 !important; }
+html .app .stage > .viewer, html .viewer-canvas { border-radius: 0 !important; box-shadow: none !important; }
 
 /* 2 */
 html .app:not(.phone) :is(.left-panel, .sidebar, .info-panel, .info-wrap, .tools-panel, .web-rail, .web-right .web-card, .web-layers-dock, .web-pop, .web-fly) { border-radius: var(--vs-radius-md, 8px) !important; }
@@ -44,3 +49,25 @@ html :is(.onboarding .steps, [class*="onboard"] [class*="progress"], [class*="to
 html:has(.stage-center .empty-state.danger) :is(.stage-skeleton, .loading-bar, .web-layers-fab, .web-layers-dock) { display: none !important; }
 html .stage-center:has(.empty-state.danger) { position: fixed !important; top: 0 !important; bottom: 0 !important; left: var(--vs-tb-l, 0px) !important; right: var(--vs-tb-r, 0px) !important; display: grid !important; place-items: center !important; padding: 24px !important; z-index: 5; }
 html .stage-center .empty-state.danger { max-width: min(480px, 100%) !important; margin: 0 auto !important; text-align: center; }
+
+/* 8 */
+html .modal h4 { margin: 20px 0 4px !important; font-size: 12px !important; font-weight: 600 !important; letter-spacing: .06em; text-transform: uppercase; color: var(--muted, #999) !important; }
+html .modal .form-row { background: transparent !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important; padding-block: 8px !important; }
+html .modal .segmented { display: inline-flex; flex-wrap: wrap; gap: 2px; padding: 0 !important; border: 0 !important; background: transparent !important; border-radius: 0 !important; box-shadow: none !important; }
+html .modal .segmented button { border: 0 !important; border-radius: var(--vs-radius-sm, 6px) !important; background: transparent !important; box-shadow: none !important; color: var(--muted, #999) !important; padding: 4px 12px !important; }
+html .modal .segmented button:hover:not(.selected) { color: var(--text, #fff) !important; }
+html .modal .segmented button.selected { background: color-mix(in srgb, var(--text, #fff) 10%, transparent) !important; color: var(--text, #fff) !important; }
+html .modal .chip:not(.danger) { border: 0 !important; border-radius: var(--vs-radius-sm, 6px) !important; background: color-mix(in srgb, var(--text, #fff) 8%, transparent) !important; box-shadow: none !important; }
+html .modal .danger-zone { margin-top: 12px; }
+
+/* 9 */
+html .prof-tile { background: transparent !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important; padding: 4px 8px 4px 0 !important; }
+
+/* 10 */
+html .shortcut-groups { display: flex; flex-direction: column; gap: 2px; }
+html .shortcut-group > summary { display: flex; align-items: center; gap: 8px; min-height: 36px; cursor: pointer; list-style: none; font-weight: 600; font-size: 13px; }
+html .shortcut-group > summary::-webkit-details-marker { display: none; }
+html .shortcut-group > summary::after { content: ""; width: 7px; height: 7px; margin-left: auto; border-right: 1.5px solid var(--muted, #999); border-bottom: 1.5px solid var(--muted, #999); transform: rotate(-45deg); transition: transform var(--vs-dur-fast, 150ms); }
+html .shortcut-group[open] > summary::after { transform: rotate(45deg); }
+html .shortcut-group > summary:focus-visible { outline: 2px solid var(--accent, #59d2e0); outline-offset: 2px; }
+html .shortcut-group + .shortcut-group { border-top: 0; }

@@ -118,9 +118,12 @@ export function Onboarding({ lang, fullName, settings, dark, update, onDone }: O
   );
 }
 
-const SHORTCUTS: [string, Key][] = [
-  ['Ctrl+K', 'scPalette'], ['Ctrl+F', 'scSearch'], ['Alt+← / Alt+→', 'scBackFwd'], ['Home', 'scHome'], ['Esc', 'scEsc'], ['F11', 'scFullscreen'],
-  ['L', 'scLabels'], ['X', 'scXray'], ['F', 'scFav'], ['M', 'scLearned'], ['I', 'scInfo'], ['[', 'scLeft'], ['? / F1', 'scHelp'],
+// The shortcuts, grouped by kind; each group opens on request (the first one stays closed too, so the list is short).
+const SHORTCUT_GROUPS: [string, string, [string, Key][]][] = [
+  ['Navigatie', 'Navigation', [['Ctrl+K', 'scPalette'], ['Ctrl+F', 'scSearch'], ['Alt+← / Alt+→', 'scBackFwd'], ['Home', 'scHome'], ['Esc', 'scEsc']]],
+  ['Weergave', 'View', [['L', 'scLabels'], ['X', 'scXray'], ['I', 'scInfo'], ['[', 'scLeft'], ['F11', 'scFullscreen']]],
+  ['Leren', 'Learning', [['F', 'scFav'], ['M', 'scLearned']]],
+  ['Hulp', 'Help', [['? / F1', 'scHelp']]],
 ];
 
 export function ShortcutsDialog({ lang, onClose }: { lang: Lang; onClose: () => void }) {
@@ -130,7 +133,14 @@ export function ShortcutsDialog({ lang, onClose }: { lang: Lang; onClose: () => 
     <div className="modal-backdrop" onMouseDown={onClose}>
       <div ref={ref} className="modal glass" role="dialog" aria-modal="true" aria-labelledby="sc-title" onMouseDown={(e) => e.stopPropagation()}>
         <header className="modal-head"><h3 id="sc-title">{t(lang, 'shortcutsTitle')}</h3><button className="icon-btn" onClick={onClose} aria-label={t(lang, 'close')}><Icon name="close" /></button></header>
-        <dl className="shortcut-list">{SHORTCUTS.map(([k, d]) => <div key={k}><dt><kbd>{k}</kbd></dt><dd>{t(lang, d)}</dd></div>)}</dl>
+        <div className="shortcut-groups">
+          {SHORTCUT_GROUPS.map(([nlName, enName, items]) => (
+            <details key={enName} className="shortcut-group">
+              <summary>{lang === 'nl' ? nlName : enName}</summary>
+              <dl className="shortcut-list">{items.map(([k, d]) => <div key={k}><dt><kbd>{k}</kbd></dt><dd>{t(lang, d)}</dd></div>)}</dl>
+            </details>
+          ))}
+        </div>
       </div>
     </div>
   );
