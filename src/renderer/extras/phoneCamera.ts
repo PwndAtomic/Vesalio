@@ -7,6 +7,7 @@
 // 4. One double-tap handler: a double tap on a structure flies smoothly to its detail view (engine.focusDetail). The engine used to isolate the part (openApart); the Isolate button still does that.
 // 5. When a panel opens or closes, a subject that is now larger than the free space is zoomed out to 90% of it (not within 8 s of a manual zoom).
 // 6. A small reset button under the view cube puts the camera back on the whole body (phoneStart).
+// In landscape on a phone (short and wide) the panel stands at the side and the tab bar at the left, so nothing lies at the bottom: the free height is then the whole height below the top bar (phoneLayout.css).
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import * as THREE from 'three';
 import './phoneCamera.css';
@@ -14,14 +15,17 @@ import './phoneCamera.css';
 const SENS_KEY = 'osteo.zoomSens', FILL = 0.85, MANUAL_MS = 5000, REFIT_QUIET_MS = 8000, TOUCH_SPEED = 60;
 const isPhone = (): boolean => !!document.querySelector('.app.phone');
 const coarse = (): boolean => { try { return window.matchMedia('(pointer: coarse)').matches; } catch { return false; } };
+const landscape = (): boolean => { try { return window.matchMedia('(orientation: landscape) and (max-height: 520px)').matches; } catch { return false; } };
 const sens = (): number => { try { const v = Number(localStorage.getItem(SENS_KEY)); return v >= 0.5 && v <= 2 ? v : 1; } catch { return 1; } };
 const nl = (): boolean => (document.documentElement.lang || 'nl').toLowerCase().startsWith('nl');
 
-/** The free part of the screen, measured as PhoneChrome measures it: below the top bar, above the sheet, the card or the tab bar. */
+/** The free part of the screen, measured as PhoneChrome measures it: below the top bar, above the sheet, the card or the tab bar (in landscape: nothing at the bottom). */
 function free(): { top: number; bottom: number } {
   const bar = document.querySelector('.ptop') as HTMLElement | null, low = document.querySelector('.sheet, .peek') as HTMLElement | null, tab = document.querySelector('.tabbar') as HTMLElement | null;
+  const top = bar ? bar.getBoundingClientRect().bottom : 8;
+  if (landscape()) return { top, bottom: 0 };
   const bottom = low ? window.innerHeight - low.getBoundingClientRect().top : tab ? tab.getBoundingClientRect().height : 60;
-  return { top: bar ? bar.getBoundingClientRect().bottom : 8, bottom: Math.min(bottom, window.innerHeight * 0.62) };
+  return { top, bottom: Math.min(bottom, window.innerHeight * 0.62) };
 }
 
 let manualAt = 0;
@@ -129,11 +133,11 @@ function hook(e: any): void {
     e.invalidate();
   };
 
-  // ---- 5. a panel opens or closes: the subject must still fit the free space
+  // ---- 5. a panel opens or closes: the subject must still fit the free space (in landscape the bottom is free: PhoneChrome measures the side panel as a bottom sheet, so it is told 0)
   let fitTimer = 0;
   const setInsets0 = e.setViewInsets.bind(e);
   e.setViewInsets = (top: number, bottom: number) => {
-    setInsets0(top, bottom);
+    setInsets0(top, isPhone() && landscape() ? 0 : bottom);
     window.clearTimeout(fitTimer);
     fitTimer = window.setTimeout(() => {
       if (!isPhone() || e.studyOn || Date.now() - manualAt < REFIT_QUIET_MS) return;
