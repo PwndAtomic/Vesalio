@@ -1,27 +1,36 @@
-/* CONTROLS LIKE PROFESSIONAL 3D SOFTWARE. Loaded after calm.css (main.tsx). Fewer visible controls, not fewer features.
-   1. TOOLBARS: no outlined single buttons; flat neutral buttons in one grouped bar (the rail on the left, the viewer tools at the bottom).
-   2. THE BOTTOM VIEWER TOOLBAR: the display card of the right dock (x-ray, names, show all, previous and next view, More) sits at the bottom centre as one horizontal bar; its pop-ups open above it.
+/* CONTROLS LIKE PROFESSIONAL 3D SOFTWARE: progressive disclosure. Loaded after calm.css (main.tsx). Fewer visible controls, not fewer features.
+   0. SOLID SURFACES: one solid colour per panel (the glass variables are the panel colour itself), no stacked transparency.
+   1. TOOLBARS: flat neutral buttons in one grouped bar; the left rail is narrower and quieter.
+   2. THE BOTTOM VIEWER TOOLBAR: icon only (the tooltip names it), one horizontal bar at the bottom centre, with the safe area of notched screens; its pop-ups open above it.
    3. THE CAMERA: the orientation cube stays top right; the move and turn pads open from the small camera button under it.
-   4. SLIDERS: a thin track and a small handle. 5. DROPDOWNS: compact and borderless. 6. TABS: an underline, not a capsule.
-   The Layers list is in layersDock.css. Tokens (--vs-*) with the old values as fallback. */
+   4. SLIDERS thin. 5. DROPDOWNS compact and borderless. 6. TABS underlined. 7. THE LAYER PICKER rows: neutral eye, tissue dot, name; secondary controls quiet.
+   8. FOCUS MODE (extras/focusMode.ts, Shift+F): after 4 s without activity the panels fade away; only the cube stays.
+   The Layers list basics are in layersDock.css. Tokens (--vs-*) with the old values as fallback. */
+
+/* 0 ---- solid surfaces (the class vs-glass on <html> brings the glass back) */
+html:not(.vs-glass), html.oled:not([data-theme="light"]), html.vs-warm[data-theme="light"] { --glass: var(--bg) !important; --glass-mica: var(--bg) !important; }
 
 /* 1 ---- flat, neutral toolbar buttons in a grouped bar */
 .web-rail button, .web-pad button, .web-seg button, .web-cam-toggle { border: 0 !important; background: transparent !important; box-shadow: none; border-radius: var(--vs-radius-md, 8px) !important; }
 .web-rail button:hover:not(:disabled):not(.on), .web-pad button:hover:not(:disabled):not(.on), .web-seg button:hover:not(:disabled):not(.on), .web-cam-toggle:hover { background: color-mix(in srgb, var(--text, #fff) 9%, transparent) !important; }
-.web-rail { padding: 4px !important; gap: 2px !important; }
-.web-rail-sep { opacity: .5; }
+.web-rail { padding: 3px !important; gap: 2px !important; }
+.web-rail hr, .web-rail-sep, .tools-panel hr, .info-panel hr, .left-panel hr { display: none; }
+@media (pointer: fine) { .app:not(.phone) .web-rail button { width: 36px !important; height: 36px !important; min-width: 0 !important; } }
+.web-rail button:not(.on) { color: color-mix(in srgb, var(--text, #fff) 72%, transparent); }
+.web-rail button:not(.on):hover { color: var(--text, #fff); }
 
-/* 2 ---- the bottom viewer toolbar */
-.app:not(.phone) .web-right .web-card:is([aria-label="Weergave"], [aria-label="Display"]) { position: fixed !important; left: 50% !important; bottom: 16px !important; top: auto !important; right: auto !important; transform: translateX(-50%); margin: 0 !important; padding: 4px !important; z-index: 6; }
+/* 2 ---- the bottom viewer toolbar: icon only, with the safe area */
+.app:not(.phone) .web-right .web-card:is([aria-label="Weergave"], [aria-label="Display"]) { position: fixed !important; left: 50% !important; bottom: max(16px, env(safe-area-inset-bottom)) !important; top: auto !important; right: auto !important; transform: translateX(-50%); margin: 0 !important; padding: 4px !important; z-index: 6; max-width: calc(100vw - 32px); }
 .app:not(.phone) .web-right .web-card:is([aria-label="Weergave"], [aria-label="Display"]) .web-pad { display: flex !important; flex-direction: row; gap: 2px; }
-.app:not(.phone) .web-pop { position: fixed !important; left: 50% !important; bottom: 76px !important; top: auto !important; right: auto !important; transform: translateX(-50%) !important; }
+.app:not(.phone) .web-right .web-card:is([aria-label="Weergave"], [aria-label="Display"]) button > span { display: none !important; }
+.app:not(.phone) .web-pop { position: fixed !important; left: 50% !important; bottom: calc(max(16px, env(safe-area-inset-bottom)) + 60px) !important; top: auto !important; right: auto !important; transform: translateX(-50%) !important; max-width: calc(100vw - 32px); max-height: calc(100vh - 140px); overflow-y: auto; }
 /* the undo pill sits above the bottom toolbar */
-body:has(.app:not(.phone)) .vs-undo { bottom: 84px; }
+body:has(.app:not(.phone)) .vs-undo { bottom: calc(max(16px, env(safe-area-inset-bottom)) + 68px); }
 
-/* 3 ---- the camera: the cube always, the pads on request */
+/* 3 ---- the camera: the cube always, the pads on request; the button is a quiet secondary control */
 .web-cube-card { position: relative; display: flex; flex-direction: column; align-items: center; gap: 4px; }
-.web-cam-toggle { width: 28px; height: 28px; display: grid; place-items: center; padding: 0; color: var(--muted, #999); cursor: pointer; }
-.web-cam-toggle[aria-pressed="true"] { color: var(--text, #fff); }
+.web-cam-toggle { width: 28px; height: 28px; display: grid; place-items: center; padding: 0; color: var(--muted, #999); opacity: .75; cursor: pointer; }
+.web-cam-toggle:hover, .web-cam-toggle[aria-pressed="true"] { color: var(--text, #fff); opacity: 1; }
 html:not(.vs-cam-open) .web-right .web-card:is([aria-label="Verschuiven"], [aria-label="Move"], [aria-label="Draaien"], [aria-label="Turn"]) { display: none; }
 
 /* 4 ---- sliders: a thin track and a small handle */
@@ -49,3 +58,38 @@ html:not(.vs-cam-open) .web-right .web-card:is([aria-label="Verschuiven"], [aria
 .tabs button, .info-tab, .atlas-seg button { background: transparent !important; border-radius: 0 !important; border: 0 !important; border-bottom: 2px solid transparent !important; box-shadow: none !important; color: var(--muted, #999) !important; }
 .tabs button.selected, .info-tab[aria-selected="true"], .atlas-seg button.on, .atlas-seg button[aria-selected="true"] { border-bottom-color: var(--accent, #59d2e0) !important; color: var(--text, #fff) !important; background: transparent !important; }
 .tabs button:hover:not(.selected), .info-tab:hover, .atlas-seg button:hover:not(.on) { color: var(--text, #fff) !important; }
+
+/* 7 ---- the layer picker rows: a neutral eye, a tissue dot, a name; the opacity slider only under the selected row */
+.vs-pick-eye { flex: none; width: 30px; height: 30px; display: grid; place-items: center; padding: 0; border: 0; border-radius: var(--vs-radius-sm, 6px); background: transparent; color: var(--text, #fff); cursor: pointer; }
+.vs-pick-eye[aria-pressed="false"] { color: var(--muted, #999); }
+.vs-pick-eye:hover:not(:disabled) { background: color-mix(in srgb, var(--text, #fff) 9%, transparent); }
+.vs-pick-eye:disabled { opacity: var(--vs-disabled-opacity, .4); }
+.vs-pick-name { --lc: var(--muted, #999); flex: 1 1 auto; min-width: 0; display: flex; align-items: center; gap: 8px; min-height: 30px; padding: 0 8px 0 2px; border: 0; border-radius: var(--vs-radius-sm, 6px); background: transparent; color: var(--text, #fff); font: inherit; font-size: 13px; text-align: left; cursor: pointer; }
+.vs-pick-name > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.vs-pick-name:hover:not(:disabled) { background: color-mix(in srgb, var(--text, #fff) 7%, transparent); }
+.vs-pick-name[aria-expanded="true"] { background: color-mix(in srgb, var(--text, #fff) 9%, transparent); }
+.vs-pick-name:disabled { opacity: var(--vs-disabled-opacity, .4); }
+.vs-pick-eye[aria-pressed="false"] + .vs-pick-name { color: var(--muted, #999); }
+.vs-pick-eye[aria-pressed="false"] + .vs-pick-name .vs-pick-dot { opacity: .35; }
+.vs-pick-dot { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--lc); }
+.vs-pick-eye:focus-visible, .vs-pick-name:focus-visible { outline: 2px solid var(--accent, #59d2e0); outline-offset: -2px; }
+.vs-pick-name[data-layer="skeleton"] { --lc: #d9c7a0; }
+.vs-pick-name[data-layer="joints"] { --lc: #a9c4d8; }
+.vs-pick-name[data-layer="ligaments"] { --lc: #ede0a0; }
+.vs-pick-name[data-layer="muscles"] { --lc: #c4504a; }
+.vs-pick-name[data-layer="vessels"] { --lc: #e5442f; }
+.vs-pick-name[data-layer="nerves"] { --lc: #f2d95c; }
+.vs-pick-name[data-layer="organs"] { --lc: #c97a70; }
+html[data-theme="light"] .vs-pick-name[data-layer="skeleton"] { --lc: #9d9072; }
+html[data-theme="light"] .vs-pick-name[data-layer="joints"] { --lc: #6f98b3; }
+html[data-theme="light"] .vs-pick-name[data-layer="ligaments"] { --lc: #b3a24e; }
+html[data-theme="light"] .vs-pick-name[data-layer="muscles"] { --lc: #7e1f22; }
+html[data-theme="light"] .vs-pick-name[data-layer="vessels"] { --lc: #d63a26; }
+html[data-theme="light"] .vs-pick-name[data-layer="nerves"] { --lc: #b8921a; }
+html[data-theme="light"] .vs-pick-name[data-layer="organs"] { --lc: #b0614f; }
+.vs-pick-extra { padding-left: 40px; }
+.vs-pick-group > summary { opacity: .8; }
+@media (pointer: coarse) { .vs-pick-eye, .vs-pick-name { min-height: var(--vs-hit, 44px); } .vs-pick-eye { width: var(--vs-hit, 44px); } }
+
+/* 8 ---- focus mode: the panels fade away when nothing happens (the cube stays) */
+html.vs-idle :is(.web-rail, .sidebar, .info-wrap, .navbar, .web-atlas, .tools-wrap, .web-layers-fab, .web-right > *:not(.web-cube-card)) { opacity: 0 !important; pointer-events: none !important; transition: opacity var(--vs-dur-slow, 300ms) ease; }

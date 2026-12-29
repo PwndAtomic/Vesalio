@@ -1,9 +1,9 @@
-// The content of the layer picker (the round button at the bottom left, see LayersDock.tsx), made like the layer list of professional 3D software: simple rows with a visibility icon.
-// Main layers, always visible: Skeleton, Muscles, Ligaments, Vessels, Nerves, Organs. The icon (an eye, crossed out when hidden) takes the tissue colour of the layer; press the row to show or hide it.
-// A small arrow at the end of a visible layer opens its opacity slider (and, for the muscles, the depth slider).
-// Behind "More" (closed): the quick views (skeleton, muscles, nerves and vessels, everything) and the other layers (joints, muscle attachments, regions, reference lines).
+// The content of the layer picker (the round button at the bottom left, see LayersDock.tsx), made like the layer list of professional 3D software: simple rows, progressive disclosure.
+// A row is: a neutral eye (press it to show or hide the layer; crossed out when hidden), a small dot in the tissue colour, and the name. Pressing the NAME selects the row: it opens the opacity slider
+// (and for the muscles the depth slider) under it; pressing it on a hidden layer shows the layer first. Nothing else is visible until a row is open.
+// Main layers, always visible: Skeleton, Muscles, Ligaments, Vessels, Nerves, Organs. Behind "More" (closed): the quick views (skeleton, muscles, nerves and vessels, everything) and the other layers.
 // Arteries and veins are one layer (Vessels) in the data of the viewer; showing them separately needs the viewer engine to hide them by kind, which is not built.
-// onChoose is called after a real choice (a row or a quick view); the picker now leaves it to the caller (it stays open).
+// onChoose is called after a real choice (a row or a quick view); the picker leaves it to the caller (it stays open).
 import { useState } from 'react';
 import type { Bootstrap, LayerInfo } from '../../shared/types';
 import { t, type Key, type Lang } from '../i18n';
@@ -18,7 +18,7 @@ const SHORT: Record<string, [string, string]> = {
 };
 
 interface Row { info: LayerInfo; st: LayerState }
-interface RowProps { lang: Lang; row: Row; engine: ViewerEngine; vs: ViewerState; open: boolean; onOpen: () => void; onChoose: () => void }
+interface RowProps { lang: Lang; row: Row; engine: ViewerEngine; vs: ViewerState; open: boolean; onOpen: (v: boolean) => void; onChoose: () => void }
 
 function PickRow({ lang, row, engine, vs, open, onOpen, onChoose }: RowProps) {
   const { info, st } = row;
@@ -26,19 +26,22 @@ function PickRow({ lang, row, engine, vs, open, onOpen, onChoose }: RowProps) {
   const short = SHORT[info.id];
   const name = short ? short[lang === 'nl' ? 0 : 1] : (lang === 'nl' ? info.dutch : info.english);
   const opacityLabel = `${t(lang, 'opacity')}: ${name}`;
+  const eyeLabel = `${st.visible ? (lang === 'nl' ? 'Verbergen' : 'Hide') : (lang === 'nl' ? 'Tonen' : 'Show')}: ${name}`;
+  const expanded = open && st.visible;
   return (
     <li className="vs-pick-row">
       <div className="vs-pick-main">
-        <button type="button" className="vs-pick-toggle" data-layer={info.id} aria-pressed={st.visible} disabled={unavailable} title={unavailable ? (info.unavailableReason ?? '') : ''}
-          onClick={() => { engine.setLayerVisible(info.id, !st.visible); onChoose(); }}>
+        <button type="button" className="vs-pick-eye" aria-pressed={st.visible} aria-label={eyeLabel} title={unavailable ? (info.unavailableReason ?? '') : eyeLabel} disabled={unavailable}
+          onClick={() => { engine.setLayerVisible(info.id, !st.visible); if (st.visible) onOpen(false); onChoose(); }}>
           <KitIcon name={st.visible ? 'eye' : 'eyeOff'} size={16} />
+        </button>
+        <button type="button" className="vs-pick-name" data-layer={info.id} aria-expanded={expanded} disabled={unavailable} title={opacityLabel}
+          onClick={() => { if (!st.visible) { engine.setLayerVisible(info.id, true); onOpen(true); } else onOpen(!open); onChoose(); }}>
+          <i className="vs-pick-dot" aria-hidden="true" />
           <span>{name}</span>
         </button>
-        <button type="button" className="vs-pick-more" aria-expanded={open} aria-label={opacityLabel} title={opacityLabel} disabled={unavailable || !st.visible} onClick={onOpen}>
-          <KitIcon name="chevron" size={14} />
-        </button>
       </div>
-      {open && st.visible && (
+      {expanded && (
         <div className="vs-pick-extra">
           <input type="range" min={0} max={1} step={0.01} value={st.opacity} aria-label={opacityLabel} onChange={(e) => engine.setLayerOpacity(info.id, Number(e.target.value))} />
           {info.id === 'muscles' && st.hasDepthLevels && (
@@ -60,7 +63,7 @@ export function LayersPicker({ lang, boot, vs, engine, onChoose }: { lang: Lang;
   for (const info of boot.layers) { const st = vs.layers.find((l) => l.id === info.id); if (st) rows.push({ info, st }); }
   const main = rows.filter((r) => MAIN.includes(r.info.id)).sort((a, b) => MAIN.indexOf(a.info.id) - MAIN.indexOf(b.info.id));
   const more = rows.filter((r) => !MAIN.includes(r.info.id));
-  const draw = (r: Row) => <PickRow key={r.info.id} lang={lang} row={r} engine={engine} vs={vs} open={openId === r.info.id} onOpen={() => setOpenId(openId === r.info.id ? null : r.info.id)} onChoose={onChoose} />;
+  const draw = (r: Row) => <PickRow key={r.info.id} lang={lang} row={r} engine={engine} vs={vs} open={openId === r.info.id} onOpen={(v) => setOpenId(v ? r.info.id : null)} onChoose={onChoose} />;
   return (
     <>
       <ul className="vs-pick-list">{main.map(draw)}</ul>
