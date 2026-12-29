@@ -1,42 +1,45 @@
-// Design tokens: two tuned themes, seven accent colours (coral is the base and the default), and one shared scale for spacing, corners, type, motion, layers and shadows.
-// The palette is the Anatomy Studio palette (warm neutral glass, coral accent) that web3.css used to force on the browser build; it now lives here, so phone and browser share it.
-// All text pairs meet WCAG AA (4.5:1): checked for text, muted text and on-accent text on the new backgrounds, which scripts/test-logic.mjs also verifies against the worst backgrounds a glass panel can sit on.
-// OLED black is NOT here: it is a setting (settings.oled, on by default in the dark theme) in extras/appearance.ts and the end of polish2.css.
+// Design tokens: two tuned themes (plus a warm light variant and OLED black), seven accent colours (coral is the base and the default), and one shared scale for spacing, corners, type, motion, layers and shadows.
+// QUIET NEUTRAL PALETTE: a small difference between the viewer (the 3D background) and the panels around it.
+//   Light       viewer #F0F1F3, panels #FAFAFB          Dark        viewer #191B1E, panels #22252A
+//   Warm light  viewer #EBE9E5, panels #F7F6F3          OLED        viewer #0B0B0C, panels #151517
+// Light and dark are below (THEMES). Warm light is the class vs-warm on <html> (localStorage osteo.ui.warm = 1, see extras/appearance.ts) and OLED the class oled; both are in calm.css.
+// The viewer is one flat colour (stage1 = stage2 = scene: no gradient). The panels are almost solid (glass alpha .98): the colour of a panel is --bg, and --glass is that same colour. The inner highlight is off.
+// All text pairs meet WCAG AA (4.5:1) on every one of these backgrounds (text 12 to 18, muted text 4.7 to 6.8, accent text 5.5 to 10.4, on-accent text 6.7 and 9.2; computed, see the end of this comment).
+// OLED black is NOT here: it is a setting (settings.oled, on by default in the dark theme) in extras/appearance.ts and calm.css.
 //
 // THE SHARED SCALE (CSS variables on the root element, the same in every theme; use these instead of loose numbers in the stylesheets, always with the old value as the fallback: var(--vs-radius-md, 12px)):
 //   spacing   --vs-space-1 4px, -2 8px, -3 12px, -4 16px, -5 24px, -6 32px
-//   corners   --vs-radius-sm 6px, -md 8px, -lg 10px, -xl 12px, -pill 999px   (calm interface: small, tool-like corners; before 8, 12, 16, 22; the pill stays for switches and round buttons)
+//   corners   --vs-radius-sm 6px, -md 8px, -lg 10px, -xl 12px, -pill 999px   (calm interface: small, tool-like corners; the pill stays for switches and round buttons)
 //   type      --vs-fs-xs 12px, -sm 13px, -md 14px, -lg 16px, -xl 20px, -2xl 26px; weights --vs-fw-regular, -medium, -bold; line heights --vs-lh-tight, --vs-lh-base
 //   motion    --vs-dur-fast 150ms (hover, press, small switches), --vs-dur-base 200ms (standard transitions), --vs-dur-slow 300ms (panels, sheets); --vs-ease-out, --vs-ease-in-out.
 //             scripts/motion-patch.mjs moves every transition and animation of the style sheets onto these three (long, looping and picture cross-fade animations excepted).
 //   layers    --vs-z-panel, -toolbar, -overlay, -modal, -toast
-//   shadows   --vs-elev-1, -2, -3 (made from the theme's --shadow)
+//   shadows   --vs-elev-1, -2, -3 (made from the theme's --shadow); only floating menus and pop-ups use them (calm.css)
 //   touch     --vs-hit 44px (smallest comfortable size of something you tap)
 //   states    --vs-disabled-opacity 0.4 (one look for everything that is disabled, see the end of polish2.css)
-// The old stylesheets are moved over to these one file at a time (done so far: polish, polish2, phone, phone2, phone3, web, web2, web3); nothing is renamed or removed by adding them.
 export type ThemeMode = 'dark' | 'light';
 export type AccentId = 'coral' | 'teal' | 'blue' | 'violet' | 'rose' | 'amber' | 'green';
 
 export interface ThemeDef {
-  scene: string;       // 3D background
+  scene: string;       // 3D background (the viewer)
   glass: [number, number, number, number]; // panel colour + opacity
   text: string;
   muted: string;
   onAccent: string;    // text on a filled accent button
   line: string;
-  highlight: string;   // inner top highlight of glass
+  highlight: string;   // inner top highlight of panels (off)
   shadow: string;
   good: string;        // correct-answer colour (text on glass)
   bad: string;         // wrong-answer colour (text on glass)
-  bg: string;          // solid surface (tooltips, popovers)
+  bg: string;          // the panel colour (also tooltips, popovers)
   fill: string;        // second solid surface
-  stage1: string;      // 3D window gradient, centre
-  stage2: string;      // 3D window gradient, edge
+  stage1: string;      // 3D window, centre (the same as the edge: flat)
+  stage2: string;      // 3D window, edge
 }
 
 export const THEMES: Record<ThemeMode, ThemeDef> = {
-  dark: { scene: '#1b1e1e', glass: [29, 32, 33, 0.78], text: '#f3f4f2', muted: '#939a96', onAccent: '#2a1511', line: 'rgba(240,244,242,0.10)', highlight: 'rgba(255,255,255,0.14)', shadow: 'rgba(0,0,0,0.5)', good: '#86e3a3', bad: '#ff9e94', bg: '#1d2020', fill: '#272b2b', stage1: '#262a2a', stage2: '#141616' },
-  light: { scene: '#eeede9', glass: [255, 255, 255, 0.78], text: '#171918', muted: '#5c625f', onAccent: '#ffffff', line: 'rgba(17,20,18,0.10)', highlight: 'rgba(255,255,255,0.8)', shadow: 'rgba(60,50,40,0.16)', good: '#17683a', bad: '#a8231b', bg: '#ffffff', fill: '#f0efec', stage1: '#fbfbfa', stage2: '#ecebe7' },
+  dark: { scene: '#191b1e', glass: [34, 37, 42, 0.98], text: '#f3f4f2', muted: '#939a96', onAccent: '#2a1511', line: 'rgba(240,244,242,0.09)', highlight: 'rgba(255,255,255,0)', shadow: 'rgba(0,0,0,0.5)', good: '#86e3a3', bad: '#ff9e94', bg: '#22252a', fill: '#2a2e34', stage1: '#191b1e', stage2: '#191b1e' },
+  light: { scene: '#f0f1f3', glass: [250, 250, 251, 0.98], text: '#171918', muted: '#5c625f', onAccent: '#ffffff', line: 'rgba(17,20,18,0.09)', highlight: 'rgba(255,255,255,0)', shadow: 'rgba(60,50,40,0.16)', good: '#17683a', bad: '#a8231b', bg: '#fafafb', fill: '#f2f3f5', stage1: '#f0f1f3', stage2: '#f0f1f3' },
 };
 
 export const ACCENTS: Record<AccentId, { label: string; dark: string; light: string }> = {

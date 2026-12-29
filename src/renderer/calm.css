@@ -1,39 +1,54 @@
-/* THE CALM INTERFACE. The 3D model is the subject; the interface serves it. This sheet loads last and does five things:
-   1. FLAT SURFACES: no frosted glass (no blur), panels are nearly solid, so the model behind them is not smeared into the panel.
-   2. SMALL CORNERS: panels, menus and buttons use the tool-like corners of the tokens (6-12 px). Round only where round means something: switches, the pill chips, the round layer button.
-   3. NO CARDS IN CARDS: the rows and groups inside a panel are flat, separated by one hairline instead of their own box.
-   4. ONE ACCENT: only the primary action is filled with the accent colour. What is selected or on shows as a quiet tint with an accent line, so no row of accent buttons.
-   5. LESS NOISE: no decorative count badges, no press-and-hover movement on buttons, controls of something that is switched off are hidden, the duplicate language button of the rail is gone.
+/* THE CALM INTERFACE. The 3D model is the subject; the interface serves it. This sheet loads last and does these things:
+   1. PALETTE: a quiet neutral background with a small difference between the viewer and the panels (the colours are in theme/theme.ts; OLED and warm light are here).
+   2. FLAT SURFACES: no frosted glass (no blur), panels are nearly solid, the viewer is one flat colour (no pattern, no gradient, no decoration).
+   3. SMALL CORNERS: panels, menus and buttons use the tool-like corners of the tokens (6-12 px). Round only where round means something: switches, the pill chips, the round layer button.
+   4. NO CARDS IN CARDS, FEW BORDERS: rows inside a panel are flat and have no line; only the sections of a panel are separated by one hairline.
+   5. SHADOWS ONLY FOR FLOATING THINGS: menus, pop-ups, dialogs, the layer picker. Docked panels have none.
+   6. ONE ACCENT: only the primary action is filled with the accent colour; what is selected or on shows as a quiet tint with an accent line. Buttons are neutral by default.
+   7. LESS NOISE: small quiet labels, no decorative count badges, no press-and-hover movement on buttons, controls of something that is switched off are hidden, no duplicate language button.
    To get the glass back, put the class vs-glass on <html>. Tokens (--vs-*) with the old values as fallback. */
 
-/* 1 ---- flat surfaces */
+/* 1 ---- palette: OLED and warm light (light and dark are in theme.ts). Viewer / panels */
+html.oled:not([data-theme="light"]) { --scene: #0b0b0c !important; --bg: #151517 !important; --fill: #1c1c1f !important; --stage-1: #0b0b0c !important; --stage-2: #0b0b0c !important; --glass: rgba(21, 21, 23, .98) !important; --glass-mica: rgba(21, 21, 23, .96) !important; --line: rgba(255, 255, 255, .08) !important; }
+html.oled:not([data-theme="light"]) body, html.oled:not([data-theme="light"]) .app, html.oled:not([data-theme="light"]) .stage { background: #0b0b0c !important; }
+html.vs-warm[data-theme="light"] { --scene: #ebe9e5 !important; --bg: #f7f6f3 !important; --fill: #f0eeea !important; --stage-1: #ebe9e5 !important; --stage-2: #ebe9e5 !important; --glass: rgba(247, 246, 243, .98) !important; --glass-mica: rgba(247, 246, 243, .96) !important; }
+
+/* 2 ---- flat surfaces; the viewer is one flat colour */
 html:not(.vs-glass) :is(.glass, .web-card, .web-rail, .web-dock, .web-bar, .web-tools, .web-pop, .web-fly, .tools-panel, .navbar, .modal, .web-layers-dock, .web-layers-fab, .crs-dockbtn, .sheet, .ptop, .vs-menu) {
   -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
-  background-color: color-mix(in srgb, var(--bg, #1d2020) 96%, transparent) !important;
+  background-color: var(--bg, #22252a) !important;
 }
 html:not(.vs-glass) .modal-backdrop { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+html, body { background-color: var(--scene, #191b1e); }
+.app .stage, .app:not(.phone) .stage, .app .viewer { background: var(--scene, #191b1e) !important; background-image: none !important; }
+.app .stage::before, .app .stage::after, .app .viewer::before, .app .viewer::after { display: none !important; }
 
-/* 2 ---- small corners */
+/* 3 ---- small corners */
 :is(.glass, .web-card, .web-rail, .web-pop, .web-fly, .tools-panel, .navbar, .modal, .web-layers-dock, .info-panel, .vs-menu) { border-radius: var(--vs-radius-xl, 12px) !important; }
 :is(.web-layers-fab, .crs-dockbtn) { border-radius: var(--vs-radius-lg, 10px) !important; }
 .app.phone .sheet { border-radius: var(--vs-radius-xl, 12px) var(--vs-radius-xl, 12px) 0 0 !important; }
 
-/* 3 ---- no cards in cards */
+/* 4 ---- no cards in cards, few borders: rows have no box and no line; sections of a panel have one hairline */
 .app:not(.phone) .tools-panel .row, .app:not(.phone) .tools-panel fieldset, .app:not(.phone) .tools-panel details { background: transparent !important; }
 .app:not(.phone) .tools-panel fieldset, .app:not(.phone) .tools-panel details { border: 0 !important; border-top: 1px solid var(--line, rgba(127, 127, 127, .3)) !important; border-radius: 0 !important; }
-html .app.phone .modal .form-row, html .app.phone .modal label.form-row, html .app.phone .tools-panel .row { background: transparent !important; border-radius: 0 !important; border-bottom: 1px solid var(--line, rgba(127, 127, 127, .3)) !important; }
-.left-panel .layer-row { background: transparent !important; border-radius: 0 !important; box-shadow: none !important; border-bottom: 1px solid var(--line, rgba(127, 127, 127, .3)); }
+html .app.phone .modal .form-row, html .app.phone .modal label.form-row, html .app.phone .tools-panel .row { background: transparent !important; border-radius: 0 !important; border: 0 !important; }
+.left-panel .layer-row { background: transparent !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important; }
 .left-panel .day-card { background: transparent !important; border: 0 !important; box-shadow: none !important; padding-inline: 0 !important; }
 .info-panel .field { background: transparent !important; border: 0 !important; box-shadow: none !important; }
-.web-cube-card, .web-right .web-card { box-shadow: none !important; }
+.web-layers-dock .vs-pick-presets { border-bottom: 0; }
 
-/* 4 ---- one accent: only .primary is filled; selected and on are a tint with an accent line */
+/* 5 ---- shadows only for floating things (menus, pop-ups, dialogs, the layer picker); docked panels, bars and buttons have none */
+:is(.web-card, .web-cube-card, .web-rail, .web-bar, .web-dock, .web-tools, .navbar, .tools-panel, .info-panel, .sidebar, .info-wrap, .web-layers-fab, .crs-dockbtn, .sheet, .ptop, .glass:not(.modal):not(.web-pop):not(.web-fly):not(.web-layers-dock):not(.vs-menu)) { box-shadow: none !important; }
+.web-right .web-card { box-shadow: none !important; }
+
+/* 6 ---- one accent: only .primary is filled; selected and on are a tint with an accent line */
 .chip.on, .chip.sys.on, .app.phone .chip.selected, .app.phone .chip[aria-pressed="true"], .segmented button.selected, .segmented button[aria-checked="true"], .tabs button.selected, .atlas-seg button.on,
 .web-rail button.on, .web-pad button.on, .web-seg button.on, .web-layers-fab.on, .icon-btn.on, .web-fly button.on {
   background: color-mix(in srgb, var(--accent, #59d2e0) 16%, transparent) !important; color: var(--text, #fff) !important; box-shadow: inset 0 -2px 0 var(--accent, #59d2e0) !important;
 }
 
-/* 5 ---- less noise */
+/* 7 ---- less noise: quiet small labels, no badges, no movement, nothing for what is switched off */
+:is(.field h4, .info-panel h4, .left-panel h2, .tools-panel h2, .kicker) { font-size: 12px !important; font-weight: 600 !important; letter-spacing: .06em; text-transform: uppercase; color: var(--muted, #999) !important; }
 .count { background: none !important; padding: 0 !important; color: var(--muted, #999) !important; font-weight: 500 !important; }
 .chip:active:not(:disabled), .primary:active:not(:disabled), .icon-btn:active:not(:disabled), .web-layers-fab:active, .chip:hover, .tree-btn:hover { transform: none !important; }
 /* the language button of the rail repeats Settings > Language */
