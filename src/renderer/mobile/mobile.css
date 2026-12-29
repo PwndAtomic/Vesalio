@@ -1,0 +1,54 @@
+/* The new phone layer (mobile/MobileShell.tsx). Safe areas on iOS and Android, touch targets of at least 48 px, no page scroll or pull-to-refresh while the model is moved. */
+html.m2, html.m2 body { overscroll-behavior: none; -webkit-tap-highlight-color: transparent; }
+html.m2 .viewer, html.m2 .viewer canvas { touch-action: none; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
+
+.m2-top { position: fixed; z-index: 30; top: 0; left: 0; right: 0; display: flex; align-items: center; gap: 4px; box-sizing: border-box;
+  padding: calc(env(safe-area-inset-top, 0px) + 6px) calc(env(safe-area-inset-right, 0px) + 8px) 6px calc(env(safe-area-inset-left, 0px) + 8px);
+  background: linear-gradient(to bottom, color-mix(in srgb, var(--bg, #0b1220) 78%, transparent), transparent); }
+.m2-btn { flex: none; width: 48px; height: 48px; display: grid; place-items: center; border: 0; border-radius: 14px; background: var(--glass, rgba(30, 34, 40, .7)); color: var(--text, #fff); font-size: 26px; line-height: 1; cursor: pointer; }
+.m2-btn:disabled { opacity: .35; }
+.m2-crumbs { flex: 1 1 auto; min-width: 0; display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; }
+.m2-crumbs::-webkit-scrollbar { display: none; }
+.m2-crumb { flex: none; min-height: 48px; padding: 0 8px; border: 0; background: transparent; color: var(--muted, #9aa7b8); font: inherit; font-size: 14px; white-space: nowrap; cursor: pointer; }
+.m2-crumb.current { color: var(--text, #fff); font-weight: 600; }
+
+.m2-tabs { position: fixed; z-index: 40; left: 0; right: 0; bottom: 0; display: flex; box-sizing: border-box; padding: 4px calc(env(safe-area-inset-right, 0px) + 6px) calc(env(safe-area-inset-bottom, 0px) + 4px) calc(env(safe-area-inset-left, 0px) + 6px);
+  background: var(--glass-strong, rgba(20, 24, 31, .94)); border-top: 1px solid var(--line, rgba(127, 127, 127, .25)); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+.m2-tabs button { flex: 1 1 0; min-width: 0; min-height: 52px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; border: 0; background: transparent; color: var(--muted, #9aa7b8); font: inherit; font-size: 11px; cursor: pointer; }
+.m2-tabs button.active { color: var(--accent, #59d2e0); }
+
+.m2-sheet { position: fixed; z-index: 35; left: 0; right: 0; bottom: calc(60px + env(safe-area-inset-bottom, 0px)); display: flex; flex-direction: column; box-sizing: border-box; max-height: calc(100vh - 120px);
+  border-radius: 20px 20px 0 0; background: var(--glass-strong, rgba(20, 24, 31, .97)); color: var(--text, #fff); box-shadow: 0 -8px 30px rgba(0, 0, 0, .35); transition: height .22s cubic-bezier(.2, .8, .2, 1); }
+.m2-sheet-head { flex: none; position: relative; display: flex; align-items: center; justify-content: space-between; min-height: 52px; padding: 18px 8px 0 16px; touch-action: none; cursor: grab; }
+.m2-sheet-head h2 { margin: 0; font-size: 16px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.m2-grab { position: absolute; top: 7px; left: 50%; width: 40px; height: 5px; margin-left: -20px; border-radius: 3px; background: var(--line, rgba(127, 127, 127, .45)); }
+.m2-x { flex: none; width: 48px; height: 48px; border: 0; border-radius: 14px; background: transparent; color: inherit; font-size: 26px; cursor: pointer; }
+.m2-sheet-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; padding-bottom: 12px; }
+
+.m2-peek { position: fixed; z-index: 34; left: 8px; right: 8px; bottom: calc(64px + env(safe-area-inset-bottom, 0px)); border-radius: 18px; background: var(--glass-strong, rgba(20, 24, 31, .95)); color: var(--text, #fff); box-shadow: 0 6px 24px rgba(0, 0, 0, .35); }
+.m2-peek-main { display: flex; align-items: center; gap: 10px; padding: 6px 4px 0 14px; min-height: 56px; cursor: pointer; }
+.m2-peek-text { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; }
+.m2-peek-text strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.m2-peek-text span { color: var(--muted, #9aa7b8); font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.m2-dot { flex: none; width: 12px; height: 12px; border-radius: 50%; }
+.m2-actions { display: flex; gap: 6px; padding: 4px 10px 10px; }
+.m2-actions button { flex: 1 1 0; min-height: 48px; border: 0; border-radius: 12px; background: color-mix(in srgb, var(--text, #fff) 10%, transparent); color: inherit; font: inherit; font-size: 13px; cursor: pointer; }
+
+.m2-scrim { position: fixed; inset: 0; z-index: 44; }
+.m2-menu { position: fixed; z-index: 45; width: 160px; display: flex; flex-direction: column; padding: 6px; border-radius: 16px; background: var(--glass-strong, rgba(20, 24, 31, .97)); color: var(--text, #fff); box-shadow: 0 10px 30px rgba(0, 0, 0, .45); }
+.m2-menu strong { padding: 6px 10px; font-size: 12px; color: var(--muted, #9aa7b8); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.m2-menu button { min-height: 48px; padding: 0 12px; border: 0; border-radius: 10px; background: transparent; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.m2-menu button:active { background: color-mix(in srgb, var(--text, #fff) 12%, transparent); }
+
+.m2-pad { padding: 4px 14px 8px; }
+.m2-label { margin: 10px 0 6px; font-size: 12px; font-weight: 600; color: var(--muted, #9aa7b8); }
+.m2-chips { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
+.m2-chips button, .m2-grid button { flex: none; min-height: 48px; padding: 0 14px; border: 1px solid var(--line, rgba(127, 127, 127, .3)); border-radius: 14px; background: transparent; color: inherit; font: inherit; font-size: 14px; cursor: pointer; }
+.m2-chips button.on, .m2-grid button.on { background: var(--accent, #59d2e0); border-color: transparent; color: var(--on-accent, #0b1220); }
+.m2-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.m2-grid button { width: 100%; }
+.m2-list { display: flex; flex-direction: column; padding: 0 8px; }
+.m2-list button { display: flex; align-items: center; justify-content: space-between; min-height: 52px; padding: 0 10px; border: 0; border-bottom: 1px solid var(--line, rgba(127, 127, 127, .2)); background: transparent; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.m2-list em { color: var(--muted, #9aa7b8); font-style: normal; font-size: 13px; }
+
+@media (prefers-reduced-motion: reduce) { .m2-sheet { transition: none; } }
