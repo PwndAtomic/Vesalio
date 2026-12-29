@@ -232,6 +232,8 @@ function WebRight({ lang, engine, vs }: { lang: Lang; engine: ViewerEngine; vs: 
     window.addEventListener('resize', measure);
     return () => { window.clearTimeout(t); window.removeEventListener('resize', measure); };
   }, [vs?.preload.active]);
+  const [cam, setCam] = useState(false);
+  useEffect(() => { document.documentElement.classList.toggle('vs-cam-open', cam); return () => { document.documentElement.classList.remove('vs-cam-open'); }; }, [cam]);
   const [adv, setAdv] = useState(false);
   const set = (p: Parameters<ViewerEngine['setTools']>[0]): void => engine.setTools(p);
   const axes: ('x' | 'y' | 'z')[] = ['x', 'y', 'z'];
@@ -243,7 +245,7 @@ function WebRight({ lang, engine, vs }: { lang: Lang; engine: ViewerEngine; vs: 
   return (
     <>
       <div className="web-right" ref={dockRef} aria-label={nl ? 'Besturing' : 'Controls'}>
-        <div className="web-card web-cube-card"><ViewCube lang={lang} engine={engine} /></div>
+        <div className="web-card web-cube-card"><ViewCube lang={lang} engine={engine} /><button type="button" className="web-cam-toggle" aria-pressed={cam} aria-label={nl ? 'Camerabesturing' : 'Camera controls'} data-tip={nl ? 'Camerabesturing' : 'Camera controls'} onClick={() => setCam(!cam)}><Ico name="tools" size={16} /></button></div>
         <div className="web-card" role="group" aria-label={nl ? 'Verschuiven' : 'Move'}>
           <div className="web-pad">
             <i />
@@ -269,8 +271,8 @@ function WebRight({ lang, engine, vs }: { lang: Lang; engine: ViewerEngine; vs: 
         </div>
         <div className="web-card" role="group" aria-label={nl ? 'Weergave' : 'Display'}>
           <div className="web-pad">
-            {D('xray', nl ? 'R\u00f6ntgenweergave' : 'X-ray', !!t?.xray, () => set({ xray: !t?.xray }))}
-            {D('labels', nl ? 'Namen aan/uit' : 'Names on/off', !!t?.labels, () => set({ labels: !t?.labels }))}
+            {D('xray', nl ? 'R\u00f6ntgenweergave (X)' : 'X-ray (X)', !!t?.xray, () => set({ xray: !t?.xray }))}
+            {D('labels', nl ? 'Namen aan/uit (L)' : 'Names on/off (L)', !!t?.labels, () => set({ labels: !t?.labels }))}
             {D('showAll', nl ? 'Alles tonen' : 'Show all', undefined, () => engine.showAll())}
             
             

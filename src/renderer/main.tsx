@@ -27,6 +27,7 @@ import './ui/kit/kit.css'; // the shared UI kit: menu surface, ghost button, pop
 import './panels.css'; // left layer list and right info panel: whole words, no sideways scrolling
 import './crumbs.css'; // location bar: the most precise place in full, earlier levels behind an arrow
 import './calm.css'; // the calm interface: flat surfaces, small corners, one accent, less noise (class vs-glass on <html> brings the glass back)
+import './controls.css'; // controls like professional 3D software: flat toolbars, bottom viewer toolbar, thin sliders, underline tabs
 import './standalone.css'; // home-screen web app: no rubber-band scrolling (last)
 
 declare const __OSTEO_BUILD__: string | undefined;

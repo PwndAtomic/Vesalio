@@ -1,0 +1,51 @@
+/* CONTROLS LIKE PROFESSIONAL 3D SOFTWARE. Loaded after calm.css (main.tsx). Fewer visible controls, not fewer features.
+   1. TOOLBARS: no outlined single buttons; flat neutral buttons in one grouped bar (the rail on the left, the viewer tools at the bottom).
+   2. THE BOTTOM VIEWER TOOLBAR: the display card of the right dock (x-ray, names, show all, previous and next view, More) sits at the bottom centre as one horizontal bar; its pop-ups open above it.
+   3. THE CAMERA: the orientation cube stays top right; the move and turn pads open from the small camera button under it.
+   4. SLIDERS: a thin track and a small handle. 5. DROPDOWNS: compact and borderless. 6. TABS: an underline, not a capsule.
+   The Layers list is in layersDock.css. Tokens (--vs-*) with the old values as fallback. */
+
+/* 1 ---- flat, neutral toolbar buttons in a grouped bar */
+.web-rail button, .web-pad button, .web-seg button, .web-cam-toggle { border: 0 !important; background: transparent !important; box-shadow: none; border-radius: var(--vs-radius-md, 8px) !important; }
+.web-rail button:hover:not(:disabled):not(.on), .web-pad button:hover:not(:disabled):not(.on), .web-seg button:hover:not(:disabled):not(.on), .web-cam-toggle:hover { background: color-mix(in srgb, var(--text, #fff) 9%, transparent) !important; }
+.web-rail { padding: 4px !important; gap: 2px !important; }
+.web-rail-sep { opacity: .5; }
+
+/* 2 ---- the bottom viewer toolbar */
+.app:not(.phone) .web-right .web-card:is([aria-label="Weergave"], [aria-label="Display"]) { position: fixed !important; left: 50% !important; bottom: 16px !important; top: auto !important; right: auto !important; transform: translateX(-50%); margin: 0 !important; padding: 4px !important; z-index: 6; }
+.app:not(.phone) .web-right .web-card:is([aria-label="Weergave"], [aria-label="Display"]) .web-pad { display: flex !important; flex-direction: row; gap: 2px; }
+.app:not(.phone) .web-pop { position: fixed !important; left: 50% !important; bottom: 76px !important; top: auto !important; right: auto !important; transform: translateX(-50%) !important; }
+/* the undo pill sits above the bottom toolbar */
+body:has(.app:not(.phone)) .vs-undo { bottom: 84px; }
+
+/* 3 ---- the camera: the cube always, the pads on request */
+.web-cube-card { position: relative; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.web-cam-toggle { width: 28px; height: 28px; display: grid; place-items: center; padding: 0; color: var(--muted, #999); cursor: pointer; }
+.web-cam-toggle[aria-pressed="true"] { color: var(--text, #fff); }
+html:not(.vs-cam-open) .web-right .web-card:is([aria-label="Verschuiven"], [aria-label="Move"], [aria-label="Draaien"], [aria-label="Turn"]) { display: none; }
+
+/* 4 ---- sliders: a thin track and a small handle */
+.app input[type="range"] { -webkit-appearance: none; appearance: none; height: 16px; margin: 0; background: transparent; cursor: pointer; }
+.app input[type="range"]::-webkit-slider-runnable-track { height: 2px; border-radius: 1px; background: color-mix(in srgb, var(--text, #fff) 24%, transparent); }
+.app input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 10px; height: 10px; margin-top: -4px; border: 0; border-radius: 50%; background: var(--text, #fff); }
+.app input[type="range"]::-moz-range-track { height: 2px; border-radius: 1px; background: color-mix(in srgb, var(--text, #fff) 24%, transparent); }
+.app input[type="range"]::-moz-range-thumb { width: 10px; height: 10px; border: 0; border-radius: 50%; background: var(--text, #fff); }
+.app input[type="range"]:focus-visible { outline: none; }
+.app input[type="range"]:focus-visible::-webkit-slider-thumb { outline: 2px solid var(--accent, #59d2e0); outline-offset: 2px; }
+.app input[type="range"]:disabled { opacity: var(--vs-disabled-opacity, .4); }
+@media (pointer: coarse) {
+  .app input[type="range"] { height: 28px; }
+  .app input[type="range"]::-webkit-slider-runnable-track { height: 3px; }
+  .app input[type="range"]::-webkit-slider-thumb { width: 20px; height: 20px; margin-top: -8.5px; }
+  .app input[type="range"]::-moz-range-thumb { width: 20px; height: 20px; }
+}
+
+/* 5 ---- dropdowns: compact, no border until you point at them */
+.app select { border-color: transparent !important; background-color: transparent !important; padding-inline: 8px; }
+.app select:hover:not(:disabled), .app select:focus-visible { background-color: color-mix(in srgb, var(--text, #fff) 8%, transparent) !important; }
+
+/* 6 ---- tabs: an underline, not a capsule */
+.tabs, .info-tabs { background: transparent !important; border-radius: 0 !important; padding: 0 !important; gap: 4px; border-bottom: 1px solid var(--line, rgba(127, 127, 127, .3)); box-shadow: none !important; }
+.tabs button, .info-tab, .atlas-seg button { background: transparent !important; border-radius: 0 !important; border: 0 !important; border-bottom: 2px solid transparent !important; box-shadow: none !important; color: var(--muted, #999) !important; }
+.tabs button.selected, .info-tab[aria-selected="true"], .atlas-seg button.on, .atlas-seg button[aria-selected="true"] { border-bottom-color: var(--accent, #59d2e0) !important; color: var(--text, #fff) !important; background: transparent !important; }
+.tabs button:hover:not(.selected), .info-tab:hover, .atlas-seg button:hover:not(.on) { color: var(--text, #fff) !important; }
