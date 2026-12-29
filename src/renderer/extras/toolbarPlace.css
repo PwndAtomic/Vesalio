@@ -1,0 +1,10 @@
+/* The bottom viewer toolbar and its pop-ups (see controls.css): centred in the FREE area of the viewer, between the left panel and the info panel, not in the middle of the window.
+   --vs-tb-l and --vs-tb-r are the widths taken by panels on the left and right that reach the bottom of the window; extras/toolbarPlace.ts measures them.
+   Centred with left and right and automatic margins, NOT with a transform: the entrance animation of the cards replaces a transform, which had put the toolbar with its left edge in the middle of the window.
+   These rules start with html so they win from controls.css whatever the order of the style sheets. */
+html .app:not(.phone) .web-right .web-card:is([aria-label="Weergave"], [aria-label="Display"]) {
+  left: var(--vs-tb-l, 0px) !important; right: var(--vs-tb-r, 0px) !important; width: fit-content !important; margin: 0 auto !important; transform: none !important; animation: none !important;
+}
+html .app:not(.phone) .web-pop {
+  left: var(--vs-tb-l, 0px) !important; right: var(--vs-tb-r, 0px) !important; width: fit-content !important; margin: 0 auto !important; transform: none !important;
+}

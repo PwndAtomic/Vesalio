@@ -2,10 +2,11 @@
 // (localStorage osteo.ui.warm = 1; there is no switch for it in Settings yet). They change classes on <html> (see calm.css and polish2.css): compact, roomy, oled and vs-warm;
 // OLED and warm light also paint the 3D background (the viewer) through window.__vesalioEngine: OLED #0B0B0C, warm light #EBE9E5.
 // Without them the 3D background takes the scene colour of the palette in theme/theme.ts (THEMES), so the viewer matches the panels around it.
-// It also starts the focus mode (extras/focusMode.ts, Shift+F).
+// It also starts the focus mode (extras/focusMode.ts, Shift+F) and the placement of the bottom toolbar (extras/toolbarPlace.ts).
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { THEMES } from '../theme/theme';
 import { startFocusMode } from './focusMode';
+import { startToolbarPlace } from './toolbarPlace';
 
 const hexOf = (css: string): number => parseInt(css.replace('#', ''), 16);
 const OLED_VIEWER = 0x0b0b0c;
@@ -40,6 +41,7 @@ export function startAppearance(): void {
 
   apply();
   startFocusMode();
+  startToolbarPlace();
   const hook = (): void => {
     const api = (window as any).osteo;
     if (!api?.setSettings || api.__appearanceHook) return;
