@@ -3,7 +3,9 @@
 // - In the steps of that tour the lines that only talk about a click ("Klik op het model") are removed; on a touch screen the line about a tap stays.
 // The phone camera (zoom, pinch, double tap, reset) lives in extras/phoneCamera.ts, the one-window-at-a-time rules in extras/phoneWindows.ts, focus mode, idle fade and the collapsed card in extras/phoneFocus.ts,
 // emoji and Structure of the day in extras/phoneTidy.ts, centring, the views menu, Settings categories and the keyboard in extras/phoneExtras.ts, all loaded from here.
+// phoneDebug.ts: ?novs=1 switches the phone camera hooks off, __vsDebug() in the console dumps the camera state.
 // settingsFit.css keeps Settings inside the width of a narrow screen; desktopFix.ts lets the dragged width of the desktop sidebar show.
+import './phoneDebug';
 import './phoneCamera';
 import './phoneWindows';
 import './phoneFocus';
