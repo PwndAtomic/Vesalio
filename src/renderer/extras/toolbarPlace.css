@@ -1,10 +1,22 @@
 /* The bottom viewer toolbar and its pop-ups (see controls.css): centred in the FREE area of the viewer, between the left panel and the info panel, not in the middle of the window.
    --vs-tb-l and --vs-tb-r are the widths taken by panels on the left and right that reach the bottom of the window; extras/toolbarPlace.ts measures them.
    Centred with left and right and automatic margins, NOT with a transform: the entrance animation of the cards replaces a transform, which had put the toolbar with its left edge in the middle of the window.
-   These rules start with html so they win from controls.css whatever the order of the style sheets. */
+   These rules start with html so they win from controls.css whatever the order of the style sheets.
+   MOVEMENT: when a panel opens or closes the toolbar glides to its new place (left and right are animated, 300 ms, ease-out). The glide is switched on only after the first placement (class vs-tb-ready on <html>),
+   so it does not slide in when the page opens, and it is off with reduced motion. The undo banner and the messages glide in the same way. */
 html .app:not(.phone) .web-right .web-card:is([aria-label="Weergave"], [aria-label="Display"]) {
   left: var(--vs-tb-l, 0px) !important; right: var(--vs-tb-r, 0px) !important; width: fit-content !important; margin: 0 auto !important; transform: none !important; animation: none !important;
 }
 html .app:not(.phone) .web-pop {
   left: var(--vs-tb-l, 0px) !important; right: var(--vs-tb-r, 0px) !important; width: fit-content !important; margin: 0 auto !important; transform: none !important;
+}
+html.vs-tb-ready .app:not(.phone) .web-right .web-card:is([aria-label="Weergave"], [aria-label="Display"]),
+html.vs-tb-ready .app:not(.phone) .web-pop,
+html.vs-tb-ready .vs-undo {
+  transition: left var(--vs-dur-slow, 300ms) var(--vs-ease-out, cubic-bezier(.2, .8, .2, 1)), right var(--vs-dur-slow, 300ms) var(--vs-ease-out, cubic-bezier(.2, .8, .2, 1)), opacity var(--vs-dur-base, 200ms) ease, transform var(--vs-dur-base, 200ms) ease;
+}
+html.vs-tb-ready .ex18-toast, html.vs-tb-ready .osp-note { transition: left var(--vs-dur-slow, 300ms) var(--vs-ease-out, cubic-bezier(.2, .8, .2, 1)), right var(--vs-dur-slow, 300ms) var(--vs-ease-out, cubic-bezier(.2, .8, .2, 1)); }
+html.reduce-motion .app .web-card, html.reduce-motion .app .web-pop, html.reduce-motion .vs-undo, html.reduce-motion .ex18-toast, html.reduce-motion .osp-note { transition: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  html.vs-tb-ready .app:not(.phone) .web-right .web-card:is([aria-label="Weergave"], [aria-label="Display"]), html.vs-tb-ready .app:not(.phone) .web-pop, html.vs-tb-ready .vs-undo, html.vs-tb-ready .ex18-toast, html.vs-tb-ready .osp-note { transition: none; }
 }
