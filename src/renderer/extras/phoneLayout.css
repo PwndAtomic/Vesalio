@@ -1,0 +1,35 @@
+/* Phone phase 3 (extras/phoneFocus.ts): landscape layout, flatter buttons, a collapsed selection card, focus mode and the idle fade. Phone layout only. */
+
+/* ---- landscape: navigation vertical on the left (60 px), a side panel of at most 35% of the width on the right, no big panel at the bottom, at least 60% of the screen for the anatomy */
+@media (orientation: landscape) and (max-height: 520px) {
+  html body .app.phone .tabbar { position: fixed !important; left: 0 !important; top: 0 !important; bottom: 0 !important; right: auto !important; width: 60px !important; height: auto !important; flex-direction: column !important; justify-content: center !important; padding: 0 !important; border-radius: 0 !important; }
+  html body .app.phone .tabbar .tab { flex: none !important; width: 60px !important; min-height: 48px !important; padding: 2px 0 !important; }
+  html body .app.phone .tabbar .tab span { font-size: 10px; }
+  html body .app.phone .sheet:not(.quiz) { left: auto !important; right: 0 !important; top: 0 !important; bottom: 0 !important; width: min(35vw, 360px) !important; max-width: 35vw !important; min-height: 100% !important; max-height: none !important; border-radius: 12px 0 0 12px !important; }
+  html body .app.phone .sheet.quiz { left: 68px !important; right: auto !important; width: min(35vw, 360px) !important; }
+  html body .app.phone .ptop { left: 60px !important; }
+  html body .app.phone .peek { left: 68px !important; right: auto !important; bottom: 8px !important; width: min(55vw, 420px) !important; }
+  html body .app.phone .viewer { margin-left: 60px !important; }
+  body:has(.app.phone .sheet:not(.quiz)) .app.phone .viewer { margin-right: min(35vw, 360px) !important; }
+}
+
+/* ---- fewer grey button backgrounds: flat, a subtle tint only for what is on */
+html body .app.phone .chip:not(.on):not(.selected):not(.danger):not(.primary), html body .app.phone .more-list button, html body .app.phone .pact { background: transparent !important; border-color: transparent !important; box-shadow: none !important; }
+html body .app.phone .more-list button { border-bottom: 1px solid color-mix(in srgb, var(--text, #222) 10%, transparent) !important; border-radius: 0 !important; }
+html body .app.phone .chip.on, html body .app.phone .chip.selected, html body .app.phone .pact:active { background: color-mix(in srgb, var(--text, #222) 9%, transparent) !important; }
+
+/* ---- the selection card is collapsed: the name and the two small buttons; the actions open with the arrow */
+html body .app.phone .peek .peek-main { padding-right: 92px !important; }
+html body .app.phone .peek:not([data-vs-open]) .peek-actions { display: none !important; }
+html body .app.phone .peek .vs-peek-toggle { position: absolute; top: 0; right: 44px; width: 44px; height: 44px; display: grid; place-items: center; border: 0; background: transparent; color: inherit; z-index: 2; }
+html body .app.phone .peek .vs-peek-toggle svg { width: 20px; height: 20px; transition: transform .2s ease; }
+html body .app.phone .peek[data-vs-open] .vs-peek-toggle svg { transform: rotate(180deg); }
+
+/* ---- focus mode and the idle fade: the interface goes, the model stays */
+html.vs-idle body .app.phone :is(.ptop, .tabbar, .pcube, .peek), html.vs-focus body .app.phone :is(.ptop, .tabbar, .pcube, .peek), html.vs-idle .vs-cam-reset, html.vs-focus .vs-cam-reset { opacity: 0 !important; pointer-events: none !important; transition: opacity .3s ease; }
+html.vs-focus body .app.phone .viewer { margin-left: 0 !important; }
+.vs-focus-exit { position: fixed; z-index: 70; top: calc(env(safe-area-inset-top, 0px) + 8px); right: 8px; width: 44px; height: 44px; display: none; place-items: center; border: 0; border-radius: 8px; background: color-mix(in srgb, var(--bg, #fff) 70%, transparent); color: var(--text, #222); }
+html.vs-focus .vs-focus-exit { display: grid; }
+.vs-focus-exit svg { width: 22px; height: 22px; }
+html .app.phone .vs-pref { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; padding: 0 14px; }
+html .app.phone .vs-pref input { width: 22px; height: 22px; }
