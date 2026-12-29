@@ -1,0 +1,44 @@
+/* PHONE UX (extras/phoneUx.ts). Only on the phone layout (.app.phone). The markup of ui/PhoneChrome.tsx is NOT changed (twelve build patches rewrite that file); this sheet and the script next to it work on what it makes.
+   1. Tabs: Learn is folded into Study ("Studeren"); a calmer active tab. 2. Top bar: only the current structure, back and search; the model choice lives under More; the bar fades while you turn the model.
+   3. Sheets follow the finger and snap to 25 / 50 / 90 % (script); long names take two lines. 4. The selection card is compact; closing it only hides it.
+   5. Flatter: small corners, no gradients, 22-24 px icons, fewer capitals, 44 x 44 px touch targets. */
+
+/* 1 */
+html .app.phone .tab[data-vs-learn]:not(.active) { display: none !important; }
+html .app.phone .tab { min-width: 44px; min-height: 44px; border-radius: 0 !important; background: transparent !important; color: var(--muted, #999); }
+html .app.phone .tab.active { color: var(--text, #fff) !important; background: transparent !important; box-shadow: inset 0 2px 0 var(--accent, #59d2e0) !important; }
+html .app.phone .tab svg { width: 24px; height: 24px; }
+html .app.phone .tab span { text-transform: none !important; letter-spacing: normal !important; }
+html .app.phone .vs-study-more { display: flex; margin-top: 8px; }
+html .app.phone .vs-study-more button { flex: 1; min-height: 44px; border: 0; border-radius: 8px; background: color-mix(in srgb, var(--text, #fff) 8%, transparent); color: var(--text, #fff); font: inherit; font-weight: 600; }
+
+/* 2 */
+html .app.phone .ptop-model, html .app.phone .ptop-sep { display: none !important; }
+html .app.phone .ptop-crumb-wrap:not(:last-child) { display: none !important; }
+html .app.phone .ptop { transition: opacity var(--vs-dur-base, 200ms) ease, transform var(--vs-dur-base, 200ms) ease; }
+html.vs-orbiting .app.phone .ptop { opacity: 0 !important; transform: translateY(-8px); pointer-events: none; }
+html .app.phone .ptop-btn { min-width: 44px; min-height: 44px; }
+html .app.phone .ptop-btn svg { width: 22px; height: 22px; }
+html .app.phone .ptop-dot, html .app.phone .ptop-dot.big, html .app.phone .mcard { background-image: none !important; }
+
+/* 3 */
+html .app.phone .sheet { border-radius: 12px 12px 0 0 !important; }
+html .app.phone .sheet-head { touch-action: none; user-select: none; }
+html .app.phone .sheet-head h2, html .app.phone .peek-text strong, html .app.phone .peek-text span { white-space: normal !important; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; text-overflow: clip; }
+html .app.phone .sheet .tree-btn { align-items: flex-start; }
+html .app.phone .sheet .tree-btn > span { white-space: normal !important; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+html .app.phone .sheet h3, html .app.phone .sheet h4, html .app.phone .study-label { text-transform: none !important; letter-spacing: normal !important; }
+html .app.phone .sheet-close { min-width: 44px; min-height: 44px; }
+html .app.phone .sheet-close svg { width: 20px; height: 20px; }
+
+/* 4 */
+html .app.phone .peek[data-vs-hidden] { display: none !important; }
+html .app.phone .peek { padding: 6px 10px !important; border-radius: 12px !important; gap: 4px !important; }
+html .app.phone .peek-actions { gap: 4px !important; }
+html .app.phone .pact { min-width: 44px; min-height: 44px; border-radius: 8px !important; padding: 0 10px !important; }
+html .app.phone .pact svg { width: 22px; height: 22px; }
+html .app.phone .chip, html .app.phone .dir, html .app.phone .more-list button { min-height: 44px; border-radius: 8px !important; }
+
+/* fullscreen button (script) */
+html .app.phone .vs-fs-btn { flex: none; min-width: 44px; min-height: 44px; display: grid; place-items: center; border: 0; background: transparent; color: var(--text, #fff); }
+html .app.phone .vs-fs-btn svg { width: 22px; height: 22px; }
