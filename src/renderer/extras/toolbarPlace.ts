@@ -1,9 +1,11 @@
 // Measures how much room the panels take on the left and right at the bottom of the window, so the bottom viewer toolbar, its pop-ups and the undo banner are centred in the free part of the viewer
-// and never sit on top of the info panel, the left panel, the layer button or the open layer picker. The widths are written as --vs-tb-l and --vs-tb-r on <html> (see toolbarPlace.css, used by the undo banner),
+// and never sit on top of the info panel, the left panel, the layer button or the open layer picker. The widths are written as --vs-tb-l and --vs-tb-r on <html> (see toolbarPlace.css, used by the undo banner and the messages),
 // and the toolbar and its pop-ups are ALSO placed directly (inline !important: left, right, width, margins, no transform, no animation), so no style sheet rule or cached old CSS can put them elsewhere.
 // Only things that reach the bottom band (the lowest 70 px) count. If less than 300 px would be left, nothing is reserved (the toolbar then overlaps rather than disappears). Not on the phone layout. Measured a few times a second.
+// It also sets the class vs-no-sel on <html> while the info panel has no structure name (nothing selected); visual.css then hides the info panel.
 // Check in the browser console: getComputedStyle(document.documentElement).getPropertyValue('--vs-tb-l') is not empty when this code is running.
 import './toolbarPlace.css';
+import '../visual.css';
 
 const SELECTORS = ['.sidebar', '.left-panel', '.tools-wrap', '.info-wrap', '.info-panel', '.web-layers-fab', '#web-layers-dock.is-open'];
 const BAR = '.web-right .web-card[aria-label="Weergave"], .web-right .web-card[aria-label="Display"]';
@@ -14,6 +16,8 @@ export function startToolbarPlace(): void {
   let lastL = '', lastR = '';
   const update = (): void => {
     const iw = window.innerWidth, ih = window.innerHeight;
+    const name = document.querySelector('.info-panel .latin-name')?.textContent?.trim();
+    root.classList.toggle('vs-no-sel', !name);
     let l = 0, r = 0;
     for (const sel of SELECTORS) {
       document.querySelectorAll(sel).forEach((e) => {
