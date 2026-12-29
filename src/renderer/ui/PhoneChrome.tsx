@@ -19,6 +19,8 @@ import { EarTab } from './EarTab';
 import '../phone.css';
 import '../phone2.css';
 import '../phone3.css';
+import { MobileShell } from '../mobile/MobileShell';
+import { mobileOn } from '../mobile/mobileFlag';
 
 const QUERY = '(pointer: coarse) and (max-width: 1100px)';
 const MODEL_KEY = 'osteo.modelSet';
@@ -104,7 +106,7 @@ interface Props {
   onSearch: () => void; onQuiz: () => void; onFlash: () => void; onSettings: () => void; onAbout: () => void; onLanguage: () => void; onTour: () => void;
 }
 
-export function PhoneChrome(p: Props) {
+function PhoneChromeLegacy(p: Props) {
   const { lang, engine, mode, selectionId } = p;
   const nl = lang === 'nl';
   const [sheet, setSheet] = useState<SheetId | null>(null);
@@ -142,7 +144,7 @@ export function PhoneChrome(p: Props) {
   // keep the model in the free part of the screen: between the top bar (not there in a quiz) and whatever sits at the bottom (sheet, card or tab bar)
   useEffect(() => {
     const id = window.setTimeout(() => {
-      const low = document.querySelector('.sheet, .peek') as HTMLElement | null;
+      const low = document.querySelector('.sheet, .peek, .crs-sheet') as HTMLElement | null;
       const tab = document.querySelector('.tabbar') as HTMLElement | null;
       const bar = document.querySelector('.ptop') as HTMLElement | null;
       const bottom = low ? window.innerHeight - low.getBoundingClientRect().top : tab ? tab.getBoundingClientRect().height : 60;
@@ -366,4 +368,9 @@ export function PhoneChrome(p: Props) {
       <span className="sr-only">{t(lang, 'loading')}</span>
     </>
   );
+}
+
+/** The new phone layer (mobile/, only with ?m2=1) or the existing one. */
+export function PhoneChrome(p: Props) {
+  return mobileOn() ? <MobileShell {...p} /> : <PhoneChromeLegacy {...p} />;
 }

@@ -56,8 +56,8 @@ export function App() {
   const phone = usePhone();
   const [dialog, setDialog] = useState<Dialog>(null);
   const [toast, setToast] = useState<string | null>(null);
-  const [panels, setPanels] = useState<Session['panels']>(() => ({ ...defaultSession().panels, infoOpen: window.innerWidth > 760 }));
-  const [sidebarOpen, setSidebarOpen] = useState(() => window.innerWidth > 760); // on a phone the side panels start closed
+  const [panels, setPanels] = useState<Session['panels']>(() => ({ ...defaultSession().panels, infoOpen: false }));
+  const [sidebarOpen, setSidebarOpen] = useState(false); // browser version: every bar starts closed
   const [obDone, setObDone] = useState(false);
   const [fatal, setFatal] = useState<string | null>(null);
   const [mode, setMode] = useState<'explore' | 'quiz' | 'flash'>('explore');

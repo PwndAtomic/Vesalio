@@ -887,10 +887,12 @@ export class ViewerEngine {
 
   /** Keeps the model in the free part of the screen (phone: between the top bar and the sheet at the bottom). */
   setViewInsets(top: number, bottom: number): void {
+    if (top > 0 && bottom > 0 && this.courseClearTimer !== undefined) { window.clearTimeout(this.courseClearTimer); this.courseClearTimer = undefined; }
     const shift = Math.round(Math.max(-this.viewH * 0.3, Math.min(this.viewH * 0.3, (bottom - top) / 2)));
     const free = Math.max(0.3, Math.min(1, (this.viewH - top - bottom) / Math.max(1, this.viewH)));
     const freeChanged = Math.abs(free - this.insetFree) > 0.02;
     this.insetFree = free;
+    if (freeChanged && this.courseBox) this.refitCourse();
     if (freeChanged && this.studyOn && this.selectionId === null && !this.isolatedIds) this.studyView(this.lastStudy); // the sheet has settled: fit again
     if (shift === this.insetShift) return;
     this.insetShift = shift;
@@ -1645,6 +1647,7 @@ export class ViewerEngine {
       this.controls.target.copy(c);
       this.setFocus({ kind: 'body' }, { record: false, keepCamera: true });
       this.fitCameraToBox(box, true, true, 1.25);
+      this.fitIntoFree(box);
     }
     this.shadowDirty = true; this.invalidate(); this.emit();
   }
@@ -1700,7 +1703,46 @@ export class ViewerEngine {
     this.rigZoom(f, 16);
   }
 
+  private courseBox: THREE.Box3 | null = null;
+  private courseClearTimer: number | undefined;
+
+  /** Phone: fit the shown parts into the free part of the screen (between the top bar and the panel). The camera only moves back; the viewing direction stays. */
+  private fitIntoFree(box: THREE.Box3): void {
+    if (window.innerWidth >= 900) return;
+    this.courseBox = box.clone();
+    const free = Math.min(1, Math.max(0.4, this.insetFree));
+    if (free > 0.97 || box.isEmpty()) return;
+    this.rigStale = true; this.rigEnsure();
+    this.camera.updateMatrixWorld(true);
+    const v = new THREE.Vector3();
+    let lo = Infinity, hi = -Infinity;
+    for (let i = 0; i < 8; i++) {
+      v.set(i & 1 ? box.max.x : box.min.x, i & 2 ? box.max.y : box.min.y, i & 4 ? box.max.z : box.min.z).project(this.camera);
+      lo = Math.min(lo, v.y); hi = Math.max(hi, v.y);
+    }
+    const scale = (hi - lo) / 2 / (free * 0.92);
+    if (!(scale > 1.02) || !Number.isFinite(scale)) return;
+    this.rig.dist = Math.min(this.controls.maxDistance, this.rig.dist * scale);
+    this.rigGoal.dist = this.rig.dist;
+    this.rigApply(); this.markMotion(); this.invalidate();
+  }
+
+  /** The free part of the screen changed (the panel was folded or opened): fit the course parts again. */
+  private refitCourse(): void {
+    const b = this.courseBox;
+    if (!b || b.isEmpty() || this.disposed) return;
+    this.fitCameraToBox(b, true, true, 1.25);
+    this.fitIntoFree(b);
+  }
+
+  /** Clears the course after a moment; a new panel size (setViewInsets) in that moment cancels it, because then the panel was only folded or opened. */
   courseClear(): void {
+    window.clearTimeout(this.courseClearTimer);
+    this.courseClearTimer = window.setTimeout(() => { this.courseClearTimer = undefined; this.courseClearNow(); }, 80);
+  }
+
+  private courseClearNow(): void {
+    this.courseBox = null;
     this.isolatedIds = null;
     for (const en of this.entries.values()) { en.glow.target = en.id === this.selectionId ? 0.55 : 0; this.applyEntry(en); }
     this.recompute(); this.invalidate(); this.emit();

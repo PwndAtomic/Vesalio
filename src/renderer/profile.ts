@@ -71,6 +71,7 @@ const isActive = (): boolean => document.visibilityState === 'visible' && Date.n
 const pendingEv: Record<string, number> = {};
 const pendingSt: Record<string, number> = {};
 const pendingEs: Record<string, number> = {};
+const pendingEr: Array<Record<string, string>> = []; // error details (where and what), sent with the next beat
 const addTo = (o: Record<string, number>, k: string, cap: number): void => { if (k in o || Object.keys(o).length < cap) o[k] = (o[k] || 0) + 1; };
 
 /** Counts one usage event (a name of letters, digits and underscores). Only counted while the statistics are on and running. */
@@ -94,6 +95,12 @@ function takePending(): { ev?: Record<string, number>; st?: Record<string, numbe
     if (Object.keys(src).length) { out[key] = { ...src }; for (const k of Object.keys(src)) delete src[k]; }
   }
   return out;
+}
+
+/** Keeps the details of one error (kind, where, what, screen, last button); at most 6 wait for the next beat. */
+export function trackError(e: Record<string, string>): void {
+  if (!started || !statsEnabled() || pendingEr.length >= 6) return;
+  pendingEr.push(e);
 }
 
 /** Where the visitor came from, as a class. */
@@ -175,7 +182,7 @@ export interface StatsStatus { ok: boolean; code: number; at: number }
 let status: StatsStatus = { ok: false, code: -1, at: 0 };
 export function getStatus(): StatsStatus { return status; }
 
-export function statsEnabled(): boolean { return read(K_STATS) !== '0'; }
+export function statsEnabled(): boolean { return read(K_STATS) !== '0' && read('osteo.owner') !== '1'; }
 
 function send(first: boolean): Promise<void> {
   if (!sid) sid = randomCode();
@@ -187,7 +194,7 @@ function send(first: boolean): Promise<void> {
       credentials: 'omit',
       keepalive: true,
       headers: { 'Content-Type': 'text/plain' },
-      body: JSON.stringify({ sid, first, act: isActive(), platform: platform(), device: device(), theme: theme(), lang, version: VERSION, ...(first ? classes() : {}), ...takePending() }),
+      body: JSON.stringify({ sid, first, act: isActive(), platform: platform(), device: device(), theme: theme(), lang, version: VERSION, ...(first ? classes() : {}), ...takePending(), ...(pendingEr.length ? { er: pendingEr.splice(0, 3) } : {}) }),
     }).then((r) => { status = { ok: r.ok, code: r.status, at: Date.now() }; })
       .catch(() => { status = { ok: false, code: 0, at: Date.now() }; });
   } catch { status = { ok: false, code: 0, at: Date.now() }; return Promise.resolve(); }
@@ -213,6 +220,7 @@ function startStats(): void {
   void send(true);
   timer = window.setInterval(() => { if (document.visibilityState === 'visible') void send(false); }, BEAT_MS);
   void import('./extras/usage').then((m) => m.startUsage()).catch(() => undefined);
+  void import('./extras/insight').then((m) => m.startInsight()).catch(() => undefined);
 }
 
 // ---------------------------------------------------------------- what Settings, Profile uses
@@ -298,6 +306,8 @@ function whenCalm(run: () => void): void {
 
 export function startProfile(): void {
   erase(K_OLD_NAME); // no names are kept any more
+  // the owner's own browser is not counted: add ?owner=1 to the address once (?owner=0 puts it back)
+  try { const q = new URLSearchParams(location.search).get('owner'); if (q === '1') write('osteo.owner', '1'); else if (q === '0') erase('osteo.owner'); } catch { /* no address bar */ }
   if (!read(K_FIRST)) write(K_FIRST, String(Date.now()));
   write(K_VISITS, String((Number(read(K_VISITS)) || 0) + 1));
   bindInput();

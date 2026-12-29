@@ -15,7 +15,7 @@ const coarse = (): boolean => { try { return window.matchMedia('(pointer: coarse
 const calm = (): boolean => { try { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch { return false; } };
 const count = (name: string): void => { void import('../profile').then((m) => m.track(name)).catch(() => undefined); };
 const inViewer = (t: EventTarget | null): boolean => t instanceof Element && !!t.closest('.viewer');
-const latinNow = (): string => (document.querySelector('.info-panel .latin-name')?.childNodes[0]?.textContent ?? '').trim();
+const latinNow = (): string => ((document.querySelector('.info-panel .latin-name')?.childNodes[0] ?? document.querySelector('.peek strong, .m2-peek strong'))?.textContent ?? '').trim(); /*m14s*/
 const badgeNow = (): string => (document.querySelector('.zoom-badge')?.textContent ?? '').trim();
 const typing = (): boolean => { const el = document.activeElement as HTMLElement | null; return !!el && (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA' || el.tagName === 'SELECT' || el.isContentEditable); };
 
@@ -155,13 +155,13 @@ const STEPS: Step[] = [
     id: 'layers', demo: 'none', title: () => T('Lagen weghalen', 'Peel the layers'),
     text: () => T('Nu zie je weer het hele lichaam. Kijk dieper door lagen weg te halen, bijvoorbeeld de spieren:', 'Now you see the whole body again. Look deeper by taking layers away, for example the muscles:'),
     opts: [
-      { icon: '\u{1F4DA}', nl: 'Open Lagen links (op een telefoon: onderaan)', en: 'Open Layers on the left (on a phone: at the bottom)' },
+      { icon: '\u{1F4DA}', nl: 'Open Lagen met de ronde knop linksonder (op een telefoon: onderaan)', en: 'Open Layers with the round button at the bottom left (on a phone: at the bottom)' },
       { icon: '\u{1F441}\uFE0F', nl: 'Zet een laag aan of uit', en: 'Switch a layer on or off' },
       { icon: '\u{1F3E0}', nl: 'Home: terug naar het hele lichaam', en: 'Home: back to the whole body' },
     ],
     enter: restore,
-    focus: () => { const s = document.querySelector('.sidebar'); return s ? [s] : [...document.querySelectorAll('.float-toolbar .ft-btn')].slice(0, 1); },
-    rings: () => { const s = document.querySelector('.sidebar'); return s ? [] : [...document.querySelectorAll('.float-toolbar .ft-btn')].slice(0, 1); },
+    focus: () => { const f = document.querySelector('.web-layers-fab') ?? [...document.querySelectorAll('.tabbar .tab, .m2-tabs button')].find((b) => /lagen|layers/i.test(b.textContent ?? '')) ?? null; if (f && f.getBoundingClientRect().width > 4) return [f, ...document.querySelectorAll('.web-layers-dock.is-open')]; const s = document.querySelector('.sidebar'); return s ? [s] : [...document.querySelectorAll('.float-toolbar .ft-btn')].slice(0, 1); },
+    rings: () => { const f = document.querySelector('.web-layers-fab') ?? [...document.querySelectorAll('.tabbar .tab, .m2-tabs button')].find((b) => /lagen|layers/i.test(b.textContent ?? '')) ?? null; if (f && f.getBoundingClientRect().width > 4) return [f]; const s = document.querySelector('.sidebar'); return s ? [] : [...document.querySelectorAll('.float-toolbar .ft-btn')].slice(0, 1); },
   },
 ];
 
@@ -255,7 +255,8 @@ function watch(id: StepId, done: () => void): () => void {
     const down = new Set<number>();
     on('wheel', (e) => { if (inViewer(e.target)) done(); }, cap);
     on('pointerdown', (e) => { if (onRing(e.target)) done(); else if (inViewer(e.target)) down.add(e.pointerId); }, cap);
-    on('pointermove', () => { if (down.size >= 2) done(); }, cap);
+    const pos = new Map<number, { x: number; y: number }>(); let d0 = 0; /*m14z*/
+    on('pointermove', (e) => { if (down.has(e.pointerId)) pos.set(e.pointerId, { x: e.clientX, y: e.clientY }); if (down.size < 2) { d0 = 0; return; } const pts = [...pos.entries()].filter(([id]) => down.has(id)).map(([, v]) => v); if (pts.length < 2) return; const d = Math.hypot(pts[0]!.x - pts[1]!.x, pts[0]!.y - pts[1]!.y); if (!d0) d0 = d; else if (Math.abs(d - d0) > 40) done(); }, cap);
     on('pointerup', (e) => { down.delete(e.pointerId); }, cap);
     on('pointercancel', (e) => { down.delete(e.pointerId); }, cap);
     on('keydown', (e) => { if (!typing() && /^(\+|-|=|a|e|A|E)$/.test(e.key)) done(); }, cap);
@@ -292,16 +293,16 @@ function dock(): void {
   const s = STEPS[step]!;
   const W = window.innerWidth;
   const c = ui.card;
-  if (W < 760) {
+  if (W < 760 || (coarse() && W <= 1100)) {
     c.style.cssText += ';left:12px;right:12px;width:auto;top:auto;bottom:calc(env(safe-area-inset-bottom, 0px) + 84px);max-height:44vh;padding:10px 12px';
     return;
   }
   // the layer panel on the left is blurred and not used, so the card goes there; in the last step the layer panel is the place to act, so the card goes to the right
   const sb = document.querySelector('.sidebar');
   const sbRight = sb ? sb.getBoundingClientRect().right : 0;
-  const left = s.id !== 'layers' && sbRight >= 280;
-  const width = Math.min(380, Math.max(300, left ? sbRight - 24 : 380));
-  c.style.cssText += ';top:calc(env(safe-area-inset-top, 0px) + 64px);bottom:auto;max-height:calc(100vh - 100px);padding:12px 14px;width:' + width + 'px;' + (left ? 'left:12px;right:auto' : 'right:12px;left:auto');
+  const left = s.id !== 'layers' && (sbRight >= 280 || !sb);
+  const width = Math.min(380, Math.max(300, left && sbRight >= 280 ? sbRight - 24 : 380));
+  c.style.cssText += ';top:calc(env(safe-area-inset-top, 0px) + 64px);bottom:auto;max-height:calc(100vh - 100px);padding:12px 14px;width:' + width + 'px;' + (left ? 'left:' + (sb ? 12 : 72) + 'px;right:auto' : 'right:12px;left:auto');
 }
 
 /** Places the hole in the blur, the glowing frame, the demo finger and the rings around the matching buttons. */
@@ -338,7 +339,7 @@ function layout(): void {
 function close(finished: boolean): void {
   stop?.(); stop = null;
   window.clearTimeout(moveTimer);
-  window.clearInterval(layoutTimer);
+  window.clearInterval(layoutTimer); (window as unknown as { __tr3ro?: ResizeObserver }).__tr3ro?.disconnect(); /*m14c*/
   window.removeEventListener('resize', layout);
   window.removeEventListener('keydown', onEsc, true);
   ui?.root.remove(); ui = null;
@@ -354,6 +355,7 @@ function go(n: number): void {
   window.clearTimeout(moveTimer);
   if (n >= STEPS.length) { close(true); return; }
   step = n;
+  count('tour3d_s' + (n + 1));
   const s = STEPS[step]!;
   try { s.enter?.(); } catch { /* the viewer may not be ready */ }
   render(false);
@@ -387,6 +389,7 @@ function render(ok: boolean): void {
   const title = document.createElement('div');
   title.style.cssText = 'font-weight:700;font-size:15px;margin-bottom:2px';
   title.textContent = ok ? '\u2713 ' + T('Goed zo!', 'Well done!') : s.title();
+  if (step > 0) { const bk = document.createElement('button'); bk.type = 'button'; bk.textContent = '‹'; bk.setAttribute('aria-label', T('Vorige stap', 'Previous step')); bk.style.cssText = 'flex:none;min-width:44px;min-height:36px;border:0;border-radius:10px;background:rgba(160,190,255,.14);color:inherit;font-size:20px;cursor:pointer'; bk.addEventListener('click', () => go(step - 1)); top.prepend(bk); } /*m14b*/
   card.append(top, title);
   if (!ok) {
     const text = document.createElement('div');
@@ -403,9 +406,10 @@ function render(ok: boolean): void {
     const list = document.createElement('ul');
     list.className = 'tr3-opts';
     for (const o of s.opts) {
+      if (coarse() && /^(\u{1F5B1}\uFE0F|\u2328\uFE0F)$/u.test(o.icon)) continue; /*m14t*/
       const li = document.createElement('li');
       const ic = document.createElement('b'); ic.textContent = o.icon;
-      const tx = document.createElement('span'); tx.textContent = T(o.nl, o.en);
+      const tx = document.createElement('span'); tx.textContent = coarse() ? T(o.nl, o.en).replace(/\s*\((?:Ctrl\+K|knop of L|button or L)\)/, '') : T(o.nl, o.en); /*m14k*/
       li.append(ic, tx); list.appendChild(li);
     }
     card.appendChild(list);
@@ -455,7 +459,7 @@ function begin(): void {
   ui = { root, dim, spot, demo, rings, card };
   window.addEventListener('resize', layout);
   window.addEventListener('keydown', onEsc, true);
-  layoutTimer = window.setInterval(layout, 500);
+  layoutTimer = window.setInterval(layout, 1500); try { const w = window as unknown as { __tr3ro?: ResizeObserver }; w.__tr3ro?.disconnect(); const o = new ResizeObserver(() => layout()); o.observe(document.body); w.__tr3ro = o; } catch { /* no ResizeObserver */ }
   count('tour3d_start');
   // the shoulder blade is found and shown first (at most 4 seconds), then the first step starts
   let started = false;
