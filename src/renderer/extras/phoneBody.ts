@@ -1,8 +1,9 @@
-// Phone: (1) a visual body selector in Study instead of the row of body part buttons; (2) the selection card gets a Hide action; (3) the faces of the view cube are the direction buttons of Study.
+// Phone: (1) a visual body selector in Study instead of the row of body part buttons; (2) the selection card gets a Hide action; (3) the faces of the view cube are the direction buttons of Study; (4) "Structure of the day" lives in Study.
 // Nothing of PhoneChrome.tsx is changed: the figure presses the (hidden) buttons of the old row and the old direction buttons, so the state of PhoneChrome (part, view) stays right.
 // 1. A small front-view figure with seven tappable parts (head, neck, thorax, abdomen, pelvis, arm, leg); the chosen part is coloured; "Alles" below it. The old row is hidden (phoneBody.css).
 // 2. Isolate, Region, Hide and Info are all on the selection card. Hide hides the selected structure (engine.hideStructure / toggleHidden when there is one, otherwise it is added to the hidden set) and clears the selection.
 // 3. In Study a tap on a face of the cube presses the matching direction button of the sheet (which sets the view and frames the part); the direction buttons themselves are hidden.
+// 4. The pick of the day: ui/LayersPanel.tsx leaves it in window.__vsDay (and does not show it on the phone); Study gets a small card with a button that loads its layer and selects the structure.
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import './phoneBody.css';
 
@@ -61,6 +62,32 @@ function bodySelector(): void {
   (box.querySelector('.vs-body-label') as HTMLElement).textContent = p ? (nl() ? p.nl : p.en) : '';
 }
 
+/** The pick of the day, from the Layers panel, as a small card in Study. */
+function dayCard(): void {
+  const study = document.querySelector<HTMLElement>('.study');
+  const day = (window as any).__vsDay as { id: string; layer: string; latin: string; category: string } | null | undefined;
+  if (!study || !day) return;
+  let card = study.querySelector<HTMLElement>('.vs-day');
+  if (card?.getAttribute('data-id') === day.id) return;
+  card?.remove();
+  card = document.createElement('section');
+  card.className = 'vs-day'; card.setAttribute('data-id', day.id);
+  const k = document.createElement('div'); k.className = 'vs-day-kicker'; k.textContent = nl() ? 'Structuur van de dag' : 'Structure of the day';
+  const n = document.createElement('div'); n.className = 'vs-day-name'; n.setAttribute('lang', 'la'); n.textContent = day.latin;
+  const c = document.createElement('div'); c.className = 'vs-day-cat'; c.textContent = day.category;
+  const b = document.createElement('button'); b.type = 'button'; b.className = 'vs-day-go'; b.textContent = nl() ? 'Toon' : 'Show';
+  b.addEventListener('click', () => {
+    const e = eng();
+    if (!e) return;
+    void Promise.resolve(e.ensureLayer?.(day.layer)).then(() => {
+      const en = e.entries?.get(day.id);
+      if (en && e.clickEntry) e.clickEntry(en); else e.focusTarget?.({ kind: 'structure', id: day.id });
+    });
+  });
+  card.append(k, n, c, b);
+  study.appendChild(card);
+}
+
 function hideSelected(): void {
   const e = eng();
   const id: string | null = e?.selectionId ?? null;
@@ -87,9 +114,7 @@ function card(): void {
 }
 
 // cube faces -> direction buttons of Study (VIEWS order in PhoneChrome: ventral, dorsal, right lateral, left lateral, cranial, caudal)
-const FACE_TO_DIR: Record<string, number> = { front: 0, back: 1, right: 2, left: 3, top: 4, bottom: 5 };
 const FACE_NAMES: [RegExp, number][] = [[/^(ventraal|anterior)$/i, 0], [/^(dorsaal|posterior)$/i, 1], [/^(dexter)$/i, 2], [/^(sinister)$/i, 3], [/^(craniaal|superior)$/i, 4], [/^(caudaal|inferior)$/i, 5]];
-void FACE_TO_DIR;
 window.addEventListener('click', (ev) => {
   if (!isPhone() || !eng()?.studyOn) return;
   const face = (ev.target as HTMLElement | null)?.closest?.('.pcube-box i') as HTMLElement | null;
@@ -103,4 +128,4 @@ window.addEventListener('click', (ev) => {
 }, true);
 
 let raf = 0;
-new MutationObserver(() => { if (!raf) raf = window.requestAnimationFrame(() => { raf = 0; if (isPhone()) { bodySelector(); card(); } }); }).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['class'] });
+new MutationObserver(() => { if (!raf) raf = window.requestAnimationFrame(() => { raf = 0; if (isPhone()) { bodySelector(); dayCard(); card(); } }); }).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['class'] });
