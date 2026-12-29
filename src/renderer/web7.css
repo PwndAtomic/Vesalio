@@ -1,0 +1,3 @@
+/* Layer picker (round button at the bottom left): the list scrolls inside the panel. The script gives the panel a maximum height, the list takes the same maximum and scrolls by itself. */
+html body .web-layers-dock { display: flex !important; flex-direction: column !important; padding: 0 !important; overflow: hidden !important; }
+html body .web-layers-dock .web-layers-body { flex: 1 1 auto !important; min-height: 0 !important; max-height: inherit !important; overflow-y: auto !important; overflow-x: hidden !important; overscroll-behavior: contain; touch-action: pan-y; -webkit-overflow-scrolling: touch; padding: 4px !important; box-sizing: border-box; }

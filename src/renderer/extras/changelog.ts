@@ -3,6 +3,17 @@ export interface Release { v: string; date: string; nl: string[]; en: string[] }
 
 export const CHANGELOG: Release[] = [
   {
+    v: '1.8.6', date: '2026-12-29',
+    nl: [
+      'Verbeteringen aan menu’s en lijsten op de computer.',
+      'Kleine foutherstellen.',
+    ],
+    en: [
+      'Improvements to menus and lists on the computer.',
+      'Small bug fixes.',
+    ],
+  },
+  {
     v: '1.8.5', date: '2026-12-29',
     nl: [
       'Rustiger uiterlijk: effen vlakken, kleinere hoeken, lichtere schaduwen en nieuwe kleuren (licht, donker, OLED en warm licht).',
