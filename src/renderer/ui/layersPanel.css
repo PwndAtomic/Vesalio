@@ -1,0 +1,15 @@
+/* Layers panel (ui/LayersPanel.tsx): eye button, colour dot, folded details. Shared by the left panel, the layers dock and the phone sheet. */
+.layer-row .layer-head { display: flex; align-items: center; gap: 8px; cursor: default; }
+.layer-row .layer-title { flex: 1; min-width: 0; }
+.layer-eye { flex: none; width: 36px; height: 36px; min-width: 36px; display: grid; place-items: center; border: 0; border-radius: 8px; background: transparent; color: var(--muted, #8a8f98); cursor: pointer; }
+.layer-eye.on { color: var(--text, #222); }
+.layer-eye:disabled { opacity: .4; cursor: default; }
+.layer-eye svg, .layer-more svg { width: 20px; height: 20px; }
+.layer-dot { flex: none; width: 10px; height: 10px; border-radius: 50%; box-shadow: 0 0 0 1px color-mix(in srgb, var(--text, #222) 25%, transparent); }
+.layer-more { flex: none; width: 36px; height: 36px; min-width: 36px; display: grid; place-items: center; border: 0; border-radius: 8px; background: transparent; color: var(--muted, #8a8f98); cursor: pointer; }
+.layer-more svg { transition: transform .2s ease; }
+.layer-more[aria-expanded="true"] svg { transform: rotate(180deg); }
+.layer-body { display: flex; flex-direction: column; gap: 8px; padding: 4px 0 6px 44px; }
+.layer-body label { display: flex; flex-direction: column; gap: 4px; font-size: 12px; }
+.layer-body input[type="range"] { width: 100%; }
+@media (pointer: coarse) { .layer-eye, .layer-more { width: 44px; height: 44px; min-width: 44px; } .layer-body { padding-left: 52px; } }
