@@ -1,6 +1,6 @@
 // Appearance settings: OLED black (on by default in the dark theme), the view mode (compact or roomy, saved as settings.density; settings.compact is kept in sync for older saves) and the warm light variant
 // (localStorage osteo.ui.warm = 1; there is no switch for it in Settings yet). They change classes on <html> (see calm.css and polish2.css): compact, roomy, oled and vs-warm;
-// OLED and warm light also paint the 3D background (the viewer) through window.__vesalioEngine: OLED #0B0B0C, warm light #EBE9E5.
+// OLED and warm light also paint the 3D background (the viewer) through window.__vesalioEngine: OLED #0B0B0C, warm light #EBE9E5. On the phone in the light theme the viewer is a slightly darker grey (#E6E8EB, see phoneUx.css).
 // Without them the 3D background takes the scene colour of the palette in theme/theme.ts (THEMES), so the viewer matches the panels around it.
 // It also starts the focus mode (extras/focusMode.ts, Shift+F), the placement of the bottom toolbar (extras/toolbarPlace.ts), the rotation around the middle of the body (extras/orbitPivot.ts),
 // the phone extras (extras/phoneUx.ts) and puts the real cache size and a complete "Clear cache" on the website (extras/cacheTools.ts).
@@ -15,6 +15,7 @@ import { wrapCacheApi } from './cacheTools';
 const hexOf = (css: string): number => parseInt(css.replace('#', ''), 16);
 const OLED_VIEWER = 0x0b0b0c;
 const WARM_VIEWER = 0xebe9e5;
+const PHONE_LIGHT_VIEWER = 0xe6e8eb;
 
 export function startAppearance(): void {
   const root = document.documentElement;
@@ -39,7 +40,8 @@ export function startAppearance(): void {
     const bg = e?.scene?.background;
     if (!bg || typeof bg.getHex !== 'function') return;
     const dark = root.getAttribute('data-theme') !== 'light';
-    const want = dark ? (oled ? OLED_VIEWER : hexOf(THEMES.dark.scene)) : (warm ? WARM_VIEWER : hexOf(THEMES.light.scene));
+    const phone = !!document.querySelector('.app.phone');
+    const want = dark ? (oled ? OLED_VIEWER : hexOf(THEMES.dark.scene)) : (warm ? WARM_VIEWER : phone ? PHONE_LIGHT_VIEWER : hexOf(THEMES.light.scene));
     if (bg.getHex() !== want) { bg.setHex(want); e.invalidate?.(); }
   };
 

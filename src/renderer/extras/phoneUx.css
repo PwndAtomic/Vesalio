@@ -1,44 +1,67 @@
-/* PHONE UX (extras/phoneUx.ts). Only on the phone layout (.app.phone). The markup of ui/PhoneChrome.tsx is NOT changed (twelve build patches rewrite that file); this sheet and the script next to it work on what it makes.
-   1. Tabs: Learn is folded into Study ("Studeren"); a calmer active tab. 2. Top bar: only the current structure, back and search; the model choice lives under More; the bar fades while you turn the model.
+/* PHONE UX (extras/phoneUx.ts). Only on the phone layout (.app.phone), except the touch-target rule at the end. The markup of ui/PhoneChrome.tsx is NOT changed (twelve build patches rewrite that file); this sheet and the script next to it work on what it makes.
+   1. Tabs: always five (Explore, Study, Atlas, Layers, More): Learn is folded into Study ("Studeren"); a calm active tab. 2. Top bar: only the current structure (left aligned, ends in ...), back and search; the model choice lives under More; the bar fades while you turn the model.
    3. Sheets follow the finger and snap to 25 / 50 / 90 % (script); long names take two lines. 4. The selection card is compact; closing it only hides it.
-   5. Flatter: small corners, no gradients, 22-24 px icons, fewer capitals, 44 x 44 px touch targets. */
+   5. Flat lists in Study, small corners, no gradients, 22-24 px icons, fewer capitals, 44 x 44 px touch targets, no second compass next to the view cube. 6. Calmer colours: a slightly darker grey viewer, solid white panels (light theme). */
 
-/* 1 */
-html .app.phone .tab[data-vs-learn]:not(.active) { display: none !important; }
+/* 1: five tabs */
+html .app.phone .tab[data-vs-learn] { display: none !important; }
 html .app.phone .tab { min-width: 44px; min-height: 44px; border-radius: 0 !important; background: transparent !important; color: var(--muted, #999); }
-html .app.phone .tab.active { color: var(--text, #fff) !important; background: transparent !important; box-shadow: inset 0 2px 0 var(--accent, #59d2e0) !important; }
+html .app.phone .tab.active, html .app.phone .tab[data-vs-on] { color: var(--text, #fff) !important; background: transparent !important; box-shadow: inset 0 2px 0 var(--accent, #59d2e0) !important; }
 html .app.phone .tab svg { width: 24px; height: 24px; }
 html .app.phone .tab span { text-transform: none !important; letter-spacing: normal !important; }
 html .app.phone .vs-study-more { display: flex; margin-top: 8px; }
-html .app.phone .vs-study-more button { flex: 1; min-height: 44px; border: 0; border-radius: 8px; background: color-mix(in srgb, var(--text, #fff) 8%, transparent); color: var(--text, #fff); font: inherit; font-weight: 600; }
+html .app.phone .vs-study-more button, html .app.phone .vs-more-extra { flex: 1; min-height: 44px; border: 0; border-radius: 8px; background: color-mix(in srgb, var(--text, #fff) 8%, transparent); color: var(--text, #fff); font: inherit; font-weight: 600; text-align: left; padding: 0 14px; }
 
-/* 2 */
+/* the Extra button floats on top of the model: its place is the More menu now */
+body:has(.app.phone) .ex-fab { display: none !important; }
+
+/* 2: top bar */
 html .app.phone .ptop-model, html .app.phone .ptop-sep { display: none !important; }
 html .app.phone .ptop-crumb-wrap:not(:last-child) { display: none !important; }
+html .app.phone .ptop-crumbs { overflow: hidden !important; justify-content: flex-start !important; min-width: 0; flex: 1 1 auto; }
+html .app.phone .ptop-crumb-wrap { min-width: 0; max-width: 100%; }
+html .app.phone .ptop-crumb { display: block; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: left; }
 html .app.phone .ptop { transition: opacity var(--vs-dur-base, 200ms) ease, transform var(--vs-dur-base, 200ms) ease; }
 html.vs-orbiting .app.phone .ptop { opacity: 0 !important; transform: translateY(-8px); pointer-events: none; }
 html .app.phone .ptop-btn { min-width: 44px; min-height: 44px; }
 html .app.phone .ptop-btn svg { width: 22px; height: 22px; }
 html .app.phone .ptop-dot, html .app.phone .ptop-dot.big, html .app.phone .mcard { background-image: none !important; }
+/* the view cube is enough: no second compass (the words at the edges of the screen in the study view) */
+html .app.phone .orient { display: none !important; }
 
-/* 3 */
+/* 3: sheets */
 html .app.phone .sheet { border-radius: 12px 12px 0 0 !important; }
 html .app.phone .sheet-head { touch-action: none; user-select: none; }
-html .app.phone .sheet-head h2, html .app.phone .peek-text strong, html .app.phone .peek-text span { white-space: normal !important; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; text-overflow: clip; }
+html .app.phone .sheet-head h2, html .app.phone .peek-text strong, html .app.phone .peek-text span { white-space: normal !important; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; text-overflow: clip; text-align: left; }
+html .app.phone .peek-main, html .app.phone .peek-text { min-width: 0; }
 html .app.phone .sheet .tree-btn { align-items: flex-start; }
 html .app.phone .sheet .tree-btn > span { white-space: normal !important; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 html .app.phone .sheet h3, html .app.phone .sheet h4, html .app.phone .study-label { text-transform: none !important; letter-spacing: normal !important; }
 html .app.phone .sheet-close { min-width: 44px; min-height: 44px; }
 html .app.phone .sheet-close svg { width: 20px; height: 20px; }
 
-/* 4 */
+/* 4: selection card */
 html .app.phone .peek[data-vs-hidden] { display: none !important; }
 html .app.phone .peek { padding: 6px 10px !important; border-radius: 12px !important; gap: 4px !important; }
 html .app.phone .peek-actions { gap: 4px !important; }
 html .app.phone .pact { min-width: 44px; min-height: 44px; border-radius: 8px !important; padding: 0 10px !important; }
 html .app.phone .pact svg { width: 22px; height: 22px; }
-html .app.phone .chip, html .app.phone .dir, html .app.phone .more-list button { min-height: 44px; border-radius: 8px !important; }
+
+/* 5: Study as flat lists */
+html .app.phone .study .chip, html .app.phone .study .dir { min-height: 44px; border: 0 !important; border-radius: 8px !important; background: transparent !important; box-shadow: none !important; color: var(--muted, #999); }
+html .app.phone .study .chip.on, html .app.phone .study .dir.on { background: color-mix(in srgb, var(--text, #fff) 9%, transparent) !important; color: var(--text, #fff); }
+html .app.phone .study .dir-grid { gap: 2px; }
+html .app.phone .more-list button { min-height: 44px; border-radius: 8px !important; }
+html .app.phone .vs-pic { display: inline-block; vertical-align: -3px; width: 20px; height: 20px; margin-right: 6px; }
 
 /* fullscreen button (script) */
 html .app.phone .vs-fs-btn { flex: none; min-width: 44px; min-height: 44px; display: grid; place-items: center; border: 0; background: transparent; color: var(--text, #fff); }
 html .app.phone .vs-fs-btn svg { width: 22px; height: 22px; }
+
+/* 6: calmer colours, light theme: a slightly darker grey viewer and solid white panels */
+html:has(.app.phone)[data-theme="light"] { --scene: #e6e8eb !important; --bg: #ffffff !important; --fill: #f4f5f7 !important; --stage-1: #e6e8eb !important; --stage-2: #e6e8eb !important; }
+
+/* touch targets: the buttons that count (the same ones the layout test measures) are at least 44 px high on a touch screen, also inside dialogs */
+@media (pointer: coarse) {
+  html .modal .segmented button, html .modal .chip, html .modal .primary, html .ex18-foot button, html .osp-note button { min-height: var(--vs-hit, 44px) !important; }
+}
