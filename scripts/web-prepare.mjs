@@ -5,6 +5,7 @@
 // Also makes the PNG icons for the iPhone home screen (scripts/make-icons.mjs).
 // models/manifest.json lists the models and a fingerprint of the content of EACH model (revs) plus one for all together (rev, kept for older readers): the website cache (public/sw.js) keeps every model over new versions and only fetches a model again when its own fingerprint changes.
 // The BodyParts3D models are made by the renderer build as plain meshes; right after it they are compressed with Meshopt (scripts/compress-bp3d.mjs, switch off with BP3D_COMPRESS=0), so the fingerprints are those of the compressed files.
+// In the public repository scripts/compress-bp3d.mjs is not there (the export compresses the models beforehand): the build then says so and uses the models as they are.
 // MODEL_BASE (environment variable, an https address such as https://vesalio-models.pages.dev/): the models are NOT left in www-web/ but moved to www-models/ (ready to be published on that address, with a _headers file that allows
 // the site to fetch them), and the list in models/manifest.json gets that address as "base". The page then loads the models from there (src/renderer/ios/osteoShim.ts, public/sw.js, scripts/web-patch13.mjs for the content policy).
 // Without MODEL_BASE nothing changes: the models stay next to the page. The Windows app and the size report build without MODEL_BASE.
@@ -40,7 +41,12 @@ try {
   if (r.status !== 0) fail('vite build failed', clean((r.stdout ?? '') + '\n' + (r.stderr ?? '')).trim().split('\n').slice(-25).join('\n'));
 
   // the BodyParts3D models were just made as plain meshes: compress them before they are copied and fingerprinted (a failure keeps the plain file)
-  spawnSync(process.execPath, ['scripts/compress-bp3d.mjs', 'models/bodyparts3d-set'], { stdio: 'inherit' });
+  if (fs.existsSync('scripts/compress-bp3d.mjs')) {
+    const c = spawnSync(process.execPath, ['scripts/compress-bp3d.mjs', 'models/bodyparts3d-set'], { stdio: 'inherit' });
+    if (c.status !== 0) console.log('::warning title=BodyParts3D compression::compress-bp3d.mjs ended with code ' + String(c.status) + '; the models stay as they are');
+  } else {
+    console.log('::notice title=BodyParts3D compression::scripts/compress-bp3d.mjs is not in this tree: the models are used as they are (the public export compresses them beforehand)');
+  }
 
   const copyDir = (from, to, keep) => {
     if (!fs.existsSync(from)) return 0;
