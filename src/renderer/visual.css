@@ -1,10 +1,12 @@
 /* VISUAL PASS (imported by extras/toolbarPlace.ts). Every rule starts with html and is !important, so it wins from the other style sheets whatever the order.
    1. No big rounded frame: the app itself has square corners and no border or shadow (a rounded frame around the whole page that you see in a screenshot can also be the browser window).
    2. Side panels flatter: 8 px corners instead of 12.
-   3. The info panel hides itself while nothing is selected (class vs-no-sel on <html>, set by extras/toolbarPlace.ts from the name in the info panel); the Info button of the rail then has nothing to show.
+   3. The info panel hides itself while nothing is selected (class vs-no-sel on <html>, set by extras/toolbarPlace.ts from the name in the info panel, .latin-name); the Info button of the rail is then disabled.
    4. Softer shadows: the elevation tokens are lighter; only floating things use them.
-   5. One notification style: a small quiet chip (the same as the undo banner) for the short messages, and neutral dialog buttons, with the accent colour only for the primary one.
-   6. Onboarding and tours: no capitals, no letter spacing, no progress bars. */
+   5. One notification style: a small quiet chip (the same as the undo banner) for the short messages, the one-time privacy notice (.osp-note, made by profile.ts with its own colours) and neutral dialog buttons,
+      with the accent colour only for the primary one.
+   6. Onboarding (.onboarding, ui/Dialogs.tsx) and tours: no capitals, no letter spacing, no progress steps (.onboarding .steps).
+   7. The WebGL error screen (.stage-center .empty-state.danger, App.tsx): the loading panels are hidden and the message is centred in the free part of the window, between the side panels. */
 
 /* 1 */
 html, html body, html #root, html .app { border-radius: 0 !important; }
@@ -15,6 +17,7 @@ html .app:not(.phone) :is(.left-panel, .sidebar, .info-panel, .info-wrap, .tools
 
 /* 3 */
 html.vs-no-sel .app:not(.phone) .info-wrap { display: none !important; }
+html.vs-no-sel .app:not(.phone) .web-rail button:is([aria-label="Informatie"], [aria-label="Info"]) { opacity: var(--vs-disabled-opacity, .4) !important; pointer-events: none !important; }
 
 /* 4 */
 html { --vs-elev-1: 0 1px 3px rgba(0, 0, 0, .10) !important; --vs-elev-2: 0 4px 12px rgba(0, 0, 0, .14) !important; --vs-elev-3: 0 8px 20px rgba(0, 0, 0, .18) !important; }
@@ -25,11 +28,19 @@ html :is(.modal, .ex18-box) { box-shadow: var(--vs-elev-3) !important; }
 html .ex18-toast { position: fixed !important; left: var(--vs-tb-l, 0px) !important; right: var(--vs-tb-r, 0px) !important; width: fit-content !important; margin: 0 auto !important; top: auto !important; bottom: calc(max(16px, env(safe-area-inset-bottom, 0px)) + 60px) !important; transform: none !important; max-width: calc(100vw - 32px);
   padding: 8px 16px !important; border-radius: var(--vs-radius-pill, 999px) !important; background: var(--bg, #1d2020) !important; color: var(--text, #fff) !important; border: 1px solid var(--line, rgba(127, 127, 127, .3)) !important; box-shadow: var(--vs-elev-2) !important; font-size: 12px !important; line-height: 1.25 !important; z-index: var(--vs-z-toast, 1400); }
 html body:has(.app.phone) .ex18-toast { bottom: auto !important; top: calc(env(safe-area-inset-top, 0px) + 64px) !important; left: 0 !important; right: 0 !important; }
-html .ex18-foot button { min-height: 32px; padding: 0 16px; border: 0 !important; border-radius: var(--vs-radius-md, 8px) !important; background: color-mix(in srgb, var(--text, #fff) 10%, transparent) !important; color: var(--text, #fff) !important; font: inherit; font-weight: 600; cursor: pointer; }
-html .ex18-foot button:hover { background: color-mix(in srgb, var(--text, #fff) 18%, transparent) !important; }
+html .ex18-foot button, html .osp-note button { min-height: 32px; padding: 0 16px !important; border: 0 !important; border-radius: var(--vs-radius-md, 8px) !important; background: color-mix(in srgb, var(--text, #fff) 10%, transparent) !important; color: var(--text, #fff) !important; font: inherit; font-weight: 600; cursor: pointer; }
+html .ex18-foot button:hover, html .osp-note button:hover { background: color-mix(in srgb, var(--text, #fff) 18%, transparent) !important; }
 html .ex18-foot button.primary { background: var(--accent, #59d2e0) !important; color: var(--on-accent, #fff) !important; }
-@media (pointer: coarse) { html .ex18-foot button { min-height: var(--vs-hit, 44px); } }
+html .osp-note { left: var(--vs-tb-l, 0px) !important; right: var(--vs-tb-r, 0px) !important; width: fit-content !important; margin: 0 auto !important; transform: none !important; bottom: calc(max(16px, env(safe-area-inset-bottom, 0px)) + 60px) !important;
+  border-radius: var(--vs-radius-xl, 12px) !important; background: var(--bg, #1d2020) !important; color: var(--text, #fff) !important; border: 1px solid var(--line, rgba(127, 127, 127, .3)) !important; box-shadow: var(--vs-elev-2) !important; font-family: inherit !important; font-size: 12px !important; line-height: 1.4 !important; }
+html body:has(.app.phone) .osp-note { bottom: auto !important; top: calc(env(safe-area-inset-top, 0px) + 64px) !important; left: 0 !important; right: 0 !important; }
+@media (pointer: coarse) { html .ex18-foot button, html .osp-note button { min-height: var(--vs-hit, 44px); } }
 
 /* 6 */
-html :is([class*="onboard"], [class*="tour"], [class*="welcome"]) :is(h1, h2, h3, h4, p, span, small, label, button, .kicker) { text-transform: none !important; letter-spacing: normal !important; }
-html :is([class*="onboard"], [class*="tour"], [class*="welcome"]) :is(progress, [class*="progress"]) { display: none !important; }
+html :is(.onboarding, [class*="onboard"], [class*="tour"], [class*="welcome"]) :is(h1, h2, h3, h4, p, span, small, label, button, .kicker) { text-transform: none !important; letter-spacing: normal !important; }
+html :is(.onboarding .steps, [class*="onboard"] [class*="progress"], [class*="tour"] [class*="progress"], [class*="welcome"] [class*="progress"], .onboarding progress) { display: none !important; }
+
+/* 7 */
+html:has(.stage-center .empty-state.danger) :is(.stage-skeleton, .loading-bar, .web-layers-fab, .web-layers-dock) { display: none !important; }
+html .stage-center:has(.empty-state.danger) { position: fixed !important; top: 0 !important; bottom: 0 !important; left: var(--vs-tb-l, 0px) !important; right: var(--vs-tb-r, 0px) !important; display: grid !important; place-items: center !important; padding: 24px !important; z-index: 5; }
+html .stage-center .empty-state.danger { max-width: min(480px, 100%) !important; margin: 0 auto !important; text-align: center; }
