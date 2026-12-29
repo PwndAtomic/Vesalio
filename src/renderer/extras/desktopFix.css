@@ -1,0 +1,3 @@
+/* Desktop: the left panel follows the drag. An older rule fixes it at 260 px with !important (.app:not(.phone) .sidebar { width: 260px !important }), so the dragged width never showed.
+   This rule is more specific and takes the width from --vs-sidebar-w (set by desktopFix.ts from the width the drag gives the panel); without a drag it stays 260 px. */
+html body .app:not(.phone) .sidebar { width: var(--vs-sidebar-w, 260px) !important; }

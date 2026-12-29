@@ -1,20 +1,21 @@
 // Phone camera, on top of the camera rig of viewer/engine.ts (scripts/ios-patch18.mjs: rigZoom, rigPan, onRigMove ...) without changing the engine source (many build patches rewrite it). It hooks the running engine (window.__vesalioEngine).
 // Only for touch screens; the mouse and wheel paths of the engine, and everything on a computer, stay exactly as they were.
-// 0. The size of the body: engine.bodyBox() measured helper objects too (a skeleton of 1.70 m came out at over 20 m, so the start zoom was 4% and a body part showed only the black background). It is replaced by the bounds of the vertices of the VISIBLE anatomical meshes
-//    (the bounding box of each visible mesh geometry, in world space), cached until the set of visible parts changes. Without any visible mesh the old calculation is used.
+// 0. The size of the body: engine.bodyBox() also counted the 551 landmark markers (hidden ones too) and other helper objects: a skeleton of 1.70 m came out at 20.7 m, so the start zoom was 4% and a body part showed only the black background.
+//    It is replaced by the bounds of the geometry of entry.meshes of the VISIBLE entries only (the bounding box of each mesh geometry in world space), cached until the set of visible parts changes. The box of one structure (subjectBox) is made the same way.
+//    Without any visible mesh the old calculation is used. The zoom limit of the touch camera is 8 m (the engine had 5, the zoom buttons 3.6): a whole body on a small screen needs more than that.
 // 1. Start: the whole body fills 85% of the free height (between the top bar and the sheet or tab bar) and fits the width (engine.phoneStart is replaced).
 // 2. Pinch zooms around the point between the two fingers (the engine zoomed to the centre of the body); two fingers also move the picture; one finger turns. Touch follows the finger more tightly (rig speed 60 instead of 30).
 //    Zoom sensitivity for touch: a row in More (0.5 to 2, saved as osteo.zoomSens).
 // 3. Manual zoom wins: for 5 s after a pinch a new selection does not move the camera. A selection that is already well in view (not behind a panel, 12% to 100% of the free height) does not move the camera either.
 // 4. One double-tap handler: a double tap on a structure flies smoothly to its detail view (engine.focusDetail). The engine used to isolate the part (openApart); the Isolate button still does that.
 // 5. When a panel opens or closes, a subject that is now larger than the free space is zoomed out to 90% of it (not within 8 s of a manual zoom).
-// 6. A small reset button under the view cube puts the camera back on the whole body (phoneStart).
+// 6. A small reset button under the view cube puts the camera back on the whole body (phoneStart). It hides while a dialog or a panel is open (phoneTidy.css).
 // In landscape on a phone (short and wide) the panel stands at the side and the tab bar at the left, so nothing lies at the bottom: the free height is then the whole height below the top bar (phoneLayout.css).
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import * as THREE from 'three';
 import './phoneCamera.css';
 
-const SENS_KEY = 'osteo.zoomSens', FILL = 0.85, MANUAL_MS = 5000, REFIT_QUIET_MS = 8000, TOUCH_SPEED = 60;
+const SENS_KEY = 'osteo.zoomSens', FILL = 0.85, MANUAL_MS = 5000, REFIT_QUIET_MS = 8000, TOUCH_SPEED = 60, MAX_DIST = 8;
 const isPhone = (): boolean => !!document.querySelector('.app.phone');
 const coarse = (): boolean => { try { return window.matchMedia('(pointer: coarse)').matches; } catch { return false; } };
 const landscape = (): boolean => { try { return window.matchMedia('(orientation: landscape) and (max-height: 520px)').matches; } catch { return false; } };
@@ -31,6 +32,19 @@ function free(): { top: number; bottom: number } {
   return { top, bottom: Math.min(bottom, window.innerHeight * 0.62) };
 }
 
+/** The box of the geometry of these meshes in world space (no markers, no helper objects). */
+function meshesBox(meshes: THREE.Mesh[], into: THREE.Box3, tmp: THREE.Box3): void {
+  for (const m of meshes) {
+    const g = m.geometry;
+    if (!g) continue;
+    if (!g.boundingBox) g.computeBoundingBox();
+    if (!g.boundingBox) continue;
+    m.updateWorldMatrix(true, false);
+    tmp.copy(g.boundingBox).applyMatrix4(m.matrixWorld);
+    into.union(tmp);
+  }
+}
+
 let manualAt = 0;
 let tapFlag = false;
 
@@ -38,15 +52,17 @@ function hook(e: any): void {
   if (e.__vsCam) return;
   e.__vsCam = true;
   const el: HTMLCanvasElement = e.renderer.domElement;
+  if (coarse()) e.controls.maxDistance = Math.max(e.controls.maxDistance, MAX_DIST);
 
-  // ---- 0. the size of the body from the vertices of the visible meshes, cached
+  // ---- 0. the size of the body from the geometry of the visible entries, cached
   const bodyBox0 = e.bodyBox.bind(e);
   const hashes = new Map<string, number>();
   let cacheKey = '', cacheBox: THREE.Box3 | null = null;
+  const shown = (en: any): boolean => en.root.visible && en.meshes.length > 0 && e.layers.get(en.layer)?.group.visible !== false;
   e.bodyBox = (): THREE.Box3 => {
     let n = 0, h = 0;
     for (const en of e.entries.values()) {
-      if (!en.root.visible || !en.meshes.length || e.layers.get(en.layer)?.group.visible === false) continue;
+      if (!shown(en)) continue;
       let x = hashes.get(en.id);
       if (x === undefined) { x = hashStr(en.id); hashes.set(en.id, x); }
       n++; h = (h + x) | 0;
@@ -55,16 +71,7 @@ function hook(e: any): void {
     if (cacheBox && key === cacheKey) return cacheBox.clone();
     e.modelRoot.updateMatrixWorld(true);
     const box = new THREE.Box3(), tmp = new THREE.Box3();
-    for (const en of e.entries.values()) {
-      if (!en.root.visible || !en.meshes.length || e.layers.get(en.layer)?.group.visible === false) continue;
-      for (const m of en.meshes as THREE.Mesh[]) {
-        const g = m.geometry;
-        if (!g.boundingBox) g.computeBoundingBox();
-        if (!g.boundingBox) continue;
-        tmp.copy(g.boundingBox).applyMatrix4(m.matrixWorld);
-        box.union(tmp);
-      }
-    }
+    for (const en of e.entries.values()) if (shown(en)) meshesBox(en.meshes, box, tmp);
     if (box.isEmpty()) return bodyBox0();
     cacheKey = key; cacheBox = box;
     return box.clone();
@@ -83,7 +90,7 @@ function hook(e: any): void {
   };
   const subjectBox = (id: string | null): THREE.Box3 | null => {
     const en = id ? e.entries?.get(id) : null;
-    if (en?.root) return new THREE.Box3().setFromObject(en.root);
+    if (en?.meshes?.length) { const b = new THREE.Box3(); meshesBox(en.meshes, b, new THREE.Box3()); if (!b.isEmpty()) return b; }
     const b = e.bodyBox?.();
     return b && !b.isEmpty() ? b : null;
   };

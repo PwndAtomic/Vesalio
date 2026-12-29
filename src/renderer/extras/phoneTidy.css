@@ -1,0 +1,17 @@
+/* Phone tidy-up (extras/phoneTidy.ts). The selectors start with html body so they win over the older phone style sheets. */
+
+/* the reset button never lies over a dialog, a panel, a menu or a tour (portrait and landscape) */
+body:has(.modal-backdrop, .fb-back, .sheet:not(.quiz), .ex-menu, .tr3-root, .tr3-dim, .tour-overlay, .rt-pop) .vs-cam-reset { display: none !important; }
+
+/* the view cube: 8 px words (6 px was unreadable), kept inside the face */
+html body .app.phone .pcube-box i { font-size: 8px !important; letter-spacing: -0.3px !important; }
+
+/* Study: the horizontal choices have room at both ends and are not cut off */
+html body .app.phone .hscroll { overflow-x: auto; padding-inline: 14px !important; scroll-padding-inline: 14px; scroll-snap-type: x proximity; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+html body .app.phone .hscroll::-webkit-scrollbar { display: none; }
+html body .app.phone .hscroll > * { flex: none; scroll-snap-align: start; }
+
+/* Structure of the day takes little room in Layers: one line, a tap opens it */
+html body .app.phone .vs-sotd { max-height: 56px; overflow: hidden; cursor: pointer; position: relative; }
+html body .app.phone .vs-sotd[data-vs-open] { max-height: none; }
+html body .app.phone .vs-sotd:not([data-vs-open])::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 18px; background: linear-gradient(transparent, var(--bg, #fff)); pointer-events: none; }
