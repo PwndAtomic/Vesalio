@@ -1,0 +1,29 @@
+/* Phone: visual body selector in Study, selection card actions, directions in the cube, fixed reset button (extras/phoneBody.ts). Phone layout only. Loaded after phoneExtras.css and phoneLayout.css, selectors one step more specific. */
+
+/* the view cube stays (the views menu of phoneExtras is off): its faces are the direction buttons */
+html body .app.phone div.pcube { visibility: visible !important; pointer-events: auto !important; }
+html body .vs-views, html body .vs-views-menu { display: none !important; }
+html body .app.phone .study .dir-grid, html body .app.phone .study .dir-grid + *:empty { display: none !important; }
+html body .app.phone .study .study-label:has(+ .dir-grid) { display: none !important; }
+
+/* the reset button is fixed under the cube: only dialogs and menus hide it (in landscape also the side panel) */
+body:has(.app.phone .pcube):not(:has(.modal-backdrop, .fb-back, .ex-menu, .tr3-root, .tr3-dim, .tour-overlay, .rt-pop)) .vs-cam-reset { display: grid !important; }
+@media (orientation: landscape) and (max-height: 520px) { body:has(.app.phone .sheet:not(.quiz)) .vs-cam-reset { display: none !important; } }
+
+/* focus mode keeps the cube and the reset button */
+html.vs-focus body .app.phone div.pcube, html.vs-focus body .vs-cam-reset { opacity: 1 !important; pointer-events: auto !important; }
+
+/* the selection card: the actions (Isolate, Region, Hide, Info) are always there, no arrow */
+html body .app.phone .peek:not([data-vs-open]) .peek-actions, html body .app.phone .peek .peek-actions { display: flex !important; }
+html body .app.phone .peek .vs-peek-toggle { display: none !important; }
+html body .app.phone .peek .peek-main { padding-right: 48px !important; }
+
+/* the body selector */
+html body .app.phone .vs-body { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 4px 0 8px; }
+html body .app.phone .vs-body svg { height: min(30vh, 220px); width: auto; overflow: visible; }
+html body .app.phone .vs-body .vs-bz { fill: color-mix(in srgb, var(--text, #222) 10%, transparent); stroke: color-mix(in srgb, var(--text, #222) 35%, transparent); stroke-width: 1; cursor: pointer; transition: fill .15s ease; }
+html body .app.phone .vs-body .vs-hit { fill: none; stroke: transparent; stroke-width: 16; pointer-events: all; }
+html body .app.phone .vs-body g[data-active] .vs-bz { fill: var(--accent, #e0462e); fill-opacity: .55; stroke: var(--accent, #e0462e); }
+html body .app.phone .vs-body .vs-body-all { min-height: 44px; padding: 0 18px; border: 0; border-radius: 8px; background: transparent; color: var(--text, #222); font: inherit; font-weight: 600; }
+html body .app.phone .vs-body .vs-body-all[data-active] { background: color-mix(in srgb, var(--text, #222) 9%, transparent); }
+html body .app.phone .vs-body-label { font-size: 12px; opacity: .7; min-height: 16px; }
