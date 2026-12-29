@@ -1,0 +1,6 @@
+/* Phone: the close cross (x) of the selection card (.peek) and of the sheets (.sheet-head) sat on top of the title. The cross stays in the top right corner, and the title gets room for it.
+   These rules start with html body and are !important so they win from phone.css, phone2.css, phone3.css and phoneUx.css whatever the order. */
+html body .app.phone .peek, html body .app.phone .sheet-head { position: relative; }
+html body .app.phone .peek .sheet-close, html body .app.phone .sheet-head .sheet-close { position: absolute !important; top: 0 !important; right: 0 !important; margin: 0 !important; width: 44px; height: 44px; display: grid; place-items: center; z-index: 2; }
+html body .app.phone .peek-main { padding-right: 48px !important; min-width: 0; }
+html body .app.phone .sheet-head h2 { padding-right: 48px !important; min-width: 0; }

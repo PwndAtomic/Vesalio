@@ -7,6 +7,7 @@
 // Check in the browser console: getComputedStyle(document.documentElement).getPropertyValue('--vs-tb-l') is not empty when this code is running.
 import './toolbarPlace.css';
 import '../visual.css';
+import './phoneFix.css';
 
 const SELECTORS = ['.sidebar', '.left-panel', '.tools-wrap', '.info-wrap', '.info-panel', '.web-layers-fab', '#web-layers-dock.is-open'];
 const BAR = '.web-right .web-card[aria-label="Weergave"], .web-right .web-card[aria-label="Display"]';
