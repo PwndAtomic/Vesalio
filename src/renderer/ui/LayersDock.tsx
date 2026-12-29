@@ -2,8 +2,8 @@
 // with the button (so it never opens at the top of the screen). Choose a layer or a quick view and the panel closes itself. Content: LayersPicker.tsx.
 // It is the ONLY layers button: the Layers button of the rail is hidden (layersDock.css), unless the window is so low that this button would sit on the rail; then the script puts the class vs-fab-off on <html>,
 // this button hides and the rail button works again. It starts closed every time (nothing is remembered: it is a picker, not a dock).
-// NOTHING OVERLAPS: the panel goes to the nearest place where it touches no other part of the interface (rail, left panel, Tools panel, top bar, right-hand controls, info panel, Atlas and course panels,
-// pop-ups, dialogs, the undo pill ...), measured a few times a second. When something is in the way it moves past it to the right, or gets smaller.
+// NOTHING OVERLAPS: the panel stays right next to the button and takes the height that is free there (it gets a scroll bar when the list is longer): the rail above the button, for example, limits the height.
+// Only when there is less than 200 px of free height next to the button (a left panel that is open, for example) does it move to the right of what is in the way. Measured a few times a second.
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import type { Bootstrap } from '../../shared/types';
 import type { Lang } from '../i18n';
@@ -36,7 +36,7 @@ export function useLayersDock(): boolean {
 interface Place { left: number; bottom: number; width: number; maxHeight: number }
 interface Box { left: number; right: number; top: number; bottom: number }
 
-const FAB = 44, MARGIN = 16, FAB_LEFT = 20, GAP = 8, WIDTH = 232, EDGE = 8;
+const FAB = 44, MARGIN = 16, FAB_LEFT = 20, GAP = 8, WIDTH = 232, EDGE = 8, MIN_H = 200, MAX_H = 440;
 const BLOCKERS = ['.web-rail', '.sidebar', '.tools-wrap', '.navbar', '.web-right > *', '.info-wrap', '.web-atlas', '.web-pop', '.web-fly', '.web-hint', '.modal', '.crs-dockbtn', '.vs-undo.on', '.loading-bar', '.ex-hint'];
 
 function blockers(): Box[] {
@@ -52,12 +52,23 @@ function blockers(): Box[] {
 
 const hits = (a: Box, b: Box): boolean => a.left < b.right + EDGE && a.right > b.left - EDGE && a.top < b.bottom + EDGE && a.bottom > b.top - EDGE;
 
-/** The nearest spot, level with the bottom of the button and to the right of it, where a panel of this height touches nothing. */
+/** Right next to the button, level with its bottom, as tall as the free height there allows; further right only when that height is too small. */
 function findPlace(natural: number): Place {
   const iw = window.innerWidth, ih = window.innerHeight;
   const all = blockers();
   const startX = FAB_LEFT + FAB + GAP;
-  for (const cap of [420, 300, 220]) {
+
+  // 1. next to the button: the free height is what lies below the lowest thing above that column
+  const column: Box = { left: startX, right: startX + WIDTH, top: 0, bottom: ih };
+  let limit = 10;
+  for (const b of all) {
+    if (b.left < column.right + EDGE && b.right > column.left - EDGE && b.top < ih - MARGIN) limit = Math.max(limit, b.bottom + EDGE);
+  }
+  const free = ih - MARGIN - limit;
+  if (startX + WIDTH <= iw - EDGE && free >= MIN_H) return { left: startX, bottom: MARGIN, width: WIDTH, maxHeight: Math.min(natural, MAX_H, free) };
+
+  // 2. something is in the way there: move to the right of it, then shrink if needed
+  for (const cap of [MAX_H, 300, MIN_H]) {
     const h = Math.min(natural, cap, ih - MARGIN - 10);
     if (h < 120) continue;
     let w = WIDTH;

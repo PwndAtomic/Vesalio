@@ -3,7 +3,7 @@
 
 /* the button: fixed at the bottom left, whatever other rules (the class glass, the rail) say about position */
 html .web-layers-fab { position: fixed !important; left: 20px !important; bottom: 16px !important; top: auto !important; right: auto !important; margin: 0 !important; z-index: 7; width: 44px; height: 44px; display: grid; place-items: center; padding: 0; border-radius: var(--vs-radius-lg, 10px); border: 1px solid var(--line, rgba(127, 127, 127, .3)); color: var(--text, #fff); cursor: pointer;
-  box-shadow: inset 0 1px 0 var(--highlight, rgba(255, 255, 255, .14)), 0 8px 24px rgba(0, 0, 0, .28); transition: background-color var(--vs-dur-fast, 150ms), color var(--vs-dur-fast, 150ms); }
+  transition: background-color var(--vs-dur-fast, 150ms), color var(--vs-dur-fast, 150ms); }
 .web-layers-fab:hover { background: color-mix(in srgb, var(--text, #fff) 10%, var(--glass, rgba(30, 34, 40, .7))); }
 .web-layers-fab.on { background: var(--accent, #59d2e0); border-color: transparent; color: var(--on-accent, #fff); }
 .web-layers-fab:focus-visible { outline: 2px solid var(--accent, #59d2e0); outline-offset: 2px; }
@@ -14,8 +14,9 @@ body.qz-open .web-layers-fab, body.crs-open .web-layers-fab, html.ex-clean .web-
    (the script then puts the class vs-fab-off on <html>) the rail button is there again. */
 html:not(.vs-fab-off) .web-rail button[aria-label="Lagen"], html:not(.vs-fab-off) .web-rail button[aria-label="Layers"] { display: none !important; }
 
-/* the panel: it opens sideways out of the button (a clip that widens, plus a short slide and fade); the clip leaves room around it so the shadow is not cut off */
-.web-layers-dock { position: fixed; z-index: 7; display: flex; flex-direction: column; box-sizing: border-box; overflow: hidden; padding: 8px; border-radius: var(--vs-radius-xl, 12px);
+/* the panel: anchored to the BOTTOM (top and right are forced to auto, other rules for panels put a top of 10 px on it), it opens sideways out of the button (a clip that widens, plus a short slide and fade);
+   the clip leaves room around it so the shadow is not cut off */
+.web-layers-dock { position: fixed !important; top: auto !important; right: auto !important; height: auto; z-index: 7; display: flex; flex-direction: column; box-sizing: border-box; overflow: hidden; padding: 8px; border-radius: var(--vs-radius-xl, 12px);
   clip-path: inset(0 100% 0 0); opacity: 0; transform: translateX(-8px); pointer-events: none;
   box-shadow: inset 0 1px 0 var(--highlight, rgba(255, 255, 255, .14)), 0 1px 2px rgba(0, 0, 0, .08), 0 14px 32px -10px rgba(0, 0, 0, .3);
   transition: clip-path var(--vs-dur-base, 200ms) cubic-bezier(.2, .8, .2, 1), opacity var(--vs-dur-fast, 150ms) ease, transform var(--vs-dur-base, 200ms) cubic-bezier(.2, .8, .2, 1), left var(--vs-dur-fast, 150ms) ease; }
@@ -23,10 +24,10 @@ html:not(.vs-fab-off) .web-rail button[aria-label="Lagen"], html:not(.vs-fab-off
 .web-layers-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; }
 body.qz-open .web-layers-dock, body.crs-open .web-layers-dock, html.ex-clean .web-layers-dock { display: none !important; }
 
-/* the quick views */
-.vs-pick-presets { display: flex; gap: 2px; padding: 0 0 8px; margin-bottom: 4px; border-bottom: 1px solid var(--line, rgba(127, 127, 127, .3)); }
-.vs-pick-presets button { flex: 1 1 0; min-width: 0; min-height: 28px; padding: 0 4px; border: 0; border-radius: var(--vs-radius-sm, 6px); background: transparent; color: var(--muted, #999); font: inherit; font-size: 12px; cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.vs-pick-presets button:hover { background: color-mix(in srgb, var(--text, #fff) 9%, transparent); color: var(--text, #fff); }
+/* the quick views: two by two, so the names fit */
+.vs-pick-presets { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; padding: 0 0 8px; margin-bottom: 4px; }
+.vs-pick-presets button { min-width: 0; min-height: 28px; padding: 0 8px; border: 0; border-radius: var(--vs-radius-sm, 6px); background: color-mix(in srgb, var(--text, #fff) 5%, transparent); color: var(--text, #fff); font: inherit; font-size: 12px; cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.vs-pick-presets button:hover { background: color-mix(in srgb, var(--text, #fff) 11%, transparent); }
 
 /* the list: a dot and a name per layer */
 .vs-pick-list { list-style: none; margin: 0; padding: 0; }
