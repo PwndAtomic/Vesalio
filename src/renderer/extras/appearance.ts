@@ -2,12 +2,14 @@
 // (localStorage osteo.ui.warm = 1; there is no switch for it in Settings yet). They change classes on <html> (see calm.css and polish2.css): compact, roomy, oled and vs-warm;
 // OLED and warm light also paint the 3D background (the viewer) through window.__vesalioEngine: OLED #0B0B0C, warm light #EBE9E5.
 // Without them the 3D background takes the scene colour of the palette in theme/theme.ts (THEMES), so the viewer matches the panels around it.
-// It also starts the focus mode (extras/focusMode.ts, Shift+F), the placement of the bottom toolbar (extras/toolbarPlace.ts) and the rotation around the middle of the body (extras/orbitPivot.ts).
+// It also starts the focus mode (extras/focusMode.ts, Shift+F), the placement of the bottom toolbar (extras/toolbarPlace.ts), the rotation around the middle of the body (extras/orbitPivot.ts)
+// and puts the real cache size and a complete "Clear cache" on the website (extras/cacheTools.ts).
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { THEMES } from '../theme/theme';
 import { startFocusMode } from './focusMode';
 import { startToolbarPlace } from './toolbarPlace';
 import { startOrbitPivot } from './orbitPivot';
+import { wrapCacheApi } from './cacheTools';
 
 const hexOf = (css: string): number => parseInt(css.replace('#', ''), 16);
 const OLED_VIEWER = 0x0b0b0c;
@@ -46,7 +48,9 @@ export function startAppearance(): void {
   startOrbitPivot();
   const hook = (): void => {
     const api = (window as any).osteo;
-    if (!api?.setSettings || api.__appearanceHook) return;
+    if (!api) return;
+    wrapCacheApi(api);
+    if (!api.setSettings || api.__appearanceHook) return;
     const orig = api.setSettings.bind(api);
     api.setSettings = async (patch: unknown) => { const r = await orig(patch); apply(r as Record<string, unknown>); paint(); return r; };
     api.__appearanceHook = true;
