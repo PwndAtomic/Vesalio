@@ -1,0 +1,26 @@
+/* Phone extras (extras/phoneExtras.ts): views menu instead of the cube, Settings in categories, room for the keyboard. Phone layout only (the Settings part: narrow screens). */
+
+/* views menu: the cube is hidden (it stays in the page for its place), a button and a small menu take over */
+html body .app.phone .pcube { visibility: hidden !important; pointer-events: none !important; }
+.vs-views { position: fixed; z-index: 60; width: 44px; height: 44px; display: none; place-items: center; border: 0; border-radius: 8px; background: color-mix(in srgb, var(--bg, #fff) 82%, transparent); color: var(--text, #222); box-shadow: 0 1px 4px rgba(0, 0, 0, .18); }
+body:has(.app.phone .pcube) .vs-views { display: grid; }
+.vs-views svg { width: 22px; height: 22px; }
+.vs-views-menu { position: fixed; z-index: 61; display: flex; flex-direction: column; min-width: 150px; padding: 4px; border-radius: 8px; background: var(--bg, #fff); color: var(--text, #222); box-shadow: 0 6px 24px rgba(0, 0, 0, .25); }
+.vs-views-menu button { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 12px; border: 0; border-radius: 6px; background: transparent; color: inherit; font: inherit; text-align: left; }
+.vs-views-menu button:active { background: color-mix(in srgb, var(--text, #222) 9%, transparent); }
+.vs-views-menu svg { width: 20px; height: 20px; flex: none; }
+body:has(.modal-backdrop, .fb-back, .sheet:not(.quiz), .ex-menu, .tr3-root, .tr3-dim, .tour-overlay, .rt-pop) :is(.vs-views, .vs-views-menu) { display: none !important; }
+html.vs-idle :is(.vs-views), html.vs-focus :is(.vs-views) { opacity: 0 !important; pointer-events: none !important; }
+
+/* Settings in categories (narrow screens): a heading folds its rows */
+@media (max-width: 900px) {
+  html .modal h4[data-vs-cat-head] { display: flex; align-items: center; justify-content: space-between; min-height: 44px; margin: 0; cursor: pointer; text-transform: none; letter-spacing: normal; border-bottom: 1px solid color-mix(in srgb, var(--text, #222) 10%, transparent); }
+  html .modal h4[data-vs-cat-head]::after { content: ''; width: 8px; height: 8px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg); transition: transform .2s ease; margin-right: 6px; }
+  html .modal h4[data-vs-cat-head][data-vs-closed]::after { transform: rotate(-45deg); }
+  html .modal [data-vs-cat][data-vs-hide] { display: none !important; }
+}
+
+/* the keyboard is up: no tab bar, panels and dialogs sit above the keyboard and keep their height inside what is left */
+html.vs-kb body .app.phone .tabbar { display: none !important; }
+html.vs-kb body .app.phone .sheet:not(.quiz) { bottom: var(--vs-kb, 0px) !important; max-height: calc(var(--vs-vh, 100vh) - 56px) !important; }
+html.vs-kb body .modal { max-height: calc(var(--vs-vh, 100vh) - 24px) !important; }
