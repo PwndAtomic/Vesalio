@@ -1,9 +1,11 @@
 // Phone camera, on top of the camera rig of viewer/engine.ts (scripts/ios-patch18.mjs: rigZoom, rigPan, onRigMove ...) without changing the engine source (many build patches rewrite it). It hooks the running engine (window.__vesalioEngine).
 // Only for touch screens; the mouse and wheel paths of the engine, and everything on a computer, stay exactly as they were.
 // 0. The size of the body: engine.bodyBox() also counted the 551 landmark markers (hidden ones too) and other helper objects: a skeleton of 1.70 m came out at 20.7 m, so the start zoom was 4% and a body part showed only the black background.
-//    It is replaced by the bounds of the geometry of entry.meshes of the VISIBLE entries only (visible and not faded out; the bounding box of each mesh geometry in world space), cached until the set of visible parts changes. The box of one structure (subjectBox) is made the same way.
-//    Without any visible mesh the old calculation is used. The zoom limit of the touch camera is 8 m (the engine had 5, the zoom buttons 3.6): a whole body on a small screen needs more than that.
-//    Body parts (Studeren, engine.setTools({ bodyPart })): the cache is cleared when a body part is chosen, and studyView frames again 250 ms and 700 ms later, because the parts need a moment before they are shown or hidden. The size is written to the log ("phoneCamera: box").
+//    It is replaced by the bounds of the geometry of entry.meshes of the entries that are really SHOWN (visible, not faded out, a material with opacity), cached until the set of shown parts changes. The box of one structure (subjectBox) is made the same way,
+//    and engine.boxOfTarget() (focus on a structure, the Isolate button) too: a structure is its own meshes (or the meshes of its members), the whole body is bodyBox(), a region or division is the old box cut to the body (a shoulder blade of 16 cm came out at 2.15 m).
+//    Without any shown mesh the old calculation is used. The zoom limit of the touch camera is 8 m (the engine had 5, the zoom buttons 3.6): a whole body on a small screen needs more than that.
+//    Body parts (Studeren, engine.setTools({ bodyPart })): an isolation from before is cleared (otherwise the new part showed 0 structures), the cache is cleared, a flight in progress is stopped before studyView,
+//    and studyView frames again 250 ms and 700 ms later, because the parts need a moment before they are shown or hidden. The size is written to the log ("phoneCamera: box").
 // 1. Start: the whole body fills 85% of the free height (between the top bar and the sheet or tab bar) and fits the width (engine.phoneStart is replaced).
 // 2. Pinch zooms around the point between the two fingers (the engine zoomed to the centre of the body); two fingers also move the picture; one finger turns. Touch follows the finger more tightly (rig speed 60 instead of 30).
 //    Zoom sensitivity for touch: a row in More (0.5 to 2, saved as osteo.zoomSens).
@@ -55,15 +57,22 @@ function hook(e: any): void {
   const el: HTMLCanvasElement = e.renderer.domElement;
   if (coarse()) e.controls.maxDistance = Math.max(e.controls.maxDistance, MAX_DIST);
 
-  // ---- 0. the size of the body from the geometry of the visible entries, cached
+  // ---- 0. the size of the body from the geometry of the shown entries, cached
   const bodyBox0 = e.bodyBox.bind(e);
   const hashes = new Map<string, number>();
   let cacheKey = '', cacheBox: THREE.Box3 | null = null;
-  const shown = (en: any): boolean => en.root.visible && (en.effective ?? 1) > 0.02 && en.meshes.length > 0 && e.layers.get(en.layer)?.group.visible !== false;
+  const shown = (en: any): boolean => {
+    if (!en.root.visible || !en.meshes.length || e.layers.get(en.layer)?.group.visible === false || (en.effective ?? 1) <= 0.02) return false;
+    const mats: any[] = en.materials ?? [];
+    return mats.length === 0 || mats.some((m) => m.visible !== false && (m.opacity ?? 1) > 0.02);
+  };
+  const worldBox = (ens: any[]): THREE.Box3 => { const box = new THREE.Box3(), tmp = new THREE.Box3(); for (const en of ens) meshesBox(en.meshes, box, tmp); return box; };
   e.bodyBox = (): THREE.Box3 => {
     let n = 0, h = 0;
+    const list: any[] = [];
     for (const en of e.entries.values()) {
       if (!shown(en)) continue;
+      list.push(en);
       let x = hashes.get(en.id);
       if (x === undefined) { x = hashStr(en.id); hashes.set(en.id, x); }
       n++; h = (h + x) | 0;
@@ -71,8 +80,7 @@ function hook(e: any): void {
     const key = n + ':' + h;
     if (cacheBox && key === cacheKey) return cacheBox.clone();
     e.modelRoot.updateMatrixWorld(true);
-    const box = new THREE.Box3(), tmp = new THREE.Box3();
-    for (const en of e.entries.values()) if (shown(en)) meshesBox(en.meshes, box, tmp);
+    const box = worldBox(list);
     if (box.isEmpty()) return bodyBox0();
     cacheKey = key; cacheBox = box;
     const s = box.getSize(new THREE.Vector3());
@@ -80,14 +88,39 @@ function hook(e: any): void {
     return box.clone();
   };
 
-  // body parts: clear the cache when one is chosen, and frame again when the parts have settled
+  // the box of a focus target: a structure is its own meshes (or those of its members), never its markers
+  const boxOfTarget0 = typeof e.boxOfTarget === 'function' ? e.boxOfTarget.bind(e) : null;
+  if (boxOfTarget0) e.boxOfTarget = (...args: any[]) => {
+    const t = args[0];
+    if (t?.kind === 'structure') {
+      const en = e.entries.get(t.id);
+      const ens: any[] = en?.meshes?.length ? [en] : ((en?.structure?.members ?? []) as string[]).map((id) => e.entries.get(id)).filter((x: any) => x?.meshes?.length);
+      if (ens.length) { e.modelRoot.updateMatrixWorld(true); const b = worldBox(ens); if (!b.isEmpty()) return b; }
+    } else if (t?.kind === 'body') {
+      const b = e.bodyBox();
+      if (!b.isEmpty()) return b;
+    }
+    const b0: THREE.Box3 = boxOfTarget0(...args);
+    const body: THREE.Box3 = e.bodyBox();
+    if (b0 && !b0.isEmpty() && !body.isEmpty()) { const cut = b0.clone().intersect(body); if (!cut.isEmpty()) return cut; }
+    return b0;
+  };
+
+  // body parts: clear an old isolation and the cache when one is chosen, stop a flight before studyView, frame again when the parts have settled
   const setTools0 = e.setTools?.bind(e);
-  if (setTools0) e.setTools = (p: any) => { const part = p && 'bodyPart' in p; if (part) cacheKey = ''; const r = setTools0(p); if (part) cacheKey = ''; return r; };
+  if (setTools0) e.setTools = (p: any) => {
+    const part = p && 'bodyPart' in p;
+    if (part) { cacheKey = ''; if (e.isolatedIds) { try { e.showAll(); } catch { /* nothing to clear */ } } }
+    const r = setTools0(p);
+    if (part) cacheKey = '';
+    return r;
+  };
   const studyView0 = e.studyView?.bind(e);
   if (studyView0) e.studyView = (v: string) => {
     cacheKey = '';
+    if (e.flying) e.cancelFlight();
     studyView0(v);
-    for (const ms of [250, 700]) window.setTimeout(() => { if (e.studyOn) { cacheKey = ''; studyView0(v); } }, ms);
+    for (const ms of [250, 700]) window.setTimeout(() => { if (e.studyOn) { cacheKey = ''; if (e.flying) e.cancelFlight(); studyView0(v); } }, ms);
   };
 
   const project = (box: THREE.Box3): { x0: number; x1: number; y0: number; y1: number; behind: boolean } => {
