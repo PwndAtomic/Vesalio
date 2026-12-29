@@ -1,9 +1,10 @@
-// "What do you think of the app?": a small popup that appears 60 seconds after the app has started, with a star rating, a Share button and a button for the feedback form.
+// "What do you think of the app?": a small popup with a star rating, a Share button and a button for the feedback form. It comes by itself 60 seconds after the app has started, but only from the THIRD visit on (localStorage osteo.profile.visits).
 // The same three actions sit permanently in Settings and in About (see scripts/rate-patch.mjs), and call openRate() and shareApp() from here.
 // The stars are kept on this device (localStorage 'osteo.rate') and are also counted, anonymously, in the statistics service (osteoatlas-stats) as usage events: rate_1 ... rate_5 (the final star after the person stopped tapping),
 // rate_shown (the popup came up by itself) and share_app (the Share button was used). Only a count goes out with the next beat of the statistics, nothing that identifies a person, and nothing at all when the statistics are switched off (Settings, Profile).
 // The feedback form (feedback.tsx) sends a message only when the person presses Send.
-// The popup comes once per device. If the person closed it without answering, it comes back once after 30 days. It waits while a dialog is open, the page is hidden or the presentation view is on.
+// The popup comes once per device. If the person closed it without answering, it comes back once after 30 days. It waits while a dialog, a panel on the phone, a tour, the Extra menu or the install card is open,
+// while the model is being turned, while the page is hidden or the presentation view is on.
 import { useEffect, useRef, useState } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { openFeedback } from './feedback';
@@ -16,10 +17,14 @@ const RETRY_MS = 15000;
 const GIVE_UP_MS = 600000;
 const AGAIN_MS = 30 * 86400000;
 const SETTLE_MS = 3000;
+const MIN_VISITS = 3;
+const BUSY = '.modal-backdrop, .fb-back, .app.presentation, .tr3-root, .app.phone .sheet, .tour-overlay, .ex-menu, .inst-card';
 
 interface Saved { shownAt?: number; rating?: number; answered?: boolean }
 const read = (): Saved => { try { return JSON.parse(localStorage.getItem(KEY) || '{}') as Saved; } catch { return {}; } };
 const write = (p: Partial<Saved>): void => { try { localStorage.setItem(KEY, JSON.stringify({ ...read(), ...p })); } catch { /* storage not available */ } };
+/** How many visits this device has made (unknown counts as enough). */
+const visits = (): number => { try { const raw = localStorage.getItem('osteo.profile.visits'); if (raw === null) return MIN_VISITS; const v = Number(JSON.parse(raw)); return Number.isFinite(v) ? v : MIN_VISITS; } catch { return MIN_VISITS; } };
 
 /** Counts one anonymous usage event (only while the statistics are on; see profile.ts). */
 const count = (name: string): void => { void import('../profile').then((m) => m.track(name)).catch(() => undefined); };
@@ -111,15 +116,16 @@ export function openRate(): void {
 }
 
 let started = false;
-/** Starts the 60 second timer, once per page. */
+/** Starts the 60 second timer, once per page. Not before the third visit. */
 export function startRatePrompt(): void {
   if (started) return;
   started = true;
   const s = read();
   if (s.shownAt && (s.answered || Date.now() - s.shownAt < AGAIN_MS)) return;
+  if (visits() < MIN_VISITS) return;
   const t0 = Date.now();
   const attempt = (): void => {
-    const busy = document.hidden || !!document.querySelector('.modal-backdrop, .fb-back, .app.presentation, .tr3-root');
+    const busy = document.hidden || document.documentElement.classList.contains('vs-orbiting') || !!document.querySelector(BUSY);
     if (busy && Date.now() - t0 < DELAY_MS + GIVE_UP_MS) { window.setTimeout(attempt, RETRY_MS); return; }
     if (busy) return;
     write({ shownAt: Date.now() });

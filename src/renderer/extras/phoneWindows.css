@@ -1,0 +1,15 @@
+/* Phone overlap (phase 2), see extras/phoneWindows.ts. Phone layout only. */
+
+/* one window at a time: while a panel (sheet) is open the rating popup, the install card and the Extra menu give way; the rating popup also gives way to the Extra menu and to the tours */
+body:has(.app.phone .sheet:not(.quiz)) :is(.rt-host, .inst-card, .rt-toast),
+body:has(.app.phone) :is(.ex-menu, .tr3-root, .tour-overlay) ~ .rt-host,
+body:has(.app.phone .ex-menu) :is(.rt-host, .inst-card),
+body:has(.app.phone .tr3-root, .app.phone .tour-overlay) :is(.rt-host, .inst-card) { display: none !important; }
+
+/* the view cube: no second compass under it, and the words stay inside the faces of the cube */
+html .app.phone .pcompass { display: none !important; }
+html .app.phone .pcube-box i { overflow: hidden !important; padding: 0 !important; font-size: 6px !important; line-height: 1 !important; letter-spacing: -0.2px !important; white-space: nowrap !important; text-overflow: clip !important; text-align: center; display: grid; place-items: center; }
+
+/* top bar: a little see-through (not gone) while you turn or zoom the model, and on a 320 px screen room for the name (the full-screen button waits) */
+html.vs-orbiting body .app.phone .ptop { opacity: 0.35 !important; transform: none !important; }
+@media (max-width: 359px) { html body .app.phone .vs-fs-btn { display: none !important; } }
