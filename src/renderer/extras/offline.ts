@@ -48,10 +48,11 @@ const mb = (n: number): string => (n >= 1073741824 ? (n / 1073741824).toFixed(1)
 let chip: HTMLElement | null = null;
 function showChip(): void {
   if (chip?.isConnected) return;
-  chip = el('button', 'ex18-offline', T('Offline: opgeslagen onderdelen werken', 'Offline: saved parts still work'));
-  chip.type = 'button';
-  chip.addEventListener('click', () => { void showOfflineModal(); });
-  document.body.appendChild(chip);
+  const b = el('button', 'ex18-offline', T('Offline: opgeslagen onderdelen werken', 'Offline: saved parts still work'));
+  b.type = 'button';
+  b.addEventListener('click', () => { void showOfflineModal(); });
+  document.body.appendChild(b);
+  chip = b;
 }
 export function startOfflineWatch(): void {
   if (!offlineSupported()) return;
