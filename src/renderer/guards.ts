@@ -5,6 +5,6 @@ export function installGuards(): void {
   for (const name of ['gesturestart', 'gesturechange', 'gestureend']) document.addEventListener(name, stop, { passive: false });
   document.addEventListener('touchmove', (e: TouchEvent) => { if (e.touches.length > 1 && (e.target as Element | null)?.closest?.('.viewer')) e.preventDefault(); }, { passive: false });
   const s = document.createElement('style');
-  s.textContent = 'html,body{touch-action:pan-x pan-y;overscroll-behavior:none}canvas.viewer-canvas{touch-action:none!important}';
+  s.textContent = 'html,body{touch-action:manipulation;overscroll-behavior:none}canvas.viewer-canvas{touch-action:none!important}';
   document.head.appendChild(s);
 }

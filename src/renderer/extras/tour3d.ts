@@ -15,7 +15,7 @@ const coarse = (): boolean => { try { return window.matchMedia('(pointer: coarse
 const calm = (): boolean => { try { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch { return false; } };
 const count = (name: string): void => { void import('../profile').then((m) => m.track(name)).catch(() => undefined); };
 const inViewer = (t: EventTarget | null): boolean => t instanceof Element && !!t.closest('.viewer');
-const latinNow = (): string => ((document.querySelector('.info-panel .latin-name')?.childNodes[0] ?? document.querySelector('.peek strong, .m2-peek strong'))?.textContent ?? '').trim(); /*m14s*/
+const latinNow = (): string => { const id = (eng() as unknown as { getSelectionId?: () => string | null } | null)?.getSelectionId?.(); if (id !== undefined) return id ?? ''; return ((document.querySelector('.info-panel .latin-name')?.childNodes[0] ?? document.querySelector('.peek strong, .m2-peek strong'))?.textContent ?? '').trim(); }; /*m14s2*/
 const badgeNow = (): string => (document.querySelector('.zoom-badge')?.textContent ?? '').trim();
 const typing = (): boolean => { const el = document.activeElement as HTMLElement | null; return !!el && (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA' || el.tagName === 'SELECT' || el.isContentEditable); };
 
@@ -35,10 +35,11 @@ const eng = (): Eng | null => (window as unknown as { __vesalioEngine?: Eng })._
 
 let subject: { id: string } | null = null;
 let points: string[] = [];
+let savedCam: unknown = null;
 
 /** Finds the right shoulder blade and its points in the data, and shows the bone on its own. */
 async function prepare(): Promise<void> {
-  subject = null; points = [];
+  subject = null; points = []; try { savedCam = (eng() as unknown as { getCameraState?: () => unknown } | null)?.getCameraState?.() ?? null; } catch { savedCam = null; }
   try {
     const boot = await window.osteo.bootstrap();
     const skel = boot.layers.find((l) => l.id === 'skeleton')?.structures ?? [];
@@ -339,12 +340,14 @@ function layout(): void {
 function close(finished: boolean): void {
   stop?.(); stop = null;
   window.clearTimeout(moveTimer);
-  window.clearInterval(layoutTimer); (window as unknown as { __tr3ro?: ResizeObserver }).__tr3ro?.disconnect(); /*m14c*/
+  window.clearInterval(layoutTimer); const w2 = window as unknown as { __tr3ro?: ResizeObserver; __tr3mo?: MutationObserver }; w2.__tr3ro?.disconnect(); w2.__tr3mo?.disconnect(); /*m14c*/
   window.removeEventListener('resize', layout);
   window.removeEventListener('keydown', onEsc, true);
   ui?.root.remove(); ui = null;
   document.getElementById('tr3-css')?.remove();
   restore();
+  try { const cam = savedCam as { p: number[]; t: number[] } | null; if (cam) (eng() as unknown as { setCameraState?: (s: unknown) => void } | null)?.setCameraState?.(cam); } catch { /* ignore */ }
+  try { localStorage.removeItem('osteo.tour3d.step'); } catch { /* ignore */ } /*m14r*/
   try { localStorage.setItem(KEY, '1'); } catch { /* storage not available */ }
   count(finished ? 'tour3d_done' : 'tour3d_skip');
 }
@@ -356,6 +359,7 @@ function go(n: number): void {
   if (n >= STEPS.length) { close(true); return; }
   step = n;
   count('tour3d_s' + (n + 1));
+  try { localStorage.setItem('osteo.tour3d.step', String(n)); } catch { /* ignore */ }
   const s = STEPS[step]!;
   try { s.enter?.(); } catch { /* the viewer may not be ready */ }
   render(false);
@@ -459,11 +463,11 @@ function begin(): void {
   ui = { root, dim, spot, demo, rings, card };
   window.addEventListener('resize', layout);
   window.addEventListener('keydown', onEsc, true);
-  layoutTimer = window.setInterval(layout, 1500); try { const w = window as unknown as { __tr3ro?: ResizeObserver }; w.__tr3ro?.disconnect(); const o = new ResizeObserver(() => layout()); o.observe(document.body); w.__tr3ro = o; } catch { /* no ResizeObserver */ }
+  layoutTimer = window.setInterval(layout, 1500); try { const w = window as unknown as { __tr3ro?: ResizeObserver; __tr3mo?: MutationObserver }; w.__tr3ro?.disconnect(); w.__tr3mo?.disconnect(); const o = new ResizeObserver(() => layout()); const watchPanels = (): void => { document.querySelectorAll('.viewer,.sidebar,.info-wrap,.info-panel,.sheet,.peek,.tabbar,.ptop,.m2-sheet,.m2-peek,.m2-tabs,.m2-top').forEach((e) => o.observe(e)); }; watchPanels(); o.observe(document.body); const mo = new MutationObserver(watchPanels); mo.observe(document.body, { childList: true, subtree: true }); w.__tr3ro = o; w.__tr3mo = mo; } catch { /* no ResizeObserver */ }
   count('tour3d_start');
   // the shoulder blade is found and shown first (at most 4 seconds), then the first step starts
   let started = false;
-  const first = (): void => { if (started || !ui) return; started = true; go(0); };
+  const first = (): void => { if (started || !ui) return; started = true; go(((): number => { try { const n = Number(localStorage.getItem('osteo.tour3d.step')); return Number.isFinite(n) && n > 0 && n < STEPS.length ? n : 0; } catch { return 0; } })()); };
   window.setTimeout(first, 4000);
   void prepare().then(first, first);
 }

@@ -95,6 +95,11 @@ export class ViewerEngine {
   private tools: ToolState = { ...DEFAULT_TOOLS };
   private focus: FocusTarget = { kind: 'body' };
   private selectionId: string | null = null;
+  /** For the tour and the phone layer: the id of the selected structure (or null). */
+  getSelectionId(): string | null { return this.selectionId; }
+  /** The camera position and target, so that the tour can put the view back. */
+  getCameraState(): { p: number[]; t: number[] } { return { p: this.camera.position.toArray(), t: this.controls.target.toArray() }; }
+  setCameraState(s: { p: number[]; t: number[] }): void { this.flyTo(new THREE.Vector3(s.p[0], s.p[1], s.p[2]), new THREE.Vector3(s.t[0], s.t[1], s.t[2])); }
   private hoverId: string | null = null;
   private detailRequested = false;
   private hidden = new Set<string>();
