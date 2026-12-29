@@ -3,6 +3,23 @@ export interface Release { v: string; date: string; nl: string[]; en: string[] }
 
 export const CHANGELOG: Release[] = [
   {
+    v: '1.8.5', date: '2026-12-29',
+    nl: [
+      'Rustiger uiterlijk: effen vlakken, kleinere hoeken, lichtere schaduwen en nieuwe kleuren (licht, donker, OLED en warm licht).',
+      'Lagenknop linksonder met een compacte lijst: oog voor aan of uit, een kleurstip en de doorzichtigheid pas bij selectie.',
+      'Onderbalk met alleen iconen, gecentreerd tussen de panelen en met een vloeiende beweging.',
+      'Draaien om het midden van het lichaam en een focusmodus (Shift+F).',
+      'Cache wissen toont de echte grootte en de sneltoetsen staan per groep.',
+    ],
+    en: [
+      'A calmer look: flat surfaces, smaller corners, lighter shadows and new colours (light, dark, OLED and warm light).',
+      'Layer button at the bottom left with a compact list: an eye to show or hide, a colour dot and opacity only when selected.',
+      'Icon-only bottom toolbar, centred between the panels and with a smooth glide.',
+      'Rotate around the middle of the body, and a focus mode (Shift+F).',
+      'Clear cache shows the real size and the shortcuts are grouped.',
+    ],
+  },
+  {
     v: '1.8.4', date: '2026-12-28',
     nl: [
       'Veel kleinere modelbestanden: de BodyParts3D-modellen zijn ongeveer 80% kleiner, dus alles laadt sneller en kost minder data.',
