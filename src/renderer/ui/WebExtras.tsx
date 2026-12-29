@@ -359,7 +359,7 @@ export function WebExtras({ lang, boot, engine, vs }: { lang: Lang; boot: Bootst
           if (n) { e.preventDefault(); e.stopPropagation(); n.click(); return; }
         }
       }
-      const turn = e.shiftKey;
+      // (Shift is left to the engine: no turn variable here)
       switch (e.key) {
         // arrows are handled by the engine (smooth turning, ZQSD move, A and E zoom)
         case '+': case '=': api.dollyBy(0.88); break;

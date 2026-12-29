@@ -24,6 +24,15 @@ function Eye({ on }: { on: boolean }) {
     : <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M3 3l18 18" /><path d="M10.6 6.1A10.6 10.6 0 0 1 12 6c6 0 10 6 10 6a17 17 0 0 1-3.2 3.8M6.5 7.5C3.8 9.3 2 12 2 12s4 6 10 6a9.7 9.7 0 0 0 4-.9" /></svg>;
 }
 
+function FasciaToggle({ lang, engine, on }: { lang: string; engine: { setTools(p: { fascia: boolean }): void }; on: boolean }) {
+  return (
+    <label className="depth fascia-toggle">
+      <input type="checkbox" checked={on} onChange={(e) => engine.setTools({ fascia: e.target.checked })} />
+      {lang === 'nl' ? ' Fascia, slijmbeurzen en peesscheden' : ' Fascia, bursae and tendon sheaths'}
+    </label>
+  );
+}
+
 function LayerRow({ lang, info, st, engine, vs, onChoose }: { lang: Lang; info: LayerInfo; st: LayerState; engine: ViewerEngine; vs: ViewerState; onChoose?: () => void }) {
   const [open, setOpen] = useState(false);
   const nl = lang === 'nl';
@@ -53,6 +62,7 @@ function LayerRow({ lang, info, st, engine, vs, onChoose }: { lang: Lang; info: 
             <input type="range" min={0} max={1} step={0.01} value={st.opacity} disabled={!st.visible} aria-label={`${t(lang, 'opacity')}: ${info.latin}`}
               onChange={(e) => engine.setLayerOpacity(info.id, Number(e.target.value))} />
           </label>
+          {info.id === 'muscles' && <FasciaToggle lang={lang} engine={engine} on={vs.tools.fascia} />}
           {info.id === 'muscles' && (
             <label className="depth">
               {t(lang, 'muscleDepth')}

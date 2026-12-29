@@ -21,15 +21,6 @@ interface Props {
 
 const sideTag = (side: string): string => (side === 'dexter' ? ' (dext.)' : side === 'sinister' ? ' (sin.)' : '');
 
-function FasciaToggle({ lang, engine, on }: { lang: string; engine: { setTools(p: { fascia: boolean }): void }; on: boolean }) {
-  return (
-    <label className="depth fascia-toggle">
-      <input type="checkbox" checked={on} onChange={(e) => engine.setTools({ fascia: e.target.checked })} />
-      {lang === 'nl' ? ' Fascia, slijmbeurzen en peesscheden' : ' Fascia, bursae and tendon sheaths'}
-    </label>
-  );
-}
-
 function StructureButton({ s, lang, active, onPick, thumbs, size = 28 }: { s: Structure; lang: Lang; active: boolean; onPick: (id: string) => void; thumbs: ThumbService | null; size?: number }) {
   return (
     <button className={'tree-btn leaf' + (active ? ' active' : '')} onClick={() => onPick(s.id)} aria-current={active ? 'true' : undefined}>
