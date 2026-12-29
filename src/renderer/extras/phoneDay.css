@@ -1,6 +1,9 @@
-/* Phone: the card "Structure of the day" in Study (extras/phoneBody.ts). */
+/* Phone: the card "Structure of the day" in Study (extras/phoneBody.ts), and the view cube at 72 px. */
 html body .app.phone .vs-day { display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; align-items: center; margin: 8px 0; padding: 8px 14px; border-radius: 8px; background: color-mix(in srgb, var(--text, #222) 6%, transparent); }
 html body .app.phone .vs-day-kicker { grid-column: 1 / -1; font-size: 12px; opacity: .65; }
 html body .app.phone .vs-day-name { font-weight: 600; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 html body .app.phone .vs-day-cat { grid-column: 1; font-size: 12px; opacity: .7; }
 html body .app.phone .vs-day-go { grid-column: 2; grid-row: 2 / span 2; min-height: 44px; padding: 0 16px; border: 0; border-radius: 8px; background: var(--accent, #e0462e); color: var(--on-accent, #fff); font: inherit; font-weight: 600; }
+
+/* the cube is 56 px in phoneCube.css; scaled to 72 px (the faces keep their proportions, the words become readable) */
+html body .app.phone div.pcube { transform: scale(1.286); transform-origin: top right; }

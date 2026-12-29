@@ -1,3 +1,8 @@
-/* Desktop: the left panel follows the drag. An older rule fixes it at 260 px with !important (.app:not(.phone) .sidebar { width: 260px !important }), so the dragged width never showed.
-   This rule is more specific and takes the width from --vs-sidebar-w (set by desktopFix.ts from the width the drag gives the panel); without a drag it stays 260 px. */
-html body .app:not(.phone) .sidebar { width: var(--vs-sidebar-w, 260px) !important; }
+/* Desktop: compact, and the left panel follows the drag.
+   An older rule fixes the left panel at 260 px with !important, so the dragged width never showed. These rules are more specific (html body ...) and take the width from --vs-sidebar-w (set by desktopFix.ts from the width the drag gives the panel; without a drag it stays 260 px),
+   kept between 240 and 360 px. The rail on the left is 44 px wide, the info panel is 260 to 360 px, the bottom toolbar is 44 px high. Desktop only (.app:not(.phone)). */
+html body .app:not(.phone) .sidebar { width: clamp(240px, var(--vs-sidebar-w, 260px), 360px) !important; }
+html body .app:not(.phone) .web-rail { width: 44px !important; min-width: 44px !important; }
+html body .app:not(.phone) .web-rail button { width: 36px !important; height: 36px !important; min-height: 0 !important; }
+html body .app:not(.phone) :is(.info-wrap, .info-panel) { min-width: 260px !important; max-width: 360px !important; }
+html body .app:not(.phone) .web-right .web-card:is([aria-label="Weergave"], [aria-label="Display"]) { height: 44px !important; min-height: 44px !important; padding-block: 0 !important; }
