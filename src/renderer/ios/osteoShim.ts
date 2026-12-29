@@ -9,13 +9,14 @@ import { defaultQuizData, sanitizeQuizData, type QuizData } from '../../shared/q
 declare const __OSTEO_APP__: string | undefined;
 
 const KEY = { settings: 'osteo.settings', progress: 'osteo.progress', session: 'osteo.session', quiz: 'osteo.quiz', anchors: 'osteo.anchors', dutch: 'osteo.dutch' };
-try { if (localStorage.getItem('osteo.webFast') !== '1') { const s = JSON.parse(localStorage.getItem(KEY.settings) ?? '{}') as { quality?: string }; if (s && s.quality === 'high') { s.quality = 'balanced'; localStorage.setItem(KEY.settings, JSON.stringify(s)); } localStorage.setItem('osteo.webFast', '1'); } } catch { /* storage not available */ }
+try { if (localStorage.getItem('osteo.webFast') !== '1') { const s = JSON.parse(localStorage.getItem(KEY.settings) ?? '{}') as { quality?: string }; if (s && s.quality === 'high') { s.quality = 'medium'; localStorage.setItem(KEY.settings, JSON.stringify(s)); } localStorage.setItem('osteo.webFast', '1'); } } catch { /* storage not available */ }
+try { if (localStorage.getItem('osteo.webFast2') !== '1') { const s = JSON.parse(localStorage.getItem(KEY.settings) ?? '{}') as { quality?: string }; if (s && s.quality === 'balanced') { s.quality = 'medium'; localStorage.setItem(KEY.settings, JSON.stringify(s)); } localStorage.setItem('osteo.webFast2', '1'); } } catch { /* storage not available */ }
 try { if (localStorage.getItem('osteo.webLight') !== '1') { const s = JSON.parse(localStorage.getItem(KEY.settings) ?? '{}') as { theme?: string }; if (s && s.theme === 'dark') { s.theme = 'light'; localStorage.setItem(KEY.settings, JSON.stringify(s)); } localStorage.setItem('osteo.webLight', '1'); } } catch { /* storage not available */ }
 
 // iPhone 14 Pro: 6 GB RAM and a web view with its own memory limit, so layers load on demand (not all at once) by default.
 const DEFAULT_SETTINGS: Settings = {
   language: 'nl', theme: 'light', nameDisplay: 'both', backdrop: 'none', accent: 'coral', reduceMotion: 'system', onboardingDone: false, pronunciation: true,
-  quality: 'balanced', sounds: false, showFps: false, parallax: false, cursorGlow: false, preloadAll: false, qualityDefaultV2: true,
+  quality: 'medium', sounds: false, showFps: false, parallax: false, cursorGlow: false, preloadAll: false, qualityDefaultV2: true,
 };
 
 function read<T>(key: string, fallback: T): T {

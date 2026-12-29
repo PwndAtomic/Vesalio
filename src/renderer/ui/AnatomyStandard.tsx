@@ -163,7 +163,7 @@ function ASPageView({ lang, p, meta, allTerms, onBack, onPrev, onNext }: { lang:
 
 interface TQ { prompt: string; answer: string; options: string[]; la: boolean }
 
-function ASQuiz({ lang, p, allTerms, markupFigs }: { lang: Lang; p: ASPage; allTerms: ASTerm[]; markupFigs: ASFigure[] }) {
+export function ASQuiz({ lang, p, allTerms, markupFigs }: { lang: Lang; p: ASPage; allTerms: ASTerm[]; markupFigs: ASFigure[] }) {
   const nl = lang === 'nl';
   const [mode, setMode] = useState<'menu' | 'terms' | 'pictures'>('menu');
   const [round, setRound] = useState(0);

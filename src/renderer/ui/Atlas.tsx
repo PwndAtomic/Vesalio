@@ -4,7 +4,7 @@ import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import type { Bootstrap, LayerId, Structure } from '../../shared/types';
 import type { Lang } from '../i18n';
 import type { ViewerEngine } from '../viewer/engine';
-import { tissueColor } from '../viewer/tissue';
+// the colour dot of a list row is drawn by Thumb3D (ui/Thumb3D.tsx), which reads tissueColor itself
 import { Icon } from './States';
 import { getCached, putCached } from '../ios/diskCache';
 import { ASTerms } from './ASTerms';
@@ -31,7 +31,7 @@ const SYSTEMS: { id: LayerId; nl: string; en: string }[] = [
 const modelKey = (): string => { try { return localStorage.getItem('osteo.modelSet') === 'bodyparts3d' ? 'bp' : 'z'; } catch { return 'z'; } };
 const cache = new Map<string, View | null>();
 const shuffle = <T,>(a: T[]): T[] => { const b = [...a]; for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
-const hex = (c: number | null): string => '#' + (c ?? 0xc97a70).toString(16).padStart(6, '0');
+// (the hex colour helper now lives in ui/Thumb3D.tsx)
 
 interface Props { lang: Lang; boot: Bootstrap; engine: ViewerEngine; onClose: () => void; onShow3D: (id: string) => void; switcher?: ReactNode }
 

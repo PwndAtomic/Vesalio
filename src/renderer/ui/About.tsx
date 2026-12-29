@@ -145,7 +145,7 @@ export default function About({ lang, boot, onClose }: { lang: Lang; boot: Boots
         )}
 
         {tab === 'credits' && <CreditsPage lang={lang} />}
-        {false && (
+        {(false as boolean) && (
           <div className="about-body">
             {!legal && <Skeleton lines={5} label={t(lang, 'loading')} />}
             {legal && (
