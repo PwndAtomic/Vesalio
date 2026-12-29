@@ -4,3 +4,7 @@ html body .app.phone .peek, html body .app.phone .sheet-head { position: relativ
 html body .app.phone .peek .sheet-close, html body .app.phone .sheet-head .sheet-close { position: absolute !important; top: 0 !important; right: 0 !important; margin: 0 !important; width: 44px; height: 44px; display: grid; place-items: center; z-index: 2; }
 html body .app.phone .peek-main { padding-right: 48px !important; min-width: 0; }
 html body .app.phone .sheet-head h2 { padding-right: 48px !important; min-width: 0; }
+
+/* Phone: ONE entry to Extra (the row at the top of More) and ONE entry to quizzes (the Leermateriaal button): the Extra button inside More and the quiz button in Study are hidden */
+body:has(.app.phone) .ex-launch, body:has(.app.phone) .ex-fab { display: none !important; }
+html body .app.phone .study-test { display: none !important; }

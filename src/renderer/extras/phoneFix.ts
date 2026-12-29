@@ -1,0 +1,18 @@
+// Phone: two more clean-ups next to extras/phoneUx.ts (a separate file, so that file stays as it is).
+// - The tour of the 3D model (extras/tour3d.ts, .tr3-root / .tr3-dim) stops when a panel opens: it sends the same Escape the tour itself listens for. Before, it lay over the Study panel.
+// - In the steps of that tour the lines that only talk about a click ("Klik op het model") are removed; on a touch screen the line about a tap stays.
+const isPhone = (): boolean => !!document.querySelector('.app.phone');
+
+function tick(): void {
+  if (!isPhone()) return;
+  if (document.querySelector('.tr3-root, .tr3-dim') && document.querySelector('.sheet:not(.quiz)')) {
+    window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+  }
+  document.querySelectorAll<HTMLElement>('.tr3-opts li').forEach((li) => {
+    const t = li.textContent ?? '';
+    if (/klik|click/i.test(t) && !/tik|tap/i.test(t)) li.remove();
+  });
+}
+
+let raf = 0;
+new MutationObserver(() => { if (!raf) raf = window.requestAnimationFrame(() => { raf = 0; tick(); }); }).observe(document.body, { childList: true, subtree: true });
