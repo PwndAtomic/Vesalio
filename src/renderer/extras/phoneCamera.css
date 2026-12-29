@@ -1,0 +1,7 @@
+/* Phone camera (extras/phoneCamera.ts): the reset button under the view cube and the zoom sensitivity row in More. Phone layout only. */
+html .app.phone ~ .vs-cam-reset, .vs-cam-reset { position: fixed; z-index: 60; width: 44px; height: 44px; display: none; place-items: center; border: 0; border-radius: 8px; background: color-mix(in srgb, var(--bg, #fff) 82%, transparent); color: var(--text, #222); box-shadow: 0 1px 4px rgba(0, 0, 0, .18); }
+body:has(.app.phone .pcube) .vs-cam-reset { display: grid; }
+.vs-cam-reset svg { width: 22px; height: 22px; }
+html .app.phone .vs-zoom-sens { display: flex; flex-direction: column; gap: 4px; padding: 8px 14px; }
+html .app.phone .vs-zoom-sens span { font-weight: 600; }
+html .app.phone .vs-zoom-sens input { width: 100%; min-height: 44px; }

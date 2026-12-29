@@ -1,0 +1,194 @@
+// Phone camera, on top of the camera rig of viewer/engine.ts (scripts/ios-patch18.mjs: rigZoom, rigPan, onRigMove ...) without changing the engine source (many build patches rewrite it). It hooks the running engine (window.__vesalioEngine).
+// Only for touch screens; the mouse and wheel paths of the engine, and everything on a computer, stay exactly as they were.
+// 1. Start: the whole body fills 85% of the free height (between the top bar and the sheet or tab bar) and fits the width (engine.phoneStart is replaced).
+// 2. Pinch zooms around the point between the two fingers (the engine zoomed to the centre of the body); two fingers also move the picture; one finger turns. Touch follows the finger more tightly (rig speed 60 instead of 30).
+//    Zoom sensitivity for touch: a row in More (0.5 to 2, saved as osteo.zoomSens).
+// 3. Manual zoom wins: for 5 s after a pinch a new selection does not move the camera. A selection that is already well in view (not behind a panel, 12% to 100% of the free height) does not move the camera either.
+// 4. One double-tap handler: a double tap on a structure flies smoothly to its detail view (engine.focusDetail). The engine used to isolate the part (openApart); the Isolate button still does that.
+// 5. When a panel opens or closes, a subject that is now larger than the free space is zoomed out to 90% of it (not within 8 s of a manual zoom).
+// 6. A small reset button under the view cube puts the camera back on the whole body (phoneStart).
+/* eslint-disable @typescript-eslint/no-explicit-any */
+import * as THREE from 'three';
+import './phoneCamera.css';
+
+const SENS_KEY = 'osteo.zoomSens', FILL = 0.85, MANUAL_MS = 5000, REFIT_QUIET_MS = 8000, TOUCH_SPEED = 60;
+const isPhone = (): boolean => !!document.querySelector('.app.phone');
+const coarse = (): boolean => { try { return window.matchMedia('(pointer: coarse)').matches; } catch { return false; } };
+const sens = (): number => { try { const v = Number(localStorage.getItem(SENS_KEY)); return v >= 0.5 && v <= 2 ? v : 1; } catch { return 1; } };
+const nl = (): boolean => (document.documentElement.lang || 'nl').toLowerCase().startsWith('nl');
+
+/** The free part of the screen, measured as PhoneChrome measures it: below the top bar, above the sheet, the card or the tab bar. */
+function free(): { top: number; bottom: number } {
+  const bar = document.querySelector('.ptop') as HTMLElement | null, low = document.querySelector('.sheet, .peek') as HTMLElement | null, tab = document.querySelector('.tabbar') as HTMLElement | null;
+  const bottom = low ? window.innerHeight - low.getBoundingClientRect().top : tab ? tab.getBoundingClientRect().height : 60;
+  return { top: bar ? bar.getBoundingClientRect().bottom : 8, bottom: Math.min(bottom, window.innerHeight * 0.62) };
+}
+
+let manualAt = 0;
+let tapFlag = false;
+
+function hook(e: any): void {
+  if (e.__vsCam) return;
+  e.__vsCam = true;
+  const el: HTMLCanvasElement = e.renderer.domElement;
+
+  const project = (box: THREE.Box3): { x0: number; x1: number; y0: number; y1: number; behind: boolean } => {
+    const r = el.getBoundingClientRect(), v = new THREE.Vector3();
+    let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9, behind = false;
+    for (let i = 0; i < 8; i++) {
+      v.set(i & 1 ? box.max.x : box.min.x, i & 2 ? box.max.y : box.min.y, i & 4 ? box.max.z : box.min.z).project(e.camera);
+      if (v.z > 1) behind = true;
+      const px = r.left + (v.x * 0.5 + 0.5) * r.width, py = r.top + (-v.y * 0.5 + 0.5) * r.height;
+      x0 = Math.min(x0, px); x1 = Math.max(x1, px); y0 = Math.min(y0, py); y1 = Math.max(y1, py);
+    }
+    return { x0, x1, y0, y1, behind };
+  };
+  const subjectBox = (id: string | null): THREE.Box3 | null => {
+    const en = id ? e.entries?.get(id) : null;
+    if (en?.root) return new THREE.Box3().setFromObject(en.root);
+    const b = e.bodyBox?.();
+    return b && !b.isEmpty() ? b : null;
+  };
+
+  // ---- 2. pinch around the fingers, tighter following on touch
+  const zoomAt = (k: number, cx: number, cy: number, speed: number): void => {
+    e.rigEnsure();
+    const g = e.rigGoal, r = el.getBoundingClientRect(), f = e.rigFocalPx();
+    const nd = Math.min(e.controls.maxDistance, Math.max(e.controls.minDistance, g.dist * k));
+    const ke = nd / g.dist;
+    if (ke === 1) return;
+    const sx = cx - (r.left + r.width / 2), sy = (r.top + r.height / 2 - e.insetShift) - cy;
+    const px = -g.ax * f, py = -g.ay * f;
+    g.dist = nd;
+    g.ax = -(sx - (sx - px) / ke) / f;
+    g.ay = -(sy - (sy - py) / ke) / f;
+    e.rigClamp(); e.rigSpeed = speed; e.invalidate();
+  };
+  const move = (ev: PointerEvent): void => {
+    const pts: Map<number, { x: number; y: number }> = e.rigPts, p = pts.get(ev.pointerId);
+    if (!p) return;
+    const sp = ev.pointerType === 'mouse' ? 30 : TOUCH_SPEED;
+    if (pts.size === 1) {
+      const dx = ev.clientX - p.x, dy = ev.clientY - p.y;
+      p.x = ev.clientX; p.y = ev.clientY;
+      if (e.rigMode === 'rotate' && e.studyOn) { const f0 = e.rigFocalPx(); e.rigPan(-dx / f0, dy / f0, sp); }
+      else if (e.rigMode === 'rotate') { const s = Math.PI / Math.min(660, Math.max(260, Math.min(e.viewW, e.viewH))); e.rigOrbit(-dx * s, dy * s, sp); }
+      else if (e.rigMode === 'pan') { const f = e.rigFocalPx(); e.rigPan(-dx / f, dy / f, sp); }
+    } else if (pts.size === 2) {
+      const a = [...pts.values()];
+      const ox = (a[0]!.x + a[1]!.x) / 2, oy = (a[0]!.y + a[1]!.y) / 2;
+      p.x = ev.clientX; p.y = ev.clientY;
+      const nx = (a[0]!.x + a[1]!.x) / 2, ny = (a[0]!.y + a[1]!.y) / 2;
+      const span = e.rigSpanNow();
+      if (e.rigSpan > 4 && span > 4) { manualAt = Date.now(); zoomAt(Math.pow(e.rigSpan / span, sens()), nx, ny, sp); }
+      e.rigSpan = span;
+      const f = e.rigFocalPx();
+      e.rigPan(-(nx - ox) / f, (ny - oy) / f, sp);
+    }
+  };
+  if (coarse()) {
+    el.removeEventListener('pointermove', e.onRigMove);
+    e.onRigMove = move;
+    el.addEventListener('pointermove', move);
+  }
+
+  // ---- 3. manual zoom wins, a well visible selection does not move the camera
+  const wellInView = (id: string): boolean => {
+    const box = subjectBox(id);
+    if (!box) return false;
+    const p = project(box), fr = free(), freeH = window.innerHeight - fr.top - fr.bottom, h = p.y1 - p.y0;
+    return !p.behind && p.y0 >= fr.top - 4 && p.y1 <= window.innerHeight - fr.bottom + 4 && p.x0 >= -4 && p.x1 <= window.innerWidth + 4 && h >= freeH * 0.12 && h <= freeH;
+  };
+  const setFocus0 = e.setFocus.bind(e);
+  e.setFocus = (t: any, o: any = {}) => {
+    if (isPhone() && t?.kind === 'structure' && !o.detail && !o.forceCamera && !o.keepCamera && (Date.now() - manualAt < MANUAL_MS || wellInView(t.id))) o = { ...o, keepCamera: true };
+    return setFocus0(t, o);
+  };
+
+  // ---- 4. one double-tap handler: a tap on the canvas that ends in openApart (the engine's double tap) becomes a smooth detail zoom
+  const openApart0 = e.openApart.bind(e);
+  e.openApart = (id: string) => (isPhone() && tapFlag ? e.focusDetail(id) : openApart0(id));
+
+  // ---- 1. start: 85% of the free height, and the width of the body also fits
+  e.phoneStart = (): void => {
+    const box = e.bodyBox();
+    if (box.isEmpty()) return;
+    if (e.flying) e.cancelFlight();
+    const c = box.getCenter(new THREE.Vector3()), size = box.getSize(new THREE.Vector3());
+    const tanV = Math.tan(THREE.MathUtils.degToRad(e.camera.fov / 2)), aspect = Math.max(0.3, e.viewW / Math.max(1, e.viewH)), fr = free();
+    const freePx = Math.max(160, window.innerHeight - fr.top - fr.bottom), viewPx = Math.max(1, el.clientHeight || window.innerHeight);
+    const byHeight = (size.y * viewPx) / (2 * tanV * FILL * freePx), byWidth = size.x / (2 * tanV * aspect * 0.95);
+    const dist = Math.max(byHeight, byWidth) + size.z / 2;
+    e.controls.target.copy(c);
+    e.camera.position.set(c.x, c.y, c.z + dist);
+    e.camera.lookAt(c);
+    e.camera.updateMatrixWorld();
+    e.rigStale = true;
+    e.rigEnsure();
+    e.markMotion();
+    e.invalidate();
+  };
+
+  // ---- 5. a panel opens or closes: the subject must still fit the free space
+  let fitTimer = 0;
+  const setInsets0 = e.setViewInsets.bind(e);
+  e.setViewInsets = (top: number, bottom: number) => {
+    setInsets0(top, bottom);
+    window.clearTimeout(fitTimer);
+    fitTimer = window.setTimeout(() => {
+      if (!isPhone() || e.studyOn || Date.now() - manualAt < REFIT_QUIET_MS) return;
+      const box = subjectBox(e.selectionId ?? null);
+      if (!box) return;
+      const p = project(box), fr = free(), freeH = window.innerHeight - fr.top - fr.bottom, h = p.y1 - p.y0;
+      if (p.behind || h <= freeH) return;
+      e.rigEnsure();
+      e.rigGoal.dist = Math.min(e.controls.maxDistance, e.rigGoal.dist * (h / (freeH * 0.9)));
+      e.rigClamp(); e.rigSpeed = 8; e.invalidate();
+    }, 500);
+  };
+}
+
+// the double-tap flag: set while a pointer-up on the canvas is being handled (the engine reacts in the same event)
+window.addEventListener('pointerup', (ev) => {
+  if ((ev.target as HTMLElement | null)?.classList?.contains('viewer-canvas')) { tapFlag = true; window.setTimeout(() => { tapFlag = false; }, 0); }
+}, true);
+
+function chrome(): void {
+  if (!isPhone()) return;
+  const cube = document.querySelector('.pcube') as HTMLElement | null;
+  let btn = document.querySelector('.vs-cam-reset') as HTMLButtonElement | null;
+  if (cube) {
+    if (!btn) {
+      btn = document.createElement('button');
+      btn.type = 'button'; btn.className = 'vs-cam-reset';
+      const label = nl() ? 'Camera herstellen' : 'Reset camera';
+      btn.setAttribute('aria-label', label); btn.title = label;
+      btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>';
+      btn.addEventListener('click', () => (window as any).__vesalioEngine?.phoneStart?.());
+      document.body.appendChild(btn);
+    }
+    const r = cube.getBoundingClientRect();
+    btn.style.left = Math.round(r.left + r.width / 2 - 22) + 'px';
+    btn.style.top = Math.round(r.bottom + 6) + 'px';
+  }
+  document.querySelectorAll<HTMLElement>('.sheet .more-list').forEach((list) => {
+    if (list.querySelector('.vs-zoom-sens') || !list.closest('.sheet')?.getAttribute('aria-label')?.match(/^(Meer|More)$/)) return;
+    const row = document.createElement('label');
+    row.className = 'vs-zoom-sens';
+    const t = document.createElement('span');
+    t.textContent = nl() ? 'Zoomgevoeligheid' : 'Zoom sensitivity';
+    const input = document.createElement('input');
+    input.type = 'range'; input.min = '0.5'; input.max = '2'; input.step = '0.1'; input.value = String(sens());
+    input.addEventListener('input', () => { try { localStorage.setItem(SENS_KEY, input.value); } catch { /* storage not available */ } });
+    row.append(t, input);
+    list.appendChild(row);
+  });
+}
+
+const poll = window.setInterval(() => {
+  const e = (window as any).__vesalioEngine;
+  if (e && e.rigPts && e.setFocus && e.setViewInsets && document.querySelector('.app.phone')) { hook(e); window.clearInterval(poll); }
+}, 400);
+let raf = 0;
+window.setInterval(() => { if (!raf) raf = window.requestAnimationFrame(() => { raf = 0; chrome(); }); }, 500);
+window.addEventListener('resize', chrome);

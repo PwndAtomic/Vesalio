@@ -1,6 +1,9 @@
 // Phone: two more clean-ups next to extras/phoneUx.ts (a separate file, so that file stays as it is).
 // - The tour of the 3D model (extras/tour3d.ts, .tr3-root / .tr3-dim) stops when a panel opens: it sends the same Escape the tour itself listens for. Before, it lay over the Study panel.
 // - In the steps of that tour the lines that only talk about a click ("Klik op het model") are removed; on a touch screen the line about a tap stays.
+// The phone camera (zoom, pinch, double tap, reset) lives in extras/phoneCamera.ts, loaded from here.
+import './phoneCamera';
+
 const isPhone = (): boolean => !!document.querySelector('.app.phone');
 
 function tick(): void {
