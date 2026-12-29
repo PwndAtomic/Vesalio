@@ -1,5 +1,7 @@
 // Phone camera, on top of the camera rig of viewer/engine.ts (scripts/ios-patch18.mjs: rigZoom, rigPan, onRigMove ...) without changing the engine source (many build patches rewrite it). It hooks the running engine (window.__vesalioEngine).
 // Only for touch screens; the mouse and wheel paths of the engine, and everything on a computer, stay exactly as they were.
+// 0. The size of the body: engine.bodyBox() measured helper objects too (a skeleton of 1.70 m came out at over 20 m, so the start zoom was 4% and a body part showed only the black background). It is replaced by the bounds of the vertices of the VISIBLE anatomical meshes
+//    (the bounding box of each visible mesh geometry, in world space), cached until the set of visible parts changes. Without any visible mesh the old calculation is used.
 // 1. Start: the whole body fills 85% of the free height (between the top bar and the sheet or tab bar) and fits the width (engine.phoneStart is replaced).
 // 2. Pinch zooms around the point between the two fingers (the engine zoomed to the centre of the body); two fingers also move the picture; one finger turns. Touch follows the finger more tightly (rig speed 60 instead of 30).
 //    Zoom sensitivity for touch: a row in More (0.5 to 2, saved as osteo.zoomSens).
@@ -18,6 +20,7 @@ const coarse = (): boolean => { try { return window.matchMedia('(pointer: coarse
 const landscape = (): boolean => { try { return window.matchMedia('(orientation: landscape) and (max-height: 520px)').matches; } catch { return false; } };
 const sens = (): number => { try { const v = Number(localStorage.getItem(SENS_KEY)); return v >= 0.5 && v <= 2 ? v : 1; } catch { return 1; } };
 const nl = (): boolean => (document.documentElement.lang || 'nl').toLowerCase().startsWith('nl');
+const hashStr = (s: string): number => { let h = 0; for (let i = 0; i < s.length; i++) h = (Math.imul(h, 31) + s.charCodeAt(i)) | 0; return h; };
 
 /** The free part of the screen, measured as PhoneChrome measures it: below the top bar, above the sheet, the card or the tab bar (in landscape: nothing at the bottom). */
 function free(): { top: number; bottom: number } {
@@ -35,6 +38,37 @@ function hook(e: any): void {
   if (e.__vsCam) return;
   e.__vsCam = true;
   const el: HTMLCanvasElement = e.renderer.domElement;
+
+  // ---- 0. the size of the body from the vertices of the visible meshes, cached
+  const bodyBox0 = e.bodyBox.bind(e);
+  const hashes = new Map<string, number>();
+  let cacheKey = '', cacheBox: THREE.Box3 | null = null;
+  e.bodyBox = (): THREE.Box3 => {
+    let n = 0, h = 0;
+    for (const en of e.entries.values()) {
+      if (!en.root.visible || !en.meshes.length || e.layers.get(en.layer)?.group.visible === false) continue;
+      let x = hashes.get(en.id);
+      if (x === undefined) { x = hashStr(en.id); hashes.set(en.id, x); }
+      n++; h = (h + x) | 0;
+    }
+    const key = n + ':' + h;
+    if (cacheBox && key === cacheKey) return cacheBox.clone();
+    e.modelRoot.updateMatrixWorld(true);
+    const box = new THREE.Box3(), tmp = new THREE.Box3();
+    for (const en of e.entries.values()) {
+      if (!en.root.visible || !en.meshes.length || e.layers.get(en.layer)?.group.visible === false) continue;
+      for (const m of en.meshes as THREE.Mesh[]) {
+        const g = m.geometry;
+        if (!g.boundingBox) g.computeBoundingBox();
+        if (!g.boundingBox) continue;
+        tmp.copy(g.boundingBox).applyMatrix4(m.matrixWorld);
+        box.union(tmp);
+      }
+    }
+    if (box.isEmpty()) return bodyBox0();
+    cacheKey = key; cacheBox = box;
+    return box.clone();
+  };
 
   const project = (box: THREE.Box3): { x0: number; x1: number; y0: number; y1: number; behind: boolean } => {
     const r = el.getBoundingClientRect(), v = new THREE.Vector3();
@@ -191,7 +225,7 @@ function chrome(): void {
 
 const poll = window.setInterval(() => {
   const e = (window as any).__vesalioEngine;
-  if (e && e.rigPts && e.setFocus && e.setViewInsets && document.querySelector('.app.phone')) { hook(e); window.clearInterval(poll); }
+  if (e && e.rigPts && e.setFocus && e.setViewInsets && e.bodyBox && document.querySelector('.app.phone')) { hook(e); window.clearInterval(poll); }
 }, 400);
 let raf = 0;
 window.setInterval(() => { if (!raf) raf = window.requestAnimationFrame(() => { raf = 0; chrome(); }); }, 500);

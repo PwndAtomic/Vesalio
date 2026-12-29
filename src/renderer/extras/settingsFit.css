@@ -1,0 +1,10 @@
+/* Settings on a narrow screen: nothing may stick out sideways (the layout test measured horizontal overflow at 320, 390 and 844 px). Rows and button groups wrap, controls never get wider than the dialog. Only below 900 px: computers are unchanged. */
+@media (max-width: 900px) {
+  html .modal { max-width: 100vw; box-sizing: border-box; overflow-x: hidden; }
+  html .modal .form-row { flex-wrap: wrap; gap: 6px 12px; min-width: 0; }
+  html .modal .form-row > * { min-width: 0; max-width: 100%; }
+  html .modal .btn-row { flex-wrap: wrap; }
+  html .modal .segmented { flex-wrap: wrap; max-width: 100%; }
+  html .modal select, html .modal input:not([type="checkbox"]):not([type="radio"]):not([type="range"]) { max-width: 100%; box-sizing: border-box; }
+  html .modal input[type="range"] { width: 100%; max-width: 100%; }
+}
