@@ -8,12 +8,13 @@
 // - Selection card: "Apart" -> "Isoleer" / "Isolate", "Groep" -> "Regio" / "Region". Closing the card only hides it (it does NOT call deselect, which put the camera back on the whole body); a new selection shows it again.
 // - Tours: the guided tour (lab) closes by itself when a panel opens (the two overlapped). The tour of the 3D model (extras/tour3d.ts) shows only gestures on a touch screen (no mouse, keys or buttons-on-the-right) and uses line icons, not emoji.
 //   Emoji in the sheet menus are removed.
-// - Double tap on the model centres the selected structure; press and hold shows the card again (context actions); a short vibration when a structure is selected (where the browser supports it).
+// - Press and hold shows the card again (context actions); a short vibration when a structure is selected (where the browser supports it).
+//   The double tap is NOT handled here any more: extras/phoneCamera.ts is the only double-tap handler (smooth detail zoom).
 // - Windows that open by themselves in the first seconds (what is new, the shortcut overview) are closed again when you have not touched anything yet.
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import './phoneUx.css';
 
-const SNAPS = [25, 50, 90], CLOSE_BELOW = 14, DEFAULT_H = 50, LONG_MS = 550, DOUBLE_MS = 320, AUTO_CLOSE_MS = 25000;
+const SNAPS = [25, 50, 90], CLOSE_BELOW = 14, DEFAULT_H = 50, LONG_MS = 550, AUTO_CLOSE_MS = 25000;
 const LABELS: Record<string, string> = { Apart: 'Isoleer', Alone: 'Isolate', Groep: 'Regio', Group: 'Region' };
 const eng = (): any => (window as any).__vesalioEngine ?? null;
 const isPhone = (): boolean => !!document.querySelector('.app.phone');
@@ -94,13 +95,13 @@ export function startPhoneUx(): void {
   window.addEventListener('pointerup', release, true);
   window.addEventListener('pointercancel', release, true);
 
-  // ---- the canvas: top bar fades while turning, double tap centres, press and hold shows the card, haptics
-  let down: { x: number; y: number; t: number } | null = null, lastTap = { t: 0, x: 0, y: 0 }, longTimer = 0, orbit = 0;
+  // ---- the canvas: top bar fades while turning, press and hold shows the card, haptics
+  let down: { x: number; y: number } | null = null, longTimer = 0, orbit = 0;
   const onCanvas = (e: Event): boolean => !!(e.target as HTMLElement | null)?.classList?.contains('viewer-canvas');
   const clearLong = (): void => { window.clearTimeout(longTimer); longTimer = 0; };
   window.addEventListener('pointerdown', (e) => {
     if (!isPhone() || !onCanvas(e) || e.pointerType === 'mouse') return;
-    down = { x: e.clientX, y: e.clientY, t: Date.now() };
+    down = { x: e.clientX, y: e.clientY };
     clearLong();
     longTimer = window.setTimeout(() => {
       if (!down || !eng()?.selectionId) return;
@@ -112,18 +113,11 @@ export function startPhoneUx(): void {
     if (!down) return;
     if (Math.hypot(e.clientX - down.x, e.clientY - down.y) > 8) { clearLong(); window.clearTimeout(orbit); root.classList.add('vs-orbiting'); }
   }, true);
-  const up = (e: PointerEvent): void => {
+  const up = (): void => {
     clearLong();
     window.clearTimeout(orbit);
     orbit = window.setTimeout(() => root.classList.remove('vs-orbiting'), 350);
-    if (!down) return;
-    const d = down; down = null;
-    if (!isPhone() || Math.hypot(e.clientX - d.x, e.clientY - d.y) > 10 || Date.now() - d.t > 300) return;
-    const now = Date.now();
-    if (now - lastTap.t < DOUBLE_MS && Math.hypot(e.clientX - lastTap.x, e.clientY - lastTap.y) < 30) {
-      lastTap.t = 0;
-      window.setTimeout(() => { const id = eng()?.selectionId; if (id) eng().focusTarget({ kind: 'structure', id }); }, 140);
-    } else lastTap = { t: now, x: e.clientX, y: e.clientY };
+    down = null;
   };
   window.addEventListener('pointerup', up, true);
   window.addEventListener('pointercancel', up, true);
