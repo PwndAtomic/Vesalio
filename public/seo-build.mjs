@@ -46,6 +46,14 @@ const topics = [
     examples:[['vessels','aorta','Aorta','Aorta'],['vessels','arteria femoralis','Femoral artery','Arteria femoralis'],['vessels','arteria radialis','Radial artery','Arteria radialis'],['vessels','vena cava inferior','Inferior vena cava','Onderste holle ader'],['vessels','vena cava superior','Superior vena cava','Bovenste holle ader']]
   },
   {
+    id:'organs', en:'learn/organs/', nl:'nl/anatomie/organen/',
+    title:{en:'Human organs in 3D – interactive anatomy atlas',nl:'Menselijke organen in 3D – interactieve anatomieatlas'},
+    desc:{en:'Explore the position of the liver, kidneys, spleen and bladder in the free Vesalio 3D anatomy atlas.',nl:'Bekijk de ligging van de lever, nieren, milt en blaas in de gratis anatomieatlas van Vesalio.'},
+    intro:{en:'Start with the skeleton as a reference, then turn on the organ layer. Use the ribs and pelvis to orient yourself before hiding surrounding structures to inspect an organ from several angles.',nl:'Begin met het skelet als referentie en schakel de orgaanlaag in. Oriënteer je met de ribben en het bekken. Verberg vervolgens omliggende structuren om een orgaan vanuit verschillende hoeken te bekijken.'},
+    steps:{en:['Find the liver and rotate the torso to compare the front and back views.','Find both kidneys and compare their positions relative to the spine.','Locate the spleen, then use the pelvis as a reference to find the bladder.','Try naming each organ before opening its information panel.'],nl:['Zoek de lever en draai de romp om het voor- en achteraanzicht te vergelijken.','Zoek beide nieren en vergelijk hun ligging ten opzichte van de wervelkolom.','Zoek de milt en gebruik daarna het bekken als referentie om de blaas te vinden.','Probeer elk orgaan te benoemen voordat je het infopaneel opent.']},
+    examples:[['organs','hepar','Liver','Lever'],['organs','ren','Kidney','Nier'],['organs','lien','Spleen','Milt'],['organs','vesica urinaria','Urinary bladder','Urineblaas']]
+  },
+  {
     id:'quiz', en:'learn/anatomy-quiz/', nl:'nl/anatomie/quiz/', title:{en:'Free anatomy quizzes and flashcards',nl:'Gratis anatomiequiz en flashcards'},
     desc:{en:'Practise anatomy with interactive identification questions, flashcards and review tools. Study at your own pace with Vesalio.',nl:'Oefen anatomie met interactieve identificatievragen, flashcards en herhaling. Studeer op je eigen tempo met Vesalio.'},
     intro:{en:'Active recall is a practical way to study anatomical names. Begin by exploring a region in 3D, then test yourself with questions and return to the structures you found difficult.',nl:'Actieve herinnering is een praktische manier om anatomische namen te oefenen. Verken eerst een regio in 3D, test jezelf vervolgens met vragen en herhaal de structuren die je moeilijk vond.'},
@@ -113,10 +121,8 @@ export function prepareSeo(root, rawCanonical = process.env.SITE_CANONICAL) {
   html=html.replace(/<div id="root">[\s\S]*?<\/div>/,'<div id="root"><main style="max-width:760px;margin:48px auto;padding:24px;font:16px/1.6 system-ui,sans-serif;color:inherit"><h1>3D Anatomy – Free Interactive Human Anatomy Atlas</h1><p>'+escape(mainDesc)+'</p><p>Loading interactive anatomy…</p><nav aria-label="Anatomy study guides"><p><a href="'+href('learn/')+'">English anatomy study guide</a> · <a href="'+href('nl/anatomie/')+'">Nederlandse anatomiegids</a></p><p><a href="'+catalog.indexUrl('en')+'">Browse individual 3D anatomy structures</a> · <a href="'+catalog.indexUrl('nl')+'">Individuele anatomiestructuren</a></p><ul>'+nav('en')+'</ul></nav><noscript><p>JavaScript and WebGL are needed for the 3D viewer. The study guides work without JavaScript.</p></noscript></main></div>');
   if (!html.includes('data-vesalio-app')) fs.writeFileSync(entryFile,html);
   const urls=[...new Set([canonical,...(landing?[href('nl/')]:[]),...topics.flatMap(t=>[href(t.en),href(t.nl)]),...catalog.urls])];
-  // sitemaps.org protocol: UTF-8, entity-escaped <loc>, W3C date in <lastmod> (Google ignores <priority> and <changefreq>, so they are left out).
-  // lastmod is the build date, or SITE_LASTMOD (YYYY-MM-DD) when set. The same file is written to two locations at the site root, both listed in robots.txt.
-  const lastmod = /^\d{4}-\d{2}-\d{2}$/.test(process.env.SITE_LASTMOD ?? '') ? process.env.SITE_LASTMOD : new Date().toISOString().slice(0,10);
-  const sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+urls.map(u=>'<url><loc>'+escape(u)+'</loc><lastmod>'+lastmod+'</lastmod></url>').join('\n')+'\n</urlset>\n';
+  // The deployment date does not describe when each page's content changed.
+  const sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+urls.map(u=>'<url><loc>'+escape(u)+'</loc></url>').join('\n')+'\n</urlset>\n';
   const sitemapFiles = ['sitemap.xml','sitemap-pages.xml'];
   for (const name of sitemapFiles) fs.writeFileSync(path.join(root,name),sitemap,'utf8');
   fs.writeFileSync(path.join(root,'robots.txt'),'User-agent: *\nAllow: /\n'+sitemapFiles.map(name=>'Sitemap: '+href(name)).join('\n')+'\n');
