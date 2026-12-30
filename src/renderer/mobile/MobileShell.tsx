@@ -14,6 +14,7 @@ import { attachGestures } from './gestures';
 import { buzz, hapticsOn, setHaptics } from './haptics';
 import { setMobile } from './mobileFlag';
 import './mobile.css';
+import { openStructureFlash } from '../lab/flashRequest';
 import { MobileWorkbench, openMobileMove } from './MobileWorkbench';
 
 export interface ShellProps {
@@ -146,6 +147,7 @@ export function MobileShell(p: ShellProps) {
             <button onClick={openMobileMove}>{nl ? 'Verplaats' : 'Move'}</button>
             <button onClick={() => engine.openApart(sel.id)}>{nl ? 'Isoleer' : 'Isolate'}</button>
             <button onClick={() => engine.focusTarget({ kind: 'region', id: sel.region })}>{nl ? 'Regio' : 'Region'}</button>
+            <button onClick={() => openStructureFlash(sel.id)}>{nl?'Kaarten':'Cards'}</button>
             <button onClick={() => hide(sel)}>{nl ? 'Verberg' : 'Hide'}</button>
             {p.vs.isolated ? <button onClick={() => engine.showAll()}>{nl ? 'Alles' : 'All'}</button> : <button onClick={() => { setSheet('info'); setSnap(1); }}>Info</button>}
           </div>

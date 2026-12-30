@@ -79,7 +79,7 @@ export interface QuizData {
   sessions: SessionResult[];
   active: ActiveSnapshot | null;
   lastSettings: QuizSettings | null;
-  srs: Record<string, SrsCard>;   // flashcards (Lab): spaced-repetition state per structure
+  srs: Record<string, SrsCard>;   // flashcards: independent review state per identification or factual card
 }
 
 export const MAX_SESSIONS = 200;
@@ -169,7 +169,7 @@ export function sanitizeQuizData(raw: unknown): QuizData | null {
   if (r.lastSettings) out.lastSettings = sanitizeSettings(r.lastSettings);
   if (r.srs && typeof r.srs === 'object' && !Array.isArray(r.srs)) {
     for (const [id, v] of Object.entries(r.srs as Record<string, unknown>)) {
-      if (Object.keys(out.srs).length >= 5000) break;
+      if (Object.keys(out.srs).length >= 20000) break;
       if (!ID_RE.test(id) || !v || typeof v !== 'object') continue;
       const c = v as Record<string, unknown>;
       if (typeof c.due !== 'number' || !Number.isFinite(c.due)) continue;

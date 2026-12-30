@@ -75,3 +75,8 @@ Licence texts of all npm packages are collected in `THIRD_PARTY_LICENSES.txt`.
 Terminologia Anatomica (TA2) is a reference only; no TA2 file is bundled. See `UNVERIFIED.md` for what was not checked against the official file.
 
 Education only. Not for diagnosis or clinical decisions.
+
+## Additional anatomy references and flashcards
+
+- **Uberon contributors** — [Uberon basic release 2026-11-05](https://github.com/obophenotype/uberon/releases/tag/v2026-11-05), [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). The human-linked subset extracts labels, exact synonyms, FMA cross-references, is-a relationships and only native Uberon definitions. Entries are filtered and automatically matched to existing model names; no new 3D geometry is supplied. The ontology covers several species; matches are not reviewed by an anatomist. Source IDs remain in the interface.
+- **US National Institutes of Health, National Cancer Institute** — [SEER Training Modules: Anatomy & Physiology](https://training.seer.cancer.gov/anatomy/), [NCI reuse policy](https://www.cancer.gov/policies/copyright-reuse) (text copyright-free unless otherwise indicated). Original short bilingual adaptations with section-level links; no NCI images or logos reproduced. The National Cancer Institute (NCI) does not endorse this translation and no endorsement by NCI should be inferred.

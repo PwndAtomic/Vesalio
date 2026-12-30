@@ -1,0 +1,17 @@
+.vs-ref-block {display:grid;gap:6px;margin-block:12px;min-width:0}
+.vs-ref-block p,.vs-ref-details p {margin:5px 0;overflow-wrap:anywhere;line-height:1.45}
+.vs-ref-open {justify-self:start;white-space:normal;text-align:left}
+html .modal.vs-reference {width:min(720px,calc(100vw - 24px));max-height:calc(100dvh - 24px);display:flex;flex-direction:column;gap:8px;overflow:hidden;padding:16px}
+.vs-ref-head {display:flex;align-items:center;justify-content:space-between;gap:12px}
+.vs-reference p {margin:0}
+.vs-ref-search {display:grid;gap:4px;font-size:13px}
+.vs-ref-search input {width:100%;min-width:0;font:inherit;font-size:16px;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--fill,transparent);color:inherit}
+.vs-ref-check {display:flex;gap:8px;align-items:center;min-height:44px}
+.vs-ref-results {min-height:0;overflow:auto;overscroll-behavior:contain;display:grid;gap:4px}
+.vs-ref-row {border-bottom:1px solid var(--line);padding:4px 0}
+.vs-ref-rowbtn {display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;border:0;background:transparent;color:inherit;text-align:left;padding:8px;font:inherit;min-height:44px;overflow-wrap:anywhere}
+.vs-ref-rowbtn small {display:block;color:var(--muted);font-size:12px;margin-top:3px}
+.vs-ref-details {padding:8px;border-radius:8px;background:var(--fill,transparent);min-width:0}
+.vs-ref-row .chip {margin:4px;white-space:normal;text-align:start}
+.vs-reference footer {padding-top:6px;border-top:1px solid var(--line)}
+@media (max-width:600px){html .modal.vs-reference{width:calc(100vw - 12px);max-height:calc(100dvh - 12px - env(safe-area-inset-top) - env(safe-area-inset-bottom));padding:12px}.vs-reference .chip{min-height:44px}}

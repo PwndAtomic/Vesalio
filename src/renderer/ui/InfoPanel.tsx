@@ -19,6 +19,8 @@ import { LinksBlock } from './LinksBlock';
 import { PathExplorer } from './PathExplorer';
 import type { ViewerEngine } from '../viewer/engine';
 import '../ui-extras.css';
+import { ReferenceBlock } from './AnatomyReference';
+import { openStructureFlash } from '../lab/flashRequest';
 
 interface Props {
   lang: Lang;
@@ -200,6 +202,7 @@ export function InfoPanel({ lang, boot, engine, selectionId, nameDisplay, pronun
             </div>
           )}
 
+          <button type="button" className="chip vs-ref-open" onClick={() => openStructureFlash(s.id)}>{lang==='nl'?'Oefen deze structuur':'Practise this structure'} · Flashcards</button>
           <div className="info-tabs" role="tablist" aria-label={tt.label}>
             {visibleTabs.map((k) => (
               <button key={k} type="button" role="tab" id={'info-tab-' + k} aria-selected={activeTab === k} aria-controls="info-tabpanel" tabIndex={activeTab === k ? 0 : -1} className="info-tab" onClick={() => setTab(k)} onKeyDown={onTabKey}>{tt[k]}</button>
@@ -252,6 +255,7 @@ export function InfoPanel({ lang, boot, engine, selectionId, nameDisplay, pronun
                 )}
 
                 {lang === 'nl' && plainNl(s) && <Disclosure id="plainNl" label="In gewone taal" preview={plainNl(s) ?? ''}>{plainNl(s)}</Disclosure>}
+                <ReferenceBlock s={s} lang={lang} />
                 <div className="info-name-edit"><NameEdit lang={lang} s={s} label={tt.editName} /></div>
               </>
             )}

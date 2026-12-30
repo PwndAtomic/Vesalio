@@ -110,6 +110,22 @@ Generated from CREDITS.json by scripts/generate-legal.mjs. Do not edit by hand.
 - Used for: MRI slices with structure names (CT tab)
 - Status: One scan per region (abdomen, pelvis, brain, shoulder) was taken from version 3.0.0 only (versions 1 and 2 are CC BY-NC-SA and are not used). Changes: slices selected, cropped, windowed and resized to WebP; the per-structure masks were merged into one label picture per slice (scripts/ct-mri-build.py). Which case is used is written in the series file (public/ct/mri-*.json).
 
+### Uberon – human-linked anatomy reference subset
+- Attribution: Uberon contributors, Uberon basic release 2026-11-05, CC BY 3.0.
+- Author: Uberon contributors
+- License: CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/)
+- Source: https://obophenotype.github.io/uberon/
+- Used for: Anatomy reference library and terminology panel
+- Status: Filtered to human-reference-atlas or FMA-linked entries with an exact model label; extracted labels, exact synonyms, FMA IDs and is-a relations, and native Uberon definitions only. The linking is automatic and not reviewed; this is a cross-species ontology. No new geometry is supplied.
+
+### NCI SEER Training Modules: Anatomy & Physiology
+- Attribution: Adapted from the National Cancer Institute (NIH), SEER Training Modules. The National Cancer Institute (NCI) does not endorse this translation and no endorsement by NCI should be inferred.
+- Author: US National Institutes of Health, National Cancer Institute
+- License: NCI copyright-free text unless otherwise indicated; original bilingual summaries (https://www.cancer.gov/policies/copyright-reuse)
+- Source: https://training.seer.cancer.gov/anatomy/
+- Used for: Function cards and structure information
+- Status: Original short Dutch and English educational summaries of organ function, with links to the relevant modules. No illustrations, logos or third-party assets copied. Not clinically reviewed.
+
 ## Not included (source, candidate or user-supplied)
 
 ### Terminologia Anatomica, second edition (TA2)

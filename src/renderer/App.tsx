@@ -37,8 +37,9 @@ import { readDevice, startMemoryGuard, suggestQuality } from './perf';
 const QuizPanel = lazy(() => import('./quiz/QuizPanel').then((m) => ({ default: m.QuizPanel })));
 const Flashcards = lazy(() => import('./lab/Flashcards').then((m) => ({ default: m.Flashcards })));
 import About from './ui/AboutGuard';
+const AnatomyReference = lazy(() => import('./ui/AnatomyReference'));
 
-type Dialog = null | 'settings' | 'palette' | 'shortcuts' | 'about';
+type Dialog = null | 'settings' | 'palette' | 'shortcuts' | 'about' | 'reference';
 
 /** The part of the viewer that the nerve/muscle marking uses (the same calls as "Toon in 3D" in the MRCS notes). */
 interface MarkApi {
@@ -203,6 +204,13 @@ export function App() {
   }, []);
   const enterQuiz = useCallback(() => { if (!engine) return; setTour(false); engine.setQuizMode(true); setMode('quiz'); setSidebarOpen(true); setDialog(null); }, [engine]);
   const enterFlash = useCallback(() => { if (!engine) return; setTour(false); engine.setQuizMode(true); setMode('flash'); setSidebarOpen(true); setDialog(null); }, [engine]);
+  useEffect(() => {
+    const flash = () => enterFlash();
+    const reference = () => setDialog('reference');
+    window.addEventListener('vesalio:structure-flash', flash);
+    window.addEventListener('vesalio:reference', reference);
+    return () => { window.removeEventListener('vesalio:structure-flash', flash); window.removeEventListener('vesalio:reference', reference); };
+  }, [enterFlash]);
   const runScan = useCallback(() => {
     if (!engine || scanRaf.current) return;
     if (reduce) { setToast(t(bootRef.current?.settings.language ?? 'nl', 'reduceMotion')); return; }
@@ -345,6 +353,7 @@ export function App() {
       { id: 'shot', title: t(L, 'cmdScreenshot'), keywords: ['png', 'screenshot'], run: () => void shot(false) },
       { id: 'tour', title: t(L, 'labTour'), keywords: ['lab', 'tour', 'rondleiding'], run: () => setTour(true) },
       { id: 'scan', title: t(L, 'labScan'), keywords: ['lab', 'scan', 'xray'], run: () => runScan() },
+      { id: 'reference', title: L === 'nl' ? 'Anatomische begrippenbank' : 'Anatomy reference library', keywords: ['uberon', 'terminology', 'anatomie', 'reference', 'ontology'], run: () => setDialog('reference') },
       { id: 'flash', title: t(L, 'labFlash'), keywords: ['lab', 'flashcards', 'srs'], run: () => enterFlash() },
       { id: 'quiz', title: t(L, 'quizStartBtn'), keywords: ['quiz', 'test', 'oefenen'], run: () => enterQuiz() },
       { id: 'info', title: t(L, 'cmdInfo'), hint: 'I', keywords: ['panel'], run: () => setPanels((p) => ({ ...p, infoOpen: !p.infoOpen })) },
@@ -510,6 +519,7 @@ export function App() {
       {!presentation && !phone && <footer className="footer">{t(lang, 'disclaimer')} · <a href={lang === 'nl' ? './nl/anatomie/' : './learn/'} target="_blank" rel="noopener">{lang === 'nl' ? 'Studiegids' : 'Study guide'}</a></footer>}
 
       {dialog === 'palette' && ui && <CommandPalette lang={lang} index={searchIndex} commands={commands} history={progress.searchHistory} initialQuery={paletteQuery} onPickHit={pickHit} onClose={() => { setPaletteQuery(''); setDialog(null); }} />}
+      {dialog === 'reference' && <Suspense fallback={null}><AnatomyReference lang={lang} boot={boot} onClose={() => setDialog(null)} onPick={(id) => void goToStructure(id, false)} /></Suspense>}
       {dialog === 'settings' && <SettingsDialog lang={lang} settings={settings} dark={dark} update={update} onClose={() => setDialog(null)} onToast={setToast} onProgress={setProgress} />}
       {dialog === 'shortcuts' && <ShortcutsDialog lang={lang} onClose={() => setDialog(null)} />}
       {dialog === 'about' && <Suspense fallback={null}><About lang={lang} boot={boot} onClose={() => setDialog(null)} /></Suspense>}

@@ -1,0 +1,36 @@
+/* Adaptive touch layouts after the shared and legacy mobile styles. */
+@media (pointer:coarse) {
+ html .app.phone .sheet-body,html .m2-sheet-body {min-width:0;overflow-x:hidden;overscroll-behavior-y:contain;touch-action:pan-y;padding-bottom:max(16px,env(safe-area-inset-bottom))}
+ html .app.phone .sheet-head {min-height:50px;padding-inline:92px 52px}
+ html .app.phone .sheet-expand{position:absolute;left:8px;top:3px;height:44px;min-width:44px;border:0;border-radius:8px;color:inherit;background:transparent;font:inherit;font-size:12px}
+ html .app.phone .sheet-close{min-width:44px;min-height:44px;right:4px}
+ html .app.phone .peek .sheet-close{min-width:44px;min-height:44px}
+ html .app.phone .sheet .more-list button,html .app.phone .sheet .chip,html .m2-sheet .chip{min-height:44px;white-space:normal;overflow-wrap:anywhere}
+ html .app.phone .sheet input:not([type=checkbox]):not([type=range]),html .app.phone .sheet select,html .app.phone .sheet textarea,html .modal input:not([type=checkbox]):not([type=range]),html .modal select,html .modal textarea{font-size:16px}
+ html .app.phone .sheet .info-body,html .app.phone .sheet .quiz-panel,html .app.phone .sheet .left-panel{min-width:0;max-width:100%}
+ html .app.phone .sheet .quiz-body{overflow:visible}
+ html .app.phone .sheet:has(.vs-structure-cards){height:min(56dvh,520px)}
+ html .app.phone .sheet.full:has(.vs-structure-cards){height:calc(100dvh - var(--tab-h,64px) - var(--safe-top,0px) - 8px)}
+ html .app.phone .peek .peek-actions{grid-template-columns:repeat(auto-fit,minmax(67px,1fr))!important}
+}
+@media (pointer:coarse) and (min-width:600px) and (min-height:521px){
+ html body .app.phone .sheet{left:50%!important;right:auto!important;transform:translateX(-50%);width:min(680px, calc(100vw - 32px))!important;border-radius:16px 16px 0 0}
+ html body .app.phone .sheet:not(.full):not(.quiz){height:min(47dvh,510px)}
+ html body .app.phone .sheet:not(.full):has(.vs-structure-cards){height:min(49dvh,540px)}
+ html body .app.phone .peek{left:50%!important;right:auto!important;transform:translateX(-50%);width:min(560px,calc(100vw - 32px))}
+ html body .app.phone .sheet-body{padding-inline:20px}
+ html .vs-mw{left:auto;right:max(12px,env(safe-area-inset-right));width:min(440px,54vw);max-height:min(65dvh,640px)}
+ html .vs-mw-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ html .vs-card-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (pointer:coarse) and (orientation:landscape) and (max-height:520px){
+ html body .app.phone .sheet.quiz:has(.vs-structure-cards){top:0!important;bottom:0!important;height:auto!important;max-height:none!important;min-height:0!important;left:auto!important;right:0!important;min-width:min(38vw,320px)!important;width:min(42vw,390px)!important}
+ html body .app.phone .sheet.quiz:has(.vs-structure-cards) .sheet-body{padding-bottom:12px}
+ html body .app.phone .sheet .vs-card-grid{grid-template-columns:1fr}
+}
+@media (pointer:coarse) and (min-width:1101px){
+ html.is-tablet .app:not(.phone) .sidebar{max-width:min(29vw,350px)}
+ html.is-tablet .app:not(.phone) .info-wrap{max-width:min(32vw,420px)}
+ html.is-tablet .app:not(.phone) .body .stage{min-width:0}
+}
+@media (max-width:380px){html .app.phone .ptop{gap:2px!important;padding-inline:4px!important}html .app.phone .tabbar .tab span{font-size:10px}html .app.phone .sheet-body{padding-inline:12px}}

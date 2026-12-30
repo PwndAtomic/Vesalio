@@ -31,6 +31,7 @@ import './calm.css'; // the calm interface: flat surfaces, small corners, one ac
 import './controls.css'; // controls like professional 3D software: flat toolbars, bottom viewer toolbar, thin sliders, underline tabs
 import './refine.css'; // the refine pass (1.8.7): type scale, uniform toolbars, side panel hierarchy, one dialog design, minimal workspace
 import './workspacePolish.css';
+import './adaptiveTouch.css';
 import './standalone.css'; // home-screen web app: no rubber-band scrolling (last)
 
 declare const __OSTEO_BUILD__: string | undefined;

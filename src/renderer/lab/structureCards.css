@@ -1,0 +1,15 @@
+.vs-structure-cards{min-width:0;max-width:100%}
+.vs-card-setup{display:grid;gap:10px;min-width:0}
+.vs-card-setup label{display:grid;gap:4px;min-width:0;font-size:13px;font-weight:550}
+.vs-card-setup :is(input,select){min-width:0;width:100%;max-width:100%;font:inherit;font-size:14px;color:inherit;background:var(--fill,transparent);border:1px solid var(--line);border-radius:8px;padding:8px}
+.vs-card-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.vs-card-matches{display:grid;gap:3px;max-height:180px;overflow:auto;overscroll-behavior:contain}
+.vs-card-matches .chip{text-align:start;white-space:normal;justify-content:start;overflow-wrap:anywhere}
+.vs-card-target{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;overflow-wrap:anywhere}
+.vs-card-answer{font-size:clamp(16px,2vw,20px);line-height:1.45;overflow-wrap:anywhere;padding-block:8px;font-weight:600}
+.vs-structure-cards .quiz-head{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.vs-structure-cards .grades{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.vs-structure-cards .grades button{white-space:normal;min-width:0}
+.vs-structure-cards .stat-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+@media (pointer:coarse){.vs-structure-cards :is(button,input,select){min-height:44px}.vs-card-setup :is(input,select){font-size:16px}}
+@media(max-width:360px){.vs-card-grid{grid-template-columns:1fr}}

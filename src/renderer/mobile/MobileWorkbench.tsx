@@ -8,6 +8,7 @@ import type { ViewerEngine } from '../viewer/engine';
 import type { ViewerState } from '../viewer/state';
 import { Icon } from '../ui/States';
 import './workbench.css';
+import { openStructureFlash } from '../lab/flashRequest';
 
 type Page = 'quick' | 'move' | 'all';
 type Scope = 'any' | 'selected' | 'region' | 'part';
@@ -126,6 +127,8 @@ export function MobileWorkbench({lang, boot, vs, engine, selectionId, tools, onO
               <button type="button" onClick={()=>go(onLearn)}>{T('Leermateriaal','Study material')}</button>
               <button type="button" onClick={()=>go(onQuiz)}>Quiz</button>
               <button type="button" onClick={()=>go(onFlash)}>Flashcards</button>
+              <button type="button" disabled={!selectionId} onClick={()=>go(()=>openStructureFlash(selectionId!))}>{T('Kaarten van selectie','Selection cards')}</button>
+              <button type="button" onClick={()=>extra('vesalio:reference')}>{T('Begrippenbank','Reference library')}</button>
               <button type="button" onClick={()=>extra('vesalio:study')}>Study+</button>
               <button type="button" className="vs-mw-wide" onClick={()=>extra('vesalio:extra')}>{T('Meten, tekenen, delen en opgeslagen weergaven','Measure, draw, share and saved views')}</button>
             </div>

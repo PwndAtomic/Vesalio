@@ -10,9 +10,10 @@ import type { Bootstrap, LayerId } from '../../shared/types';
 import { useDialog } from '../ui/useDialog';
 import { loadWikidata, refLabel, type WdPack, type WdRef } from '../wikidata';
 import './study.css';
+import { factFor } from '../data/learningFacts';
 
-type Kind = 'name' | 'origin' | 'insertion' | 'action' | 'nerve';
-interface Card { id: string; sid: string; kind: Kind; layer: LayerId; latin: string; back: string; nameLang?: 'nl' | 'en' }
+type Kind = 'name' | 'origin' | 'insertion' | 'action' | 'nerve' | 'region' | 'blood' | 'course' | 'function';
+interface Card { id: string; sid: string; kind: Kind; layer: LayerId; latin: string; back: string; nameLang?: 'nl' | 'en'; source?: { name:string; url:string } }
 interface CardState { ef: number; int: number; reps: number; due: number; lapses: number; seen: number; ok: number }
 interface ExamRun { at: string; score: number; total: number; layer: string }
 interface Store { cards: Record<string, CardState>; days: Record<string, number>; goal: number; notes: Record<string, string>; exams: ExamRun[] }
@@ -58,19 +59,23 @@ function buildCards(boot: Bootstrap, nl: boolean, wd: WdPack | null): Card[] {
       const latin = clean(s.latin);
       if (!latin) continue;
       const dutch = clean(s.dutch);
-      const add = (kind: Kind, back: string, nameLang?: 'nl' | 'en'): void => {
+      const add = (kind: Kind, back: string, nameLang?: 'nl' | 'en', source?: Card['source']): void => {
         const id = kind + ':' + s.id;
         if (!back || seen.has(id)) return;
         seen.add(id);
-        out.push({ id, sid: s.id, kind, layer: layer.id, latin, back, nameLang });
+        out.push({ id, sid: s.id, kind, layer: layer.id, latin, back, nameLang, source });
       };
       const english = en.get(latin.toLowerCase());
       if (!nl && english && english.toLowerCase() !== latin.toLowerCase()) add('name', english, 'en');
       else if (dutch && dutch.toLowerCase() !== latin.toLowerCase()) add('name', dutch, 'nl');
       if (s.attachments) { add('origin', clean(s.attachments.origin)); add('insertion', clean(s.attachments.insertion)); add('action', clean(s.attachments.action)); }
       add('nerve', clean(s.innervation));
+      const region = boot.regions.find(r=>r.id===s.region);
+      add('region', clean(region?(nl?region.dutch:region.english):s.category));
+      add('blood', clean(s.bloodSupply)); add('course', clean(s.course));
+      const fact=factFor(s); if(fact) add('function',fact.answer[nl?'nl':'en'],undefined,{name:'NCI SEER · '+fact.title,url:fact.url});
       const w = wd?.entries[s.id];
-      if (w) { add('origin', joinRefs(w.origin)); add('insertion', joinRefs(w.insertion)); add('action', joinRefs(w.action)); add('nerve', joinRefs(w.innervatedBy)); }
+      if (w) { add('origin', joinRefs(w.origin)); add('insertion', joinRefs(w.insertion)); add('action', joinRefs(w.action)); add('nerve', joinRefs(w.innervatedBy)); add('blood',joinRefs(w.arterialSupply),undefined,{name:'Wikidata · CC0',url:'https://www.wikidata.org/wiki/'+w.wikidata}); }
     }
   }
   return out;
@@ -78,7 +83,7 @@ function buildCards(boot: Bootstrap, nl: boolean, wd: WdPack | null): Card[] {
 
 const kindLabel = (c: { kind: Kind; nameLang?: 'nl' | 'en' }, T: TFn): string => {
   if (c.kind === 'name') return c.nameLang === 'en' ? T('Engelse naam van', 'English name of') : T('Nederlandse naam van', 'Dutch name of');
-  return ({ origin: T('Oorsprong van', 'Origin of'), insertion: T('Aanhechting van', 'Insertion of'), action: T('Werking van', 'Action of'), nerve: T('Innervatie van', 'Innervation of') })[c.kind];
+  return ({ origin: T('Oorsprong van', 'Origin of'), insertion: T('Aanhechting van', 'Insertion of'), action: T('Werking van', 'Action of'), nerve: T('Innervatie van', 'Innervation of'), region:T('Regio van','Region of'), blood:T('Bloedvoorziening van','Blood supply of'), course:T('Verloop van','Course of'), function:T('Functie van','Function of') })[c.kind];
 };
 
 function download(text: string, name: string): void {
@@ -150,7 +155,7 @@ function Practice({ cards, store, update, layers, label, T }: { cards: Card[]; s
         <div className="sh-card">
           <div className="sh-prompt">{kindLabel(c, T)}</div>
           <div className="sh-latin">{c.latin}</div>
-          {shown ? <div className="sh-back">{c.back}</div> : <button className="primary" onClick={() => setShown(true)}>{T('Toon antwoord', 'Show answer')}</button>}
+          {shown ? <div className="sh-back">{c.back}{c.source&&<p className="muted small"><a href={c.source.url} target="_blank" rel="noopener noreferrer">{c.source.name}</a></p>}</div> : <button className="primary" onClick={() => setShown(true)}>{T('Toon antwoord', 'Show answer')}</button>}
         </div>
         {shown && (
           <div className="sh-grades">
@@ -170,11 +175,11 @@ function Practice({ cards, store, update, layers, label, T }: { cards: Card[]; s
         <label>{T('Laag', 'Layer')}<select value={layer} onChange={(e) => setLayer(e.target.value)}><option value="all">{T('Alles', 'All')}</option>{layers.map((l) => <option key={l} value={l}>{label(l)}</option>)}</select></label>
         <label>{T('Soort', 'Type')}<select value={kind} onChange={(e) => setKind(e.target.value)}>
           <option value="all">{T('Alles', 'All')}</option><option value="name">{T('Namen', 'Names')}</option><option value="origin">{T('Oorsprong', 'Origin')}</option>
-          <option value="insertion">{T('Aanhechting', 'Insertion')}</option><option value="action">{T('Werking', 'Action')}</option><option value="nerve">{T('Innervatie', 'Innervation')}</option></select></label>
+          <option value="insertion">{T('Aanhechting', 'Insertion')}</option><option value="action">{T('Werking', 'Action')}</option><option value="nerve">{T('Innervatie', 'Innervation')}</option><option value="region">{T('Regio','Region')}</option><option value="blood">{T('Bloedvoorziening','Blood supply')}</option><option value="course">{T('Verloop','Course')}</option><option value="function">{T('Functie','Function')}</option></select></label>
         <label>{T('Wat', 'Mode')}<select value={mode} onChange={(e) => setMode(e.target.value as 'smart' | 'weak')}><option value="smart">{T('Slim herhalen', 'Smart review')}</option><option value="weak">{T('Zwakke plekken', 'Weak spots')}</option></select></label>
       </div>
       <p className="sh-stats"><b>{pool.length}</b> {T('kaarten', 'cards')} · <b>{due}</b> {T('te herhalen', 'due')} · <b>{fresh}</b> {T('nieuw', 'new')} · <b>{weak}</b> {T('zwak', 'weak')}</p>
-      {pool.length === 0 && <p className="sh-note">{T('Er zijn geen kaarten voor deze keuze. Namen komen uit de Nederlandse of Engelse namen in de data; oorsprong, aanhechting, werking en innervatie uit de spiergegevens (Wikidata).', 'There are no cards for this choice. Names come from the Dutch or English names in the data; origin, insertion, action and innervation come from the muscle data (Wikidata).')}</p>}
+      {pool.length === 0 && <p className="sh-note">{T('Er zijn geen kaarten voor deze keuze. Kies een andere laag of een ander kaarttype.', 'There are no cards for this choice. Choose another layer or card type.')}</p>}
       <button className="primary" onClick={start}>{T('Start', 'Start')}</button>
     </div>
   );

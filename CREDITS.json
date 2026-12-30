@@ -185,6 +185,32 @@
       "bundled": true,
       "status": "One scan per region (abdomen, pelvis, brain, shoulder) was taken from version 3.0.0 only (versions 1 and 2 are CC BY-NC-SA and are not used). Changes: slices selected, cropped, windowed and resized to WebP; the per-structure masks were merged into one label picture per slice (scripts/ct-mri-build.py). Which case is used is written in the series file (public/ct/mri-*.json).",
       "usedFor": "MRI slices with structure names (CT tab)"
+    },
+    {
+      "id": "uberon-human-reference",
+      "kind": "dataset",
+      "name": "Uberon – human-linked anatomy reference subset",
+      "author": "Uberon contributors",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+      "sourceUrl": "https://obophenotype.github.io/uberon/",
+      "attribution": "Uberon contributors, Uberon basic release 2026-11-05, CC BY 3.0.",
+      "bundled": true,
+      "status": "Filtered to human-reference-atlas or FMA-linked entries with an exact model label; extracted labels, exact synonyms, FMA IDs and is-a relations, and native Uberon definitions only. The linking is automatic and not reviewed; this is a cross-species ontology. No new geometry is supplied.",
+      "usedFor": "Anatomy reference library and terminology panel"
+    },
+    {
+      "id": "nci-seer-study",
+      "kind": "dataset",
+      "name": "NCI SEER Training Modules: Anatomy & Physiology",
+      "author": "US National Institutes of Health, National Cancer Institute",
+      "license": "NCI copyright-free text unless otherwise indicated; original bilingual summaries",
+      "licenseUrl": "https://www.cancer.gov/policies/copyright-reuse",
+      "sourceUrl": "https://training.seer.cancer.gov/anatomy/",
+      "attribution": "Adapted from the National Cancer Institute (NIH), SEER Training Modules. The National Cancer Institute (NCI) does not endorse this translation and no endorsement by NCI should be inferred.",
+      "bundled": true,
+      "status": "Original short Dutch and English educational summaries of organ function, with links to the relevant modules. No illustrations, logos or third-party assets copied. Not clinically reviewed.",
+      "usedFor": "Function cards and structure information"
     }
   ]
 }
