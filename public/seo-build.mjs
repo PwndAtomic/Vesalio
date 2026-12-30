@@ -2,6 +2,7 @@
 // Canonical URLs deliberately use one official site, even when assets use a different host.
 import fs from 'node:fs';
 import path from 'node:path';
+import { prepareStructureSeo } from './seo-structures.mjs';
 
 const BRAND = 'Vesalio';
 const DEFAULT_CANONICAL = 'https://pwndatomic.github.io/Vesalio/';
@@ -66,7 +67,7 @@ function canonicalAddress(raw) {
   return url.href.endsWith('/') ? url.href : url.href + '/';
 }
 
-function structureLinks(root, topic, lang, canonical) {
+function structureLinks(root, topic, lang, canonical, catalog) {
   const result = [];
   for (const [layer, name, en, nl] of topic.examples) {
     let list = [];
@@ -76,7 +77,8 @@ function structureLinks(root, topic, lang, canonical) {
     const u = new URL(canonical);
     if (found) u.searchParams.set('structure',found.id);
     u.searchParams.set('q',name);
-    result.push('<li><a href="'+escape(u.href)+'">'+escape(lang==='nl'?nl:en)+'</a> <span lang="la">'+escape(name)+'</span></li>');
+    const guide = catalog.findLink(found?.id, en, lang);
+    result.push('<li><a href="'+escape(guide ?? u.href)+'">'+escape(lang==='nl'?nl:en)+'</a> <span lang="la">'+escape(name)+'</span></li>');
   }
   return result.length ? '<h2>'+(lang==='nl'?'Open een structuur in 3D':'Open a structure in 3D')+'</h2><ul class="structure-links">'+result.join('')+'</ul>' : '';
 }
@@ -89,21 +91,22 @@ export function prepareSeo(root, rawCanonical = process.env.SITE_CANONICAL) {
   const nav = lang => topics.map(t=>'<li><a href="'+href(t[lang])+'">'+escape(t.title[lang])+'</a></li>').join('');
   const disclaimer = {en:'Educational use only. Models and associated anatomy data may be simplified or incomplete; use your course materials for assessment and never use this atlas for diagnosis.',nl:'Alleen voor onderwijs. Modellen en anatomische gegevens kunnen vereenvoudigd of onvolledig zijn; gebruik je cursus voor toetsing en gebruik deze atlas nooit voor diagnose.'};
   const pageMeta = (title,desc,url,lang) => '<title>'+escape(title)+'</title>\n<meta name="description" content="'+escape(desc)+'">\n<link rel="canonical" href="'+escape(url)+'">\n<meta name="robots" content="index, follow, max-image-preview:large">\n<meta property="og:type" content="website">\n<meta property="og:title" content="'+escape(title)+'">\n<meta property="og:description" content="'+escape(desc)+'">\n<meta property="og:url" content="'+escape(url)+'">\n<meta property="og:site_name" content="Vesalio">\n<meta property="og:locale" content="'+(lang==='nl'?'nl_BE':'en_US')+'">\n<meta property="og:image" content="'+href('icon-512.png')+'">\n<meta name="twitter:card" content="summary">\n<meta name="twitter:title" content="'+escape(title)+'">\n<meta name="twitter:description" content="'+escape(desc)+'">';
+  const catalog = prepareStructureSeo(root, {canonical, href, escape, json, pageMeta, css:CSS, disclaimer});
   for (const topic of topics) for (const lang of ['en','nl']) {
     const isNl = lang==='nl', url=href(topic[lang]), title=topic.title[lang]+' | '+BRAND, desc=topic.desc[lang];
     const alternate = '<link rel="alternate" hreflang="en" href="'+href(topic.en)+'"><link rel="alternate" hreflang="nl" href="'+href(topic.nl)+'"><link rel="alternate" hreflang="x-default" href="'+href(topic.en)+'">';
     const schema = {'@context':'https://schema.org','@type':'WebPage',name:topic.title[lang],description:desc,url,inLanguage:lang,isPartOf:{'@type':'WebSite',name:BRAND,url:canonical}};
-    const page = '<!doctype html><html lang="'+lang+'"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'+pageMeta(title,desc,url,lang)+alternate+'<link rel="icon" href="'+href('favicon.svg')+'" type="image/svg+xml"><style>'+CSS+'</style><script type="application/ld+json">'+json(schema)+'</script></head><body><header><a href="'+canonical+'"><img src="'+href('favicon.svg')+'" alt=""> <strong>Vesalio</strong></a><a href="'+href(topic[isNl?'en':'nl'])+'" lang="'+(isNl?'en':'nl')+'">'+(isNl?'English':'Nederlands')+'</a></header><main><h1>'+escape(topic.title[lang])+'</h1><p>'+escape(topic.intro[lang])+'</p><p><a class="cta" href="'+canonical+'">'+(isNl?'Open gratis 3D-atlas':'Open free 3D atlas')+'</a></p><h2>'+(isNl?'Zo gebruik je Vesalio':'How to study with Vesalio')+'</h2><ol>'+topic.steps[lang].map(x=>'<li>'+escape(x)+'</li>').join('')+'</ol>'+structureLinks(root,topic,lang,canonical)+'<h2>'+(isNl?'Meer anatomie bestuderen':'Explore more anatomy')+'</h2><nav aria-label="'+(isNl?'Studieonderwerpen':'Study topics')+'"><ul>'+nav(lang)+'</ul></nav></main><footer><p>'+escape(disclaimer[lang])+'</p><p>'+(isNl?'Gebouwd met anatomische datasets waaronder Z-Anatomy en BodyParts3D. Zie de credits en licenties in de atlas.':'Built with anatomy datasets including Z-Anatomy and BodyParts3D. See credits and licenses in the atlas.')+'</p><a href="'+canonical+'">Vesalio 3D</a></footer></body></html>';
+    const page = '<!doctype html><html lang="'+lang+'"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'+pageMeta(title,desc,url,lang)+alternate+'<link rel="icon" href="'+href('favicon.svg')+'" type="image/svg+xml"><style>'+CSS+'</style><script type="application/ld+json">'+json(schema)+'</script></head><body><header><a href="'+canonical+'"><img src="'+href('favicon.svg')+'" alt=""> <strong>Vesalio</strong></a><a href="'+href(topic[isNl?'en':'nl'])+'" lang="'+(isNl?'en':'nl')+'">'+(isNl?'English':'Nederlands')+'</a></header><main><h1>'+escape(topic.title[lang])+'</h1><p>'+escape(topic.intro[lang])+'</p><p><a class="cta" href="'+canonical+'">'+(isNl?'Open gratis 3D-atlas':'Open free 3D atlas')+'</a></p><h2>'+(isNl?'Zo gebruik je Vesalio':'How to study with Vesalio')+'</h2><ol>'+topic.steps[lang].map(x=>'<li>'+escape(x)+'</li>').join('')+'</ol>'+structureLinks(root,topic,lang,canonical,catalog)+'<p><a href="'+catalog.indexUrl(lang)+'">'+(isNl?'Alle individuele anatomiepagina’s':'Browse individual anatomy structures')+'</a></p><h2>'+(isNl?'Meer anatomie bestuderen':'Explore more anatomy')+'</h2><nav aria-label="'+(isNl?'Studieonderwerpen':'Study topics')+'"><ul>'+nav(lang)+'</ul></nav><h2>'+(isNl?'Anatomie per lichaamsregio':'Anatomy by body region')+'</h2>'+catalog.links(lang)+'</main><footer><p>'+escape(disclaimer[lang])+'</p><p>'+(isNl?'Gebouwd met anatomische datasets waaronder Z-Anatomy en BodyParts3D. Zie de credits en licenties in de atlas.':'Built with anatomy datasets including Z-Anatomy and BodyParts3D. See credits and licenses in the atlas.')+'</p><a href="'+canonical+'">Vesalio 3D</a></footer></body></html>';
     const dir=path.join(root,topic[lang]);fs.mkdirSync(dir,{recursive:true});fs.writeFileSync(path.join(dir,'index.html'),page);
   }
-  const mainDesc='Vesalio is a free interactive 3D human anatomy atlas. Explore bones, muscles, nerves and organs, study anatomy with quizzes and flashcards, and learn in English or Dutch.';
+  const mainDesc='Explore 3D anatomy for free with Vesalio, an interactive human anatomy atlas online. Study bones, muscles, nerves, organs and joints with individual anatomy guides, quizzes and flashcards in English and Dutch.';
   let html=fs.readFileSync(path.join(root,'index.html'),'utf8').replace(/\s*<!-- vesalio-seo:start -->[\s\S]*?<!-- vesalio-seo:end -->/g,'').replace(/<title>[^<]*<\/title>/,'');
   const schema={'@context':'https://schema.org','@type':'WebApplication',name:BRAND,url:canonical,description:mainDesc,applicationCategory:'EducationalApplication',operatingSystem:'Web browser',offers:{'@type':'Offer',price:0,priceCurrency:'EUR'},inLanguage:['en','nl']};
-  html=html.replace('</head>','<!-- vesalio-seo:start -->\n'+pageMeta('Vesalio – Free 3D Human Anatomy Atlas, Quizzes & Flashcards',mainDesc,canonical,'en')+'\n<script type="application/ld+json">'+json(schema)+'</script>\n<!-- vesalio-seo:end -->\n</head>');
+  html=html.replace('</head>','<!-- vesalio-seo:start -->\n'+pageMeta('3D Anatomy – Free Interactive Human Anatomy Atlas | Vesalio',mainDesc,canonical,'en')+'\n<script type="application/ld+json">'+json(schema)+'</script>\n<!-- vesalio-seo:end -->\n</head>');
   html=html.replace(/<html lang="nl"/, '<html lang="en"');
-  html=html.replace(/<div id="root">[\s\S]*?<\/div>/,'<div id="root"><main style="max-width:760px;margin:48px auto;padding:24px;font:16px/1.6 system-ui,sans-serif;color:inherit"><h1>Vesalio – Free 3D anatomy atlas</h1><p>'+escape(mainDesc)+'</p><p>Loading interactive anatomy…</p><nav aria-label="Anatomy study guides"><p><a href="'+href('learn/')+'">English anatomy study guide</a> · <a href="'+href('nl/anatomie/')+'">Nederlandse anatomiegids</a></p><ul>'+nav('en')+'</ul></nav><noscript><p>JavaScript and WebGL are needed for the 3D viewer. The study guides work without JavaScript.</p></noscript></main></div>');
+  html=html.replace(/<div id="root">[\s\S]*?<\/div>/,'<div id="root"><main style="max-width:760px;margin:48px auto;padding:24px;font:16px/1.6 system-ui,sans-serif;color:inherit"><h1>3D Anatomy – Free Interactive Human Anatomy Atlas</h1><p>'+escape(mainDesc)+'</p><p>Loading interactive anatomy…</p><nav aria-label="Anatomy study guides"><p><a href="'+href('learn/')+'">English anatomy study guide</a> · <a href="'+href('nl/anatomie/')+'">Nederlandse anatomiegids</a></p><p><a href="'+catalog.indexUrl('en')+'">Browse individual 3D anatomy structures</a> · <a href="'+catalog.indexUrl('nl')+'">Individuele anatomiestructuren</a></p><ul>'+nav('en')+'</ul></nav><noscript><p>JavaScript and WebGL are needed for the 3D viewer. The study guides work without JavaScript.</p></noscript></main></div>');
   fs.writeFileSync(path.join(root,'index.html'),html);
-  const urls=[canonical,...topics.flatMap(t=>[href(t.en),href(t.nl)])];
+  const urls=[...new Set([canonical,...topics.flatMap(t=>[href(t.en),href(t.nl)]),...catalog.urls])];
   fs.writeFileSync(path.join(root,'sitemap.xml'),'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+urls.map(u=>'<url><loc>'+escape(u)+'</loc></url>').join('\n')+'</urlset>\n');
   fs.writeFileSync(path.join(root,'robots.txt'),'User-agent: *\nAllow: /\nSitemap: '+href('sitemap.xml')+'\n');
   console.log('SEO: generated '+urls.length+' canonical URLs for '+canonical);
