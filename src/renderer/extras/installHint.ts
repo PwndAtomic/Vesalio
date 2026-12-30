@@ -64,10 +64,11 @@ function show(k: Kind): void {
   buttons.style.cssText = 'display:flex;gap:8px;flex:none';
   let timer = 0;
   const done = (): void => { window.clearTimeout(timer); try { localStorage.setItem(KEY, '1'); } catch { /* storage not available */ } card.remove(); };
-  if (k !== 'ios') {
+  const hosted = !!document.querySelector('base[data-vesalio-app]');
+  if (k !== 'ios' || hosted) {
     const link = document.createElement('a');
-    link.href = RELEASES; link.target = '_blank'; link.rel = 'noopener noreferrer';
-    link.textContent = nl() ? 'Downloaden' : 'Download';
+    link.href = hosted ? new URL((nl() ? 'nl/' : './') + '#downloads', document.baseURI).href : RELEASES; link.target = '_blank'; link.rel = 'noopener noreferrer';
+    link.textContent = hosted ? (nl() ? 'Downloads en installatie' : 'Downloads & install') : (nl() ? 'Downloaden' : 'Download');
     link.style.cssText = 'padding:8px 14px;border-radius:12px;background:var(--accent, #59d2e0);color:#0b1220;font:600 13.5px system-ui,sans-serif;text-decoration:none';
     link.addEventListener('click', () => { count('inst_' + k); done(); });
     buttons.appendChild(link);

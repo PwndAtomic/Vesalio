@@ -16,6 +16,7 @@ import path from 'node:path';
 import { makeIcons } from './make-icons.mjs';
 import { prepareSeo } from '../public/seo-build.mjs';
 import { prepareLanding } from '../public/landing-build.mjs';
+import { getLatestDownloads } from '../public/landing-downloads.mjs';
 
 const clean = (s) => String(s ?? '').replace(/\x1b\[[0-9;]*m/g, '');
 const fail = (title, text) => { console.error(title + ': ' + text); console.log(`::error title=${title}::${clean(text).replace(/%/g, '%25').replace(/\r/g, '%0D').replace(/\n/g, '%0A')}`); process.exit(1); };
@@ -111,8 +112,8 @@ try {
     const pages = spawnSync(process.execPath, [path.join(OUT, 'pages-deploy.mjs')], {stdio: 'inherit'});
     if (pages.status !== 0) fail('Pages preflight failed', 'Check the deployment files and Cloudflare limits.');
   }
-  if (process.env.VESALIO_LANDING === '1') prepareLanding(OUT);
-  else for (const asset of ['landing-art','landing.js','landing.css','landing-build.mjs']) fs.rmSync(path.join(OUT,asset), { recursive:true, force:true });
+  if (process.env.VESALIO_LANDING === '1') prepareLanding(OUT, process.env.SITE_CANONICAL, await getLatestDownloads());
+  else for (const asset of ['landing-art','landing.js','landing.css','landing-build.mjs','landing-downloads.mjs','landing-theme.js']) fs.rmSync(path.join(OUT,asset), { recursive:true, force:true });
   const bpModels = files.filter((f) => f.includes('bodyparts3d-set')).length;
   const where = base ? `, models moved to ${MODELS_OUT}/ for ${base}` : '';
   console.log(`Browser folder ready: ${dataFiles} data files, ${bpFiles} BodyParts3D data files, ${asFiles} Anatomy Standard file, ${files.length} models (${bpModels} BodyParts3D, ${modelFiles - files.length} source files), ${(bytes / 1048576).toFixed(0)} MB of models${where}, ${icons} home-screen icons, model fingerprint ${rev} (${Object.keys(revs).length} separate fingerprints).`);
