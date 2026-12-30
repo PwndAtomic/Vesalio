@@ -55,6 +55,7 @@ export function MobileWorkbench({lang, boot, vs, engine, selectionId, tools, onO
 
   const open = (next: Page): void => {
     onOpen(); setNotice(''); setPage(next);
+    if (!moving && !selectionId && next === 'move') setScope('any');
     if (!moving && selectionId) {
       const current = byId.get(selectionId);
       setSelected(selectionId); setRegion(current?.region ?? ''); setPart(current?.bodyPart ?? part);
@@ -85,7 +86,12 @@ export function MobileWorkbench({lang, boot, vs, engine, selectionId, tools, onO
   const start = () => {
     if (!api.setMoveMode || (scope !== 'any' && ids.length === 0)) return;
     api.setMoveGroup?.(scope === 'any' ? null : ids);
-    api.setMoveMode(true); setMoving(true); setPage(null);
+    api.setMoveMode(true);
+    if (api.isMoveMode && !api.isMoveMode()) {
+      setNotice(T('Sluit de quiz om onderdelen te slepen.', 'Exit the quiz to drag structures.'));
+      return;
+    }
+    setMoving(true); setPage(null);
   };
   const restore = () => { api.resetMoves?.(); setNotice(T('Alle onderdelen zijn teruggezet.','All parts restored.')); };
   const reveal = () => { engine.showAll(); engine.setTools({bodyPart:null}); setNotice(''); };
@@ -94,14 +100,14 @@ export function MobileWorkbench({lang, boot, vs, engine, selectionId, tools, onO
   const moveBy = (x:number,y:number,z:number) => api.moveBy?.(ids,x*step,y*step,z*step);
   const changeScope = (next:Scope) => { setScope(next); setNotice(''); };
   const hasGroup = scope !== 'any' && ids.length > 0;
-  const movingText = T('Verplaatsen actief','Moving active');
+  const movingText = T('Sleep op het model','Drag on the model');
 
   return <>
     <button ref={launcher} type="button" className="vs-mw-launch" aria-label={T('3D-gereedschap','3D tools')} aria-expanded={page!==null} onClick={()=>page?setPage(null):open('quick')}>
       <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16M9 3v6M15 9v6M8 15v6"/></svg>
     </button>
     {createPortal(<>
-      {moving && !page && <div className="vs-mw-moving"><button type="button" onClick={()=>open('move')}>{movingText}</button><button type="button" onClick={stop}>{T('Stop','Stop')}</button></div>}
+      {moving && !page && <div className="vs-mw-moving"><button type="button" onClick={()=>open('move')}>{movingText}</button><button type="button" onClick={stop}>{T('Klaar','Done')}</button></div>}
       {page && <section className="vs-mw" data-page={page} aria-label={T('3D-gereedschap','3D tools')}>
         <header className="vs-mw-head"><h2>{T('Gereedschap','Tools')}</h2><button ref={header} type="button" onClick={()=>{setPage(null);launcher.current?.focus();}} aria-label={T('Sluiten','Close')}><Icon name="close" size={22}/></button></header>
         <div className="vs-mw-tabs" role="group" aria-label={T('Gereedschapcategorie','Tool category')}>

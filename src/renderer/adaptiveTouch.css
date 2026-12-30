@@ -74,3 +74,23 @@ html body .mobile-tool-options > summary {min-height:44px; padding:12px 4px; cur
   .tr3-actions button {min-width:0;min-height:44px;white-space:normal;}
   .tr3-actions .tr3-example {grid-column:1/-1;margin-right:0!important;}
 }
+
+/* Keep touch navigation and overlays usable at phone widths. */
+@media (pointer:coarse) {
+  html body .app.phone .ptop {gap:4px;}
+  html body .app.phone .ptop > button {min-width:44px;min-height:44px;flex-shrink:0;}
+  html body .app.phone .tabbar .tab {min-width:0;min-height:44px;padding-inline:3px;}
+  html body .app.phone .sheet-body :is(.more-list,.study,.quiz-panel,.info-panel) {min-width:0;}
+  html body .app.phone .sheet-body .dir-grid {grid-template-columns:repeat(2,minmax(0,1fr));}
+  html body .app.phone .sheet-body .dir-grid button {min-height:44px;min-width:0;white-space:normal;}
+  html body .app.phone .sheet-body .info-tabs {display:flex;flex-wrap:wrap;gap:4px;}
+  html body .app.phone .sheet-body .info-tabs button {min-height:44px;flex:1 1 auto;}
+  html body .app.phone .sheet-body .title-row {flex-wrap:wrap;}
+  html body .app.phone .sheet-body .latin-name {overflow-wrap:anywhere;}
+  html body .vs-mw-moving {top:calc(env(safe-area-inset-top,0px) + 60px);max-width:calc(100vw - 24px);z-index:146;}
+  html body:has(.vs-mw-moving) :is(.app.phone .peek,.m2-peek) {visibility:hidden;pointer-events:none;}
+}
+@media (pointer:coarse) and (max-width:480px) {
+  html body .app.phone .sheet-body .more-list button {width:100%;text-align:start;}
+  html body .modal input[type="search"] {min-width:0;max-width:100%;font-size:16px;}
+}

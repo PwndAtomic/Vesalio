@@ -807,8 +807,8 @@ export class ViewerEngine {
   private readonly onMoveDown = (ev: PointerEvent): void => {
     if (!this.moveMode || this.quizMode || ev.target !== this.renderer.domElement) return;
     if (this.moveDrag) { this.ignoredMovePointers.add(ev.pointerId); ev.stopImmediatePropagation(); ev.preventDefault(); return; }
-    if (ev.button !== 0 || !ev.isPrimary) return;
-    const hit = this.pick(ev.clientX, ev.clientY);
+    if ((ev.pointerType !== 'touch' && ev.button !== 0) || !ev.isPrimary) return;
+    const hit = this.pick(ev.clientX, ev.clientY, undefined, this.moveGroup ? new Set(this.moveGroup) : null);
     if (!hit.entry || !hit.point) return;
     const ids = this.moveGroup ?? [hit.entry.id];
     if (!ids.includes(hit.entry.id)) return;
@@ -2053,10 +2053,10 @@ export class ViewerEngine {
 
   // ---------------------------------------------------------------- picking, hover, input
 
-  private pick(clientX: number, clientY: number, onlyEntry?: string): { entry?: Entry; marker?: Marker; point?: THREE.Vector3 } {
+  private pick(clientX: number, clientY: number, onlyEntry?: string, moveTargets?: ReadonlySet<string> | null): { entry?: Entry; marker?: Marker; point?: THREE.Vector3 } {
     const rect = this.renderer.domElement.getBoundingClientRect();
     const px = clientX - rect.left, py = clientY - rect.top;
-    if (!onlyEntry) {
+    if (!onlyEntry && moveTargets === undefined) {
       let best: Marker | null = null, bestD = 11;
       for (const m of this.markers) {
         if (!m.mesh.visible) continue;
@@ -2072,7 +2072,7 @@ export class ViewerEngine {
     this.raycaster.setFromCamera(new THREE.Vector2((px / rect.width) * 2 - 1, -(py / rect.height) * 2 + 1), this.camera);
     const list: THREE.Mesh[] = [];
     for (const e of this.entries.values()) {
-      if (!e.pickable || (onlyEntry && e.id !== onlyEntry)) continue;
+      if (!e.pickable || (onlyEntry && e.id !== onlyEntry) || (moveTargets && !moveTargets.has(e.id))) continue;
       for (const m of e.meshes) if (m.visible) list.push(m);
     }
     const hits = this.raycaster.intersectObjects(list, false);
