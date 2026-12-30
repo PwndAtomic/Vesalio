@@ -114,6 +114,28 @@ This repository holds the source files. With Node.js 22: `npm install`, then `np
 
 ---
 
+## Cloudflare Pages (optional mirror)
+
+The production website is built in `PwndAtomic/Vesalio-Old` and published to this repository's `gh-pages` branch. Connect Cloudflare Pages to that branch, **not main** (the clean main export currently lacks the generated BodyParts3D data).
+
+| Cloudflare setting | Value |
+|---|---|
+| Project name | `vesalio` (if available) |
+| Production branch | `gh-pages` |
+| Framework preset | None |
+| Build command | `node pages-deploy.mjs` |
+| Build output directory | `.` |
+| Root directory | repository root |
+| Environment | `NODE_VERSION=22` |
+
+Wait for the upstream Browser version workflow to publish the deployment helper before connecting. Disable preview builds if not needed. The workflow retains GitHub Pages and publishes models first at the existing asset host. The helper validates the external model manifest, CSP, BodyParts3D data and Pages file limits. No npm install is required for the Pages mirror. Existing model files are public and can be requested cross-origin; analytics/feedback allow the exact new origin.
+
+**Before sharing the new URL:** verify 3D models in both model sets, analytics test, feedback, PWA installation, offline reload and update detection on the new host. GitHub Pages remains open. The canonical URL initially stays GitHub Pages to avoid pointing search engines at an unverified domain. Once verified, switch the default canonical in `public/pages-deploy.mjs` in Vesalio-Old to the new URL (both sites then share the new canonical), and submit the new sitemap in Google Search Console.
+
+**Transfer data (after the migration page has been published):** close other Vesalio tabs, open [migration on GitHub Pages](https://pwndatomic.github.io/Vesalio/migration.html) and download your local backup; open the same `migration.html` path at the new host and import before opening the app. Existing destination entries are preserved unless replacement is explicitly selected. Both sites retain separate browser storage; models and thumbnail caches must be downloaded again. Do not share the private backup file.
+
+---
+
 ## 📜 Licences and sources
 
 **Program code:** MIT. The models, data, texts and pictures below keep their own licences.
