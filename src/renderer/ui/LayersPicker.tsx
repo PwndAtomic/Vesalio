@@ -5,6 +5,7 @@
 // Arteries and veins are one layer (Vessels) in the data of the viewer; showing them separately needs the viewer engine to hide them by kind, which is not built.
 // onChoose is called after a real choice (a row or a quick view); the picker leaves it to the caller (it stays open).
 import { useState } from 'react';
+import { MusclePeel } from './DissectionControls';
 import type { Bootstrap, LayerInfo } from '../../shared/types';
 import { t, type Key, type Lang } from '../i18n';
 import type { ViewerEngine } from '../viewer/engine';
@@ -18,9 +19,9 @@ const SHORT: Record<string, [string, string]> = {
 };
 
 interface Row { info: LayerInfo; st: LayerState }
-interface RowProps { lang: Lang; row: Row; engine: ViewerEngine; vs: ViewerState; open: boolean; onOpen: (v: boolean) => void; onChoose: () => void }
+interface RowProps { boot: Bootstrap; lang: Lang; row: Row; engine: ViewerEngine; vs: ViewerState; open: boolean; onOpen: (v: boolean) => void; onChoose: () => void }
 
-function PickRow({ lang, row, engine, vs, open, onOpen, onChoose }: RowProps) {
+function PickRow({ boot, lang, row, engine, vs, open, onOpen, onChoose }: RowProps) {
   const { info, st } = row;
   const unavailable = st.load === 'unavailable';
   const short = SHORT[info.id];
@@ -44,7 +45,8 @@ function PickRow({ lang, row, engine, vs, open, onOpen, onChoose }: RowProps) {
       {expanded && (
         <div className="vs-pick-extra">
           <input type="range" min={0} max={1} step={0.01} value={st.opacity} aria-label={opacityLabel} onChange={(e) => engine.setLayerOpacity(info.id, Number(e.target.value))} />
-          {info.id === 'muscles' && st.hasDepthLevels && (
+          {info.id === 'muscles' && <MusclePeel lang={lang} boot={boot} vs={vs} engine={engine} />}
+          {info.id === 'muscles' && info.structures.some(s => s.depthLevel !== undefined) && (
             <label>
               {t(lang, 'muscleDepth')}
               <input type="range" min={1} max={vs.maxMuscleDepth} step={1} value={Math.min(vs.tools.muscleDepth, vs.maxMuscleDepth)} onChange={(e) => engine.setTools({ muscleDepth: Number(e.target.value) })} />
@@ -63,7 +65,7 @@ export function LayersPicker({ lang, boot, vs, engine, onChoose }: { lang: Lang;
   for (const info of boot.layers) { const st = vs.layers.find((l) => l.id === info.id); if (st) rows.push({ info, st }); }
   const main = rows.filter((r) => MAIN.includes(r.info.id)).sort((a, b) => MAIN.indexOf(a.info.id) - MAIN.indexOf(b.info.id));
   const more = rows.filter((r) => !MAIN.includes(r.info.id));
-  const draw = (r: Row) => <PickRow key={r.info.id} lang={lang} row={r} engine={engine} vs={vs} open={openId === r.info.id} onOpen={(v) => setOpenId(v ? r.info.id : null)} onChoose={onChoose} />;
+  const draw = (r: Row) => <PickRow key={r.info.id} boot={boot} lang={lang} row={r} engine={engine} vs={vs} open={openId === r.info.id} onOpen={(v) => setOpenId(v ? r.info.id : null)} onChoose={onChoose} />;
   return (
     <>
       <ul className="vs-pick-list">{main.map(draw)}</ul>

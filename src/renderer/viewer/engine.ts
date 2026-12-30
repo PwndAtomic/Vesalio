@@ -21,6 +21,8 @@ import { unpackDepth } from './labelLayout';
 import { kindOf, makeMaterial } from './materials';
 import { applyTissue } from './tissue';
 import type { Entry } from './entry';
+import { musclePlane } from './dissection';
+import { AdaptiveGeometry } from './adaptiveGeometry';
 import type { Session } from '../../shared/sessionModel';
 import {
   DEFAULT_TOOLS, type LandmarkEntry, type LayerState, type PresetId, type Quality, type ToolState, type ViewerState, type ZoomLevel,
@@ -124,6 +126,10 @@ export class ViewerEngine {
   private readonly camPos = new Spring3([0, 1, 4], 0.5);
   private readonly camTarget = new Spring3([0, 0.9, 0], 0.5);
   private flying = false;
+  private readonly adaptiveGeometry = new AdaptiveGeometry();
+  private explodePhase = 0;
+  private traceIds: Set<string> | null = null;
+  private traceRequest = 0;
   private readonly explodeSpring = new Spring(0, 0.45);
   private explodeCenter = new THREE.Vector3();
   private needRender = 3;
@@ -460,7 +466,7 @@ export class ViewerEngine {
     rt.state.triangles = this.countTriangles(scene);
     rt.state.structures = rt.info.structures.filter((s) => this.entries.has(s.id)).length;
     rt.state.unmapped = rt.unmapped.length;
-    rt.state.hasDepthLevels = rt.info.structures.some((s) => typeof s.depthLevel === 'number');
+    rt.state.hasDepthLevels = rt.info.structures.some((s) => musclePlane(s) !== undefined);
     this.shadowDirty = true;
     if (rt.info.id === 'skeleton') this.fitCameraToBox(this.bodyBox(), true, false);
     // Optional lower level of detail, loaded in the background after the first paint (not for the Z-Anatomy files).
@@ -602,9 +608,11 @@ export class ViewerEngine {
   /** In eco mode the lighter mesh level is used at every distance. */
   private applyLodBias(): void {
     for (const e of this.entries.values()) {
-      const lod = e.root as THREE.LOD;
-      if (!lod.isLOD || lod.levels.length < 2) continue;
-      lod.levels[1].distance = this.quality === 'eco' ? 0.0001 : (lod.userData.lodFar as number | undefined) ?? lod.levels[1].distance;
+      e.root.traverse((node) => {
+        const lod = node as THREE.LOD;
+        if (!lod.isLOD || lod.levels.length < 2) return;
+        lod.levels[1].distance = this.tools.detailMode === 'full' ? 1e6 : this.tools.detailMode === 'overview' || this.quality === 'eco' ? 0.0001 : (lod.userData.lodFar as number | undefined) ?? lod.levels[1].distance;
+      });
     }
     this.invalidate();
   }
@@ -868,6 +876,7 @@ export class ViewerEngine {
   private contextSet: Set<string> | null = null;
 
   private setFocus(t: FocusTarget, o: { record?: boolean; detail?: boolean; keepCamera?: boolean; forceCamera?: boolean; minDist?: number; camera?: { pos: [number, number, number]; target: [number, number, number] } } = {}): void {
+    if (focusKey(t) !== focusKey(this.focus)) { this.traceIds = null; this.traceRequest++; }
     this.focus = t;
     const joint = t.kind === 'structure' ? this.index.structures.get(t.id) : undefined;
     if (joint && this.tools.bodyPart && joint.bodyPart !== this.tools.bodyPart) this.tools = { ...this.tools, bodyPart: null };
@@ -892,6 +901,7 @@ export class ViewerEngine {
     }
     for (const e of this.entries.values()) e.glow.target = e.id === this.selectionId ? 0.55 : this.selectionMembers.has(e.id) ? 0.4 : e.id === this.hoverId ? 0.25 : 0;
     this.updateExplodeCenter();
+    if (this.tools.clipEnabled && this.tools.clipScope === 'selection') this.updateClipPlane();
     this.recompute();
     if (o.camera) {
       this.flyTo(new THREE.Vector3(...o.camera.pos), new THREE.Vector3(...o.camera.target));
@@ -1012,12 +1022,17 @@ export class ViewerEngine {
     const L = this.layers.get(e.layer);
     if (!L || !L.state.visible) return 0;
     const s = e.structure;
+    if (this.traceIds) return this.traceIds.has(e.id) ? 1 : 0;
     if (this.hidden.has(e.id)) return 0;
     if (this.isolatedIds && !this.isolatedIds.has(e.id)) return 0;
     if (this.tools.bodyPart && s.bodyPart !== this.tools.bodyPart && !this.selectionMembers.has(e.id)) return 0;
     if (this.tools.difficultyHidesModel && !difficultyAllowed(s.difficulty, this.tools.difficulty)) return 0;
     if (e.layer === 'muscles' && typeof s.depthLevel === 'number' && s.depthLevel > this.tools.muscleDepth) return 0;
     if (e.layer === 'muscles' && !this.tools.fascia && isFasciaLike(s) && !this.selectionMembers.has(e.id) && !(this.focus.kind === 'structure' && this.focus.id === e.id)) return 0;
+    if (e.layer === 'muscles' && (this.tools.musclePeel > 0 || this.tools.hideUnclassifiedMuscles)) {
+      const depth = musclePlane(s);
+      if (depth === undefined ? this.tools.hideUnclassifiedMuscles : depth <= this.tools.musclePeel) return 0;
+    }
     if (this.focus.kind === 'body') return 1;
     if (this.focusSet && this.focusSet.has(e.id)) return 1;
     if (this.contextSet && this.contextSet.has(e.id)) return 1; // the region stays visible, darkened in applyEntry (web-patch11)
@@ -1138,14 +1153,40 @@ export class ViewerEngine {
 
   hideStructure(id: string): void { this.hidden.add(id); if (this.selectionId === id) this.clearSelection(); this.recompute(); this.emit(); }
   isolateStructure(id: string | null): void { this.isolatedIds = id ? new Set([id]) : null; this.recompute(); this.emit(); }
-  showAll(): void { this.hidden.clear(); this.isolatedIds = null; this.recompute(); this.emit(); }
+  showAll(): void { this.traceIds = null; this.traceRequest++; this.hidden.clear(); this.isolatedIds = null; this.recompute(); this.emit(); }
+
+  async showAnatomyPath(ids: string[]): Promise<number> {
+    const token = ++this.traceRequest;
+    const chosen = [...new Set(ids)].map(id => this.index.structures.get(id)).filter((s): s is Structure => !!s && (s.layer === 'nerves' || s.layer === 'vessels'));
+    for (const layer of new Set(chosen.map(s => s.layer))) {
+      this.setLayerVisible(layer, true);
+      await this.ensureLayer(layer);
+      if (token !== this.traceRequest || this.disposed) return 0;
+    }
+    const available = chosen.map(s => s.id).filter(id => this.entries.has(id));
+    if (!available.length) return 0;
+    this.traceIds = new Set(available);
+    this.recompute(); this.frameStructures(available); this.emit();
+    return available.length;
+  }
+
+  clearAnatomyPath(): void {
+    this.traceRequest++; this.traceIds = null; this.recompute(); this.emit();
+  }
 
   setTools(patch: Partial<ToolState>): void {
     const prev = this.tools;
+    if (patch.explode !== undefined && patch.explodePlaying === undefined) patch = { ...patch, explodePlaying: false };
+    if (patch.explodePlaying === true) {
+      if (this.reduced) patch = { ...patch, explodePlaying: false, explode: prev.explode > 0.5 ? 0 : 1 };
+      else { this.explodePhase = Math.acos(1 - 2 * this.explodeSpring.value); this.updateExplodeCenter(); }
+    }
+    if (patch.explodePlaying === false && prev.explodePlaying && patch.explode === undefined) patch = { ...patch, explode: this.explodeSpring.target };
     this.tools = { ...prev, ...patch };
+    if (patch.detailMode !== undefined) this.applyLodBias();
     if (patch.labelLayers) this.tools.labelLayers = { ...prev.labelLayers, ...patch.labelLayers };
     if (patch.explode !== undefined) { this.updateExplodeCenter(); this.explodeSpring.target = this.tools.explode; }
-    if (patch.clipEnabled !== undefined || patch.clipAxis !== undefined || patch.clipPosition !== undefined || patch.clipFlip !== undefined) this.updateClipPlane();
+    if (patch.clipEnabled !== undefined || patch.clipAxis !== undefined || patch.clipPosition !== undefined || patch.clipFlip !== undefined || patch.clipScope !== undefined) this.updateClipPlane();
     if (patch.ambientOcclusion !== undefined || patch.shadows !== undefined) this.applyQuality();
     if (patch.exposure !== undefined) this.renderer.toneMappingExposure = patch.exposure;
     if (patch.fov !== undefined) { this.camera.fov = patch.fov; this.camera.updateProjectionMatrix(); }
@@ -1166,7 +1207,7 @@ export class ViewerEngine {
   private updateClipPlane(): void {
     const t = this.tools;
     if (!t.clipEnabled) { this.renderer.clippingPlanes = []; return; }
-    const box = this.bodyBox();
+    const box = t.clipScope === 'selection' && this.focus.kind !== 'body' ? this.boxOfTarget(this.focus) : this.bodyBox();
     const axis = new THREE.Vector3(t.clipAxis === 'x' ? 1 : 0, t.clipAxis === 'y' ? 1 : 0, t.clipAxis === 'z' ? 1 : 0);
     const lo = box.min.dot(axis), hi = box.max.dot(axis);
     const p = lo + ((t.clipPosition + 1) / 2) * (hi - lo);
@@ -1276,6 +1317,11 @@ export class ViewerEngine {
     for (const e of this.entries.values()) {
       if (!e.fade.atRest(0.001) || !e.glow.atRest(0.001)) { e.fade.update(dt); e.glow.update(dt); this.applyEntry(e); springsActive = true; }
     }
+    if (this.tools.explodePlaying) {
+      if (this.reduced) { this.tools.explodePlaying = false; this.explodeSpring.target = this.tools.explode; this.emit(); }
+      else { this.explodePhase += dt * Math.PI / 1.8; this.explodeSpring.target = (1 - Math.cos(this.explodePhase)) / 2; active = true; }
+    }
+    if (this.adaptiveGeometry.update(time, this.entries.values(), this.camera, this.tools.detailMode, this.selectionId, this.quizMode || this.tools.clipEnabled, this.quality === 'eco')) { this.shadowDirty = true; this.invalidate(); active = true; }
     if (!this.explodeSpring.atRest(0.0005)) { this.explodeSpring.update(dt); this.applyExplode(); springsActive = true; }
     if (springsActive) { this.shadowDirty = true; this.labelsDirty = true; }
 
@@ -2491,6 +2537,7 @@ export class ViewerEngine {
     window.clearTimeout(this.historyTimer);
     this.clearFeedbackTimers();
     this.renderer.setAnimationLoop(null);
+    this.adaptiveGeometry.dispose();
     const el = this.renderer.domElement;
     el.removeEventListener('pointerdown', this.onPointerDown);
     el.removeEventListener('pointerup', this.onPointerUp);

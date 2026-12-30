@@ -4,6 +4,7 @@ import type { Bootstrap, Difficulty } from '../../shared/types';
 import { BODY_PARTS } from '../../shared/bodyParts';
 import { t, type Lang } from '../i18n';
 import type { ViewerEngine } from '../viewer/engine';
+import { MusclePeel, SectionOptions, ExplodeOptions, DetailOptions } from './DissectionControls';
 import type { ClipAxis, Quality, ViewerState } from '../viewer/state';
 
 interface Props { lang: Lang; boot: Bootstrap; vs: ViewerState; engine: ViewerEngine }
@@ -54,6 +55,7 @@ export function ToolsPanel({ lang, boot, vs, engine }: Props) {
         <input type="range" min={0} max={1} step={0.01} value={tools.explode} onChange={(e) => set({ explode: Number(e.target.value) })} />
       </label>
 
+      <ExplodeOptions lang={lang} tools={tools} engine={engine} />
       <fieldset>
         <legend><label><input type="checkbox" checked={tools.clipEnabled} onChange={(e) => set({ clipEnabled: e.target.checked })} /> {t(lang, 'clip')}</label></legend>
         <label className="row">{t(lang, 'clipAxis')}
@@ -67,6 +69,9 @@ export function ToolsPanel({ lang, boot, vs, engine }: Props) {
         <label className="row"><input type="checkbox" checked={tools.clipFlip} disabled={!tools.clipEnabled} onChange={(e) => set({ clipFlip: e.target.checked })} /> {t(lang, 'clipFlip')}</label>
       </fieldset>
 
+      <SectionOptions lang={lang} tools={tools} engine={engine} hasSelection={vs.focus.kind !== 'body'} />
+      <MusclePeel lang={lang} boot={boot} vs={vs} engine={engine} />
+      <DetailOptions lang={lang} tools={tools} engine={engine} />
       <fieldset>
         <legend><label><input type="checkbox" checked={tools.labels} onChange={(e) => set({ labels: e.target.checked })} /> {t(lang, 'labels')}</label></legend>
         <div className="sub">{t(lang, 'labelsLayers')}</div>

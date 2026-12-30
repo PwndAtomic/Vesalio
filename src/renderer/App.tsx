@@ -437,7 +437,7 @@ export function App() {
           {phone && ui && !presentation && (
             <PhoneChrome lang={lang} boot={boot} vs={state} engine={engine} mode={mode} selectionId={selectionId} nameDisplay={settings.nameDisplay}
               layers={<LeftPanel lang={lang} boot={boot} vs={state} engine={engine} progress={progress} thumbs={null} tab={leftTab} onTab={(tab) => setPanels({ ...panels, leftTab: tab })} onPick={(id) => void goToStructure(id, false)} />}
-              info={<InfoPanel onPick={(id) => void goToStructure(id, false)} onMark={(ids) => void markStructures(ids)} onClearMark={clearMarking} lang={lang} boot={boot} selectionId={selectionId} nameDisplay={settings.nameDisplay} pronunciation={settings.pronunciation} voicesReady={voicesReady} progress={progress} loading={!ui}
+              info={<InfoPanel onPick={(id) => void goToStructure(id, false)} onMark={(ids) => void markStructures(ids)} onClearMark={clearMarking} lang={lang} engine={engine} boot={boot} selectionId={selectionId} nameDisplay={settings.nameDisplay} pronunciation={settings.pronunciation} voicesReady={voicesReady} progress={progress} loading={!ui}
                 onToggleFavorite={(id) => op({ type: 'toggleFavorite', id })} onToggleLearned={(id) => op({ type: 'setLearned', id, learned: !progress.learned[id] })} onClose={() => engine.deselect()} />}
               tools={<ToolsPanel lang={lang} boot={boot} vs={state} engine={engine} />}
               modePanel={mode !== 'explore' && quiz ? (
@@ -462,7 +462,7 @@ export function App() {
           <>
             <ResizeHandle label={t(lang, 'resizePanel')} width={panels.info} min={300} max={720} side="left" onChange={(w) => setPanels({ ...panels, info: w })} />
             <div style={{ width: panels.info }} className="info-wrap">
-              <InfoPanel lang={lang} boot={boot} selectionId={selectionId} nameDisplay={settings.nameDisplay} pronunciation={settings.pronunciation} voicesReady={voicesReady}
+              <InfoPanel lang={lang} engine={engine} boot={boot} selectionId={selectionId} nameDisplay={settings.nameDisplay} pronunciation={settings.pronunciation} voicesReady={voicesReady}
                 progress={progress} loading={!ui} onToggleFavorite={(id) => op({ type: 'toggleFavorite', id })}
                 onToggleLearned={(id) => op({ type: 'setLearned', id, learned: !progress.learned[id] })} onClose={() => setPanels({ ...panels, infoOpen: false })}
                 onPick={(id) => void goToStructure(id, false)} onMark={(ids) => void markStructures(ids)} onClearMark={clearMarking} />

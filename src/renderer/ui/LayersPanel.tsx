@@ -10,6 +10,7 @@ import type { ViewerEngine } from '../viewer/engine';
 import type { LayerState, PresetId, ViewerState } from '../viewer/state';
 import { EmptyState, Skeleton } from './States';
 import './layersPanel.css';
+import { MusclePeel } from './DissectionControls';
 
 const sideTag = (side: string): string => (side === 'dexter' ? ' (dext.)' : side === 'sinister' ? ' (sin.)' : '');
 
@@ -33,7 +34,7 @@ function FasciaToggle({ lang, engine, on }: { lang: string; engine: { setTools(p
   );
 }
 
-function LayerRow({ lang, info, st, engine, vs, onChoose }: { lang: Lang; info: LayerInfo; st: LayerState; engine: ViewerEngine; vs: ViewerState; onChoose?: () => void }) {
+function LayerRow({ lang, boot, info, st, engine, vs, onChoose }: { lang: Lang; boot: Bootstrap; info: LayerInfo; st: LayerState; engine: ViewerEngine; vs: ViewerState; onChoose?: () => void }) {
   const [open, setOpen] = useState(false);
   const nl = lang === 'nl';
   const unavailable = st.load === 'unavailable';
@@ -62,8 +63,8 @@ function LayerRow({ lang, info, st, engine, vs, onChoose }: { lang: Lang; info: 
             <input type="range" min={0} max={1} step={0.01} value={st.opacity} disabled={!st.visible} aria-label={`${t(lang, 'opacity')}: ${info.latin}`}
               onChange={(e) => engine.setLayerOpacity(info.id, Number(e.target.value))} />
           </label>
-          {info.id === 'muscles' && <FasciaToggle lang={lang} engine={engine} on={vs.tools.fascia} />}
-          {info.id === 'muscles' && (
+          {info.id === 'muscles' && <MusclePeel lang={lang} boot={boot} vs={vs} engine={engine} />}
+          {info.id === 'muscles' && info.structures.some(s => s.depthLevel !== undefined) && (
             <label className="depth">
               {t(lang, 'muscleDepth')}
               <input type="range" min={1} max={vs.maxMuscleDepth} step={1} value={Math.min(vs.tools.muscleDepth, vs.maxMuscleDepth)} disabled={!st.hasDepthLevels}
@@ -104,7 +105,7 @@ export function LayersPanel({ lang, boot, vs, engine, dayPick, onPick, onChoose 
       <div className="preset-row">{presets.map(([id, key]) => <button key={id} className="chip" onClick={() => { engine.applyPreset(id); onChoose?.(); }}>{t(lang, key)}</button>)}</div>
       <h2>{t(lang, 'layers')}</h2>
       <ul className="layer-list">
-        {boot.layers.map((info) => { const st = vs.layers.find((l) => l.id === info.id); return st ? <LayerRow key={info.id} lang={lang} info={info} st={st} engine={engine} vs={vs} onChoose={onChoose} /> : null; })}
+        {boot.layers.map((info) => { const st = vs.layers.find((l) => l.id === info.id); return st ? <LayerRow key={info.id} boot={boot} lang={lang} info={info} st={st} engine={engine} vs={vs} onChoose={onChoose} /> : null; })}
       </ul>
       {anyUnavailable && <EmptyState compact icon="layers" title={t(lang, 'layerUnavailableTitle')} text={t(lang, 'layerUnavailableText')} />}
     </>

@@ -5,6 +5,7 @@ import type { Crumb, FocusTarget } from './regionIndex';
 export type ZoomLevel = 'body' | 'region' | 'structure' | 'detail';
 export type Quality = 'high' | 'balanced' | 'low' | 'eco';
 export type PresetId = 'skeleton' | 'muscles' | 'neurovascular' | 'full';
+export type DetailMode = 'auto' | 'full' | 'overview';
 export type ClipAxis = 'x' | 'y' | 'z';
 
 export interface LayerState {
@@ -23,6 +24,11 @@ export interface LayerState {
 export interface ToolState {
   xray: boolean;
   transparency: number;          // 0 = opaque, 1 = fully transparent
+  explodePlaying: boolean;
+  detailMode: DetailMode;
+  musclePeel: number; // number of classified superficial planes removed
+  hideUnclassifiedMuscles: boolean;
+  clipScope: 'body' | 'selection';
   explode: number;               // 0..1
   clipEnabled: boolean;
   clipAxis: ClipAxis;
@@ -73,7 +79,7 @@ export interface ViewerState {
 }
 
 export const DEFAULT_TOOLS: ToolState = {
-  xray: false, transparency: 0, explode: 0, clipEnabled: false, clipAxis: 'x', clipPosition: 0, clipFlip: false,
+  xray: false, transparency: 0, explodePlaying: false, detailMode: 'auto', musclePeel: 0, hideUnclassifiedMuscles: false, clipScope: 'body', explode: 0, clipEnabled: false, clipAxis: 'x', clipPosition: 0, clipFlip: false,
   labels: true, labelLayers: {}, labelCategoriesOff: [], difficulty: 'expert', difficultyHidesModel: false,
   muscleDepth: 99, fascia: false, landmarks: true, ambientOcclusion: false, bodyPart: null, autoZoom: true, exposure: 1, fov: 32, autoRotate: false, wireframe: false, shadows: false,
 };

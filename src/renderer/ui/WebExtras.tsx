@@ -1,3 +1,4 @@
+import { SectionOptions, ExplodeOptions, DetailOptions } from './DissectionControls';
 // Browser version, PC layout: nothing at the top or bottom. Left: a rail with the panels, search, learn menu, quiz, tools and settings.
 // Right: a dock with the view cube, move and rotate pads, zoom, and the display tools. Panels of the learn menu open next to the right dock.
 // Keys: arrows move the view, Shift+arrows turn it, + and - zoom, Home shows the whole body; in a quiz 1-9 choose an answer and Enter goes on.
@@ -307,6 +308,7 @@ function WebRight({ lang, engine, vs }: { lang: Lang; engine: ViewerEngine; vs: 
           {pop === 'cut' && (
             <>
               <h4>{nl ? 'Doorsnede' : 'Section'}</h4>
+              <SectionOptions lang={lang} tools={t} engine={engine} hasSelection={vs?.focus.kind !== 'body'} />
               <label className="web-row"><span>{nl ? 'Doorsnede aan' : 'Cut on'}</span><input type="checkbox" checked={t.clipEnabled} onChange={(e) => set({ clipEnabled: e.target.checked })} /></label>
               <div className="web-seg" role="group">
                 {axes.map((a) => <button key={a} className={t.clipAxis === a ? 'on' : ''} disabled={!t.clipEnabled} aria-pressed={t.clipAxis === a} onClick={() => set({ clipAxis: a })}>{axisName(a)}</button>)}
@@ -326,6 +328,8 @@ function WebRight({ lang, engine, vs }: { lang: Lang; engine: ViewerEngine; vs: 
             <>
               <h4>{nl ? 'Uit elkaar' : 'Spread'}</h4>
               <label className="web-slider"><span>{nl ? 'Afstand' : 'Distance'}</span><input type="range" min={0} max={1} step={0.01} value={t.explode} onChange={(e) => set({ explode: Number(e.target.value) })} /></label>
+              <ExplodeOptions lang={lang} tools={t} engine={engine} />
+              <DetailOptions lang={lang} tools={t} engine={engine} />
               <p className="web-note">{nl ? 'Trekt de onderdelen van elkaar zodat je ze apart ziet.' : 'Pulls the parts apart so you can see them one by one.'}</p>
             </>
           )}

@@ -1,0 +1,12 @@
+.dissect-controls { display: flex; flex-direction: column; gap: 8px; min-width: 0; margin-block: 8px; }
+.dissect-controls small, .trace-panel small { color: var(--muted); line-height: 1.4; overflow-wrap: anywhere; }
+.dissect-buttons, .dissect-step { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; min-width: 0; }
+.dissect-step { justify-content: space-between; }
+.dissect-step output { flex: 1; text-align: center; font-variant-numeric: tabular-nums; }
+.dissect-buttons button, .dissect-step button { white-space: normal; max-width: 100%; }
+.trace-panel { display: grid; gap: 10px; min-width: 0; }
+.trace-panel ol, .trace-panel ul { margin: 0; padding-inline-start: 24px; }
+.trace-panel li { margin-block: 5px; overflow-wrap: anywhere; }
+.trace-neighbours { display: grid; gap: 5px; }
+.trace-neighbours button { text-align: start; white-space: normal; overflow-wrap: anywhere; }
+@media (pointer: coarse) { .dissect-buttons button, .dissect-step button, .trace-neighbours button { min-height: 44px; } }

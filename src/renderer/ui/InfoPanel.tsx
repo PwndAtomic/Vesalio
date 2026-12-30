@@ -16,12 +16,15 @@ import { useModelSource } from './modelSource';
 import { plainNl } from '../data/plainNl';
 import { WikidataBlock } from './WikidataBlock';
 import { LinksBlock } from './LinksBlock';
+import { PathExplorer } from './PathExplorer';
+import type { ViewerEngine } from '../viewer/engine';
 import '../ui-extras.css';
 
 interface Props {
   lang: Lang;
   boot: Bootstrap;
   selectionId: string | null;
+  engine?: ViewerEngine;
   nameDisplay: Settings['nameDisplay'];
   pronunciation: boolean;
   voicesReady: boolean;
@@ -131,7 +134,7 @@ function NameEdit({ lang, s, label }: { lang: Lang; s: Structure; label: string 
   );
 }
 
-export function InfoPanel({ lang, boot, selectionId, nameDisplay, pronunciation, voicesReady, progress, loading, onToggleFavorite, onToggleLearned, onClose, onPick, onMark, onClearMark }: Props) {
+export function InfoPanel({ lang, boot, engine, selectionId, nameDisplay, pronunciation, voicesReady, progress, loading, onToggleFavorite, onToggleLearned, onClose, onPick, onMark, onClearMark }: Props) {
   const index = useMemo(() => new AnatomyIndex(boot), [boot]);
   const asIndex = useMemo(() => buildAsIndex(boot.anatomyStandard), [boot]);
   // the chosen tab stays when another structure is selected (unless that structure has no such tab)
@@ -255,6 +258,7 @@ export function InfoPanel({ lang, boot, selectionId, nameDisplay, pronunciation,
 
             {activeTab === 'relations' && (
               <div className="rel-body">
+                {engine && (s.layer === 'nerves' || s.layer === 'vessels') && <PathExplorer key={s.id} lang={lang} boot={boot} selected={s} engine={engine} />}
                 <WikidataBlock lang={lang} structureId={s.id} isMuscle={s.layer === 'muscles'} isNerve={s.layer === 'nerves'} has={hasStructure} nameOf={nameOf} onPick={onPick} onMark={onMark} onClearMark={onClearMark} />
                 <LinksBlock lang={lang} s={s} structures={index.structures} nameOf={nameOf} onPick={onPick} onMark={onMark} onClearMark={onClearMark} />
                 <p className="muted small rel-empty">{t(lang, 'noData')}</p>
