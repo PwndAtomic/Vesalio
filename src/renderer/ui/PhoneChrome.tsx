@@ -21,6 +21,7 @@ import '../phone2.css';
 import '../phone3.css';
 import { MobileShell } from '../mobile/MobileShell';
 import { mobileOn } from '../mobile/mobileFlag';
+import { MobileWorkbench, openMobileMove } from '../mobile/MobileWorkbench';
 
 const QUERY = '(pointer: coarse) and (max-width: 1100px)';
 const MODEL_KEY = 'osteo.modelSet';
@@ -115,8 +116,6 @@ function PhoneChromeLegacy(p: Props) {
   const [part, setPart] = useState<string | null>(null);
   const [modelOpen, setModelOpen] = useState(false);
   const [switching, setSwitching] = useState<ModelId | null>(null);
-  const [moving, setMoving] = useState(false);
-  const moveApi = engine as unknown as { setMoveMode(on: boolean): void; resetMoves(): void };
   const model = currentModel();
   const crumbsRef = useRef<HTMLDivElement>(null);
   const started = useRef(false);
@@ -210,6 +209,7 @@ function PhoneChromeLegacy(p: Props) {
             <i className={'ptop-dot ' + model} />
             <span>{modelShort}</span>
           </button>
+          <MobileWorkbench lang={lang} boot={p.boot} vs={p.vs} engine={engine} selectionId={selectionId} tools={p.tools} onOpen={()=>{setSheet(null);setFull(false);}} onQuiz={p.onQuiz} onFlash={p.onFlash} onLearn={()=>{setFull(false);setSheet('learn');}} />
           <button className="ptop-btn" onClick={p.onSearch} aria-label={nl ? 'Zoeken' : 'Search'}><Icon name="search" size={19} /></button>
         </header>
       )}
@@ -263,6 +263,7 @@ function PhoneChromeLegacy(p: Props) {
             <button className="sheet-close" onClick={(e) => { e.stopPropagation(); engine.deselect(); if (p.vs.isolated) engine.showAll(); engine.backToBody(); }} aria-label="Sluiten"><Icon name="close" size={16} /></button>
           </div>
           <div className="peek-actions" onClick={(e) => e.stopPropagation()}>
+            <button className="pact" onClick={openMobileMove}><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><path d="M12 2v20M2 12h20M9 5l3-3 3 3M9 19l3 3 3-3M5 9l-3 3 3 3M19 9l3 3-3 3"/></svg><span>{nl ? 'Verplaats' : 'Move'}</span></button>
             <button className="pact" onClick={() => engine.openApart(sel.id)}><Icon name="box" size={18} /><span>{nl ? 'Apart' : 'Alone'}</span></button>
             <button className="pact" onClick={() => engine.focusTarget({ kind: 'region', id: sel.region })}><Icon name="layers" size={18} /><span>{nl ? 'Groep' : 'Group'}</span></button>
             {p.vs.isolated && <button className="pact" onClick={() => engine.showAll()}><Icon name="sidebar" size={18} /><span>{nl ? 'Alles' : 'All'}</span></button>}
@@ -335,8 +336,6 @@ function PhoneChromeLegacy(p: Props) {
       {sheet === 'more' && (
         <Sheet title={nl ? 'Meer' : 'More'} full={full} onFull={setFull} onClose={() => setSheet(null)}>
           <div className="more-list">
-            <button onClick={() => { const on = !moving; setMoving(on); moveApi.setMoveMode(on); setSheet(null); }}>{nl ? 'Onderdelen verplaatsen' : 'Move parts'}<em>{moving ? (nl ? 'aan' : 'on') : (nl ? 'uit' : 'off')}</em></button>
-            <button onClick={() => { moveApi.resetMoves(); setSheet(null); }}>{nl ? 'Verplaatste onderdelen terugzetten' : 'Put moved parts back'}</button>
             <button onClick={() => { setSheet(null); setModelOpen(true); }}>{nl ? 'Model wisselen' : 'Switch model'}<em>{model === 'bodyparts3d' ? 'BodyParts3D' : 'Z-Anatomy'}</em></button>
             <button onClick={() => { setSheet(null); p.onSettings(); }}>{nl ? 'Instellingen' : 'Settings'}</button>
             <button onClick={() => { void (engine as unknown as { exportSelectionStl(): Promise<string> }).exportSelectionStl().then((m) => window.alert(m)); }}>{nl ? '3D-print: selectie als STL' : '3D print: selection as STL'}</button>
@@ -354,9 +353,6 @@ function PhoneChromeLegacy(p: Props) {
       {sheet === 'ear' && <EarTab onClose={() => setSheet(null)} />}
       {sheet === 'mrcs' && <MrcsTab boot={p.boot} engine={engine} onClose={() => setSheet(null)} />}
       {sheet === 'nerves' && <NerveMapTab boot={p.boot} engine={engine} onClose={() => setSheet(null)} />}
-      {moving && (
-        <button className="chip on" style={{ position: 'fixed', right: 12, top: 'calc(env(safe-area-inset-top, 0px) + 64px)', zIndex: 30 }} onClick={() => { setMoving(false); moveApi.setMoveMode(false); }}>{nl ? 'Verplaatsen aan · tik om te stoppen' : 'Move on · tap to stop'}</button>
-      )}
       <nav className="tabbar" aria-label={nl ? 'Hoofdmenu' : 'Main menu'}>
         {tabs.map((tb) => (
           <button key={tb.id} className={'tab' + (tb.active ? ' active' : '')} aria-current={tb.active ? 'page' : undefined} onClick={tb.run}>

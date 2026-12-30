@@ -17,6 +17,7 @@ const NEAR: ReadonlyArray<readonly [number, number]> = [[14, 0], [-14, 0], [0, 1
 interface EntryLite { id: string; layer: string; pickable: boolean; meshes: THREE.Mesh[]; structure: { latin: string; dutch: string } }
 interface EngineLite {
   raycaster?: THREE.Raycaster; camera?: THREE.PerspectiveCamera; renderer?: THREE.WebGLRenderer; entries?: Map<string, EntryLite>;
+  isMoveMode?: () => boolean;
   getSelectionId?: () => string | null; focusTarget?: (t: unknown) => void;
   onPointerDown?: (e: PointerEvent) => void; onPointerUp?: (e: PointerEvent) => void;
 }
@@ -104,7 +105,7 @@ export function installTouchGuard(): void {
   };
 
   window.addEventListener('pointerdown', (e) => {
-    if (!e.isTrusted || e.pointerType !== 'touch' || !onCanvas(e.target)) return;
+    if (!e.isTrusted || e.pointerType !== 'touch' || !onCanvas(e.target) || engineNow()?.isMoveMode?.()) return;
     const eng = engineNow();
     down.set(e.pointerId, { x: e.clientX, y: e.clientY, t: performance.now(), sel: eng?.getSelectionId ? eng.getSelectionId() : undefined });
     if (down.size > 1) { multi = true; clearLong(); return; }

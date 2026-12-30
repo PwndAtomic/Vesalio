@@ -14,6 +14,7 @@ import { attachGestures } from './gestures';
 import { buzz, hapticsOn, setHaptics } from './haptics';
 import { setMobile } from './mobileFlag';
 import './mobile.css';
+import { MobileWorkbench, openMobileMove } from './MobileWorkbench';
 
 export interface ShellProps {
   lang: Lang; boot: Bootstrap; vs: ViewerState; engine: ViewerEngine; mode: 'explore' | 'quiz' | 'flash';
@@ -129,6 +130,7 @@ export function MobileShell(p: ShellProps) {
               <button key={c.label + i} className={'m2-crumb' + (i === p.vs.crumbs.length - 1 ? ' current' : '')} onClick={() => engine.focusTarget(c.target)}>{i > 0 ? '› ' : ''}{c.label}</button>
             ))}
           </nav>
+          <MobileWorkbench lang={lang} boot={p.boot} vs={p.vs} engine={engine} selectionId={selectionId} tools={p.tools} onOpen={()=>{setSheet(null);setMenu(null);}} onQuiz={p.onQuiz} onFlash={p.onFlash} onLearn={()=>{setSnap(1);setSheet('study');}} />
           <button className="m2-btn" onClick={p.onSearch} aria-label={nl ? 'Zoeken' : 'Search'}><Icon name="search" size={20} /></button>
         </header>
       )}
@@ -141,6 +143,7 @@ export function MobileShell(p: ShellProps) {
             <button className="m2-x" onClick={(e) => { e.stopPropagation(); engine.deselect(); }} aria-label="Sluiten">×</button>
           </div>
           <div className="m2-actions">
+            <button onClick={openMobileMove}>{nl ? 'Verplaats' : 'Move'}</button>
             <button onClick={() => engine.openApart(sel.id)}>{nl ? 'Isoleer' : 'Isolate'}</button>
             <button onClick={() => engine.focusTarget({ kind: 'region', id: sel.region })}>{nl ? 'Regio' : 'Region'}</button>
             <button onClick={() => hide(sel)}>{nl ? 'Verberg' : 'Hide'}</button>
@@ -154,6 +157,7 @@ export function MobileShell(p: ShellProps) {
           <div className="m2-scrim" onPointerDown={() => setMenu(null)} />
           <div className="m2-menu" style={{ left: Math.min(Math.max(8, menu.x - 80), window.innerWidth - 168), top: Math.min(Math.max(70, menu.y - 150), window.innerHeight - 260) }} role="menu">
             <strong lang="la">{title(sel)}</strong>
+            <button role="menuitem" onClick={() => { setMenu(null); openMobileMove(); }}>{nl ? "Verplaats" : "Move"}</button>
             <button role="menuitem" onClick={() => { setMenu(null); engine.openApart(sel.id); }}>{nl ? 'Isoleer' : 'Isolate'}</button>
             <button role="menuitem" onClick={() => { setMenu(null); hide(sel); }}>{nl ? 'Verberg' : 'Hide'}</button>
             <button role="menuitem" onClick={() => { setMenu(null); eng.focusDetail?.(sel.id); }}>{nl ? 'Focus' : 'Focus'}</button>

@@ -77,7 +77,7 @@ function hook(e: any): void {
       if (x === undefined) { x = hashStr(en.id); hashes.set(en.id, x); }
       n++; h = (h + x) | 0;
     }
-    const key = n + ':' + h;
+    const key = n + ':' + h + ':' + (e.moveRevision ?? 0) + ':' + (e.explodeSpring?.value ?? 0);
     if (cacheBox && key === cacheKey) return cacheBox.clone();
     e.modelRoot.updateMatrixWorld(true);
     const box = worldBox(list);

@@ -572,6 +572,7 @@ export class ViewerEngine {
     };
     root.visible = false;
     this.entries.set(s.id, entry);
+    if (this.userMoves.has(s.id)) this.applyExplode();
   }
 
   /** Adds a lower-detail copy of each mesh (same node names) and switches by camera distance (THREE.LOD). */
@@ -795,72 +796,134 @@ export class ViewerEngine {
   }
 
   private selectionMembers = new Set<string>();
-  // web-patch12 move: drag parts loose
+  // web-patch12 move: drag parts loose (shared desktop and touch controls)
   private moveMode = false;
+  private moveGroup: string[] | null = null;
   private readonly userMoves = new Map<string, THREE.Vector3>();
-  private moveDrag: { id: string; plane: THREE.Plane; start: THREE.Vector3; base: THREE.Vector3 } | null = null;
+  private moveDrag: { pointerId: number; plane: THREE.Plane; start: THREE.Vector3; bases: Map<string, THREE.Vector3> } | null = null;
+  private ignoredMovePointers = new Set<number>();
+  private moveRevision = 0;
 
   private readonly onMoveDown = (ev: PointerEvent): void => {
-    if (!this.moveMode || this.quizMode || ev.button !== 0 || ev.target !== this.renderer.domElement) return;
+    if (!this.moveMode || this.quizMode || ev.target !== this.renderer.domElement) return;
+    if (this.moveDrag) { this.ignoredMovePointers.add(ev.pointerId); ev.stopImmediatePropagation(); ev.preventDefault(); return; }
+    if (ev.button !== 0 || !ev.isPrimary) return;
     const hit = this.pick(ev.clientX, ev.clientY);
-    if (!hit.entry || !hit.point) return; // empty space: the view turns as usual
-    ev.stopImmediatePropagation();
-    ev.preventDefault();
+    if (!hit.entry || !hit.point) return;
+    const ids = this.moveGroup ?? [hit.entry.id];
+    if (!ids.includes(hit.entry.id)) return;
+    ev.stopImmediatePropagation(); ev.preventDefault();
     this.cancelFlight();
     const dir = this.camera.getWorldDirection(new THREE.Vector3());
     const plane = new THREE.Plane().setFromNormalAndCoplanarPoint(dir, hit.point);
-    this.moveDrag = { id: hit.entry.id, plane, start: hit.point.clone(), base: (this.userMoves.get(hit.entry.id) ?? new THREE.Vector3()).clone() };
+    this.moveDrag = { pointerId: ev.pointerId, plane, start: hit.point.clone(), bases: new Map(ids.map(id => [id, (this.userMoves.get(id) ?? new THREE.Vector3()).clone()])) };
     try { this.renderer.domElement.setPointerCapture(ev.pointerId); } catch { /* capture not available */ }
     this.renderer.domElement.style.cursor = 'grabbing';
     this.labels.setHover(null, 0, 0);
   };
 
   private readonly onMoveMove = (ev: PointerEvent): void => {
+    if (this.ignoredMovePointers.has(ev.pointerId)) { ev.stopImmediatePropagation(); return; }
     const d = this.moveDrag;
-    if (!d) return;
+    if (!d || d.pointerId !== ev.pointerId) return;
+    ev.stopImmediatePropagation(); ev.preventDefault();
     const rect = this.renderer.domElement.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
     this.raycaster.setFromCamera(new THREE.Vector2(((ev.clientX - rect.left) / rect.width) * 2 - 1, -((ev.clientY - rect.top) / rect.height) * 2 + 1), this.camera);
     const p = new THREE.Vector3();
     if (!this.raycaster.ray.intersectPlane(d.plane, p)) return;
-    this.userMoves.set(d.id, d.base.clone().add(p.sub(d.start)));
-    this.applyExplode();
-    this.shadowDirty = true;
-    this.invalidate();
+    const delta = p.sub(d.start);
+    for (const [id, base] of d.bases) this.userMoves.set(id, base.clone().add(delta).clampLength(0, 3));
+    this.refreshUserMoves();
   };
 
   private readonly onMoveUp = (ev: PointerEvent): void => {
-    if (!this.moveDrag) return;
-    this.moveDrag = null;
-    try { this.renderer.domElement.releasePointerCapture(ev.pointerId); } catch { /* nothing captured */ }
-    this.labelsDirty = true;
-    this.invalidate();
+    if (this.ignoredMovePointers.delete(ev.pointerId)) { ev.stopImmediatePropagation(); return; }
+    if (this.moveDrag?.pointerId !== ev.pointerId) return;
+    ev.stopImmediatePropagation(); ev.preventDefault();
+    this.finishMoveDrag();
   };
 
-  /** Move mode on: dragging a part moves that part. Off: dragging turns the view again. */
+  private finishMoveDrag(): void {
+    const pointer = this.moveDrag?.pointerId;
+    this.moveDrag = null;
+    if (pointer !== undefined) try { this.renderer.domElement.releasePointerCapture(pointer); } catch { /* nothing captured */ }
+    this.renderer.domElement.style.cursor = this.moveMode ? 'move' : 'grab';
+    this.labelsDirty = true;
+    this.invalidate();
+  }
+
+  private refreshUserMoves(): void {
+    this.moveRevision++;
+    this.applyExplode();
+    this.shadowDirty = true;
+    this.labelsDirty = true;
+    this.invalidate();
+  }
+
+  isMoveMode(): boolean { return this.moveMode; }
+  setMoveGroup(ids: string[] | null): void { this.moveGroup = ids ? [...new Set(ids)] : null; }
+
+  /** Move mode on: dragging a part moves it, or the selected group. */
   setMoveMode(on: boolean): void {
-    this.moveMode = on;
-    if (on) {
+    this.moveMode = on && !this.quizMode;
+    if (this.moveMode) {
       window.addEventListener('pointerdown', this.onMoveDown, true);
-      window.addEventListener('pointermove', this.onMoveMove);
-      window.addEventListener('pointerup', this.onMoveUp);
-      window.addEventListener('pointercancel', this.onMoveUp);
+      window.addEventListener('pointermove', this.onMoveMove, true);
+      window.addEventListener('pointerup', this.onMoveUp, true);
+      window.addEventListener('pointercancel', this.onMoveUp, true);
+      this.renderer.domElement.style.cursor = 'move';
     } else {
       window.removeEventListener('pointerdown', this.onMoveDown, true);
-      window.removeEventListener('pointermove', this.onMoveMove);
-      window.removeEventListener('pointerup', this.onMoveUp);
-      window.removeEventListener('pointercancel', this.onMoveUp);
-      this.moveDrag = null;
+      window.removeEventListener('pointermove', this.onMoveMove, true);
+      window.removeEventListener('pointerup', this.onMoveUp, true);
+      window.removeEventListener('pointercancel', this.onMoveUp, true);
+      this.ignoredMovePointers.clear();
+      this.finishMoveDrag();
     }
     this.invalidate();
   }
 
-  /** Puts every moved part back where it was. */
-  resetMoves(): void {
-    this.userMoves.clear();
-    this.applyExplode();
-    this.shadowDirty = true;
-    this.labelsDirty = true;
-    this.invalidate();
+  /** World-coordinate movements, in metres, independent of the camera. */
+  moveBy(ids: string[], x: number, y: number, z: number): void {
+    if (this.quizMode || ![x,y,z].every(Number.isFinite)) return;
+    const delta = new THREE.Vector3(x,y,z);
+    for (const id of new Set(ids)) {
+      if (!this.index.structures.has(id)) continue;
+      this.userMoves.set(id, (this.userMoves.get(id) ?? new THREE.Vector3()).clone().add(delta).clampLength(0,3));
+    }
+    this.refreshUserMoves();
+  }
+
+  /** Puts every moved part, or just the given group, back where it was. */
+  resetMoves(ids?: string[]): void {
+    if (ids) for (const id of ids) this.userMoves.delete(id);
+    else this.userMoves.clear();
+    this.refreshUserMoves();
+  }
+
+  /** Group isolation is a display filter; it does not edit geometry. */
+  isolateMoveGroup(ids: string[]): void {
+    if (!ids.length || this.quizMode) return;
+    this.traceIds = null; this.traceRequest++;
+    this.tools = { ...this.tools, bodyPart: null };
+    this.isolatedIds = new Set(ids);
+    for (const id of ids) this.hidden.delete(id);
+    this.setFocus({ kind: 'body' }, { keepCamera: true, record: false });
+    this.recompute();
+    this.frameMoveGroup(ids);
+    this.emit();
+  }
+
+  frameMoveGroup(ids: string[]): boolean {
+    const box = new THREE.Box3();
+    for (const id of ids) {
+      const e = this.entries.get(id);
+      if (e?.meshes.length && this.layers.get(e.layer)?.state.visible) box.expandByObject(e.root);
+    }
+    if (box.isEmpty()) return false;
+    this.framePrecise(box, false, 0.82);
+    return true;
   }
   private quizCam: { pos: [number, number, number]; target: [number, number, number] } | null = null;
   private quizFramed = '';
@@ -2549,6 +2612,7 @@ export class ViewerEngine {
   dismissNotice(): void { this.notice = null; this.emit(); }
 
   dispose(): void {
+    this.setMoveMode(false); // clean up movement
     this.disposed = true;
     window.clearTimeout(this.historyTimer);
     this.clearFeedbackTimers();
