@@ -16,6 +16,7 @@ import { startInstallHint } from './extras/installHint';
 import { startCrumbs } from './extras/crumbs';
 import { startNetAware } from './extras/netAware';
 import { startDataSaver } from './extras/dataSaver';
+import { startMinimalMode } from './extras/minimalMode';
 import './styles.css';
 import './tools2.css'; // the Tools panel: grouped cards and switches (after every other style sheet)
 import './align.css'; // alignment pass over the whole interface
@@ -26,8 +27,9 @@ import './icons.css'; // one icon style: the same line thickness at every size
 import './ui/kit/kit.css'; // the shared UI kit: menu surface, ghost button, popup rows
 import './panels.css'; // left layer list and right info panel: whole words, no sideways scrolling
 import './crumbs.css'; // location bar: the most precise place in full, earlier levels behind an arrow
-import './calm.css'; // the calm interface: flat surfaces, small corners, one accent, less noise (class vs-glass on <html> brings the glass back)
+import './calm.css'; // the calm interface: flat surfaces, small corners, one accent, less noise (class vs-glass on the html element brings the glass back)
 import './controls.css'; // controls like professional 3D software: flat toolbars, bottom viewer toolbar, thin sliders, underline tabs
+import './refine.css'; // the refine pass (1.8.7): type scale, uniform toolbars, side panel hierarchy, one dialog design, minimal workspace
 import './standalone.css'; // home-screen web app: no rubber-band scrolling (last)
 
 declare const __OSTEO_BUILD__: string | undefined;
@@ -40,6 +42,7 @@ startAppearance(); // OLED black and compact layout, before the first picture
 startModelSwitch(); // Settings: switch between Z-Anatomy and BodyParts3D
 startGhost(); // selecting a structure: the rest of its region is a clear ghost, softer glow
 startCrumbs(); // location bar: earlier levels behind an arrow
+startMinimalMode(); // minimal workspace (Ctrl+Shift+M or the last button of the floating toolbar)
 installGuards(); // a pinch zooms the 3D window, not the page
 const container = document.getElementById('root');
 if (!container) throw new Error('Root element not found');
