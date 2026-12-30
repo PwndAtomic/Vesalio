@@ -20,7 +20,7 @@ import { activeModelSet } from './modelSet';
 const MODELS = 'vesalio-models-v2';
 const log = (level: 'info' | 'warn', msg: string): void => { try { (window as any).osteo?.log?.(level, 'loadGovernor: ' + msg); } catch { /* the log is only a help */ } };
 const sleep = (ms: number): Promise<void> => new Promise((r) => { window.setTimeout(r, ms); });
-const addr = (u: string): string => addressOf(u, location.href);
+const addr = (u: string): string => addressOf(u, document.baseURI);
 
 export function startLoadGovernor(e: any): void {
   if (e.__vsGov) return;

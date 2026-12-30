@@ -190,6 +190,7 @@ export function MobileShell(p: ShellProps) {
       {sheet === 'more' && (
         <BottomSheet title={nl ? 'Meer' : 'More'} snap={snap} onSnap={setSnap} onHeight={setSheetH} onClose={() => setSheet(null)}>
           <div className="m2-list">
+            {document.querySelector('base[data-vesalio-app]') && <button onClick={()=>{window.location.href=new URL(nl?'nl/':'./',document.baseURI).href;}}>{nl?'Startpagina':'Homepage'}</button>}
             <button onClick={() => { setSheet(null); p.onSettings(); }}>{nl ? 'Instellingen' : 'Settings'}</button>
             <button onClick={() => { setSheet(null); p.onTour(); }}>{nl ? 'Rondleiding' : 'Tour'}</button>
             <button onClick={switchModel}>{nl ? 'Model wisselen' : 'Switch model'}<em>{currentModel() === 'bodyparts3d' ? 'BodyParts3D' : 'Z-Anatomy'}</em></button>

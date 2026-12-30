@@ -293,14 +293,33 @@ export function App() {
     if (!engine || !state?.ready || !searchIndex || directLinkOpened.current) return;
     const params = new URLSearchParams(location.search);
     const id = params.get('structure'), q = params.get('q');
-    if (!id && !q) { directLinkOpened.current = true; return; }
+    if (!id && !q) {
+      directLinkOpened.current = true;
+      const start = params.get('start'), system = params.get('system') as LayerId | null;
+      if (start === 'quiz' || start === 'flash') {
+        setTour(false);
+        if (start === 'quiz') enterQuiz(); else enterFlash();
+      } else if (system && ['skeleton','muscles','nerves','vessels','organs','joints','ligaments'].includes(system) && state.layers.some(l=>l.id===system && l.load!=='unavailable')) {
+        setTour(false);
+        engine.showAll();
+        engine.setTools({bodyPart:null});
+        for (const l of state.layers) engine.setLayerVisible(l.id,l.id===system);
+        void engine.ensureLayer(system).then(()=>engine.backToBody()).catch(()=>undefined);
+      }
+      if (start || system) {
+        params.delete('start'); params.delete('system');
+        const search=params.toString();
+        try { history.replaceState(null,'',location.pathname+(search?'?'+search:'')+location.hash); } catch { /* browser may block history update */ }
+      }
+      return;
+    }
     directLinkOpened.current = true;
     setTour(false);
     const doc = id ? searchIndex.find(id) : undefined;
     const hit = doc ?? (q ? searchIndex.search(q, 1)[0]?.doc : undefined);
     if (hit) void goToStructure(hit.structureId, hit.kind === 'landmark');
     else { setPaletteQuery(q ?? ''); setDialog('palette'); }
-  }, [engine, state?.ready, searchIndex, goToStructure]);
+  }, [engine, state?.ready, state?.layers, searchIndex, goToStructure, enterQuiz, enterFlash]);
 
   // ---- toasts
   useEffect(() => { if (!toast) return; const id = window.setTimeout(() => setToast(null), 5000); return () => window.clearTimeout(id); }, [toast]);

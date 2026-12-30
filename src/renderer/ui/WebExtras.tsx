@@ -130,6 +130,7 @@ export function WebRail(p: {
   );
   return (
     <nav className="web-rail" aria-label={nl ? 'Panelen' : 'Panels'}>
+      {document.querySelector('base[data-vesalio-app]') && B('home', nl ? 'Naar de startpagina' : 'Back to homepage', undefined, () => { window.location.href = new URL(nl ? 'nl/' : './', document.baseURI).href; })}
       {tabs.map(([id, label]) => (
         <button key={id} className={(id === 'layers' ? dockOpen : p.open && p.tab === id) && !p.quizActive ? 'on' : ''} aria-pressed={id === 'layers' ? dockOpen : p.open && p.tab === id} aria-label={label} data-tip={label} disabled={p.quizActive} onClick={() => (id === 'layers' ? toggleLayersDock() : p.onTab(id))}><Ico name={id} /></button>
       ))}
