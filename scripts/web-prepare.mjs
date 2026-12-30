@@ -95,7 +95,7 @@ try {
       fs.mkdirSync(path.dirname(to), { recursive: true });
       fs.renameSync(path.join(OUT, f), to);
     }
-    const allow = String(process.env.MODEL_ALLOW_ORIGIN || 'https://pwndatomic.github.io').trim();
+    const allow = String(process.env.MODEL_ALLOW_ORIGIN || '*').trim();
     fs.writeFileSync(path.join(MODELS_OUT, '_headers'), `/*\n  Access-Control-Allow-Origin: ${allow}\n  Access-Control-Allow-Methods: GET, HEAD, OPTIONS\n  Cross-Origin-Resource-Policy: cross-origin\n  X-Content-Type-Options: nosniff\n`);
   }
   fs.writeFileSync(OUT + '/models/manifest.json', JSON.stringify(base ? { files, rev, revs, base } : { files, rev, revs }));
@@ -103,6 +103,11 @@ try {
   let appVersion = '';
   try { appVersion = String(JSON.parse(fs.readFileSync('app.config.json', 'utf8')).version || ''); } catch { /* no version in app.config.json */ }
   fs.writeFileSync(OUT + '/version.json', JSON.stringify({ build: BUILD_ID, app: appVersion, at: new Date().toISOString() }));
+  // Public model assets are read-only and need CORS for both site origins. Prepare static deployment metadata only for the hosted website.
+  if (base) {
+    const pages = spawnSync(process.execPath, [path.join(OUT, 'pages-deploy.mjs')], {stdio: 'inherit'});
+    if (pages.status !== 0) fail('Pages preflight failed', 'Check the deployment files and Cloudflare limits.');
+  }
   const bpModels = files.filter((f) => f.includes('bodyparts3d-set')).length;
   const where = base ? `, models moved to ${MODELS_OUT}/ for ${base}` : '';
   console.log(`Browser folder ready: ${dataFiles} data files, ${bpFiles} BodyParts3D data files, ${asFiles} Anatomy Standard file, ${files.length} models (${bpModels} BodyParts3D, ${modelFiles - files.length} source files), ${(bytes / 1048576).toFixed(0)} MB of models${where}, ${icons} home-screen icons, model fingerprint ${rev} (${Object.keys(revs).length} separate fingerprints).`);
