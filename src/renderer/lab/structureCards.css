@@ -13,3 +13,11 @@
 .vs-structure-cards .stat-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
 @media (pointer:coarse){.vs-structure-cards :is(button,input,select){min-height:44px}.vs-card-setup :is(input,select){font-size:16px}}
 @media(max-width:360px){.vs-card-grid{grid-template-columns:1fr}}
+
+/* Responsive study-card presentation */
+.vs-structure-cards .question-card{display:flex;flex-direction:column;gap:12px;min-width:0;padding:16px;border:1px solid var(--line);border-radius:18px;box-shadow:0 4px 0 var(--line);overflow-wrap:anywhere}
+.vs-structure-cards .question-card h3{font-size:clamp(15px,2vw,18px);line-height:1.4;margin:0}
+.vs-structure-cards .vs-card-answer{padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--fill,transparent)}
+.vs-structure-cards .grades button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:52px;padding:8px}
+.vs-structure-cards .quiz-body{min-width:0;overscroll-behavior:contain}
+@media(pointer:coarse){.vs-structure-cards .question-card{padding:12px;gap:10px}.vs-structure-cards .quiz-head{flex-wrap:wrap}.vs-structure-cards .question-card>.primary{min-height:48px;width:100%}}
