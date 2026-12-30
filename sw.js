@@ -117,6 +117,8 @@ self.addEventListener('fetch', (event) => {
   if (!sameOrigin && !isModel) return;
   const never = url.pathname.endsWith('/version.json') || url.pathname.endsWith('/sw.js') || url.pathname.endsWith('/models/manifest.json');
   const fresh = req.mode === 'navigate' || never || url.pathname.endsWith('/index.html');
+  const scopePath = new URL(self.registration.scope).pathname;
+  const appNavigation = req.mode === 'navigate' && (url.pathname === scopePath || url.pathname === scopePath + 'index.html');
 
   // the model list: from the network, or from the copy of the last good one
   if (sameOrigin && url.pathname.endsWith('/models/manifest.json')) {
@@ -145,13 +147,13 @@ self.addEventListener('fetch', (event) => {
     const cache = await caches.open(CACHE);
     if (fresh) {
       const network = fetch(req).then((res) => { if (res.ok && !never) put(cache, req, res.clone()); return res; });
-      const cached = never ? null : (await cache.match(req, { ignoreSearch: true })) || (req.mode === 'navigate' ? (await cache.match(new URL('./', self.registration.scope).href)) || (await cache.match(new URL('./index.html', self.registration.scope).href)) : null);
+      const cached = never ? null : (await cache.match(req, { ignoreSearch: true })) || (appNavigation ? (await cache.match(new URL('./', self.registration.scope).href)) || (await cache.match(new URL('./index.html', self.registration.scope).href)) : null);
       if (cached) {
         return Promise.race([network, new Promise((resolve) => setTimeout(() => resolve(cached), SLOW_MS))]).catch(() => cached);
       }
       try { return await network; } catch {
         const offline = await cache.match(new URL('./', self.registration.scope).href) || await cache.match(new URL('./index.html', self.registration.scope).href);
-        if (offline && req.mode === 'navigate') return offline;
+        if (offline && appNavigation) return offline;
         throw new Error('offline');
       }
     }

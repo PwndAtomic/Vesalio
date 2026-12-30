@@ -1,0 +1,110 @@
+// Public HTML study guides, generated for each deployment without requiring WebGL or JS.
+// Canonical URLs deliberately use one official site, even when assets use a different host.
+import fs from 'node:fs';
+import path from 'node:path';
+
+const BRAND = 'Vesalio';
+const DEFAULT_CANONICAL = 'https://pwndatomic.github.io/Vesalio/';
+const escape = s => String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+const json = x => JSON.stringify(x).replace(/</g,'\\u003c');
+
+const topics = [
+  {
+    id:'atlas', en:'learn/', nl:'nl/anatomie/', title:{en:'Free 3D anatomy atlas for students',nl:'Gratis 3D anatomieatlas voor studenten'},
+    desc:{en:'Study human anatomy with interactive 3D models, anatomy quizzes and flashcards in your browser. Learn bones, muscles, nerves and more with Vesalio.',nl:'Leer menselijke anatomie met interactieve 3D-modellen, anatomiequizzen en flashcards. Bestudeer botten, spieren, zenuwen en meer met Vesalio.'},
+    intro:{en:'Vesalio combines an interactive human anatomy viewer with a study workspace. Explore structures by body system or region, search Latin, English and Dutch anatomy terms, and build your own study routine.',nl:'Vesalio combineert een interactieve anatomische 3D-viewer met een studieomgeving. Verken structuren per lichaamsstelsel of regio, zoek in Latijn, Engels en Nederlands en bouw je eigen studieroutine op.'},
+    steps:{en:['Start with the skeleton to orient yourself.','Turn on muscles, nerves and vessels one system at a time.','Select a structure to inspect its name, available information and anatomical relationships.','Use quizzes and flashcards to practise active recall.'],nl:['Begin met het skelet om je te oriënteren.','Schakel spieren, zenuwen en vaten één voor één in.','Selecteer een structuur om de naam, beschikbare informatie en anatomische relaties te bekijken.','Gebruik quizzen en flashcards om actief te oefenen.']},
+    examples:[]
+  },
+  {
+    id:'skeleton', en:'learn/skeletal-system/', nl:'nl/anatomie/skelet/', title:{en:'Human skeleton in 3D – study bones and joints',nl:'Menselijk skelet in 3D – leer botten en gewrichten'},
+    desc:{en:'Explore bones and joints in an interactive human skeleton. Find anatomical landmarks, rotate structures and practise bone identification.',nl:'Verken botten en gewrichten in een interactief 3D-skelet. Zoek anatomische oriëntatiepunten, draai structuren en oefen botidentificatie.'},
+    intro:{en:'Osteology starts with orientation. Use the skeleton as a reference, then inspect individual bones and their landmarks from several viewing angles. The atlas can help you connect a bone name to its place in the body.',nl:'Osteologie begint bij oriëntatie. Gebruik het skelet als referentie en bekijk afzonderlijke botten en hun oriëntatiepunten vanuit verschillende richtingen. Zo koppel je een botnaam aan de plaats in het lichaam.'},
+    steps:{en:['Choose the skeleton preset and rotate to anterior and posterior views.','Find a bone by its anatomical or everyday name.','Focus on the structure and inspect the available landmarks.','Hide the labels and recall the name before revealing it.'],nl:['Kies het skelet en draai naar voor- en achteraanzicht.','Zoek een bot op anatomische naam of gewone benaming.','Focus op de structuur en bekijk beschikbare oriëntatiepunten.','Verberg de labels en probeer de naam zelf te herinneren.']},
+    examples:[['skeleton','clavicula','Clavicle','Sleutelbeen'],['skeleton','scapula','Scapula','Schouderblad'],['skeleton','humerus','Humerus','Opperarmbeen'],['skeleton','femur','Femur','Dijbeen'],['skeleton','patella','Patella','Knieschijf'],['skeleton','tibia','Tibia','Scheenbeen'],['skeleton','radius','Radius','Spaakbeen'],['skeleton','ulna','Ulna','Ellepijp']]
+  },
+  {
+    id:'muscles', en:'learn/muscular-system/', nl:'nl/anatomie/spieren/', title:{en:'Muscle anatomy in 3D – study the muscular system',nl:'Spieranatomie in 3D – leer het spierstelsel'},
+    desc:{en:'Study muscle anatomy with an interactive 3D atlas. Explore muscle position, attachments and available innervation information.',nl:'Bestudeer spieren in een interactieve 3D-atlas. Verken hun ligging, aanhechtingen en beschikbare innervatiegegevens.'},
+    intro:{en:'A useful muscle study sequence is to identify the structure on the body, compare it with its neighbours, then recall its attachments and function using your course material. Vesalio lets you isolate and peel classified muscle planes.',nl:'Een nuttige studiemethode is eerst de spier op het lichaam identificeren, vervolgens de positie vergelijken met omliggende spieren en daarna aanhechtingen en functie oefenen met je cursus. Vesalio laat je spieren isoleren en geclassificeerde spierlagen verwijderen.'},
+    steps:{en:['Enable muscles and select a body region.','Select one muscle and inspect its 3D position.','Open available attachment and innervation details.','Use layer-by-layer dissection where depth information is available.'],nl:['Schakel spieren in en selecteer een lichaamsregio.','Selecteer een spier en bekijk de 3D-ligging.','Open beschikbare gegevens over aanhechtingen en innervatie.','Gebruik laag-voor-laagdissectie waar dieptegegevens beschikbaar zijn.']},
+    examples:[['muscles','musculus biceps brachii','Biceps brachii','Biceps brachii'],['muscles','musculus triceps brachii','Triceps brachii','Triceps brachii'],['muscles','musculus deltoideus','Deltoid','Deltaspier'],['muscles','musculus pectoralis major','Pectoralis major','Grote borstspier'],['muscles','musculus gluteus maximus','Gluteus maximus','Grote bilspier'],['muscles','musculus trapezius','Trapezius','Monnikskapspier'],['muscles','musculus gastrocnemius','Gastrocnemius','Kuitspier']]
+  },
+  {
+    id:'nerves', en:'learn/nervous-system/', nl:'nl/anatomie/zenuwstelsel/', title:{en:'Nervous system and nerve anatomy in 3D',nl:'Zenuwstelsel en zenuwanatomie in 3D'},
+    desc:{en:'Explore peripheral nerves and anatomical nerve maps. Follow documented relationships and practise identifying nerve structures.',nl:'Verken perifere zenuwen en anatomische zenuwkaarten. Volg vastgelegde relaties en oefen zenuwidentificatie.'},
+    intro:{en:'Use the nervous system layer to examine nerve position relative to muscles and bones. Nerve maps and recorded relationships provide study context where available. They are educational and may not cover an entire pathway.',nl:'Gebruik de zenuwlaag om zenuwen te bekijken ten opzichte van spieren en botten. Zenuwkaarten en vastgelegde relaties geven studiecontext waar gegevens beschikbaar zijn. Ze zijn educatief en dekken niet noodzakelijk een volledige baan.'},
+    steps:{en:['Turn on nerves and select a region.','Search for a named nerve and focus on it.','Compare the left and right sides where available.','Open the relationships panel or nerve maps to study documented connections.'],nl:['Schakel zenuwen in en kies een regio.','Zoek een zenuw op naam en focus erop.','Vergelijk links en rechts waar mogelijk.','Open relaties of zenuwkaarten om vastgelegde verbindingen te bestuderen.']},
+    examples:[['nerves','nervus medianus','Median nerve','Nervus medianus'],['nerves','nervus ulnaris','Ulnar nerve','Nervus ulnaris'],['nerves','nervus radialis','Radial nerve','Nervus radialis'],['nerves','nervus ischiadicus','Sciatic nerve','Nervus ischiadicus'],['nerves','nervus femoralis','Femoral nerve','Nervus femoralis']]
+  },
+  {
+    id:'vessels', en:'learn/blood-vessels/', nl:'nl/anatomie/bloedvaten/', title:{en:'Arteries and veins – 3D blood vessel anatomy',nl:'Slagaders en aders – 3D-anatomie van bloedvaten'},
+    desc:{en:'Explore arteries and veins in a 3D anatomy viewer, compare vessel locations and follow recorded anatomical connections.',nl:'Verken slagaders en aders in een anatomische 3D-viewer, vergelijk hun ligging en volg vastgelegde verbindingen.'},
+    intro:{en:'Study the vascular layer with or without the skeleton and muscles visible. It can help you locate named vessels in the body and examine how recorded branches and continuations relate to each other.',nl:'Bestudeer de vaatlaag met of zonder het skelet en de spieren in beeld. Je kunt bloedvaten in het lichaam lokaliseren en beschikbare vertakkingen en voortzettingen bekijken.'},
+    steps:{en:['Enable the vessels layer.','Find a named artery or vein using search.','Isolate a structure or compare it with neighbouring anatomy.','Use path tracing when documented relationships and model matches exist.'],nl:['Schakel de vaatlaag in.','Zoek een slagader of ader op naam.','Isoleer een structuur of vergelijk deze met omliggende anatomie.','Gebruik baanvolging wanneer vastgelegde relaties en passende modellen beschikbaar zijn.']},
+    examples:[['vessels','aorta','Aorta','Aorta'],['vessels','arteria femoralis','Femoral artery','Arteria femoralis'],['vessels','arteria radialis','Radial artery','Arteria radialis'],['vessels','vena cava inferior','Inferior vena cava','Onderste holle ader'],['vessels','vena cava superior','Superior vena cava','Bovenste holle ader']]
+  },
+  {
+    id:'quiz', en:'learn/anatomy-quiz/', nl:'nl/anatomie/quiz/', title:{en:'Free anatomy quizzes and flashcards',nl:'Gratis anatomiequiz en flashcards'},
+    desc:{en:'Practise anatomy with interactive identification questions, flashcards and review tools. Study at your own pace with Vesalio.',nl:'Oefen anatomie met interactieve identificatievragen, flashcards en herhaling. Studeer op je eigen tempo met Vesalio.'},
+    intro:{en:'Active recall is a practical way to study anatomical names. Begin by exploring a region in 3D, then test yourself with questions and return to the structures you found difficult.',nl:'Actieve herinnering is een praktische manier om anatomische namen te oefenen. Verken eerst een regio in 3D, test jezelf vervolgens met vragen en herhaal de structuren die je moeilijk vond.'},
+    steps:{en:['Choose a body system or study region.','Inspect its structures in the atlas.','Open Quiz or Flashcards from the study menu.','Review missed questions and repeat your practice on a later day.'],nl:['Kies een lichaamsstelsel of studieregio.','Bekijk de structuren in de atlas.','Open Quiz of Flashcards in het studiemenu.','Herhaal gemiste vragen en oefen opnieuw op een latere dag.']},
+    examples:[]
+  },
+  {
+    id:'sections', en:'learn/anatomy-sections/', nl:'nl/anatomie/doorsneden/', title:{en:'Interactive anatomical sections in 3D',nl:'Interactieve anatomische doorsneden in 3D'},
+    desc:{en:'Explore axial, sagittal and coronal anatomy using an interactive 3D clipping plane. Study spatial relationships from different views.',nl:'Verken axiale, sagittale en frontale anatomie met een interactief 3D-snedevlak. Bestudeer ruimtelijke relaties vanuit verschillende aanzichten.'},
+    intro:{en:'An anatomical section helps you view structures inside the body from a different orientation. Vesalio offers an adjustable geometric clipping plane and separate study imagery where available. The clipping plane creates an open model cut, not a medical scan.',nl:'Een anatomische doorsnede helpt je structuren in het lichaam vanuit een andere richting te bekijken. Vesalio biedt een verstelbaar geometrisch snedevlak en afzonderlijk studiemateriaal waar beschikbaar. Het snedevlak toont een open modelsnede, geen medische scan.'},
+    steps:{en:['Open the 3D viewer and enable the desired systems.','Choose an axial, sagittal or coronal section.','Move the section position and reverse the visible side as needed.','Reset the section before continuing with a new study view.'],nl:['Open de 3D-viewer en schakel de gewenste lagen in.','Kies een axiale, sagittale of frontale doorsnede.','Verplaats de snede en keer zo nodig de zichtbare zijde om.','Herstel de doorsnede voordat je verdergaat met een nieuw studieaanzicht.']},
+    examples:[]
+  }
+];
+
+function canonicalAddress(raw) {
+  const url = new URL(raw || DEFAULT_CANONICAL);
+  if (url.protocol !== 'https:' || url.username || url.password || url.search || url.hash) throw new Error('Invalid SITE_CANONICAL');
+  return url.href.endsWith('/') ? url.href : url.href + '/';
+}
+
+function structureLinks(root, topic, lang, canonical) {
+  const result = [];
+  for (const [layer, name, en, nl] of topic.examples) {
+    let list = [];
+    try { list = JSON.parse(fs.readFileSync(path.join(root,'data',layer+'.json'),'utf8')).structures ?? []; } catch {}
+    const normalize = s => String(s).toLowerCase().replace(/\b(dexter|dextra|sinister|sinistra|dextrum|sinistrum)\b/g,'').replace(/[^a-z0-9]+/g,' ').trim();
+    const found = list.find(s => normalize(s.latin) === normalize(name)) ?? list.find(s => [s.latin,...(s.dutchSynonyms ?? [])].some(v=>normalize(v)===normalize(name)));
+    const u = new URL(canonical);
+    if (found) u.searchParams.set('structure',found.id);
+    u.searchParams.set('q',name);
+    result.push('<li><a href="'+escape(u.href)+'">'+escape(lang==='nl'?nl:en)+'</a> <span lang="la">'+escape(name)+'</span></li>');
+  }
+  return result.length ? '<h2>'+(lang==='nl'?'Open een structuur in 3D':'Open a structure in 3D')+'</h2><ul class="structure-links">'+result.join('')+'</ul>' : '';
+}
+
+const CSS = 'html{color-scheme:light dark;font:16px/1.65 system-ui,sans-serif;background:#f6f7f8;color:#18242b}body{max-width:900px;margin:auto;padding:24px clamp(18px,4vw,48px) 48px}header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:1px solid #c3ced1;padding-bottom:18px}header img{width:32px;height:32px;vertical-align:middle}a{color:#006d71;text-underline-offset:3px}a:focus-visible{outline:2px solid currentColor;outline-offset:3px}main{max-width:760px;margin:34px 0}h1{font-size:clamp(2rem,4vw,3rem);line-height:1.13;letter-spacing:-.02em}h2{font-size:1.35rem;margin-top:30px}p,li{max-width:72ch}.cta{display:inline-block;background:#08696c;color:#fff;padding:12px 20px;font-weight:650;text-decoration:none;border-radius:10px}.structure-links{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px 20px;list-style:none;padding:0}.structure-links li{border:1px solid #b9c9cc;padding:10px 12px;border-radius:9px}.structure-links span{display:block;font-size:.85rem;opacity:.8}nav ul{display:flex;flex-wrap:wrap;list-style:none;gap:10px 18px;padding:0}footer{border-top:1px solid #c3ced1;padding-top:18px;font-size:.9rem}@media(prefers-color-scheme:dark){html{background:#151e24;color:#eef3f3}a{color:#7edade}.cta{background:#146b6d;color:#fff}.structure-links li,header,footer{border-color:#435259}}';
+
+export function prepareSeo(root, rawCanonical = process.env.SITE_CANONICAL) {
+  const canonical = canonicalAddress(rawCanonical);
+  const href = rel => new URL(rel,canonical).href;
+  const nav = lang => topics.map(t=>'<li><a href="'+href(t[lang])+'">'+escape(t.title[lang])+'</a></li>').join('');
+  const disclaimer = {en:'Educational use only. Models and associated anatomy data may be simplified or incomplete; use your course materials for assessment and never use this atlas for diagnosis.',nl:'Alleen voor onderwijs. Modellen en anatomische gegevens kunnen vereenvoudigd of onvolledig zijn; gebruik je cursus voor toetsing en gebruik deze atlas nooit voor diagnose.'};
+  const pageMeta = (title,desc,url,lang) => '<title>'+escape(title)+'</title>\n<meta name="description" content="'+escape(desc)+'">\n<link rel="canonical" href="'+escape(url)+'">\n<meta name="robots" content="index, follow, max-image-preview:large">\n<meta property="og:type" content="website">\n<meta property="og:title" content="'+escape(title)+'">\n<meta property="og:description" content="'+escape(desc)+'">\n<meta property="og:url" content="'+escape(url)+'">\n<meta property="og:site_name" content="Vesalio">\n<meta property="og:locale" content="'+(lang==='nl'?'nl_BE':'en_US')+'">\n<meta property="og:image" content="'+href('icon-512.png')+'">\n<meta name="twitter:card" content="summary">\n<meta name="twitter:title" content="'+escape(title)+'">\n<meta name="twitter:description" content="'+escape(desc)+'">';
+  for (const topic of topics) for (const lang of ['en','nl']) {
+    const isNl = lang==='nl', url=href(topic[lang]), title=topic.title[lang]+' | '+BRAND, desc=topic.desc[lang];
+    const alternate = '<link rel="alternate" hreflang="en" href="'+href(topic.en)+'"><link rel="alternate" hreflang="nl" href="'+href(topic.nl)+'"><link rel="alternate" hreflang="x-default" href="'+href(topic.en)+'">';
+    const schema = {'@context':'https://schema.org','@type':'WebPage',name:topic.title[lang],description:desc,url,inLanguage:lang,isPartOf:{'@type':'WebSite',name:BRAND,url:canonical}};
+    const page = '<!doctype html><html lang="'+lang+'"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'+pageMeta(title,desc,url,lang)+alternate+'<link rel="icon" href="'+href('favicon.svg')+'" type="image/svg+xml"><style>'+CSS+'</style><script type="application/ld+json">'+json(schema)+'</script></head><body><header><a href="'+canonical+'"><img src="'+href('favicon.svg')+'" alt=""> <strong>Vesalio</strong></a><a href="'+href(topic[isNl?'en':'nl'])+'" lang="'+(isNl?'en':'nl')+'">'+(isNl?'English':'Nederlands')+'</a></header><main><h1>'+escape(topic.title[lang])+'</h1><p>'+escape(topic.intro[lang])+'</p><p><a class="cta" href="'+canonical+'">'+(isNl?'Open gratis 3D-atlas':'Open free 3D atlas')+'</a></p><h2>'+(isNl?'Zo gebruik je Vesalio':'How to study with Vesalio')+'</h2><ol>'+topic.steps[lang].map(x=>'<li>'+escape(x)+'</li>').join('')+'</ol>'+structureLinks(root,topic,lang,canonical)+'<h2>'+(isNl?'Meer anatomie bestuderen':'Explore more anatomy')+'</h2><nav aria-label="'+(isNl?'Studieonderwerpen':'Study topics')+'"><ul>'+nav(lang)+'</ul></nav></main><footer><p>'+escape(disclaimer[lang])+'</p><p>'+(isNl?'Gebouwd met anatomische datasets waaronder Z-Anatomy en BodyParts3D. Zie de credits en licenties in de atlas.':'Built with anatomy datasets including Z-Anatomy and BodyParts3D. See credits and licenses in the atlas.')+'</p><a href="'+canonical+'">Vesalio 3D</a></footer></body></html>';
+    const dir=path.join(root,topic[lang]);fs.mkdirSync(dir,{recursive:true});fs.writeFileSync(path.join(dir,'index.html'),page);
+  }
+  const mainDesc='Vesalio is a free interactive 3D human anatomy atlas. Explore bones, muscles, nerves and organs, study anatomy with quizzes and flashcards, and learn in English or Dutch.';
+  let html=fs.readFileSync(path.join(root,'index.html'),'utf8').replace(/\s*<!-- vesalio-seo:start -->[\s\S]*?<!-- vesalio-seo:end -->/g,'').replace(/<title>[^<]*<\/title>/,'');
+  const schema={'@context':'https://schema.org','@type':'WebApplication',name:BRAND,url:canonical,description:mainDesc,applicationCategory:'EducationalApplication',operatingSystem:'Web browser',offers:{'@type':'Offer',price:0,priceCurrency:'EUR'},inLanguage:['en','nl']};
+  html=html.replace('</head>','<!-- vesalio-seo:start -->\n'+pageMeta('Vesalio – Free 3D Human Anatomy Atlas, Quizzes & Flashcards',mainDesc,canonical,'en')+'\n<script type="application/ld+json">'+json(schema)+'</script>\n<!-- vesalio-seo:end -->\n</head>');
+  html=html.replace(/<html lang="nl"/, '<html lang="en"');
+  html=html.replace(/<div id="root">[\s\S]*?<\/div>/,'<div id="root"><main style="max-width:760px;margin:48px auto;padding:24px;font:16px/1.6 system-ui,sans-serif;color:inherit"><h1>Vesalio – Free 3D anatomy atlas</h1><p>'+escape(mainDesc)+'</p><p>Loading interactive anatomy…</p><nav aria-label="Anatomy study guides"><p><a href="'+href('learn/')+'">English anatomy study guide</a> · <a href="'+href('nl/anatomie/')+'">Nederlandse anatomiegids</a></p><ul>'+nav('en')+'</ul></nav><noscript><p>JavaScript and WebGL are needed for the 3D viewer. The study guides work without JavaScript.</p></noscript></main></div>');
+  fs.writeFileSync(path.join(root,'index.html'),html);
+  const urls=[canonical,...topics.flatMap(t=>[href(t.en),href(t.nl)])];
+  fs.writeFileSync(path.join(root,'sitemap.xml'),'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+urls.map(u=>'<url><loc>'+escape(u)+'</loc></url>').join('\n')+'</urlset>\n');
+  fs.writeFileSync(path.join(root,'robots.txt'),'User-agent: *\nAllow: /\nSitemap: '+href('sitemap.xml')+'\n');
+  console.log('SEO: generated '+urls.length+' canonical URLs for '+canonical);
+}
