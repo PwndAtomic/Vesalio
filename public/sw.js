@@ -7,21 +7,51 @@
 // The models may be hosted on another address than the page (base in models/manifest.json, see MODEL_BASE in scripts/web-prepare.mjs). Then the models are fetched from there and
 // stored under that address; a copy stored under the old address is removed. Only the address in the list is handled: other addresses are left alone.
 // The start page: the network first, but when it takes longer than 1.5 s the copy of this build is used (the network answer still updates the cache).
-// The version file, the model list and this file always come from the network.
+// The version file and this file always come from the network.
+// The model list (models/manifest.json) comes from the network too, but the last good one is kept in its own cache (vesalio-manifest-v1): when the network is not there, or does not answer within 4 seconds,
+// that copy is used. Without it a start with no connection would not know the fingerprints or the model host (base), and the stored models could not be found.
+// A list that could not be loaded is not remembered for ever (20 seconds), a good one for 10 minutes, and only a list that came from the network is used to clean the model cache.
+// A model is only stored when it really is one: a page of a captive portal or an error page that comes back with status 200 would otherwise sit in the cache under the fingerprint of the model and break it until the cache is cleared.
 const BUILD = new URL(self.location.href).searchParams.get('b') || 'dev';
 const CACHE = 'vesalio-' + BUILD;
 const MODELS = 'vesalio-models-v2';
 const LEGACY_MODELS = 'vesalio-models-'; // the old caches, one per fingerprint of all models: removed
+const MANIFEST = 'vesalio-manifest-v1'; // the last model list that came from the network
 const SLOW_MS = 1500;
+const MANIFEST_MS = 4000; // a model list that takes longer than this is replaced by the stored copy
+const FRESH_MS = 10 * 60 * 1000, RETRY_MS = 20 * 1000;
+const manifestUrl = () => new URL('models/manifest.json', self.registration.scope).href;
 
-let manifestPromise = null;
-/** The model list of this deployment: per-model fingerprints (revs), the old single fingerprint (rev) as a fallback, and the address of the model host (base, empty = next to the page). */
+/** The model list: from the network (and stored when it is good), otherwise the stored copy. { res, live } or null when there is neither. */
+const manifestResponse = async () => {
+  const cache = await caches.open(MANIFEST);
+  const key = manifestUrl();
+  let timer;
+  try {
+    const ctl = typeof AbortController === 'function' ? new AbortController() : null;
+    const slow = new Promise((_, reject) => { timer = setTimeout(() => { if (ctl) ctl.abort(); reject(new Error('slow')); }, MANIFEST_MS); });
+    const res = await Promise.race([fetch(key, ctl ? { cache: 'no-store', signal: ctl.signal } : { cache: 'no-store' }), slow]);
+    if (res.ok && res.status === 200) {
+      try { await cache.put(key, res.clone()); } catch { /* not cacheable */ }
+      return { res, live: true };
+    }
+  } catch { /* offline, or too slow */ } finally { clearTimeout(timer); }
+  const hit = await cache.match(key);
+  return hit ? { res: hit, live: false } : null;
+};
+
+let manifestPromise = null, manifestAt = 0, manifestLive = false;
+/** The model list of this deployment: per-model fingerprints (revs), the old single fingerprint (rev) as a fallback, the address of the model host (base, empty = next to the page) and whether it came from the network (live). */
 const manifest = () => {
-  if (!manifestPromise) {
-    manifestPromise = fetch(new URL('models/manifest.json', self.registration.scope).href, { cache: 'no-store' })
-      .then((r) => (r.ok ? r.json() : {}))
-      .then((j) => ({ revs: j && j.revs && typeof j.revs === 'object' ? j.revs : {}, rev: String((j && j.rev) || ''), base: j && typeof j.base === 'string' ? j.base : '' }))
-      .catch(() => ({ revs: {}, rev: '', base: '' }));
+  if (!manifestPromise || Date.now() - manifestAt > (manifestLive ? FRESH_MS : RETRY_MS)) {
+    manifestAt = Date.now(); manifestLive = false;
+    manifestPromise = manifestResponse()
+      .then(async (r) => {
+        const j = r ? await r.res.json().catch(() => ({})) : {};
+        manifestLive = !!r && r.live;
+        return { revs: j && j.revs && typeof j.revs === 'object' ? j.revs : {}, rev: String((j && j.rev) || ''), base: j && typeof j.base === 'string' ? j.base : '', live: manifestLive };
+      })
+      .catch(() => ({ revs: {}, rev: '', base: '', live: false }));
   }
   return manifestPromise;
 };
@@ -40,12 +70,12 @@ self.addEventListener('install', () => { self.skipWaiting(); });
 self.addEventListener('activate', (event) => {
   event.waitUntil((async () => {
     for (const k of await caches.keys()) {
-      if (k === MODELS) continue;
+      if (k === MODELS || k === MANIFEST) continue;
       if (k.startsWith(LEGACY_MODELS) || (k.startsWith('vesalio-') && k !== CACHE)) await caches.delete(k);
     }
-    // models that changed, are gone from the list or are stored under another address are removed; the others stay
+    // models that changed, are gone from the list or are stored under another address are removed; the others stay (only by a list that came from the network)
     const m = await manifest();
-    if (Object.keys(m.revs).length > 0) {
+    if (m.live && Object.keys(m.revs).length > 0) {
       const mc = await caches.open(MODELS);
       const origin = originOf(m);
       for (const req of await mc.keys()) {
@@ -60,6 +90,24 @@ self.addEventListener('activate', (event) => {
 
 const put = (cache, req, res) => { try { cache.put(req, res).catch(() => undefined); } catch { /* not cacheable */ } };
 
+/** Is this answer a model file? Not when it is a web page or JSON, and not when a binary glTF file does not start with the letters glTF. When it cannot be told, yes. */
+const looksLikeModel = async (res) => {
+  try {
+    const type = (res.headers && typeof res.headers.get === 'function' && res.headers.get('content-type')) || '';
+    if (/text\/html|application\/json/i.test(type)) return false;
+    const body = res.body;
+    if (body && typeof body.getReader === 'function') {
+      const reader = body.getReader();
+      const { value } = await reader.read();
+      try { reader.cancel(); } catch { /* done */ }
+      if (value && value.length >= 4) return value[0] === 0x67 && value[1] === 0x6c && value[2] === 0x54 && value[3] === 0x46;
+    }
+  } catch { /* cannot tell: keep it */ }
+  return true;
+};
+/** Stores a model answer under its key, after it has been checked; the page gets the answer at once. */
+const putModel = (cache, key, res) => { const copy = res.clone(); looksLikeModel(res.clone()).then((ok) => { if (ok) put(cache, key, copy); }).catch(() => undefined); };
+
 self.addEventListener('fetch', (event) => {
   const req = event.request;
   if (req.method !== 'GET' || req.headers.has('range')) return;
@@ -69,6 +117,12 @@ self.addEventListener('fetch', (event) => {
   if (!sameOrigin && !isModel) return;
   const never = url.pathname.endsWith('/version.json') || url.pathname.endsWith('/sw.js') || url.pathname.endsWith('/models/manifest.json');
   const fresh = req.mode === 'navigate' || never || url.pathname.endsWith('/index.html');
+
+  // the model list: from the network, or from the copy of the last good one
+  if (sameOrigin && url.pathname.endsWith('/models/manifest.json')) {
+    event.respondWith((async () => { const r = await manifestResponse(); if (r) return r.res; throw new Error('offline'); })());
+    return;
+  }
 
   event.respondWith((async () => {
     if (isModel) {
@@ -81,7 +135,7 @@ self.addEventListener('fetch', (event) => {
         const hit = await mc.match(key);
         if (hit) return hit;
         const res = await fetch(req);
-        if (res.ok && res.status === 200) put(mc, key, res.clone());
+        if (res.ok && res.status === 200) putModel(mc, key, res);
         return res;
       }
       // no fingerprint known (offline, or a model that is not in the list): a stored copy is used, otherwise the network

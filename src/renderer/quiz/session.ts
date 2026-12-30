@@ -28,6 +28,11 @@ export class QuizSession {
   attempts = 0;
   lastGiven: string | null = null;
   resolved = false;            // the current question has been answered (correctly or revealed)
+  /** Practice: a question that was missed comes back three to five questions later (at most twice). */
+  requeueWrong = false;
+  /** Exam: one try, no hints (the rules of a practical exam, see quiz/exam.ts). */
+  examMode = false;
+  private readonly requeued = new Map<string, number>();
   private qStart = 0;
   readonly startedAt: number;
 
@@ -41,7 +46,10 @@ export class QuizSession {
   get finished(): boolean { return this.index >= this.questions.length; }
   get current(): Question | null { return this.questions[this.index] ?? null; }
   get currentStructure(): Structure | undefined { const q = this.current; return q ? this.lookup.structure(q.structureId) : undefined; }
-  get maxAttempts(): number { return this.current?.kind === 'type' ? MAX_TYPE_ATTEMPTS : 1; }
+  get maxAttempts(): number { return this.current?.kind === 'type' && !this.examMode ? MAX_TYPE_ATTEMPTS : 1; }
+
+  /** Any structure by id, for example the one that was clicked on a "click the named part" question. */
+  structureOf(id: string): Structure | undefined { return this.lookup.structure(id); }
 
   private begin(now: number): void { this.hints = 0; this.attempts = 0; this.lastGiven = null; this.resolved = false; this.qStart = now; }
 
@@ -72,7 +80,17 @@ export class QuizSession {
     this.streak = ok ? this.streak + 1 : 0;
     this.bestStreak = Math.max(this.bestStreak, this.streak);
     this.resolved = true;
+    if (!ok && this.requeueWrong) this.requeue(q);
     return { status: ok ? 'correct' : 'wrong', attemptsLeft: 0, points, correctAnswer: this.correctAnswer() };
+  }
+
+  private requeue(q: Question): void {
+    const key = `${q.structureId}|${q.kind}|${q.attr ?? ''}`;
+    const times = this.requeued.get(key) ?? 0;
+    if (times >= 2) return;
+    this.requeued.set(key, times + 1);
+    const at = Math.min(this.questions.length, this.index + 4 + times * 2);
+    this.questions.splice(at, 0, { ...q, n: this.questions.length });
   }
 
   /** "Type the name". Up to three attempts; the last wrong attempt reveals the answer. */
@@ -83,7 +101,7 @@ export class QuizSession {
     this.lastGiven = input;
     const check = checkAnswer(input, this.lookup.names(s), this.settings.lang);
     if (check.correct) return { ...this.resolve('correct', now, input), check };
-    if (this.attempts >= MAX_TYPE_ATTEMPTS) return { ...this.resolve('wrong', now, input), check };
+    if (this.attempts >= (this.examMode ? 1 : MAX_TYPE_ATTEMPTS)) return { ...this.resolve('wrong', now, input), check };
     return { status: 'retry', check, attemptsLeft: MAX_TYPE_ATTEMPTS - this.attempts, points: 0, correctAnswer: '' };
   }
 
@@ -111,7 +129,7 @@ export class QuizSession {
   /** Next hint (first letter, length, first letter of each word, half of the letters). */
   hint(): Hint | null {
     const q = this.current;
-    if (!q || q.kind === 'choice' || q.kind === 'click' || this.resolved || this.hints >= MAX_HINTS) return null;
+    if (this.examMode || !q || q.kind === 'choice' || q.kind === 'click' || this.resolved || this.hints >= MAX_HINTS) return null;
     this.hints++;
     return buildHint(this.correctAnswer(), this.hints);
   }

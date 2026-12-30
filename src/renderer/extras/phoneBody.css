@@ -10,8 +10,9 @@ html body .app.phone .study .study-label:has(+ .dir-grid) { display: none !impor
 body:has(.app.phone .pcube):not(:has(.modal-backdrop, .fb-back, .ex-menu, .tr3-root, .tr3-dim, .tour-overlay, .rt-pop)) .vs-cam-reset { display: grid !important; }
 @media (orientation: landscape) and (max-height: 520px) { body:has(.app.phone .sheet:not(.quiz)) .vs-cam-reset { display: none !important; } }
 
-/* focus mode keeps the cube and the reset button */
+/* focus mode keeps the cube and the reset button; the idle fade does the same, so a view direction is always one tap away */
 html.vs-focus body .app.phone div.pcube, html.vs-focus body .vs-cam-reset { opacity: 1 !important; pointer-events: auto !important; }
+html.vs-idle body .app.phone div.pcube, html.vs-idle body .vs-cam-reset { opacity: 1 !important; visibility: visible !important; pointer-events: auto !important; }
 
 /* the selection card: the actions (Isolate, Region, Hide, Info) are always there, no arrow */
 html body .app.phone .peek:not([data-vs-open]) .peek-actions, html body .app.phone .peek .peek-actions { display: flex !important; }

@@ -1,12 +1,19 @@
 /* THE REFINE PASS (1.8.7). One sheet, loaded after calm.css and controls.css, that makes the interface more consistent without changing what it does:
+   0. TOKENS: one set of sizes, corners, spaces and icon sizes (--ui-*), built on the --vs-* tokens of calm.css, so the two sheets no longer disagree.
    1. TYPE SCALE: five sizes (12, 13, 14, 16, 18 px) and one hierarchy for titles, labels and quiet text.
-   2. TOOLBARS: the title bar buttons and the floating toolbar share one size (32 px), one icon size (18 px), one hover and one active state.
+   2. TOOLBARS: the title bar buttons and the floating toolbar share one size (32 px, 44 px on a touch screen), one icon size (18 px), one hover and one active state.
    3. COLOUR: fewer decorative accent colours; tags and badges are neutral. The accent stays for the primary button, the selected item and the focus ring.
    4. SIDE PANELS: sections separated by one hairline, clear main level and sub level (layers, regions).
-   5. INFO PANEL: name, one meta line and the description first; origin, insertion and the rest below; details stay folded.
+   5. INFO PANEL: name, one meta line and the description first; origin, insertion and the rest below; every detail is a folded row with a short preview.
    6. DIALOGS: one shared design for settings, shortcuts, confirmation and the first-run dialog.
-   7. MINIMAL WORKSPACE: class ws-min on the html element (extras/minimalMode.ts) shows only the 3D view, the search and a small toolbar. */
+   7. MINIMAL WORKSPACE: class ws-min on the html element (extras/minimalMode.ts) shows only the 3D view, the search and a small toolbar.
+   8. EXPLANATION: the card under a wrong quiz answer (quiz/ExplainCard.tsx).
+   9. TOUCH: bigger targets on a touch screen (not on the phone layout, which has its own sheets).
+  12. SETS: packages, my sets, objectives, cases and the exam summary (sets/SetsPanel.tsx, sets/CasePlayer.tsx).
+  11. PROGRESS: the Voortgang tab and the practice round (quiz/QuizOverview.tsx, quiz/PracticeRound.tsx).
+  10. STATUS: the chip that says why the model looks incomplete, and the banner for a lost 3D context (extras/filterChip.ts, extras/contextRecovery.ts). */
 
+/* 0 ---- tokens */
 :root {
   --ui-fs-xs: 12px;
   --ui-fs-sm: 13px;
@@ -15,12 +22,21 @@
   --ui-fs-xl: 18px;
   --ui-control: 32px;
   --ui-icon: 18px;
-  --ui-gap: 8px;
+  --ui-icon-sm: 16px;
+  --ui-space-1: 4px;
+  --ui-space-2: 8px;
+  --ui-space-3: 12px;
+  --ui-space-4: 16px;
+  --ui-space-5: 24px;
+  --ui-gap: var(--ui-space-2);
+  --ui-radius-sm: var(--vs-radius-sm, 6px);
+  --ui-radius-md: var(--vs-radius-lg, 10px);
+  --ui-radius-lg: var(--vs-radius-xl, 12px);
 }
 
 /* 1 ---- type scale */
 html .modal h3 { font-size: var(--ui-fs-xl); font-weight: 600; line-height: 1.3; margin: 0; }
-html .modal h4 { font-size: var(--ui-fs-xs); font-weight: 600; line-height: 1.3; margin: 20px 0 8px; }
+html .modal h4 { font-size: var(--ui-fs-xs); font-weight: 600; line-height: 1.3; margin: 20px 0 8px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted, #999); }
 html .info-panel .latin-name { font-size: var(--ui-fs-xl); font-weight: 600; line-height: 1.25; margin: 0; }
 html .info-panel .dutch-name.secondary { font-size: var(--ui-fs-md); font-weight: 500; line-height: 1.3; margin: 2px 0 0; color: var(--muted, #999); }
 html .info-panel .info-meta, html .layer-meta, html .pop-sub, html .muted.small, html .info-source { font-size: var(--ui-fs-xs); line-height: 1.4; }
@@ -33,7 +49,7 @@ html .chip { font-size: var(--ui-fs-sm); }
 /* 2 ---- toolbars: one size, one icon size, one hover, one active state */
 html .titlebar .icon-btn, html .float-toolbar .ft-btn {
   box-sizing: border-box; width: var(--ui-control); height: var(--ui-control); min-width: var(--ui-control); padding: 0;
-  display: inline-flex; align-items: center; justify-content: center; border: 0; border-radius: var(--vs-radius-lg, 8px);
+  display: inline-flex; align-items: center; justify-content: center; border: 0; border-radius: var(--ui-radius-md);
   background: transparent; color: var(--text, inherit); cursor: pointer;
 }
 html .titlebar .icon-btn.text { width: auto; padding: 0 12px; font-size: var(--ui-fs-sm); font-weight: 600; }
@@ -66,12 +82,20 @@ html .left-panel .region { margin-left: 12px; }
 html .left-panel .structure-list:not(.flat) { margin-left: 28px; padding-left: 8px; border-left: 1px solid var(--line, rgba(127, 127, 127, .3)); }
 html .left-panel .structure-list .tree-btn { font-size: var(--ui-fs-sm); }
 
-/* 5 ---- info panel: the key information first */
+/* 5 ---- info panel: the key information first, every detail a folded row */
 html .info-panel #info-tabpanel { display: flex; flex-direction: column; }
 html .info-panel #info-tabpanel > .info-meta { order: 0; }
 html .info-panel #info-tabpanel > .info-desc { order: 1; }
 html .info-panel #info-tabpanel > .field { order: 2; padding-block: 8px; }
 html .info-panel #info-tabpanel > details.info-more { order: 3; }
+html .info-panel #info-tabpanel > .info-name-edit { order: 4; margin-top: var(--ui-space-3); }
+html .info-panel .clamp-3 { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+html .info-panel .info-toggle { margin-top: var(--ui-space-1); font-size: var(--ui-fs-xs); }
+html .info-panel details.info-row + details.info-row { margin-top: 0; }
+html .info-panel details.info-row > summary > span:first-child { flex: 1; min-width: 0; }
+html .info-panel details.info-row > summary .info-preview { flex: 0 1 55%; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: right; font-weight: 400; }
+html .info-panel details.info-row > summary::after { flex: none; margin-left: var(--ui-space-2); }
+html .info-panel details.info-row > .field-body { padding-bottom: var(--ui-space-2); }
 
 /* 6 ---- dialogs: one design */
 html .modal:not(.onboarding) { box-sizing: border-box; width: min(520px, calc(100vw - 32px)); max-height: min(86vh, 760px); overflow: auto; padding: 20px 24px; }
@@ -89,3 +113,56 @@ html.ws-min .app:not(.phone) .body > :not(.stage) { display: none !important; }
 html.ws-min .app:not(.phone) :is(.info-panel, .info-wrap, .tools-wrap) { display: none !important; }
 html.ws-min .app:not(.phone) .titlebar .titlebar-inner > :is(.icon-btn, .lab-wrap) { display: none !important; }
 html.ws-min .app:not(.phone) .float-toolbar :is(.ft-panel, .ft-sep) { display: none !important; }
+
+/* 8 ---- the explanation under a wrong quiz answer */
+html .explain { margin-top: var(--ui-space-3); padding-top: var(--ui-space-3); border-top: 1px solid var(--line, rgba(127, 127, 127, .3)); font-size: var(--ui-fs-md); line-height: 1.5; text-align: left; }
+html .explain p { margin: var(--ui-space-1) 0; }
+html .explain .field { padding-block: var(--ui-space-2); }
+html .explain .field-body { white-space: pre-line; }
+
+/* 9 ---- touch: bigger targets (the phone layout has its own sheets and keeps them) */
+@media (pointer: coarse) {
+  :root { --ui-control: 44px; }
+  html .app:not(.phone) :is(.chip, [role="tab"], .tree-btn, details.info-more > summary, .settings-tabs button) { min-height: 44px; }
+}
+
+/* 10 ---- status chip and recovery banner */
+html .vs-filter-chip { position: absolute; top: var(--ui-space-3); left: 50%; transform: translateX(-50%); z-index: 20; display: inline-flex; align-items: center; gap: var(--ui-space-2); padding: var(--ui-space-1) var(--ui-space-1) var(--ui-space-1) var(--ui-space-3); border-radius: 999px; background: var(--bg, #22252a); color: var(--text, #fff); border: 1px solid var(--line, rgba(127, 127, 127, .3)); font-size: var(--ui-fs-sm); box-shadow: 0 2px 8px rgba(0, 0, 0, .25); }
+html .vs-filter-chip[hidden] { display: none; }
+html .vs-ctx-banner { position: fixed; left: 50%; top: var(--ui-space-4); transform: translateX(-50%); z-index: 2700; display: flex; align-items: center; gap: var(--ui-space-3); max-width: min(480px, calc(100vw - 24px)); padding: var(--ui-space-3) var(--ui-space-4); border-radius: var(--ui-radius-lg); background: var(--bg, #22252a); color: var(--text, #fff); border: 1px solid var(--line, rgba(127, 127, 127, .3)); font-size: var(--ui-fs-md); box-shadow: 0 6px 24px rgba(0, 0, 0, .35); }
+
+/* 11 ---- progress overview and practice round */
+html .practice-round { display: flex; align-items: center; justify-content: space-between; gap: var(--ui-space-3); margin-bottom: var(--ui-space-4); padding-bottom: var(--ui-space-3); border-bottom: 1px solid var(--line, rgba(127, 127, 127, .3)); }
+html .ov { display: flex; flex-direction: column; gap: var(--ui-space-4); }
+html .ov h4 { margin: 0 0 var(--ui-space-2); }
+html .ov-row { display: grid; gap: var(--ui-space-1); padding: var(--ui-space-2) 0; border-top: 1px solid var(--line, rgba(127, 127, 127, .3)); }
+html .ov-row-head { display: flex; justify-content: space-between; gap: var(--ui-space-2); }
+html .ov-bar { display: flex; height: 8px; border-radius: 4px; overflow: hidden; background: color-mix(in srgb, var(--text, #fff) 10%, transparent); }
+html .ov-bar i { display: block; height: 100%; }
+html .ov-bar .stable { background: var(--accent, #59d2e0); }
+html .ov-bar .learning { background: color-mix(in srgb, var(--accent, #59d2e0) 45%, transparent); }
+html .ov-weak { display: flex; align-items: center; justify-content: space-between; gap: var(--ui-space-2); padding: var(--ui-space-1) 0; }
+html .ov-weak > span:first-child { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+html .ov-days { display: flex; align-items: flex-end; gap: 2px; height: 48px; }
+html .ov-days i { display: block; flex: 1; border-radius: 2px; background: color-mix(in srgb, var(--accent, #59d2e0) 55%, transparent); }
+html .ov-days i.today { background: var(--accent, #59d2e0); }
+
+/* 12 ---- sets, cases and the exam summary */
+html .sets { display: flex; flex-direction: column; gap: var(--ui-space-4); }
+html .sets h4 { margin: 0 0 var(--ui-space-2); }
+html .set-exam { display: flex; flex-wrap: wrap; gap: var(--ui-space-3); }
+html .set-exam label { display: flex; flex-direction: column; gap: var(--ui-space-1); font-size: var(--ui-fs-xs); color: var(--muted, #999); }
+html .set-pkg { margin-top: 0; }
+html .set-pkg > summary { justify-content: space-between; }
+html .set-pkg > summary > span:first-child { flex: 1; min-width: 0; }
+html .set-stage, html .set-case { display: flex; align-items: center; justify-content: space-between; gap: var(--ui-space-2); padding: var(--ui-space-1) 0; }
+html .set-item { padding: var(--ui-space-2) 0; border-top: 1px solid var(--line, rgba(127, 127, 127, .3)); }
+html .set-head { display: flex; flex-direction: column; gap: 2px; }
+html .set-title { background: none; border: 0; padding: 0; color: inherit; text-align: left; cursor: pointer; font: inherit; }
+html .set-obj { display: flex; flex-direction: column; align-items: flex-start; gap: var(--ui-space-1); padding: var(--ui-space-2) 0; border-top: 1px solid var(--line, rgba(127, 127, 127, .3)); }
+html .set-pending { display: flex; flex-direction: column; gap: var(--ui-space-1); padding: var(--ui-space-3); margin: var(--ui-space-2) 0; border: 1px solid var(--accent, #59d2e0); border-radius: var(--ui-radius-md); }
+html .set-import { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ui-space-2); margin-top: var(--ui-space-2); }
+html .set-import input[type="text"] { flex: 1 1 160px; min-width: 0; }
+html .case-head { display: flex; align-items: center; justify-content: space-between; gap: var(--ui-space-2); }
+html .exam-summary { display: flex; flex-direction: column; gap: 2px; padding: var(--ui-space-3); margin-bottom: var(--ui-space-3); border-radius: var(--ui-radius-md); border: 1px solid var(--line, rgba(127, 127, 127, .3)); }
+html .exam-summary.pass { border-color: var(--accent, #59d2e0); }

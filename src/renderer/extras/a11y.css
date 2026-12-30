@@ -2,6 +2,16 @@
 .ex18-sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 .stage canvas:focus-visible { outline: 3px solid #59d2e0; outline-offset: -3px; }
 
+/* a visible focus ring on every control in the normal mode (low specificity: a sheet that sets its own ring still wins; the high-contrast mode below has a thicker one) */
+:where(button, [role="tab"], [role="option"], [role="menuitem"], a[href], input, select, textarea, summary, [tabindex]:not([tabindex="-1"])):focus-visible {
+  outline: 2px solid var(--accent, #59d2e0);
+  outline-offset: 2px;
+}
+:where(input[type="range"], input[type="checkbox"], input[type="radio"]):focus-visible { outline-offset: 3px; }
+@media (forced-colors: active) {
+  :where(button, [role="tab"], [role="option"], [role="menuitem"], a[href], input, select, textarea, summary, [tabindex]:not([tabindex="-1"])):focus-visible { outline-color: Highlight; }
+}
+
 /* pins on the far side of the model */
 .ex18-pin.behind { opacity: .28; filter: grayscale(.6); }
 .ex18-pin.behind:hover, .ex18-pin.behind:focus-visible { opacity: .95; filter: none; }

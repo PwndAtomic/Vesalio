@@ -8,15 +8,18 @@ import { Icon } from '../ui/States';
 import { promptName } from './names';
 import type { Feedback, QuizSession } from './session';
 import { MAX_HINTS } from './session';
+import { ExplainCard } from './ExplainCard';
 
 interface Props {
   lang: Lang; engine: ViewerEngine; session: QuizSession;
   onProgress: (snap: ActiveSnapshot | null) => void; onFinish: () => void; onQuit: () => void;
+  /** Practical exam: nothing tells right from wrong until the result; the next question comes by itself. */
+  exam?: boolean;
 }
 
 const ATTR_KEY: Record<string, Key> = { origin: 'qOrigin', insertion: 'qInsertion', action: 'qAction', innervation: 'qInnervation' };
 
-export function QuizRun({ lang, engine, session, onProgress, onFinish, onQuit }: Props) {
+export function QuizRun({ lang, engine, session, onProgress, onFinish, onQuit, exam }: Props) {
   const [, force] = useState(0);
   const rerender = () => force((n) => n + 1);
   const [fb, setFb] = useState<Feedback | null>(null);
@@ -33,7 +36,7 @@ export function QuizRun({ lang, engine, session, onProgress, onFinish, onQuit }:
 
   const resolveVisuals = useCallback((f: Feedback, clickedId: string | null) => {
     const target = session.current?.structureId;
-    if (!target) return;
+    if (!target || exam) return;
     play(f.status === 'correct' ? 'good' : 'bad');
     if (f.status === 'correct') engine.quizFeedback(target, 'good');
     else if (f.status === 'wrong') {
@@ -41,16 +44,16 @@ export function QuizRun({ lang, engine, session, onProgress, onFinish, onQuit }:
       if (clickedId && clickedId !== target) engine.quizFeedback(clickedId, 'bad');
       window.setTimeout(() => engine.quizReveal(target), clickedId && clickedId !== target ? 650 : 0);
     }
-  }, [engine, session]);
+  }, [engine, session, exam]);
 
   const handle = useCallback((f: Feedback, clickedId: string | null = null) => {
     setFb(f);
     if (f.status === 'retry') { play('bad'); setShake((n) => n + 1); setInput(''); window.setTimeout(() => inputRef.current?.focus(), 0); return; }
-    if (f.status === 'wrong') setShake((n) => n + 1);
+    if (f.status === 'wrong' && !exam) setShake((n) => n + 1);
     resolveVisuals(f, clickedId);
     onProgress(session.snapshot());
     rerender();
-  }, [onProgress, resolveVisuals, session]);
+  }, [onProgress, resolveVisuals, session, exam]);
 
   // Show the question in 3D whenever it changes.
   useEffect(() => {
@@ -90,7 +93,14 @@ export function QuizRun({ lang, engine, session, onProgress, onFinish, onQuit }:
   }, [session, onProgress, onFinish]);
 
   useEffect(() => {
-    const onKey = (e: KeyboardEvent) => { if (e.key === 'Enter' && session.resolved && !(e.target as HTMLElement).closest('button')) { e.preventDefault(); next(); } };
+    if (!exam || !session.resolved) return;
+    const id = window.setTimeout(() => next(), 400);
+    return () => window.clearTimeout(id);
+  }, [exam, session.resolved, qIndex, next]);
+
+  useEffect(() => {
+    // Enter goes on to the next question, but not while a button or a folded "More" row has the focus (Enter must keep working there).
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Enter' && session.resolved && !(e.target as HTMLElement).closest('button, summary')) { e.preventDefault(); next(); } };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
   }, [next, session]);
@@ -102,17 +112,18 @@ export function QuizRun({ lang, engine, session, onProgress, onFinish, onQuit }:
   const outcomeKey: Key = lastRecord?.outcome === 'skipped' ? 'outSkipped' : lastRecord?.outcome === 'timeout' ? 'timeUp' : 'wrongMsg';
   const shown = promptName(s, session.settings.lang, lang);
   const synonyms = s.dutchSynonyms.filter((x) => x.toLowerCase() !== s.dutch.toLowerCase());
+  const clickedStructure = lastRecord && lastRecord.kind === 'click' && lastRecord.given ? session.structureOf(lastRecord.given) : undefined;
 
   return (
     <div className="quiz-run">
       <div className="quiz-head">
         <span>{t(lang, 'questionWord')} {qIndex + 1} {t(lang, 'ofWord')} {session.total}</span>
-        <span className="quiz-score"><Icon name="star" size={14} /> {t(lang, 'streakWord')} {session.streak} · {t(lang, 'pointsWord')} {session.records.reduce((a, r) => a + r.points, 0)}</span>
+        {exam ? <span className="quiz-score">{lang === 'nl' ? 'Examen' : 'Exam'}</span> : <span className="quiz-score"><Icon name="star" size={14} /> {t(lang, 'streakWord')} {session.streak} · {t(lang, 'pointsWord')} {session.records.reduce((a, r) => a + r.points, 0)}</span>}
       </div>
       <div className="meter" role="progressbar" aria-valuemin={0} aria-valuemax={session.total} aria-valuenow={qIndex}><i style={{ width: `${(100 * qIndex) / session.total}%` }} /></div>
       {timed && <div className="timer" aria-hidden="true"><i style={{ transform: `scaleX(${left})` }} className={left < 0.25 ? 'low' : ''} /></div>}
 
-      <div className={'question-card' + (shake ? ' shake' : '') + (fb?.status === 'correct' ? ' ok' : '') + (fb && fb.status !== 'correct' ? ' bad' : '')} key={qIndex + ':' + shake}>
+      <div className={'question-card' + (!exam && shake ? ' shake' : '') + (!exam && fb?.status === 'correct' ? ' ok' : '') + (!exam && fb && fb.status !== 'correct' ? ' bad' : '')} key={qIndex + ':' + shake}>
         {q.kind === 'type' && <h3>{t(lang, 'typePrompt')}</h3>}
         {q.kind === 'click' && <><h3>{t(lang, 'clickPrompt')}</h3><div className="prompt-name" lang={session.settings.lang === 'dutch' ? 'nl' : 'la'}>{shown}</div></>}
         {q.kind === 'choice' && q.attr && <><h3>{t(lang, ATTR_KEY[q.attr])}</h3><div className="prompt-name">{shown}</div></>}
@@ -138,18 +149,21 @@ export function QuizRun({ lang, engine, session, onProgress, onFinish, onQuit }:
 
         {!resolved && (
           <div className="btn-row">
-            {q.kind === 'type' && <button className="chip" disabled={session.hints >= MAX_HINTS} onClick={() => { const h = session.hint(); if (h) setHint(h.text); }}>{t(lang, 'hintBtn')} ({session.hints}/{MAX_HINTS})</button>}
+            {q.kind === 'type' && !exam && <button className="chip" disabled={session.hints >= MAX_HINTS} onClick={() => { const h = session.hint(); if (h) setHint(h.text); }}>{t(lang, 'hintBtn')} ({session.hints}/{MAX_HINTS})</button>}
             <button className="chip" onClick={() => handle(session.skip(Date.now()))}>{t(lang, 'dontKnow')}</button>
           </div>
         )}
 
-        {done && fb && (
+        {exam && resolved && <div className="fb" role="status" aria-live="polite">{lang === 'nl' ? 'Antwoord vastgelegd' : 'Answer recorded'}</div>}
+
+        {done && fb && !exam && (
           <div className={'fb ' + (fb.status === 'correct' ? 'good' : 'bad')} role="status" aria-live="polite">
             <div className="fb-title"><Icon name={fb.status === 'correct' ? 'check' : 'close'} size={18} /> {fb.status === 'correct' ? `${t(lang, 'correctMsg')} +${fb.points}` : t(lang, outcomeKey)}</div>
             {fb.check?.typo && <div className="sub">{t(lang, 'typoOk')}</div>}
             <div><span className="muted">{t(lang, 'answerWas')}:</span> <strong>{q.kind === 'choice' ? fb.correctAnswer : s.latin}</strong></div>
             {q.kind !== 'choice' && <div><span className="muted">{t(lang, 'preferredTerm')}:</span> <strong>{s.dutch}</strong></div>}
             {q.kind !== 'choice' && synonyms.length > 0 && <div><span className="muted">{t(lang, 'alsoAccepted')}:</span> {synonyms.join(', ')}</div>}
+            {fb.status === 'wrong' && lastRecord && <ExplainCard lang={lang} record={lastRecord} target={s} clicked={clickedStructure} />}
             <button className="primary" autoFocus onClick={next}>{qIndex + 1 >= session.total ? t(lang, 'finishQ') : t(lang, 'nextQ')} ↵</button>
           </div>
         )}

@@ -1,7 +1,8 @@
 // Info panel: what the data knows about the selected structure, with favorites, learned tracker and pronunciation. CALM version: it shows little at first and the rest on request.
-// Three tabs: anatomy (names, one meta line, attachments of a muscle, description), relations (Wikidata data, connections between bones, joints, ligaments, muscles and nerves) and clinical.
-// Behind "More details" (remembered, localStorage osteo.ui.infoMore): innervation, blood supply, articulations, course, Anatomy Standard, mnemonic, the box for the Dutch name. Behind "Source": the model and text sources.
-// Empty fields ("no data") are not shown at all. The header has no title text, only the close button (the panel has an accessible name already).
+// Three tabs: anatomy (names, one meta line, attachments of a muscle, description), relations (Wikidata data, connections between bones, joints, ligaments, muscles and nerves) and clinical (only when there is a note).
+// Progressive: the description is cut to three lines ("More" shows all). Innervation, blood supply, articulations, course, Anatomy Standard and the mnemonic are rows of their own, each folded, with a short preview of what is inside.
+// Every row remembers if it was open (localStorage osteo.ui.info.open). An earlier single choice (osteo.ui.infoMore) is still used as the default for rows that have no choice yet.
+// The box for the Dutch name opens with a button. Behind "Source": the model and text sources. Empty fields ("no data") are not shown at all.
 import { useMemo, useState } from 'react';
 import type { Bootstrap, Settings, Structure } from '../../shared/types';
 import type { Progress } from '../../shared/progressModel';
@@ -39,18 +40,61 @@ interface Props {
 type Tab = 'anatomy' | 'relations' | 'clinical';
 const TABS: readonly Tab[] = ['anatomy', 'relations', 'clinical'];
 const TAB_TEXT = {
-  nl: { anatomy: 'Anatomie', relations: 'Relaties', clinical: 'Kliniek', label: 'Onderdelen van de informatie', more: 'Meer details' },
-  en: { anatomy: 'Anatomy', relations: 'Relations', clinical: 'Clinical', label: 'Parts of the information', more: 'More details' },
+  nl: { anatomy: 'Anatomie', relations: 'Relaties', clinical: 'Kliniek', label: 'Onderdelen van de informatie', more: 'Meer', less: 'Minder', editName: 'Naam aanpassen' },
+  en: { anatomy: 'Anatomy', relations: 'Relations', clinical: 'Clinical', label: 'Parts of the information', more: 'More', less: 'Less', editName: 'Edit name' },
 };
 
-const MORE_KEY = 'osteo.ui.infoMore';
-const readMore = (): boolean => { try { return localStorage.getItem(MORE_KEY) === '1'; } catch { return false; } };
-const writeMore = (v: boolean): void => { try { localStorage.setItem(MORE_KEY, v ? '1' : '0'); } catch { /* storage not available: kept for this session only */ } };
+const OPEN_KEY = 'osteo.ui.info.open';
+const LEGACY_KEY = 'osteo.ui.infoMore';
+const readOpen = (): Record<string, boolean> => {
+  try {
+    const v: unknown = JSON.parse(localStorage.getItem(OPEN_KEY) || '{}');
+    return v && typeof v === 'object' && !Array.isArray(v) ? (v as Record<string, boolean>) : {};
+  } catch { return {}; }
+};
+const writeOpen = (id: string, open: boolean): void => {
+  try { localStorage.setItem(OPEN_KEY, JSON.stringify({ ...readOpen(), [id]: open })); } catch { /* storage not available: kept for this session only */ }
+};
+const initialOpen = (id: string): boolean => {
+  const m = readOpen();
+  if (id in m) return !!m[id];
+  try { return localStorage.getItem(LEGACY_KEY) === '1'; } catch { return false; }
+};
+
+const DESC_LONG = 240;
+const PREVIEW_MAX = 40;
 
 const sideWord = (lang: Lang, s: Structure): string => (s.side === 'midline' ? '' : ` (${t(lang, s.side)})`);
+const preview = (text: string): string => { const x = text.replace(/\s+/g, ' ').trim(); return x.length > PREVIEW_MAX ? x.slice(0, PREVIEW_MAX - 1).trimEnd() + '…' : x; };
 
 function Field({ label, children }: { label: string; children: React.ReactNode }) {
   return <section className="field"><h4>{label}</h4><div className="field-body">{children}</div></section>;
+}
+
+/** One folded row of the "more" information: the label, a short preview while it is folded, and its own remembered open state. */
+function Disclosure({ id, label, preview: pv, children }: { id: string; label: string; preview?: string; children: React.ReactNode }) {
+  const [open, setOpen] = useState<boolean>(() => initialOpen(id));
+  return (
+    <details className="info-more info-row" open={open} onToggle={(e) => {
+      const o = (e.currentTarget as HTMLDetailsElement).open;
+      if (o !== open) { setOpen(o); writeOpen(id, o); }
+    }}>
+      <summary><span>{label}</span>{!open && pv ? <span className="info-preview muted small">{preview(pv)}</span> : null}</summary>
+      <div className="field-body">{children}</div>
+    </details>
+  );
+}
+
+/** The description, cut to three lines when it is long. */
+function Desc({ text, more, less }: { text: string; more: string; less: string }) {
+  const [full, setFull] = useState(false);
+  const long = text.length > DESC_LONG;
+  return (
+    <>
+      <p id="info-desc-text" className={long && !full ? 'clamp-3' : undefined}>{text}</p>
+      {long && <button type="button" className="chip info-toggle" aria-expanded={full} aria-controls="info-desc-text" onClick={() => setFull(!full)}>{full ? less : more}</button>}
+    </>
+  );
 }
 
 /** A box to type the Dutch name; saved on this PC (the model data has Latin names only). */
@@ -76,17 +120,29 @@ function DutchNameEditor({ lang, s }: { lang: Lang; s: Structure }) {
   );
 }
 
+/** The Dutch name box opens only when asked for. */
+function NameEdit({ lang, s, label }: { lang: Lang; s: Structure; label: string }) {
+  const [open, setOpen] = useState(false);
+  return (
+    <>
+      <button type="button" className="chip" aria-expanded={open} aria-controls="dutch-name-form" onClick={() => setOpen(!open)}>{label}</button>
+      {open && <div id="dutch-name-form"><DutchNameEditor lang={lang} s={s} /></div>}
+    </>
+  );
+}
+
 export function InfoPanel({ lang, boot, selectionId, nameDisplay, pronunciation, voicesReady, progress, loading, onToggleFavorite, onToggleLearned, onClose, onPick, onMark, onClearMark }: Props) {
   const index = useMemo(() => new AnatomyIndex(boot), [boot]);
   const asIndex = useMemo(() => buildAsIndex(boot.anatomyStandard), [boot]);
-  // the chosen tab stays when another structure is selected
+  // the chosen tab stays when another structure is selected (unless that structure has no such tab)
   const [tab, setTab] = useState<Tab>('anatomy');
-  const [more, setMore] = useState<boolean>(readMore);
   const tt = lang === 'nl' ? TAB_TEXT.nl : TAB_TEXT.en;
   const s = selectionId ? index.structures.get(selectionId) : undefined;
   const layer = s ? boot.layers.find((l) => l.id === s.layer) : undefined;
   const source = useModelSource(layer);
   const region = s ? index.regions.get(s.region) : undefined;
+  const visibleTabs = TABS.filter((k) => k !== 'clinical' || !!s?.clinicalNote);
+  const activeTab: Tab = visibleTabs.includes(tab) ? tab : 'anatomy';
   // The Latin name is always shown. Below it: the Dutch name (Latin + Dutch), the English name from the Anatomy Standard term lists (Latin + English), or nothing (Latin only).
   const showDutch = !!s && (nameDisplay === 'both' || nameDisplay === 'dutch') && s.dutch !== s.latin;
   const english = s && nameDisplay === 'english' ? (asHitsFor(asIndex, s.latin)[0]?.term.english ?? '') : '';
@@ -94,13 +150,15 @@ export function InfoPanel({ lang, boot, selectionId, nameDisplay, pronunciation,
   const hasStructure = (id: string): boolean => index.structures.has(id);
   const nameOf = (id: string): string => { const x = index.structures.get(id); return x ? x.latin + sideWord(lang, x) : id; };
   const onTabKey = (e: React.KeyboardEvent): void => {
-    if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+    const keys = ['ArrowRight', 'ArrowLeft', 'Home', 'End'];
+    if (!keys.includes(e.key)) return;
     e.preventDefault();
-    const next = TABS[(TABS.indexOf(tab) + (e.key === 'ArrowRight' ? 1 : TABS.length - 1)) % TABS.length];
+    const n = visibleTabs.length;
+    const at = visibleTabs.indexOf(activeTab);
+    const next = e.key === 'Home' ? visibleTabs[0] : e.key === 'End' ? visibleTabs[n - 1] : visibleTabs[(at + (e.key === 'ArrowRight' ? 1 : n - 1)) % n];
     setTab(next);
     document.getElementById('info-tab-' + next)?.focus();
   };
-  const toggleMore = (open: boolean): void => { setMore(open); writeMore(open); };
 
   const asHits = s && boot.anatomyStandard ? asHitsFor(asIndex, s.latin) : [];
   const meta = s ? [layer ? (lang === 'nl' ? layer.dutch : layer.english) : s.layer, s.category, region ? (lang === 'nl' ? region.dutch : region.english) : s.region, s.side === 'midline' ? '' : t(lang, s.side)].filter(Boolean).join(' · ') : '';
@@ -140,13 +198,13 @@ export function InfoPanel({ lang, boot, selectionId, nameDisplay, pronunciation,
           )}
 
           <div className="info-tabs" role="tablist" aria-label={tt.label}>
-            {TABS.map((k) => (
-              <button key={k} type="button" role="tab" id={'info-tab-' + k} aria-selected={tab === k} aria-controls="info-tabpanel" tabIndex={tab === k ? 0 : -1} className="info-tab" onClick={() => setTab(k)} onKeyDown={onTabKey}>{tt[k]}</button>
+            {visibleTabs.map((k) => (
+              <button key={k} type="button" role="tab" id={'info-tab-' + k} aria-selected={activeTab === k} aria-controls="info-tabpanel" tabIndex={activeTab === k ? 0 : -1} className="info-tab" onClick={() => setTab(k)} onKeyDown={onTabKey}>{tt[k]}</button>
             ))}
           </div>
 
-          <div role="tabpanel" id="info-tabpanel" aria-labelledby={'info-tab-' + tab}>
-            {tab === 'anatomy' && (
+          <div role="tabpanel" id="info-tabpanel" aria-labelledby={'info-tab-' + activeTab}>
+            {activeTab === 'anatomy' && (
               <>
                 <p className="info-meta">{meta}</p>
 
@@ -159,47 +217,42 @@ export function InfoPanel({ lang, boot, selectionId, nameDisplay, pronunciation,
                 )}
 
                 <div className="info-desc">
-                  <p>{s.description[lang]}</p>
+                  <Desc text={s.description[lang]} more={tt.more} less={tt.less} />
                   {s.descriptionSource === 'template' && <span className="muted small">{t(lang, 'templateText')}</span>}
                 </div>
 
-                <details className="info-more" open={more} onToggle={(e) => toggleMore((e.currentTarget as HTMLDetailsElement).open)}>
-                  <summary>{tt.more}</summary>
-                  {s.attachments ? (
-                    <>
-                      {s.innervation && <Field label={t(lang, 'innervation')}>{s.innervation}</Field>}
-                      {s.bloodSupply && <Field label={t(lang, 'bloodSupply')}>{s.bloodSupply}</Field>}
-                    </>
-                  ) : (
-                    <>
-                      {s.articulations.length > 0 && <Field label={t(lang, 'articulations')}><ul className="plain-list">{s.articulations.map((a) => <li key={a}>{a}</li>)}</ul></Field>}
-                      {s.course && <Field label={t(lang, 'course')}>{s.course}</Field>}
-                      {s.innervation && <Field label={t(lang, 'innervation')}>{s.innervation}</Field>}
-                      {s.bloodSupply && <Field label={t(lang, 'bloodSupply')}>{s.bloodSupply}</Field>}
-                    </>
-                  )}
-                  {boot.anatomyStandard && asHits.length > 0 && (
-                    <Field label="Anatomy Standard">
-                      {asHits.map((h) => (
-                        <div key={h.page.url} className="as-hit">
-                          <strong>{h.page.title}</strong>{h.section.bodyPart ? <span className="tag">{BODY_PARTS.find((p) => p.id === h.section.bodyPart)?.[lang === 'nl' ? 'dutch' : 'english'] ?? h.section.bodyPart}</span> : null}
-                          {h.section.caption && <p className="muted small">{h.section.caption}</p>}
-                          <p><span lang="la">{h.term.latin}</span> – {h.term.english}</p>
-                          {h.section.terms.length > 1 && <div className="chips-row">{h.section.terms.filter((x) => x !== h.term).slice(0, 8).map((x) => <span key={x.latin} className="tag" title={x.english}>{x.latin}</span>)}</div>}
-                        </div>
-                      ))}
-                      <span className="muted small">{boot.anatomyStandard.source.attribution}</span>
-                    </Field>
-                  )}
-                  {s.mnemonic && <Field label={t(lang, 'mnemonic')}><p>{s.mnemonic}{s.mnemonicLanguage ? <span className="muted small"> [{s.mnemonicLanguage}]</span> : null}</p></Field>}
-                  <DutchNameEditor lang={lang} s={s} key={s.id} />
+                {!s.attachments && s.articulations.length > 0 && (
+                  <Disclosure id="articulations" label={t(lang, 'articulations')} preview={s.articulations.join(', ')}>
+                    <ul className="plain-list">{s.articulations.map((a) => <li key={a}>{a}</li>)}</ul>
+                  </Disclosure>
+                )}
+                {!s.attachments && s.course && <Disclosure id="course" label={t(lang, 'course')} preview={s.course}>{s.course}</Disclosure>}
+                {s.innervation && <Disclosure id="innervation" label={t(lang, 'innervation')} preview={s.innervation}>{s.innervation}</Disclosure>}
+                {s.bloodSupply && <Disclosure id="bloodSupply" label={t(lang, 'bloodSupply')} preview={s.bloodSupply}>{s.bloodSupply}</Disclosure>}
+                {boot.anatomyStandard && asHits.length > 0 && (
+                  <Disclosure id="anatomyStandard" label="Anatomy Standard" preview={asHits[0].page.title}>
+                    {asHits.map((h) => (
+                      <div key={h.page.url} className="as-hit">
+                        <strong>{h.page.title}</strong>{h.section.bodyPart ? <span className="tag">{BODY_PARTS.find((p) => p.id === h.section.bodyPart)?.[lang === 'nl' ? 'dutch' : 'english'] ?? h.section.bodyPart}</span> : null}
+                        {h.section.caption && <p className="muted small">{h.section.caption}</p>}
+                        <p><span lang="la">{h.term.latin}</span> – {h.term.english}</p>
+                        {h.section.terms.length > 1 && <div className="chips-row">{h.section.terms.filter((x) => x !== h.term).slice(0, 8).map((x) => <span key={x.latin} className="tag" title={x.english}>{x.latin}</span>)}</div>}
+                      </div>
+                    ))}
+                    <span className="muted small">{boot.anatomyStandard.source.attribution}</span>
+                  </Disclosure>
+                )}
+                {s.mnemonic && (
+                  <Disclosure id="mnemonic" label={t(lang, 'mnemonic')} preview={s.mnemonic}>
+                    <p>{s.mnemonic}{s.mnemonicLanguage ? <span className="muted small"> [{s.mnemonicLanguage}]</span> : null}</p>
+                  </Disclosure>
+                )}
 
-          {lang === 'nl' && plainNl(s) && <Field label="In gewone taal">{plainNl(s)}</Field>}
-                </details>
+                <div className="info-name-edit"><NameEdit lang={lang} s={s} label={tt.editName} /></div>
               </>
             )}
 
-            {tab === 'relations' && (
+            {activeTab === 'relations' && (
               <div className="rel-body">
                 <WikidataBlock lang={lang} structureId={s.id} isMuscle={s.layer === 'muscles'} isNerve={s.layer === 'nerves'} has={hasStructure} nameOf={nameOf} onPick={onPick} onMark={onMark} onClearMark={onClearMark} />
                 <LinksBlock lang={lang} s={s} structures={index.structures} nameOf={nameOf} onPick={onPick} onMark={onMark} onClearMark={onClearMark} />
@@ -207,8 +260,8 @@ export function InfoPanel({ lang, boot, selectionId, nameDisplay, pronunciation,
               </div>
             )}
 
-            {tab === 'clinical' && (
-              <Field label={t(lang, 'clinical')}>{s.clinicalNote ? <p>{s.clinicalNote[lang]}</p> : <span className="muted">{t(lang, 'noData')}</span>}</Field>
+            {activeTab === 'clinical' && s.clinicalNote && (
+              <Field label={t(lang, 'clinical')}><p>{s.clinicalNote[lang]}</p></Field>
             )}
           </div>
 
