@@ -1,0 +1,91 @@
+/* THE REFINE PASS (1.8.7). One sheet, loaded after calm.css and controls.css, that makes the interface more consistent without changing what it does:
+   1. TYPE SCALE: five sizes (12, 13, 14, 16, 18 px) and one hierarchy for titles, labels and quiet text.
+   2. TOOLBARS: the title bar buttons and the floating toolbar share one size (32 px), one icon size (18 px), one hover and one active state.
+   3. COLOUR: fewer decorative accent colours; tags and badges are neutral. The accent stays for the primary button, the selected item and the focus ring.
+   4. SIDE PANELS: sections separated by one hairline, clear main level and sub level (layers, regions).
+   5. INFO PANEL: name, one meta line and the description first; origin, insertion and the rest below; details stay folded.
+   6. DIALOGS: one shared design for settings, shortcuts, confirmation and the first-run dialog.
+   7. MINIMAL WORKSPACE: class ws-min on the html element (extras/minimalMode.ts) shows only the 3D view, the search and a small toolbar. */
+
+:root {
+  --ui-fs-xs: 12px;
+  --ui-fs-sm: 13px;
+  --ui-fs-md: 14px;
+  --ui-fs-lg: 16px;
+  --ui-fs-xl: 18px;
+  --ui-control: 32px;
+  --ui-icon: 18px;
+  --ui-gap: 8px;
+}
+
+/* 1 ---- type scale */
+html .modal h3 { font-size: var(--ui-fs-xl); font-weight: 600; line-height: 1.3; margin: 0; }
+html .modal h4 { font-size: var(--ui-fs-xs); font-weight: 600; line-height: 1.3; margin: 20px 0 8px; }
+html .info-panel .latin-name { font-size: var(--ui-fs-xl); font-weight: 600; line-height: 1.25; margin: 0; }
+html .info-panel .dutch-name.secondary { font-size: var(--ui-fs-md); font-weight: 500; line-height: 1.3; margin: 2px 0 0; color: var(--muted, #999); }
+html .info-panel .info-meta, html .layer-meta, html .pop-sub, html .muted.small, html .info-source { font-size: var(--ui-fs-xs); line-height: 1.4; }
+html .info-panel .info-desc p, html .info-panel .field-body { font-size: var(--ui-fs-md); line-height: 1.5; }
+html .left-panel .layer-title { font-size: var(--ui-fs-md); font-weight: 600; }
+html .left-panel .layer-title small { display: block; font-size: var(--ui-fs-xs); font-weight: 400; color: var(--muted, #999); }
+html .tree-btn { font-size: var(--ui-fs-md); }
+html .chip { font-size: var(--ui-fs-sm); }
+
+/* 2 ---- toolbars: one size, one icon size, one hover, one active state */
+html .titlebar .icon-btn, html .float-toolbar .ft-btn {
+  box-sizing: border-box; width: var(--ui-control); height: var(--ui-control); min-width: var(--ui-control); padding: 0;
+  display: inline-flex; align-items: center; justify-content: center; border: 0; border-radius: var(--vs-radius-lg, 8px);
+  background: transparent; color: var(--text, inherit); cursor: pointer;
+}
+html .titlebar .icon-btn.text { width: auto; padding: 0 12px; font-size: var(--ui-fs-sm); font-weight: 600; }
+html .titlebar .icon-btn svg, html .float-toolbar .ft-btn svg { width: var(--ui-icon); height: var(--ui-icon); }
+html .titlebar .icon-btn:hover:not(:disabled), html .float-toolbar .ft-btn:hover:not(:disabled) { background: color-mix(in srgb, var(--text, #fff) 9%, transparent); }
+html .float-toolbar .ft-btn.on { background: color-mix(in srgb, var(--accent, #59d2e0) 16%, transparent); box-shadow: inset 0 -2px 0 var(--accent, #59d2e0); }
+html .titlebar .icon-btn:disabled, html .float-toolbar .ft-btn:disabled { opacity: .4; cursor: default; }
+html .titlebar .icon-btn:focus-visible, html .float-toolbar .ft-btn:focus-visible { outline: 2px solid var(--accent, #59d2e0); outline-offset: 1px; }
+html .float-toolbar { display: inline-flex; align-items: center; gap: 2px; padding: 4px; }
+html .float-toolbar .ft-sep { width: 1px; height: 18px; margin: 0 4px; background: var(--line, rgba(127, 127, 127, .3)); }
+
+/* 3 ---- less decorative colour: tags and badges are neutral, the accent is for the selection and the main action */
+html .tag:not(.warn), html .quiz-badge, html .lab-item .tag {
+  background: color-mix(in srgb, var(--text, #fff) 8%, transparent); color: var(--muted, #999); border: 0; font-size: var(--ui-fs-xs); font-weight: 500;
+}
+html .brand .app-title { color: var(--text, inherit); }
+html .meter > i { background: color-mix(in srgb, var(--accent, #59d2e0) 70%, var(--text, #fff)); }
+
+/* 4 ---- side panels: one hairline between sections, clear main level and sub level */
+html .left-panel .tab-panel > h2 { margin: 0 0 8px; }
+html .left-panel .tab-panel > h2:not(:first-child) { margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--line, rgba(127, 127, 127, .3)); }
+html .left-panel .preset-row { display: flex; flex-wrap: wrap; gap: 8px; }
+html .left-panel .preset-row .chip { font-size: var(--ui-fs-xs); }
+html .left-panel .layer-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
+html .left-panel .layer-row { padding-block: 4px; }
+html .left-panel .layer-body { margin: 4px 0 8px 16px; padding-left: 12px; border-left: 2px solid var(--line, rgba(127, 127, 127, .3)); font-size: var(--ui-fs-xs); }
+html .left-panel .layer-body label { display: flex; flex-direction: column; gap: 4px; color: var(--muted, #999); }
+html .left-panel .division-btn { font-weight: 600; }
+html .left-panel .region { margin-left: 12px; }
+html .left-panel .structure-list:not(.flat) { margin-left: 28px; padding-left: 8px; border-left: 1px solid var(--line, rgba(127, 127, 127, .3)); }
+html .left-panel .structure-list .tree-btn { font-size: var(--ui-fs-sm); }
+
+/* 5 ---- info panel: the key information first */
+html .info-panel #info-tabpanel { display: flex; flex-direction: column; }
+html .info-panel #info-tabpanel > .info-meta { order: 0; }
+html .info-panel #info-tabpanel > .info-desc { order: 1; }
+html .info-panel #info-tabpanel > .field { order: 2; padding-block: 8px; }
+html .info-panel #info-tabpanel > details.info-more { order: 3; }
+
+/* 6 ---- dialogs: one design */
+html .modal:not(.onboarding) { box-sizing: border-box; width: min(520px, calc(100vw - 32px)); max-height: min(86vh, 760px); overflow: auto; padding: 20px 24px; }
+html .modal.wide:not(.onboarding) { width: min(640px, calc(100vw - 32px)); }
+html .modal .modal-head { display: flex; align-items: center; justify-content: space-between; gap: var(--ui-gap); margin: 0 0 12px; }
+html .modal .modal-foot { display: flex; justify-content: flex-end; align-items: center; gap: var(--ui-gap); margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--line, rgba(127, 127, 127, .3)); }
+html .modal .form-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 40px; padding: 8px 0; font-size: var(--ui-fs-md); }
+html .modal .danger-zone { margin-top: 8px; padding-top: 12px; border-top: 1px solid var(--line, rgba(127, 127, 127, .3)); }
+html .modal .settings-tabs { display: flex; gap: 4px; margin: 0 0 12px; border-bottom: 1px solid var(--line, rgba(127, 127, 127, .3)); }
+html .modal .settings-tabs button { padding: 8px 12px; font-size: var(--ui-fs-sm); font-weight: 600; }
+html .modal .settings-panel { min-height: 300px; }
+
+/* 7 ---- minimal workspace (not on the phone layout) */
+html.ws-min .app:not(.phone) .body > :not(.stage) { display: none !important; }
+html.ws-min .app:not(.phone) :is(.info-panel, .info-wrap, .tools-wrap) { display: none !important; }
+html.ws-min .app:not(.phone) .titlebar .titlebar-inner > :is(.icon-btn, .lab-wrap) { display: none !important; }
+html.ws-min .app:not(.phone) .float-toolbar :is(.ft-panel, .ft-sep) { display: none !important; }
