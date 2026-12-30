@@ -1,3 +1,4 @@
+import { enqueueNotice, quietForUpdate } from './extras/noticeQueue';
 // Looks for a newer version every 90 seconds and tells the user once per new version.
 // Site: version.json next to the page holds the id of the newest build; when it differs from the id this page was built with, you can reload.
 //   With your consent (a tick box in the message, or Extra > Offline use) the site also loads the new version by itself at a quiet moment: after 45 seconds without clicks or keys,
@@ -103,7 +104,7 @@ function scheduleAuto(latest: string): void {
   bindInput();
   autoTimer = window.setInterval(() => {
     if (read(K_AUTO) !== '1') { window.clearInterval(autoTimer); autoTimer = 0; return; }
-    if (document.visibilityState !== 'visible' || Date.now() - lastInput < IDLE_MS) return;
+    if (document.visibilityState !== 'visible' || Date.now() - lastInput < IDLE_MS || !quietForUpdate()) return;
     if (document.querySelector('.modal-backdrop, .ex18-back, .ex18-pop, .ex18-bar, .ex-ruler-chip, .ex-drawbar, textarea:focus, input:focus')) return;
     window.clearInterval(autoTimer); autoTimer = 0;
     write(K_AUTO_TRY, latest + '|' + Date.now());
@@ -233,14 +234,15 @@ async function check(): Promise<void> {
       if (!v.app || !mine || !newerVersion(v.app, mine)) return;
       const latest = 'app-' + v.app;
       if (read(K_DISMISSED) === latest) return;
-      await showAppBanner(latest, v.app);
+      const version = v.app;
+      enqueueNotice({key:'update-'+latest,priority:90,delay:2500,run:()=>{if(read(K_DISMISSED)!==latest)return showAppBanner(latest,version);}});
     } else {
       const mine = typeof __OSTEO_BUILD__ === 'string' ? __OSTEO_BUILD__ : 'dev';
       const latest = String(v.build || '');
       if (!latest || mine === 'dev' || latest === mine) return;
       if (read(K_AUTO) === '1') { scheduleAuto(latest); return; }
       if (read(K_DISMISSED) === latest) return;
-      showWebBanner(latest);
+      enqueueNotice({key:'update-'+latest,priority:90,delay:2500,run:()=>{if(read(K_DISMISSED)!==latest && read(K_AUTO)!=='1')showWebBanner(latest);}});
     }
   } catch { /* offline or no version file: try again later */ }
 }

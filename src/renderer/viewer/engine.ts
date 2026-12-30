@@ -841,7 +841,9 @@ export class ViewerEngine {
     if (this.ignoredMovePointers.delete(ev.pointerId)) { ev.stopImmediatePropagation(); return; }
     if (this.moveDrag?.pointerId !== ev.pointerId) return;
     ev.stopImmediatePropagation(); ev.preventDefault();
+    const moved = ev.type === 'pointerup' && [...this.moveDrag.bases].some(([id,base]) => (this.userMoves.get(id) ?? new THREE.Vector3()).distanceTo(base) > 0.0005);
     this.finishMoveDrag();
+    if (moved) window.dispatchEvent(new Event('vesalio:part-moved'));
   };
 
   private finishMoveDrag(): void {
@@ -893,6 +895,7 @@ export class ViewerEngine {
       this.userMoves.set(id, (this.userMoves.get(id) ?? new THREE.Vector3()).clone().add(delta).clampLength(0,3));
     }
     this.refreshUserMoves();
+    if (ids.length && delta.lengthSq() > 0) window.dispatchEvent(new Event('vesalio:part-moved'));
   }
 
   /** Puts every moved part, or just the given group, back where it was. */

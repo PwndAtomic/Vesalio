@@ -1,3 +1,5 @@
+import { enqueueNotice, touchTourLayout } from './noticeQueue';
+import { beginMobileTour } from './mobileTour';
 // A short, skippable, interactive tour of the 3D model for a new user, built around ONE bone: the right shoulder blade (scapula dextra).
 // The tour finds it in the data, shows it on its own (the same call as the Course: courseShow), and walks through: turn, zoom, pick it, look at its points (acromion, processus coracoideus ...), the names of those points, and taking layers away.
 // While it runs, everything except the place where the person has to act is blurred and darkened; that place gets a glowing frame, an animated demo (a finger that drags, pinches or taps) and rings around the buttons that do the same thing.
@@ -484,12 +486,10 @@ export function startTour3d(force = false): void {
       if (localStorage.getItem(KEY) || Number(localStorage.getItem(VISITS) || '1') > 2 || location.hash.length > 20) return;
     } catch { return; }
   }
-  const t0 = Date.now();
-  const attempt = (): void => {
-    const busy = !!document.querySelector('.modal-backdrop, .ex18-back, .fb-back');
-    const ready = !!document.querySelector('.viewer canvas') && !!eng();
-    if (busy || !ready) { if (Date.now() - t0 < 90000) window.setTimeout(attempt, 1500); else if (!busy && document.querySelector('.viewer canvas')) begin(); return; }
-    begin();
-  };
-  window.setTimeout(attempt, force ? 300 : 5000);
+  enqueueNotice({
+    key: 'tour3d', priority: force ? 120 : 100, delay: force ? 350 : 3500, ready: true,
+    run: () => { if (!force) { try { if (localStorage.getItem(KEY)) return; } catch { return; } }
+      if (touchTourLayout()) beginMobileTour(force); else begin();
+    },
+  });
 }

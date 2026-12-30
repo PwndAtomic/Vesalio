@@ -28,7 +28,7 @@ const hashStr = (s: string): number => { let h = 0; for (let i = 0; i < s.length
 
 /** The free part of the screen, measured as PhoneChrome measures it: below the top bar, above the sheet, the card or the tab bar (in landscape: nothing at the bottom). */
 function free(): { top: number; bottom: number } {
-  const bar = document.querySelector('.ptop') as HTMLElement | null, low = document.querySelector('.sheet, .peek') as HTMLElement | null, tab = document.querySelector('.tabbar') as HTMLElement | null;
+  const bar = document.querySelector('.ptop,.m2-top') as HTMLElement | null, low = [...document.querySelectorAll<HTMLElement>('.sheet,.peek,.m2-sheet,.m2-peek,.vs-mw')].filter(e=>{ const r=e.getBoundingClientRect();return r.height>0 && r.width>=innerWidth*.65 && getComputedStyle(e).visibility!=='hidden' && getComputedStyle(e).display!=='none'; }).sort((a,b)=>a.getBoundingClientRect().top-b.getBoundingClientRect().top)[0], tab = document.querySelector('.tabbar,.m2-tabs') as HTMLElement | null;
   const top = bar ? bar.getBoundingClientRect().bottom : 8;
   if (landscape()) return { top, bottom: 0 };
   const bottom = low ? window.innerHeight - low.getBoundingClientRect().top : tab ? tab.getBoundingClientRect().height : 60;

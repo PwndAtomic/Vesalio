@@ -1,3 +1,4 @@
+import { enqueueNotice } from './noticeQueue';
 // Version 1.8.0 for the computer, the website and the phone apps: a list of what is new, an overview of the keyboard shortcuts when the app opens on a computer,
 // sharing a viewpoint, your own notes on structures, pins on the 3D model (dimmed or hidden when they are behind the model), and the entries of the Extra menu for offline use and high contrast.
 // Started by profile.ts (startProfile), so it never touches the files that other parts of the build change.
@@ -467,9 +468,7 @@ function onKey(e: KeyboardEvent): void {
 
 /** Waits until the welcome dialog (language, theme, colour) is gone, at the latest after 30 seconds. */
 function calm(run: () => void): void {
-  const t0 = Date.now();
-  const tick = (): void => { if ((!document.querySelector('.modal-backdrop') && document.querySelector('.stage')) || Date.now() - t0 > 30000) run(); else window.setTimeout(tick, 1500); };
-  window.setTimeout(tick, 2500);
+  enqueueNotice({key:'whats-new',priority:60,delay:20000,run});
 }
 
 let started = false;

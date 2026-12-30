@@ -50,8 +50,10 @@ export function MobileWorkbench({lang, boot, vs, engine, selectionId, tools, onO
       if (scope === 'part') return s.bodyPart === part && (side === 'all' || s.side === side);
       return false;
     };
-    return [...new Set(all.filter(matches).flatMap(s => s.members?.length ? s.members : [s.id]))];
-  }, [all, scope, selected, region, part, side]);
+    const out = new Set<string>(); const seen = new Set<string>();
+    const expand = (id: string): void => { if (seen.has(id)) return; seen.add(id); const members = byId.get(id)?.members; if (members?.length) members.forEach(expand); else out.add(id); };
+    all.filter(matches).forEach(s=>expand(s.id)); return [...out];
+  }, [all, byId, scope, selected, region, part, side]);
 
   const open = (next: Page): void => {
     onOpen(); setNotice(''); setPage(next);
@@ -100,14 +102,14 @@ export function MobileWorkbench({lang, boot, vs, engine, selectionId, tools, onO
   const moveBy = (x:number,y:number,z:number) => api.moveBy?.(ids,x*step,y*step,z*step);
   const changeScope = (next:Scope) => { setScope(next); setNotice(''); };
   const hasGroup = scope !== 'any' && ids.length > 0;
-  const movingText = T('Sleep op het model','Drag on the model');
+  const movingText = T('Sleep onderdeel','Drag part');
 
   return <>
     <button ref={launcher} type="button" className="vs-mw-launch" aria-label={T('3D-gereedschap','3D tools')} aria-expanded={page!==null} onClick={()=>page?setPage(null):open('quick')}>
       <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16M9 3v6M15 9v6M8 15v6"/></svg>
     </button>
     {createPortal(<>
-      {moving && !page && <div className="vs-mw-moving"><button type="button" onClick={()=>open('move')}>{movingText}</button><button type="button" onClick={stop}>{T('Klaar','Done')}</button></div>}
+      {moving && !page && <div className="vs-mw-moving"><button type="button" onClick={()=>open('move')}>{movingText}</button><button type="button" onClick={restore}>{T('Herstel','Restore')}</button><button type="button" onClick={stop}>{T('Klaar','Done')}</button></div>}
       {page && <section className="vs-mw" data-page={page} aria-label={T('3D-gereedschap','3D tools')}>
         <header className="vs-mw-head"><h2>{T('Gereedschap','Tools')}</h2><button ref={header} type="button" onClick={()=>{setPage(null);launcher.current?.focus();}} aria-label={T('Sluiten','Close')}><Icon name="close" size={22}/></button></header>
         <div className="vs-mw-tabs" role="group" aria-label={T('Gereedschapcategorie','Tool category')}>

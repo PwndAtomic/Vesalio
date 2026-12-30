@@ -1,3 +1,4 @@
+import { enqueueNotice } from './noticeQueue';
 // "Get the app" hint, once, in the browser only:
 //  - iPhone and iPad: how to put Vesalio on the home screen (Share, then Add to Home Screen),
 //  - Android: a link to the Android app (the APK in the latest release),
@@ -94,5 +95,5 @@ export function startInstallHint(): void {
   } catch { return; }
   const k = kind();
   if (k === 'other') return;
-  window.setTimeout(() => show(k), k === 'ios' ? 8000 : 15000);
+  enqueueNotice({key:'install',priority:15,delay:90000,expire:600000,run:()=>{try{if(localStorage.getItem(KEY)||standalone()||inApp())return;}catch{return;}show(k);}});
 }

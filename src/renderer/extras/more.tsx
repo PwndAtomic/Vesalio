@@ -1,3 +1,4 @@
+import { enqueueNotice, touchTourLayout } from './noticeQueue';
 // More tools for the Extra menu: saved views (with a slideshow), turntable, clean view without panels, transparent PNG, brightness, floor shadow, problem report, feedback form.
 // Also: a one-time hint that shows where the Extra menu is, and a short list of the latest errors for the problem report.
 // Everything goes through window.__vesalioEngine (scripts/web-patch8.mjs); the engine file itself is not changed.
@@ -47,6 +48,7 @@ function setClean(on: boolean): void {
 /** A short note, once, that points at the Extra button. */
 function showHintOnce(): void {
   try { if (localStorage.getItem(K_HINT)) return; } catch { return; }
+  if (touchTourLayout()) return; // the mobile tour introduces tools; no duplicate first-run tip
   const l = document.querySelector('.ex-launch') as HTMLElement | null;
   if (!l || document.querySelector('.ex-hint')) return;
   const r = l.getBoundingClientRect();
@@ -83,7 +85,7 @@ export function startMore(): void {
     const v = Number(localStorage.getItem(K_EXPO));
     if (v > 0.3 && v < 3) { e.renderer.toneMappingExposure = v; e.invalidate?.(); }
   }, 500);
-  window.setTimeout(showHintOnce, 5000);
+  enqueueNotice({key:'extra-hint',priority:20,delay:30000,run:showHintOnce,expire:600000});
 }
 
 export function MoreTools({ setMsg, need, close }: { setMsg: (m: string) => void; need: () => any; close: () => void }) {

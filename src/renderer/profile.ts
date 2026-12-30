@@ -1,3 +1,4 @@
+import { enqueueNotice } from './extras/noticeQueue';
 // Anonymous statistics and your own daily goal, for the site and the apps (same code).
 // - The daily goal, your notes, your pins and the overview in Settings stay on this device (localStorage) and are never sent anywhere. There is no name and no account.
 // - Anonymous statistics: while the page or app is open it tells the statistics service (osteoatlas-stats) every 30 seconds that a session is alive. It sends only a random code that exists in memory
@@ -298,9 +299,7 @@ function showNotice(): void {
 
 /** Runs once the welcome dialog (language, theme, colour) is gone, at the latest after 30 seconds. */
 function whenCalm(run: () => void): void {
-  const t0 = Date.now();
-  const tick = (): void => { if (!document.querySelector('.modal-backdrop') || Date.now() - t0 > 30000) run(); else window.setTimeout(tick, 1500); };
-  window.setTimeout(tick, 1200);
+  enqueueNotice({key:'stats-notice',priority:80,delay:12000,run:()=>{if(read(K_STATS)===null && read('osteo.owner')!=='1')run();}});
 }
 
 export function startProfile(): void {

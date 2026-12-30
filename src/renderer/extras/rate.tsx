@@ -1,3 +1,4 @@
+import { enqueueNotice } from './noticeQueue';
 // "What do you think of the app?": a small popup with a star rating, a Share button and a button for the feedback form. It comes by itself 60 seconds after the app has started, but only from the THIRD visit on (localStorage osteo.profile.visits).
 // The same three actions sit permanently in Settings and in About (see scripts/rate-patch.mjs), and call openRate() and shareApp() from here.
 // The stars are kept on this device (localStorage 'osteo.rate') and are also counted, anonymously, in the statistics service (osteoatlas-stats) as usage events: rate_1 ... rate_5 (the final star after the person stopped tapping),
@@ -13,7 +14,6 @@ import './rate.css';
 const KEY = 'osteo.rate';
 const SITE = 'https://pwndatomic.github.io/Vesalio-Old/';
 const DELAY_MS = 60000;
-const RETRY_MS = 15000;
 const GIVE_UP_MS = 600000;
 const AGAIN_MS = 30 * 86400000;
 const SETTLE_MS = 3000;
@@ -123,14 +123,10 @@ export function startRatePrompt(): void {
   const s = read();
   if (s.shownAt && (s.answered || Date.now() - s.shownAt < AGAIN_MS)) return;
   if (visits() < MIN_VISITS) return;
-  const t0 = Date.now();
-  const attempt = (): void => {
-    const busy = document.hidden || document.documentElement.classList.contains('vs-orbiting') || !!document.querySelector(BUSY);
-    if (busy && Date.now() - t0 < DELAY_MS + GIVE_UP_MS) { window.setTimeout(attempt, RETRY_MS); return; }
-    if (busy) return;
-    write({ shownAt: Date.now() });
-    count('rate_shown');
-    openRate();
-  };
-  window.setTimeout(attempt, DELAY_MS);
+  enqueueNotice({key:'rating',priority:10,delay:Math.max(DELAY_MS,180000),expire:DELAY_MS+GIVE_UP_MS+120000,run:()=>{
+    const saved=read();
+    if(host || (saved.shownAt && (saved.answered || Date.now()-saved.shownAt<AGAIN_MS)) || document.querySelector(BUSY))return;
+    write({shownAt:Date.now()}); count('rate_shown'); openRate();
+  }});
+
 }
