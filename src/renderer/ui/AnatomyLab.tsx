@@ -81,7 +81,7 @@ function Preview({data,angle,playing,onError,nl}: {data:PreviewData;angle:number
     const el=host.current; if(!el)return;
     let renderer:THREE.WebGLRenderer;
     try{renderer=new THREE.WebGLRenderer({antialias:true,alpha:true,powerPreference:'low-power'});}catch{err.current(nl?'3D-voorbeeld niet beschikbaar op dit toestel.':'3D preview unavailable on this device.');return;}
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1,1.5)); renderer.outputColorSpace=THREE.SRGBColorSpace;
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1,matchMedia('(pointer:coarse)').matches?1.25:1.5)); renderer.outputColorSpace=THREE.SRGBColorSpace;
     renderer.domElement.style.touchAction='none'; renderer.domElement.setAttribute('aria-label',nl?'Interactief 3D-voorbeeld':'Interactive 3D preview'); el.appendChild(renderer.domElement);
     const scene=new THREE.Scene(), camera=new THREE.PerspectiveCamera(36,1,.001,100);
     const holder=new THREE.Group(), fitted=new THREE.Group(); scene.add(holder); holder.add(fitted); fitted.add(data.obj);
@@ -89,7 +89,7 @@ function Preview({data,angle,playing,onError,nl}: {data:PreviewData;angle:number
     const radius=Math.max(sphere.radius,.001); fitted.scale.setScalar(1/radius); fitted.position.copy(sphere.center).multiplyScalar(-1/radius);
     camera.position.set(1.35,.8,4.0); const controls=new OrbitControls(camera,renderer.domElement); controls.enableDamping=true; controls.minDistance=.5; controls.maxDistance=12; controls.update();
     scene.add(new THREE.HemisphereLight(0xffffff,0x697586,2.1)); const light=new THREE.DirectionalLight(0xffffff,2.2); light.position.set(3,5,4); scene.add(light);
-    const resize=()=>{const w=Math.max(1,el.clientWidth),h=Math.max(1,el.clientHeight);renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();};
+    let initial=true;const resize=()=>{const w=Math.max(1,el.clientWidth),h=Math.max(1,el.clientHeight);renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();if(initial&&w>1&&h>1){const half=THREE.MathUtils.degToRad(camera.fov/2);const dist=1.12/Math.sin(Math.min(half,Math.atan(Math.tan(half)*camera.aspect)));camera.position.setLength(Math.min(12,dist));controls.update();initial=false;}};
     const ro=new ResizeObserver(resize); ro.observe(el); resize();
     let alive=true, ar:HTMLElement|null=null; renderer.xr.enabled=true; renderer.xr.setReferenceSpaceType('local');
     const start=()=>{holder.scale.setScalar(.32);holder.position.set(0,0,-1.2);controls.enabled=false;};
@@ -100,14 +100,15 @@ function Preview({data,angle,playing,onError,nl}: {data:PreviewData;angle:number
       const xr=(navigator as unknown as {xr?:{isSessionSupported:(mode:string)=>Promise<boolean>}}).xr;
       void xr?.isSessionSupported('immersive-ar').then(supported=>{if(alive&&supported){ar=ARButton.createButton(renderer,{optionalFeatures:['dom-overlay'],domOverlay:{root:el}});el.appendChild(ar);}}).catch(()=>{});
     }
+    let visible=true;const io=new IntersectionObserver(entries=>{visible=entries[0]?.isIntersecting??true;});io.observe(el);
     let phase=0, last=performance.now();
     renderer.setAnimationLoop((time)=>{
       const step=Math.min(.05,Math.max(0,(time-last)/1000));last=time;
-      if(document.hidden&&!renderer.xr.isPresenting)return;
+      if((document.hidden||!visible)&&!renderer.xr.isPresenting)return;
       if(data.hinge){const v=inputs.current; if(v.playing)phase+=step*1.6;else phase=0; const half=(data.limit??110)/2;const degrees=v.playing?half-half*Math.cos(phase):v.angle; data.hinge.rotation[data.axis??'x']=THREE.MathUtils.degToRad(degrees)*(data.direction??1);}
       controls.update();renderer.render(scene,camera);
     });
-    return()=>{alive=false;renderer.setAnimationLoop(null);const s=renderer.xr.getSession();if(s)void s.end().catch(()=>{});ro.disconnect();controls.dispose();renderer.xr.removeEventListener('sessionstart',start);renderer.xr.removeEventListener('sessionend',end);fitted.remove(data.obj);renderer.dispose();renderer.domElement.remove();ar?.remove();};
+    return()=>{alive=false;renderer.setAnimationLoop(null);const s=renderer.xr.getSession();if(s)void s.end().catch(()=>{});ro.disconnect();io.disconnect();controls.dispose();renderer.xr.removeEventListener('sessionstart',start);renderer.xr.removeEventListener('sessionend',end);fitted.remove(data.obj);renderer.dispose();renderer.domElement.remove();ar?.remove();};
   },[data,nl]);
   return <div ref={host} className="lab-preview"/>;
 }

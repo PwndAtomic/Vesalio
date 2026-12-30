@@ -16,15 +16,16 @@ interface Props { lang: Lang; index: SearchIndex; commands: Command[]; history?:
 type Cat = 'all' | 'anatomy' | 'parts' | 'atlas' | 'learn' | 'actions';
 interface Row { key: string; group: Exclude<Cat, 'all'>; main: string; sub?: string; hint?: string; run: () => void }
 
+const mobileRoute = (target: string): boolean => { if (!document.documentElement.classList.contains('m2')) return false; window.dispatchEvent(new CustomEvent('vesalio:mobile-navigate',{detail:target})); return true; };
 const phone = (): boolean => !!document.querySelector('.app.phone');
 const later = (fn: () => void, ms = 280): void => { window.setTimeout(fn, ms); };
 const clickTab = (re: RegExp): void => { Array.from(document.querySelectorAll<HTMLElement>('.tabbar .tab')).find((b) => re.test(b.textContent ?? ''))?.click(); };
 const pressIn = (sel: string, re: RegExp): void => { Array.from(document.querySelectorAll<HTMLElement>(sel)).find((b) => re.test(b.textContent?.trim() ?? ''))?.click(); };
 const esc = (s: string): string => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
-const LEARN: { nl: string; en: string; re: RegExp }[] = [
-  { nl: 'Quiz', en: 'Quiz', re: /quiz/i }, { nl: 'Flashcards', en: 'Flashcards', re: /flash/i }, { nl: 'Cursus (labs)', en: 'Course (labs)', re: /cursus|course/i },
-  { nl: 'CT en MRI', en: 'CT and MRI', re: /^(ct|mri)/i }, { nl: 'Oor (3D)', en: 'Ear (3D)', re: /oor|ear/i }, { nl: 'MRCS-notities', en: 'MRCS notes', re: /mrcs/i },
+const LEARN: { id: string; nl: string; en: string; re: RegExp }[] = [
+  { id: 'quiz', nl: 'Quiz', en: 'Quiz', re: /quiz/i }, { id: 'flash', nl: 'Flashcards', en: 'Flashcards', re: /flash/i }, { id: 'course', nl: 'Cursus (labs)', en: 'Course (labs)', re: /cursus|course/i },
+  { id: 'ct', nl: 'CT en MRI', en: 'CT and MRI', re: /^(ct|mri)/i }, { id: 'ear', nl: 'Oor (3D)', en: 'Ear (3D)', re: /oor|ear/i }, { id: 'mrcs', nl: 'MRCS-notities', en: 'MRCS notes', re: /mrcs/i }, { id: 'nerves', nl: 'Zenuwkaarten', en: 'Nerve maps', re: /zenuw|nerve/i },
 ];
 
 export function CommandPalette({ lang, index, commands, history = [], initialQuery = '', onPickHit, onClose }: Props) {
@@ -56,7 +57,8 @@ export function CommandPalette({ lang, index, commands, history = [], initialQue
         if (!match(label) && !match(b.english) && !match(b.dutch)) continue;
         out.push({ key: 'p:' + b.id, group: 'parts', main: label, sub: nl ? 'Lichaamsdeel' : 'Body part', run: () => {
           onClose();
-          if (phone()) { clickTab(/studeren|studie|study/i); later(() => pressIn('.study .hscroll .chip', new RegExp('^' + esc(label) + '$', 'i'))); }
+          if (mobileRoute('view')) { (window as unknown as { __vesalioEngine?: { setTools(p: Record<string, unknown>): void } }).__vesalioEngine?.setTools({ bodyPart: b.id }); }
+          else if (phone()) { clickTab(/studeren|studie|study/i); later(() => pressIn('.study .hscroll .chip', new RegExp('^' + esc(label) + '$', 'i'))); }
           else (window as unknown as { __vesalioEngine?: { setTools(p: Record<string, unknown>): void } }).__vesalioEngine?.setTools({ bodyPart: b.id });
         } });
       }
@@ -64,6 +66,7 @@ export function CommandPalette({ lang, index, commands, history = [], initialQue
     if (want('atlas') && match('Atlas')) {
       out.push({ key: 'a:atlas', group: 'atlas', main: 'Atlas', sub: nl ? 'Atlaspagina’s en afbeeldingen' : 'Atlas pages and pictures', run: () => {
         onClose();
+        if (mobileRoute('atlas')) return;
         if (phone()) clickTab(/atlas/i); else document.querySelector<HTMLElement>('[aria-label*="atlas" i]')?.click();
       } });
     }
@@ -73,6 +76,7 @@ export function CommandPalette({ lang, index, commands, history = [], initialQue
         if (!match(label) && !match(l.en) && !match(l.nl) && !match('leermateriaal')) continue;
         out.push({ key: 'l:' + l.en, group: 'learn', main: label, sub: nl ? 'Leermateriaal' : 'Learning material', run: () => {
           onClose();
+          if (mobileRoute(l.id)) return;
           clickTab(/leren|learn|leermateriaal/i);
           later(() => pressIn('.sheet .more-list button', l.re));
         } });

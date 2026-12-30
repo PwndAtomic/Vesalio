@@ -1044,21 +1044,31 @@ export class ViewerEngine {
   }
 
   /** Explicit selections must remain visible after a dissection, hide or isolate action. */
-  revealForSearch(id: string): void {
-    const structure = this.index.structures.get(id);
-    if (!structure) return;
+  revealForSearch(id: string): void { this.revealStructures([id]); }
+
+  /** Reveal a selection in one pass, rather than recomputing the scene per mesh. */
+  revealStructures(ids: string[]): void {
     this.traceIds = null; this.traceRequest++;
-    this.hidden.delete(id);
-    const group = anatomyGroup(structure);
-    if (group) this.tools = {...this.tools, anatomyGroupsOff: (this.tools.anatomyGroupsOff ?? []).filter(k=>k!==structure.layer+':'+group)};
-    if (this.isolatedIds && !this.isolatedIds.has(id)) this.isolatedIds = null;
-    if (structure.layer === 'muscles') {
-      const plane = musclePlane(structure);
-      if (plane !== undefined && plane <= this.tools.musclePeel) this.tools = { ...this.tools, musclePeel: Math.max(0, plane - 1) };
-      if (plane === undefined && this.tools.hideUnclassifiedMuscles) this.tools = { ...this.tools, hideUnclassifiedMuscles: false };
-      if (structure.depthLevel !== undefined && structure.depthLevel > this.tools.muscleDepth) this.tools = { ...this.tools, muscleDepth: structure.depthLevel };
+    const keys = new Set<string>();
+    const hiddenGroups = new Set(this.tools.anatomyGroupsOff ?? []);
+    let tools = {...this.tools};
+    for (const id of ids) {
+      const structure = this.index.structures.get(id);
+      if (!structure) continue;
+      keys.add(id); this.hidden.delete(id);
+      const group = anatomyGroup(structure);
+      if (group) hiddenGroups.delete(structure.layer + ':' + group);
+      if (tools.bodyPart && structure.bodyPart !== tools.bodyPart) tools.bodyPart = null;
+      if (structure.layer === 'muscles') {
+        const plane = musclePlane(structure);
+        if (plane !== undefined && plane <= tools.musclePeel) tools.musclePeel = Math.max(0, plane-1);
+        if (plane === undefined) tools.hideUnclassifiedMuscles = false;
+        if (structure.depthLevel !== undefined) tools.muscleDepth = Math.max(tools.muscleDepth, structure.depthLevel);
+      }
     }
-    this.recompute();
+    if(this.isolatedIds && [...keys].some(id=>!this.isolatedIds!.has(id))) this.isolatedIds = null;
+    this.tools = {...tools, anatomyGroupsOff:[...hiddenGroups]};
+    this.recompute(); this.emit();
   }
 
   focusTarget(t: FocusTarget): void { this.setFocus(t, { forceCamera: true }); }
@@ -1940,6 +1950,8 @@ export class ViewerEngine {
       this.invalidate();
     }
   }
+
+  cancelTapGesture(): void { this.down = null; }
 
   /** One view of a structure for the atlas: a clean picture plus the screen positions of its landmarks that can be seen from there. */
   atlasView(id: string, dir: [number, number, number], size = 720): { url: string; points: { key: string; latin: string; x: number; y: number }[] } | null {

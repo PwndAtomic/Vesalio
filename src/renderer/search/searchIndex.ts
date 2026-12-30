@@ -44,7 +44,7 @@ export function editDistance(a: string, b: string, max: number): number {
 }
 
 interface Prepared { doc: SearchDoc; latinN: string; dutchN: string; synN: string[]; words: string[]; metadata: string }
-export interface SearchFilters { layer?: string; side?: Side | 'all'; kind?: SearchDoc['kind'] | 'all' }
+export interface SearchFilters { layer?: string; side?: Side | 'all'; kind?: SearchDoc['kind'] | 'all'; region?: string }
 
 const SIDE_WORDS: Record<string, Side> = { left: 'sinister', l: 'sinister', links: 'sinister', linker: 'sinister', linkse: 'sinister', sinister: 'sinister', sinistra: 'sinister', sinistrum: 'sinister', sin: 'sinister', right: 'dexter', r: 'dexter', rechts: 'dexter', rechter: 'dexter', rechtse: 'dexter', dexter: 'dexter', dextra: 'dexter', dextrum: 'dexter', dext: 'dexter', midline: 'midline' };
 const TYPE_WORDS: Record<string, string> = { muscles: 'muscles', spieren: 'muscles', musculi: 'muscles', nerves: 'nerves', zenuwen: 'nerves', nervi: 'nerves', bones: 'skeleton', botten: 'skeleton', skelet: 'skeleton', skeleton: 'skeleton', ligaments: 'ligaments', banden: 'ligaments', joints: 'joints', gewrichten: 'joints', vessels: 'vessels', bloedvaten: 'vessels', organs: 'organs', organen: 'organs' };
@@ -117,7 +117,7 @@ export class SearchIndex {
     const { q, tokens, side, layer } = parseQuery(query, filters);
     const hits: SearchHit[] = [];
     for (const it of this.items) {
-      if (layer && it.doc.layer !== layer || side && it.doc.side !== side || filters.kind && filters.kind !== 'all' && filters.kind !== it.doc.kind) continue;
+      if (filters.region && it.doc.region !== filters.region || layer && it.doc.layer !== layer || side && it.doc.side !== side || filters.kind && filters.kind !== 'all' && filters.kind !== it.doc.kind) continue;
       let best = 0, matched: SearchHit['matched'] = 'latin', text = it.doc.latin;
       if (!q) best = 1;
       else {

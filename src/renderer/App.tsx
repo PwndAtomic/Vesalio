@@ -260,16 +260,18 @@ export function App() {
   const goToStructure = useCallback(async (id: string, detail: boolean) => {
     if (!engine || !boot) return;
     const token = ++navigationRequest.current;
-    const s = boot.layers.flatMap((l) => l.structures).find((x) => x.id === id);
-    if (!s) return;
-    engine.setLayerVisible(s.layer, true);
-    if (!engine.hasEntry(id)) {
-      await engine.ensureLayer(s.layer);
-    }
+    const byId = new Map(boot.layers.flatMap(l=>l.structures).map(s=>[s.id,s]));
+    const s=byId.get(id);if(!s)return;
+    const ids=new Set<string>();
+    const expand=(key:string)=>{if(ids.has(key))return;ids.add(key);for(const member of byId.get(key)?.members??[])expand(member);};expand(id);
+    const layers=[...new Set([...ids].flatMap(key=>{const item=byId.get(key);return item?[item.layer]:[];}))];
+    await Promise.all(layers.map(l=>engine.ensureLayer(l)));
     if (token !== navigationRequest.current) return;
-    if (!engine.hasEntry(id)) { setToast(`${t(lang, 'layerUnavailableTitle')}: ${s.layer}`); return; }
-    engine.revealForSearch(id);
+    if (![...ids].some(key=>engine.hasEntry(key))) { setToast(`${t(lang, 'layerUnavailableTitle')}: ${s.layer}`); return; }
+    for(const layer of layers)engine.setLayerVisible(layer,true);
+    engine.revealStructures([...ids]);
     if (detail) engine.focusDetail(id); else engine.focusTarget({ kind: 'structure', id });
+
   }, [engine, boot, lang]);
 
   // Light up a nerve and the muscles it innervates (or the other way round): the same calls as "Toon in 3D" in the MRCS notes. Without those calls the first structure is selected instead.

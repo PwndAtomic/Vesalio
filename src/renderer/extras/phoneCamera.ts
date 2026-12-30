@@ -17,6 +17,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import * as THREE from 'three';
 import './phoneCamera.css';
+import { mobileInsets } from '../mobile/layout';
 
 const SENS_KEY = 'osteo.zoomSens', FILL = 0.85, MANUAL_MS = 5000, REFIT_QUIET_MS = 8000, TOUCH_SPEED = 60, MAX_DIST = 8;
 const isPhone = (): boolean => !!document.querySelector('.app.phone');
@@ -28,6 +29,7 @@ const hashStr = (s: string): number => { let h = 0; for (let i = 0; i < s.length
 
 /** The free part of the screen, measured as PhoneChrome measures it: below the top bar, above the sheet, the card or the tab bar (in landscape: nothing at the bottom). */
 function free(): { top: number; bottom: number } {
+  if(document.documentElement.classList.contains('m2'))return mobileInsets();
   const bar = document.querySelector('.ptop,.m2-top') as HTMLElement | null, low = [...document.querySelectorAll<HTMLElement>('.sheet,.peek,.m2-sheet,.m2-peek,.vs-mw')].filter(e=>{ const r=e.getBoundingClientRect();return r.height>0 && r.width>=innerWidth*.65 && getComputedStyle(e).visibility!=='hidden' && getComputedStyle(e).display!=='none'; }).sort((a,b)=>a.getBoundingClientRect().top-b.getBoundingClientRect().top)[0], tab = document.querySelector('.tabbar,.m2-tabs') as HTMLElement | null;
   const top = bar ? bar.getBoundingClientRect().bottom : 8;
   if (landscape() && !document.documentElement.classList.contains('m2')) return { top, bottom: 0 };
@@ -130,7 +132,7 @@ function hook(e: any): void {
     let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9, behind = false;
     for (let i = 0; i < 8; i++) {
       v.set(i & 1 ? box.max.x : box.min.x, i & 2 ? box.max.y : box.min.y, i & 4 ? box.max.z : box.min.z).project(e.camera);
-      if (v.z > 1) behind = true;
+      if (v.z > 1 || v.z < -1 || !Number.isFinite(v.x) || !Number.isFinite(v.y)) behind = true;
       const px = r.left + (v.x * 0.5 + 0.5) * r.width, py = r.top + (-v.y * 0.5 + 0.5) * r.height;
       x0 = Math.min(x0, px); x1 = Math.max(x1, px); y0 = Math.min(y0, py); y1 = Math.max(y1, py);
     }
@@ -191,8 +193,8 @@ function hook(e: any): void {
   const wellInView = (id: string): boolean => {
     const box = subjectBox(id);
     if (!box) return false;
-    const p = project(box), fr = free(), freeH = window.innerHeight - fr.top - fr.bottom, h = p.y1 - p.y0;
-    return !p.behind && p.y0 >= fr.top - 4 && p.y1 <= window.innerHeight - fr.bottom + 4 && p.x0 >= el.getBoundingClientRect().left - 4 && p.x1 <= el.getBoundingClientRect().right + 4 && h >= freeH * 0.12 && h <= freeH;
+    const p = project(box), fr = free(), freeH = el.getBoundingClientRect().height - fr.top - fr.bottom, h = p.y1 - p.y0;
+    return !p.behind && p.y0 >= el.getBoundingClientRect().top + fr.top - 4 && p.y1 <= el.getBoundingClientRect().bottom - fr.bottom + 4 && p.x0 >= el.getBoundingClientRect().left - 4 && p.x1 <= el.getBoundingClientRect().right + 4 && h >= freeH * 0.12 && h <= freeH;
   };
   const setFocus0 = e.setFocus.bind(e);
   e.setFocus = (t: any, o: any = {}) => {
@@ -211,7 +213,7 @@ function hook(e: any): void {
     if (e.flying) e.cancelFlight();
     const c = box.getCenter(new THREE.Vector3()), size = box.getSize(new THREE.Vector3());
     const tanV = Math.tan(THREE.MathUtils.degToRad(e.camera.fov / 2)), aspect = Math.max(0.3, e.viewW / Math.max(1, e.viewH)), fr = free();
-    const freePx = Math.max(160, window.innerHeight - fr.top - fr.bottom), viewPx = Math.max(1, el.clientHeight || window.innerHeight);
+    const freePx = Math.max(100, el.getBoundingClientRect().height - fr.top - fr.bottom), viewPx = Math.max(1, el.clientHeight || window.innerHeight);
     const byHeight = (size.y * viewPx) / (2 * tanV * FILL * freePx), byWidth = size.x / (2 * tanV * aspect * 0.95);
     const dist = Math.max(byHeight, byWidth) + size.z / 2;
     e.controls.target.copy(c);
@@ -234,7 +236,7 @@ function hook(e: any): void {
       if (!isPhone() || e.studyOn || e.isMoveMode?.() || Date.now() - manualAt < REFIT_QUIET_MS) return;
       const box = subjectBox(e.selectionId ?? null);
       if (!box) return;
-      const p = project(box), fr = free(), freeH = window.innerHeight - fr.top - fr.bottom, h = p.y1 - p.y0;
+      const p = project(box), fr = free(), freeH = el.getBoundingClientRect().height - fr.top - fr.bottom, h = p.y1 - p.y0;
       const w=p.x1-p.x0, freeW=Math.max(100,el.getBoundingClientRect().width);
       if (p.behind || (h <= freeH && w <= freeW)) return;
       e.rigEnsure();

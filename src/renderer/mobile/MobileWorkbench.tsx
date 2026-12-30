@@ -38,25 +38,28 @@ export function MobileWorkbench({lang, boot, vs, engine, selectionId, selectionI
   const [side,setSide] = useState<Side | 'all'>('all');
   const [step,setStep] = useState(0.02);
   const [notice,setNotice] = useState('');
+  const [busy,setBusy]=useState(false),[includeHidden,setIncludeHidden]=useState(false);const request=useRef(0);
   const launcher = useRef<HTMLButtonElement>(null);
   const header = useRef<HTMLButtonElement>(null);
   const all = useMemo(() => boot.layers.flatMap(l=>l.structures), [boot]);
   const byId = useMemo(() => new Map(all.map(s=>[s.id,s])),[all]);
+  const visibleKey=vs.layers.filter(l=>l.visible).map(l=>l.id).join('|');
+  const visibleLayers=useMemo(()=>new Set(vs.layers.filter(l=>l.visible).map(l=>l.id)),[visibleKey]);
   const target = selected ? byId.get(selected) : undefined;
   const ids = useMemo(() => {
     const matches = (s: Structure): boolean => {
       if (scope === 'selected') return selectionIds?.length ? selectionIds.includes(s.id) : s.id === selected;
-      if (scope === 'region') return s.region === region && (side === 'all' || s.side === side);
-      if (scope === 'part') return s.bodyPart === part && (side === 'all' || s.side === side);
+      if (scope === 'region') return (includeHidden||visibleLayers.has(s.layer)) && s.region === region && (side === 'all' || s.side === side);
+      if (scope === 'part') return (includeHidden||visibleLayers.has(s.layer)) && s.bodyPart === part && (side === 'all' || s.side === side);
       return false;
     };
     const out = new Set<string>(); const seen = new Set<string>();
-    const expand = (id: string): void => { if (seen.has(id)) return; seen.add(id); const members = byId.get(id)?.members; if (members?.length) members.forEach(expand); else out.add(id); };
+    const expand = (id: string): void => { if (seen.has(id)) return; seen.add(id); const members = byId.get(id)?.members; if (members?.length) members.forEach(expand); else {const item=byId.get(id);if(item&&(scope==='selected'||includeHidden||visibleLayers.has(item.layer)))out.add(id);} };
     all.filter(matches).forEach(s=>expand(s.id)); return [...out];
-  }, [all, byId, scope, selected, region, part, side, selectionIds]);
+  }, [all, byId, scope, selected, region, part, side, selectionIds, includeHidden, visibleLayers]);
 
   const open = (next: Page): void => {
-    onOpen(); setNotice(''); setPage(next);
+    onOpen(); request.current++;setBusy(false);setNotice(''); setPage(next);
     if (!moving && !selectionId && next === 'move') setScope(selectionIds?.length?'selected':'any');
     if (!moving && selectionId) {
       const current = byId.get(selectionId);
@@ -73,50 +76,57 @@ export function MobileWorkbench({lang, boot, vs, engine, selectionId, selectionI
   useEffect(() => {
     if (moving) {
       if (scope !== 'any' && !ids.length) { api.setMoveMode?.(false); setMoving(false); }
-      else api.setMoveGroup?.(scope === 'any' ? null : ids);
+      else api.setMoveGroup?.(scope === 'any' ? null : ids.filter(id=>engine.hasEntry(id)));
     }
   },[api, moving, scope, ids]);
   useEffect(() => {
     if (!page) return;
     header.current?.focus();
-    const key = (e: KeyboardEvent) => { if (e.key === 'Escape') { e.stopPropagation(); setPage(null); launcher.current?.focus(); } };
+    const key = (e: KeyboardEvent) => { if (e.key === 'Escape') { e.stopPropagation(); request.current++;setBusy(false);setPage(null); launcher.current?.focus(); } };
     window.addEventListener('keydown',key,true);
     return () => window.removeEventListener('keydown',key,true);
   },[page]);
 
-  const stop = () => { api.setMoveMode?.(false); api.setMoveGroup?.(null); setMoving(false); };
-  const ensureGroup = async () => { const layers=[...new Set(ids.flatMap(id=>{const s=byId.get(id);return s?[s.layer]:[];}))];for(const l of layers)engine.setLayerVisible(l,true);await Promise.all(layers.map(l=>engine.ensureLayer(l))); };
+  const stop = () => { request.current++;setBusy(false);api.setMoveMode?.(false); api.setMoveGroup?.(null); setMoving(false); };
+  const withGroup=async(action:(loaded:string[])=>void)=>{
+    const ticket=++request.current;setBusy(true);setNotice(T('Modellen laden…','Loading meshes…'));
+    const layers=[...new Set(ids.flatMap(id=>{const s=byId.get(id);return s?[s.layer]:[];}))];
+    try{await Promise.all(layers.map(l=>engine.ensureLayer(l)));if(ticket!==request.current)return;
+      const loaded=ids.filter(id=>engine.hasEntry(id));
+      if(!loaded.length){setNotice(T('Geen beschikbare 3D-structuren in deze groep.','No available 3D structures in this group.'));return;}
+      for(const l of new Set(loaded.flatMap(id=>{const s=byId.get(id);return s?[s.layer]:[];})))engine.setLayerVisible(l,true);
+      engine.revealStructures(loaded);action(loaded);setNotice('');
+    }catch{if(ticket===request.current)setNotice(T('Laden mislukt. Probeer opnieuw.','Loading failed. Try again.'));}
+    finally{if(ticket===request.current)setBusy(false);}
+  };
   const start = () => {
     if (!api.setMoveMode || (scope !== 'any' && ids.length === 0)) return;
-    api.setMoveGroup?.(scope === 'any' ? null : ids);
-    api.setMoveMode(true);
-    if (api.isMoveMode && !api.isMoveMode()) {
-      setNotice(T('Sluit de quiz om onderdelen te slepen.', 'Exit the quiz to drag structures.'));
-      return;
-    }
-    setMoving(true); setPage(null);
+    const activate=(loaded:string[]|null)=>{api.setMoveGroup?.(loaded);api.setMoveMode?.(true);
+      if(api.isMoveMode&&!api.isMoveMode()){setNotice(T('Sluit de quiz om onderdelen te slepen.','Exit the quiz to drag structures.'));return;}
+      setMoving(true);setPage(null);};
+    if(scope==='any')activate(null);else void withGroup(activate);
   };
   const restore = () => { api.resetMoves?.(); setNotice(T('Alle onderdelen zijn teruggezet.','All parts restored.')); };
   const reveal = () => { engine.showAll(); engine.setTools({bodyPart:null}); setNotice(''); };
   const go = (fn:()=>void) => { stop(); setPage(null); fn(); };
   const extra = (name: string) => go(()=>window.setTimeout(()=>window.dispatchEvent(new Event(name)),80));
-  const moveBy = (x:number,y:number,z:number) => api.moveBy?.(ids,x*step,y*step,z*step);
-  const changeScope = (next:Scope) => { setScope(next); setNotice(''); };
+  const moveBy = (x:number,y:number,z:number) => {if(!busy)void withGroup(loaded=>api.moveBy?.(loaded,x*step,y*step,z*step));};
+  const changeScope = (next:Scope) => { stop();setScope(next); setNotice(''); };
   const hasGroup = scope !== 'any' && ids.length > 0;
   const movingText = T('Sleep onderdeel','Drag part');
   useEffect(()=>{const root=document.documentElement;root.classList.toggle('m2-workbench-open',!!page);return()=>root.classList.remove('m2-workbench-open');},[page]);
-  useEffect(()=>{const stopMove=()=>{api.setMoveMode?.(false);api.setMoveGroup?.(null);setMoving(false);setPage(null);};window.addEventListener('vesalio:mobile-stop-move',stopMove);return()=>window.removeEventListener('vesalio:mobile-stop-move',stopMove);},[api]);
+  useEffect(()=>{const stopMove=()=>{request.current++;setBusy(false);api.setMoveMode?.(false);api.setMoveGroup?.(null);setMoving(false);setPage(null);};window.addEventListener('vesalio:mobile-stop-move',stopMove);return()=>window.removeEventListener('vesalio:mobile-stop-move',stopMove);},[api]);
 
   return <>
-    <button ref={launcher} type="button" className="vs-mw-launch" aria-label={T('3D-gereedschap','3D tools')} aria-expanded={page!==null} onClick={()=>page?setPage(null):open('quick')}>
+    <button ref={launcher} type="button" className="vs-mw-launch" aria-label={T('3D-gereedschap','3D tools')} aria-expanded={page!==null} onClick={()=>{if(page){request.current++;setBusy(false);setPage(null);}else open('quick');}}>
       <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16M9 3v6M15 9v6M8 15v6"/></svg>
     </button>
     {createPortal(<>
       {moving && !page && <div className="vs-mw-moving"><button type="button" onClick={()=>open('move')}>{movingText}</button><button type="button" aria-label={T('Ongedaan maken','Undo move')} onClick={()=>api.undoMove?.()}>↶</button><button type="button" aria-label={T('Opnieuw','Redo move')} onClick={()=>api.redoMove?.()}>↷</button><button type="button" onClick={stop}>{T('Klaar','Done')}</button></div>}
       {page && <section className="vs-mw" data-page={page} aria-label={T('3D-gereedschap','3D tools')}>
-        <header className="vs-mw-head"><h2>{T('Gereedschap','Tools')}</h2><button ref={header} type="button" onClick={()=>{setPage(null);launcher.current?.focus();}} aria-label={T('Sluiten','Close')}><Icon name="close" size={22}/></button></header>
+        <header className="vs-mw-head"><h2>{T('Gereedschap','Tools')}</h2><button ref={header} type="button" onClick={()=>{request.current++;setBusy(false);setPage(null);launcher.current?.focus();}} aria-label={T('Sluiten','Close')}><Icon name="close" size={22}/></button></header>
         <div className="vs-mw-tabs" role="group" aria-label={T('Gereedschapcategorie','Tool category')}>
-          {([['quick',T('Snel','Quick')],['move',T('Verplaatsen','Move')],['all',T('Alle tools','All tools')]] as [Page,string][]).map(([id,label])=><button type="button" key={id} aria-pressed={page===id} onClick={()=>{setPage(id);setNotice('');}}>{label}</button>)}
+          {([['quick',T('Snel','Quick')],['move',T('Verplaatsen','Move')],['all',T('Alle tools','All tools')]] as [Page,string][]).map(([id,label])=><button type="button" key={id} aria-pressed={page===id} onClick={()=>{request.current++;setBusy(false);setPage(id);setNotice('');}}>{label}</button>)}
         </div>
         <div className="vs-mw-content" key={page}>
           {page==='quick' && <>
@@ -150,21 +160,22 @@ export function MobileWorkbench({lang, boot, vs, engine, selectionId, selectionI
               {([['any',T('Los onderdeel','Any structure')],['selected',T('Selectie','Selection')],['region',T('Regio','Region')],['part',T('Lichaamsdeel','Body part')]] as [Scope,string][]).map(([id,label])=><button key={id} type="button" aria-pressed={scope===id} onClick={()=>changeScope(id)}>{label}</button>)}
             </div>
             {scope==='selected' && <p className="vs-mw-note">{selectionIds && selectionIds.length>1 ? selectionIds.length+' '+T('geselecteerde structuren','selected structures') : target ? (nl?target.dutch:target.latin) : T('Selecteer eerst een structuur in het 3D-model.','Select a structure in the 3D model first.')}</p>}
-            {scope==='region' && <label>{T('Regio','Region')}<select value={region} onChange={e=>setRegion(e.target.value)}><option value="">{T('Kies een regio','Choose a region')}</option>{boot.regions.map(r=><option key={r.id} value={r.id}>{nl?r.dutch:r.latin}</option>)}</select></label>}
-            {scope==='part' && <label>{T('Lichaamsdeel','Body part')}<select value={part} onChange={e=>setPart(e.target.value)}>{BODY_PARTS.map(b=><option key={b.id} value={b.id}>{nl?b.dutch:b.english}</option>)}</select></label>}
-            {(scope==='part'||scope==='region') && <label>{T('Zijde','Side')}<select value={side} onChange={e=>setSide(e.target.value as Side|'all')}><option value="all">{T('Alle zijden','All sides')}</option><option value="sinister">{T('Links','Left')}</option><option value="dexter">{T('Rechts','Right')}</option><option value="midline">{T('Middellijn','Midline')}</option></select></label>}
+            {scope==='region' && <label>{T('Regio','Region')}<select value={region} onChange={e=>{stop();setRegion(e.target.value);}}><option value="">{T('Kies een regio','Choose a region')}</option>{boot.regions.map(r=><option key={r.id} value={r.id}>{nl?r.dutch:r.latin}</option>)}</select></label>}
+            {scope==='part' && <label>{T('Lichaamsdeel','Body part')}<select value={part} onChange={e=>{stop();setPart(e.target.value);}}>{BODY_PARTS.map(b=><option key={b.id} value={b.id}>{nl?b.dutch:b.english}</option>)}</select></label>}
+            {(scope==='part'||scope==='region') && <label>{T('Zijde','Side')}<select value={side} onChange={e=>{stop();setSide(e.target.value as Side|'all');}}><option value="all">{T('Alle zijden','All sides')}</option><option value="sinister">{T('Links','Left')}</option><option value="dexter">{T('Rechts','Right')}</option><option value="midline">{T('Middellijn','Midline')}</option></select></label>}
+            {(scope==='part'||scope==='region')&&<label className="vs-mw-include"><input type="checkbox" checked={includeHidden} onChange={e=>{stop();setIncludeHidden(e.target.checked);}}/>{T('Ook verborgen lagen laden','Include hidden layers')}</label>}
             {scope!=='any' && <p className="vs-mw-note">{ids.length} {T('bijbehorende structuren','matching structures')}</p>}
-            <button type="button" className="vs-mw-primary" disabled={!api.setMoveMode || (scope!=='any'&&!hasGroup)} onClick={moving?stop:start}>{moving?T('Stop verplaatsen','Stop moving'):T('Start slepen in 3D','Start dragging in 3D')}</button>
+            <button type="button" className="vs-mw-primary" disabled={busy||!api.setMoveMode || (scope!=='any'&&!hasGroup)} onClick={moving?stop:start}>{moving?T('Stop verplaatsen','Stop moving'):T('Start slepen in 3D','Start dragging in 3D')}</button>
             {hasGroup && <>
               <div className="vs-mw-grid">
-                <button type="button" disabled={!api.isolateMoveGroup} onClick={()=>{stop();setPage(null);void ensureGroup().then(()=>api.isolateMoveGroup?.(ids));}}>{T('Alleen dit tonen','Isolate group')}</button>
-                <button type="button" onClick={()=>{stop();setPage(null);void ensureGroup().then(()=>api.frameMoveGroup?.(ids));}}>{T('Centreer groep','Center group')}</button>
+                <button type="button" disabled={busy||!api.isolateMoveGroup} onClick={()=>{stop();void withGroup(loaded=>{setPage(null);api.isolateMoveGroup?.(loaded);});}}>{T('Alleen dit tonen','Isolate group')}</button>
+                <button type="button" disabled={busy} onClick={()=>{stop();void withGroup(loaded=>{setPage(null);requestAnimationFrame(()=>api.frameMoveGroup?.(loaded));});}}>{T('Centreer groep','Center group')}</button>
               </div>
               <label>{T('Stapgrootte','Step size')}<select value={step} onChange={e=>setStep(Number(e.target.value))}><option value={0.01}>1 cm</option><option value={0.02}>2 cm</option><option value={0.05}>5 cm</option><option value={0.1}>10 cm</option></select></label>
               <div className="vs-mw-grid vs-mw-nudge">
-                <button type="button" onClick={()=>moveBy(-1,0,0)}>X −</button><button type="button" onClick={()=>moveBy(1,0,0)}>X +</button>
-                <button type="button" onClick={()=>moveBy(0,-1,0)}>Y −</button><button type="button" onClick={()=>moveBy(0,1,0)}>Y +</button>
-                <button type="button" onClick={()=>moveBy(0,0,-1)}>Z −</button><button type="button" onClick={()=>moveBy(0,0,1)}>Z +</button>
+                <button type="button" disabled={busy} onClick={()=>moveBy(-1,0,0)}>X −</button><button type="button" disabled={busy} onClick={()=>moveBy(1,0,0)}>X +</button>
+                <button type="button" disabled={busy} onClick={()=>moveBy(0,-1,0)}>Y −</button><button type="button" disabled={busy} onClick={()=>moveBy(0,1,0)}>Y +</button>
+                <button type="button" disabled={busy} onClick={()=>moveBy(0,0,-1)}>Z −</button><button type="button" disabled={busy} onClick={()=>moveBy(0,0,1)}>Z +</button>
               </div>
               <button type="button" onClick={()=>{api.resetMoves?.(ids);setNotice(T('Deze groep is teruggezet.','This group was restored.'));}}>{T('Zet deze groep terug','Restore this group')}</button>
             </>}

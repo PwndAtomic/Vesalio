@@ -132,3 +132,22 @@ html.m2-side .m2-tabs{padding-inline:max(12px,env(safe-area-inset-left))}
 
 .m2-planner{display:grid;gap:8px;padding:12px;border:1px solid var(--m2-border);border-radius:12px;background:var(--m2-soft)}.m2-planner h3{margin:0;font-size:15px}.m2-countdown{margin:0;font-size:13px;color:var(--muted)}.m2-countdown strong{font-size:23px;color:var(--m2-accent)}.m2-planner .m2-grid>.m2-wide{grid-column:1/-1}
 html.m2-side.m2-left-hand .app.phone .pcube{left:10px!important;right:auto!important}
+
+/* Shared viewport rules, including Safari's on-screen keyboard and short screens. */
+html.vesalio-mobile{--m2-keyboard-inset:0px;--m2-bottom:calc(var(--m2-nav) + var(--m2-keyboard-inset))}
+html.vesalio-mobile .m2-tabs{bottom:var(--m2-keyboard-inset)}
+html.vesalio-mobile .m2-sheet{bottom:var(--m2-bottom);max-height:max(72px,calc(100dvh - var(--m2-bottom) - var(--m2-top) - 4px));min-height:0}
+html.vesalio-mobile .m2-sheet-full{bottom:var(--m2-bottom);max-height:none}
+html.m2-side .m2-sheet,html.m2-side .vs-mw{bottom:calc(var(--m2-bottom) + 8px)!important;min-height:0}
+html.m2-side.m2-panel-open,html.m2-side.m2-workbench-open{--m2-reserve:calc(var(--m2-panel-width) + 16px)}
+html.vesalio-mobile .m2-viewbar{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;max-width:calc(100% - 102px)}
+html.vesalio-mobile .m2-viewbar button{flex:none;min-height:44px}
+html.vesalio-mobile .m2-tabs button{min-height:44px}
+html.vesalio-mobile .m2-sheet-body{overflow-x:hidden}
+html.vesalio-mobile .m2-results :is(b,small),html.vesalio-mobile .m2-context-row>span{overflow-wrap:anywhere;word-break:normal}
+html.vesalio-mobile .m2-sheet-full .m2-handle,html.m2-side .m2-handle{cursor:default;touch-action:auto;padding-top:0}
+html.vesalio-mobile .m2-sheet .m2-search-row input{font-size:16px}
+html.vesalio-mobile .crs-sheet,html.vesalio-mobile .tl-sheet{bottom:var(--m2-bottom)!important;max-height:calc(100dvh - var(--m2-bottom) - var(--m2-top));min-width:0;box-sizing:border-box}
+html.m2-side :is(.crs-sheet,.tl-sheet){left:auto!important;right:8px!important;width:var(--m2-panel-width)!important;top:calc(var(--m2-top) + 8px)!important;height:auto!important;bottom:calc(var(--m2-bottom) + 8px)!important}
+html.m2-side .m2-viewbar{max-width:calc(100% - 120px)}
+html.vesalio-mobile .m2-loading{position:fixed;bottom:var(--m2-bottom);left:12px;padding:12px;z-index:44;background:var(--m2-surface);border-radius:8px}

@@ -26,3 +26,7 @@ html .app.phone .peek .pact { min-width:0; padding-inline:4px!important; }
 .vs-mw-content input[type=range]{width:100%;min-height:44px;min-width:0;accent-color:var(--accent)}
 .vs-mw-all summary{padding:12px 4px;cursor:pointer;min-height:44px}
 .vs-mw-grid>button{min-width:0!important;overflow-wrap:normal;word-break:normal}
+html.vesalio-mobile .vs-mw{bottom:var(--m2-bottom,var(--m2-nav))!important;max-height:calc(100dvh - var(--m2-bottom,var(--m2-nav)) - var(--m2-top) - 8px)}
+.vs-mw .vs-mw-include{display:flex;align-items:center;gap:12px;min-height:44px}
+.vs-mw .vs-mw-include input{width:24px;height:24px;flex:none;accent-color:var(--accent)}
+.vs-mw-content{overflow-x:hidden}

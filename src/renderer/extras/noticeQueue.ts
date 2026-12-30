@@ -28,7 +28,7 @@ export function visibleElement(selector: string): HTMLElement | null {
   }
   return null;
 }
-const BLOCKERS = '.modal-backdrop, .ex18-back, .fb-back, .rt-host, .rt-pop, .inst-card, .osp-note, .osu-note, .ex-hint, .tr3-root, .vs-mobile-tour, .tour-overlay, .ex-menu, .app.presentation, .app.phone .sheet, .m2-sheet, .vs-mw, .vs-mw-moving, .ex18-pop, .ex-ruler-chip, .ex-drawbar, [role="dialog"][aria-modal="true"]';
+const BLOCKERS = '.modal-backdrop, .ex18-back, .fb-back, .rt-host, .rt-pop, .inst-card, .osp-note, .osu-note, .ex-hint, .tr3-root, .vs-mobile-tour, .tour-overlay, .ex-menu, .app.presentation, .app.phone .sheet, .m2-sheet, .crs-sheet, .tl-sheet, .quiz-run, .flash-run, .vs-mw, .vs-mw-moving, .ex18-pop, .ex-ruler-chip, .ex-drawbar, [role="dialog"][aria-modal="true"]';
 export function noticesBlocked(): boolean {
   const focus = document.activeElement;
   return document.hidden || activePointers.size > 0 || (document.documentElement.classList.contains('vs-orbiting') || document.documentElement.classList.contains('m2-focus')) ||
@@ -76,5 +76,5 @@ export function enqueueNotice(notice: Notice): void {
 // Automatic updates must never reload an active lesson, dialog or gesture.
 export function quietForUpdate(): boolean {
   bind();
-  return !noticesBlocked() && Date.now() - lastInput >= 1400 && !running;
+  return !!viewer?.ready && !noticesBlocked() && Date.now() - lastInput >= 1400 && !running;
 }

@@ -17,7 +17,7 @@ const NEAR: ReadonlyArray<readonly [number, number]> = [[14, 0], [-14, 0], [0, 1
 interface EntryLite { id: string; layer: string; pickable: boolean; meshes: THREE.Mesh[]; structure: { latin: string; dutch: string } }
 interface EngineLite {
   raycaster?: THREE.Raycaster; camera?: THREE.PerspectiveCamera; renderer?: THREE.WebGLRenderer; entries?: Map<string, EntryLite>;
-  isMoveMode?: () => boolean;
+  isMoveMode?: () => boolean; quizMode?: boolean; cancelTapGesture?: () => void;
   getSelectionId?: () => string | null; focusTarget?: (t: unknown) => void;
   onPointerDown?: (e: PointerEvent) => void; onPointerUp?: (e: PointerEvent) => void;
 }
@@ -94,6 +94,8 @@ export function installTouchGuard(): void {
   const down = new Map<number, Down>();
   const longPressed = new Set<number>();
   let multi = false;
+  let generation = 0;
+  const blocked = () => document.hidden || !!document.querySelector('.vs-mobile-tour,.tour-overlay,.modal-backdrop,.m2-sheet,.vs-mw,.crs-sheet,.tl-sheet') || !!engineNow()?.quizMode;
   let longTimer = 0;
   const onCanvas = (t: EventTarget | null): boolean => t instanceof HTMLCanvasElement && t.classList.contains('viewer-canvas');
   const clearLong = (): void => { window.clearTimeout(longTimer); longTimer = 0; };
@@ -106,6 +108,7 @@ export function installTouchGuard(): void {
   };
 
   window.addEventListener('pointerdown', (e) => {
+    if(e.isTrusted)generation++;
     if (!e.isTrusted || e.pointerType !== 'touch' || !onCanvas(e.target) || engineNow()?.isMoveMode?.()) return;
     const eng = engineNow();
     down.set(e.pointerId, { x: e.clientX, y: e.clientY, t: performance.now(), sel: eng?.getSelectionId ? eng.getSelectionId() : undefined });
@@ -114,7 +117,7 @@ export function installTouchGuard(): void {
     const x = e.clientX, y = e.clientY;
     longTimer = window.setTimeout(() => {
       longTimer = 0;
-      if (down.size !== 1 || multi) return;
+      if (down.size !== 1 || multi || blocked()) return;
       const en = engineNow();
       if (!en) return;
       const hits = hitsAt(en, x, y);
@@ -127,7 +130,7 @@ export function installTouchGuard(): void {
 
   window.addEventListener('pointermove', (e) => {
     const d = down.get(e.pointerId);
-    if (d && longTimer && Math.hypot(e.clientX - d.x, e.clientY - d.y) > TAP_PX) clearLong();
+    if (d && Math.hypot(e.clientX - d.x, e.clientY - d.y) > TAP_PX) {clearLong();generation++;}
   }, true);
 
   window.addEventListener('pointerup', (e) => {
@@ -147,10 +150,11 @@ export function installTouchGuard(): void {
     const quick = performance.now() - d.t < TAP_MS;
     if (moved > 5 && moved <= TAP_PX && quick) { e.stopPropagation(); pass(canvas, e, d.x, d.y); }
     // forgiving tap: nothing was selected before, the tap selected nothing, a small structure lies right next to the finger
-    if (moved <= TAP_PX && quick && d.sel === null) {
+    if (moved <= TAP_PX && quick && d.sel === null && !blocked()) {
+      const ticket=generation, original=engineNow();
       window.setTimeout(() => {
         const eng = engineNow();
-        if (!eng || !eng.getSelectionId || eng.getSelectionId() !== null) return;
+        if (ticket!==generation || original!==eng || blocked() || !canvas.isConnected || !eng || !eng.getSelectionId || eng.getSelectionId() !== null) return;
         for (const [dx, dy] of NEAR) {
           const front = hitsAt(eng, d.x + dx, d.y + dy)[0];
           if (front && front.layer !== 'skeleton') { tapAt(eng, canvas, d.x + dx, d.y + dy); return; }
@@ -160,8 +164,11 @@ export function installTouchGuard(): void {
   }, true);
 
   window.addEventListener('pointercancel', (e) => {
-    clearLong();
+    generation++;clearLong();
+    if(down.has(e.pointerId))engineNow()?.cancelTapGesture?.();
     down.delete(e.pointerId);longPressed.delete(e.pointerId);
     if (down.size === 0) multi = false;
   }, true);
+  const reset=()=>{generation++;clearLong();down.clear();longPressed.clear();multi=false;engineNow()?.cancelTapGesture?.();};
+  window.addEventListener('blur',reset);document.addEventListener('visibilitychange',reset);
 }
