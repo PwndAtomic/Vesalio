@@ -1,0 +1,15 @@
+The landing-page illustrations skeleton.webp, muscles.webp and nerves.webp
+are renders prepared from the project's Z-Anatomy 3D meshes.
+
+Z-Anatomy — The libre 3D atlas of anatomy, https://www.z-anatomy.com/
+Licensed under Creative Commons Attribution-ShareAlike 4.0 International:
+https://creativecommons.org/licenses/by-sa/4.0/
+
+Z-Anatomy is based on BodyParts3D, © The Database Center for Life Science,
+licensed under Creative Commons Attribution-Share Alike 2.1 Japan:
+https://creativecommons.org/licenses/by-sa/2.1/jp/
+
+Changes: studio camera/lighting, anatomical layer colors, exclusion of
+non-anatomical labels, rendering and WebP compression.
+The adapted illustrations are released under CC BY-SA 4.0.
+See the repository's CREDITS.md and MODEL_SOURCES.md for further attribution.
