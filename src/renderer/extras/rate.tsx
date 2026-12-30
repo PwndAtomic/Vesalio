@@ -14,11 +14,9 @@ import './rate.css';
 const KEY = 'osteo.rate';
 const SITE = 'https://pwndatomic.github.io/Vesalio-Old/';
 const DELAY_MS = 60000;
-const GIVE_UP_MS = 600000;
 const AGAIN_MS = 30 * 86400000;
 const SETTLE_MS = 3000;
 const MIN_VISITS = 3;
-const BUSY = '.modal-backdrop, .fb-back, .app.presentation, .tr3-root, .app.phone .sheet, .tour-overlay, .ex-menu, .inst-card';
 
 interface Saved { shownAt?: number; rating?: number; answered?: boolean }
 const read = (): Saved => { try { return JSON.parse(localStorage.getItem(KEY) || '{}') as Saved; } catch { return {}; } };
@@ -123,9 +121,9 @@ export function startRatePrompt(): void {
   const s = read();
   if (s.shownAt && (s.answered || Date.now() - s.shownAt < AGAIN_MS)) return;
   if (visits() < MIN_VISITS) return;
-  enqueueNotice({key:'rating',priority:10,delay:Math.max(DELAY_MS,180000),expire:DELAY_MS+GIVE_UP_MS+120000,run:()=>{
+  enqueueNotice({key:'rating',priority:10,delay:DELAY_MS,ready:true,run:()=>{
     const saved=read();
-    if(host || (saved.shownAt && (saved.answered || Date.now()-saved.shownAt<AGAIN_MS)) || document.querySelector(BUSY))return;
+    if(host || (saved.shownAt && (saved.answered || Date.now()-saved.shownAt<AGAIN_MS)))return;
     write({shownAt:Date.now()}); count('rate_shown'); openRate();
   }});
 

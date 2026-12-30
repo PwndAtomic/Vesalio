@@ -2,20 +2,16 @@ import { readTourState, visibleElement } from './noticeQueue';
 import './mobileTour.css';
 
 const SEEN = 'osteo.tour3d';
-const PROGRESS = 'osteo.mobile-tour.step';
+const PROGRESS = 'osteo.mobile-tour.step.v2';
 const nl = (): boolean => (document.documentElement.lang || navigator.language || 'en').toLowerCase().startsWith('nl');
 const T = (a: string, b: string): string => nl() ? a : b;
 const count = (name: string): void => { void import('../profile').then(m => m.track(name)).catch(() => undefined); };
-type Step = { title: [string,string]; instruction: [string,string]; hint: [string,string]; };
+type Step = { title: [string,string]; instruction: [string,string] };
 const steps: Step[] = [
-  { title: ['Draai het lichaam','Rotate the body'], instruction: ['Sleep over het model met één vinger en bekijk het van een andere kant.','Drag over the model with one finger to see it from another side.'], hint: ['Laat de achtergrond vrij om te draaien.','Leave the background free for navigation.'] },
-  { title: ['Zoom in en uit','Zoom in and out'], instruction: ['Zet twee vingers op het 3D-model en beweeg ze uit elkaar. Knijp samen om uit te zoomen.','Put two fingers on the model and spread them apart. Pinch together to zoom out.'], hint: ['Je kunt ook met twee vingers verschuiven.','You can also pan with two fingers.'] },
-  { title: ['Kies een structuur','Pick a structure'], instruction: ['Tik op een bot, spier of ander zichtbaar onderdeel. De naam verschijnt bij je selectie.','Tap a visible bone, muscle or other part. Its name appears with the selection.'], hint: ['Dubbeltik om het onderdeel van dichtbij te bekijken.','Double-tap to view the part up close.'] },
-  { title: ['Bekijk de informatie','Explore the details'], instruction: ['Open de geselecteerde naam of tik op + en Meer bij de selectie om de naam, anatomische gegevens en studiekaarten te bekijken.','Tap the selected name or expand its actions to see its name, anatomy and study cards.'], hint: ['Sluit het paneel met × als je klaar bent.','Close the panel with × when finished.'] },
-  { title: ['Bekijk een onderdeel apart','View a part alone'], instruction: ['Open Gereedschap via het schuifjespictogram en kies Isoleer selectie.','Open 3D tools via the sliders icon and choose Isolate selection.'], hint: ['Kies Alles tonen of Hele lichaam om het lichaam terug te zien.','Choose Show all or Whole body to see the body again.'] },
-  { title: ['Verplaats een onderdeel','Move a part'], instruction: ['Open Gereedschap → Verplaatsen, kies Los onderdeel en tik op Start slepen in 3D. Sleep een zichtbaar onderdeel met één vinger.','Open Tools → Move, choose Any structure and tap Start dragging in 3D. Drag a visible part with one finger.'], hint: ['Tik op Klaar om te stoppen. Herstel de positie via Verplaatsen.','Tap Done to stop. Restore positions from Move.'] },
-  { title: ['Wissel anatomische lagen','Change anatomical layers'], instruction: ['Open Lagen in de navigatiebalk. Zet een laag aan of uit om dieper in het lichaam te kijken.','Open Layers in the navigation bar. Toggle a layer to explore deeper anatomy.'], hint: ['Sluit Lagen om weer vrij te bewegen.','Close Layers to move freely again.'] },
-  { title: ['Zoek en studeer','Search and study'], instruction: ['Gebruik het vergrootglas bovenaan om een structuur te zoeken, of open Studeren voor quizzen en flashcards.','Use the search icon above to find a structure, or open Study for quizzes and flashcards.'], hint: ['Je kunt deze rondleiding opnieuw openen via Meer of Instellingen.','Replay this tour from More or Settings.'] },
+  { title: ['Draai het model','Rotate the model'], instruction: ['Sleep met één vinger over het lichaam.','Drag across the body with one finger.'] },
+  { title: ['Zoom in','Zoom in'], instruction: ['Zet twee vingers op het model en spreid ze.','Place two fingers on the model and spread them apart.'] },
+  { title: ['Kies een structuur','Pick a structure'], instruction: ['Tik op een bot. Tik op de naam voor meer informatie.','Tap a bone. Tap its name for more information.'] },
+  { title: ['Wissel een laag','Change a layer'], instruction: ['Tik op Lagen en gebruik een oogknop.','Tap Layers and use an eye button.'] },
 ];
 
 let cleanup: (() => void) | null = null;
@@ -43,7 +39,6 @@ export function beginMobileTour(force: boolean): void {
   const body = document.createElement('div'); body.className = 'vs-mt-body';
   const title = document.createElement('h2');
   const instruction = document.createElement('p');
-  const hint = document.createElement('p'); hint.className = 'vs-mt-hint';
   const status = document.createElement('div'); status.className = 'vs-mt-status'; status.setAttribute('role','status');
   const meter = document.createElement('progress'); meter.max = steps.length; meter.setAttribute('aria-label',T('Voortgang rondleiding','Tour progress'));
   const actions = document.createElement('footer');
@@ -51,7 +46,7 @@ export function beginMobileTour(force: boolean): void {
   const next = document.createElement('button'); next.type = 'button'; next.className = 'vs-mt-next';
   const compactNext = document.createElement('button'); compactNext.type = 'button'; compactNext.className = 'vs-mt-mini-next'; compactNext.textContent = '→'; compactNext.setAttribute('aria-label',T('Volgende stap','Next step'));
   header.append(progress,minimize,compactNext,close);
-  body.append(title,instruction,hint,status);
+  body.append(title,instruction,status);
   actions.append(back,next);
   card.append(header,meter,body,actions);
   document.body.append(card);
@@ -75,12 +70,12 @@ export function beginMobileTour(force: boolean): void {
     const panelEdge = rect && !sidePanel && rect.top > topEdge + 30 ? Math.min(navEdge,rect.top - 6) : navEdge;
     const dockTop = !!panel && !sidePanel;
     const room = Math.max(52, panelEdge - topEdge);
-    const autoCompact = room < 230 || height < 460 || (dockTop && (!!rect && rect.top < topEdge + 160));
+    const autoCompact = room < 148 || height < 420;
     card.dataset.compact = String(autoCompact && !expandCompact);
     minimize.textContent = minimized || card.dataset.compact === 'true' ? '+' : '−';
     minimize.setAttribute('aria-expanded',String(!minimized && card.dataset.compact !== 'true'));
     card.dataset.side = String(sidePanel);
-    card.style.setProperty('--mt-max', Math.min(290, Math.max(expandCompact ? 210 : 52, room - (dockTop ? 0 : 80))) + 'px');
+    card.style.setProperty('--mt-max', Math.min(290, Math.max(expandCompact ? 210 : 52, room)) + 'px');
     card.style.top = dockTop ? topEdge + 'px' : 'auto';
     card.style.bottom = dockTop ? 'auto' : Math.max(8, innerHeight - navEdge) + 'px';
   };
@@ -104,11 +99,12 @@ export function beginMobileTour(force: boolean): void {
     completed = false;
     previousState = readTourState();
     resetGesture();
-    progress.textContent = (index + 1) + '/' + steps.length + ' · ' + T(...s.title);
-    title.textContent = T(...s.title); instruction.textContent = T(...s.instruction); hint.textContent = T(...s.hint);
+    progress.textContent = (index + 1) + '/' + steps.length;
+    title.textContent = T(...s.title); instruction.textContent = T(...s.instruction);
     meter.value = index + 1;
     status.textContent = '';
     card.dataset.done = 'false';
+    document.documentElement.classList.toggle('vs-tour-layers',index===3);
     back.disabled = index === 0;
     next.textContent = index === steps.length-1 ? T('Klaar','Done') : T('Volgende','Next');
     compactNext.setAttribute('aria-label',next.textContent);
@@ -120,7 +116,7 @@ export function beginMobileTour(force: boolean): void {
     if (completed) return;
     completed = true;
     card.dataset.done = 'true';
-    status.textContent = T('✓ Gelukt! Ga verder wanneer je wilt.','✓ Done! Continue whenever you are ready.');
+    status.textContent = T('Gelukt!','Done!');
   }
   function advance(): void { if (index >= steps.length-1) finish(true); else { index++; minimized = false; expandCompact = false; setMinimized(); render(); } }
   function setMinimized(): void {
@@ -162,22 +158,11 @@ export function beginMobileTour(force: boolean): void {
     const s = readTourState(), prev = previousState; previousState = s;
     if (!s || !prev) return;
     if (index===2 && s.selectionId && s.selectionId !== prev.selectionId) done();
-    if (index===4 && s.isolated && !prev.isolated) done();
-    if (index===6 && s.layers.some(l=>prev.layers.find(p=>p.id===l.id)?.visible!==l.visible)) done();
+    if (index===3 && s.layers.some(l=>prev.layers.find(p=>p.id===l.id)?.visible!==l.visible)) done();
   },{signal});
-  window.addEventListener('vesalio:part-moved',()=>{if(index===5)done();},{signal});
-  window.addEventListener('click',e=>{
-    if (!(e.target instanceof Element) || card.contains(e.target)) return;
-    const target = e.target.closest('button,[role="button"],.peek,.m2-peek');
-    if (!target) return;
-    const text = ((target.getAttribute('aria-label')||'')+' '+(target.textContent||'')).trim().toLowerCase();
-    if (index===3 && (text.includes('info') || target.matches('.peek,.m2-peek,.m2-selection'))) {
-      window.setTimeout(()=>{if(!signal.aborted && index===3 && visibleElement('.sheet .info-panel,.m2-sheet .info-panel,.info-wrap,.sheet .info-body,.m2-sheet .info-body'))done();},160);
-    }
-    if (index===7 && /zoek|search|stude|study|leren|learn|flashcard|quiz/.test(text)) done();
-  },{capture:true,signal});
   window.addEventListener('keydown',e=>{ if(e.key==='Escape' && card.contains(document.activeElement)) { e.stopPropagation(); finish(false); } },{capture:true,signal});
-  cleanup = () => { abort.abort(); observer.disconnect(); resize.disconnect(); if(activeFrame)cancelAnimationFrame(activeFrame); card.remove(); };
+  cleanup = () => { document.documentElement.classList.remove('vs-tour-layers','vs-tour-active'); abort.abort(); observer.disconnect(); resize.disconnect(); if(activeFrame)cancelAnimationFrame(activeFrame); card.remove(); };
+  document.documentElement.classList.add('vs-tour-active');
   count('tour3d_start');
   setMinimized(); render();
 }
