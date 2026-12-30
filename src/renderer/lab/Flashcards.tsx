@@ -15,6 +15,7 @@ import './structureCards.css';
 interface Props { lang:Lang;boot:Bootstrap;engine:ViewerEngine;quiz:QuizData;updateQuiz:(fn:(d:QuizData)=>QuizData,immediate:boolean)=>void;onExit:()=>void }
 type Kind='name'|'region'|'origin'|'insertion'|'action'|'nerve'|'blood'|'course'|'branches'|'innervates'|'function';
 interface Card { id:string;s:Structure;kind:Kind;answer:string;source?:{name:string;url:string} }
+const CARD_GROUPS:Record<string,[string,string,RegExp]>={arteries:['Arteriën','Arteries',/\b(arteria|arteriae|artery|arteries)\b/i],veins:['Venen','Veins',/\b(vena|venae|vein|veins)\b/i],plexuses:['Zenuwplexussen','Nerve plexuses',/\bplexus\b/i],tendons:['Pezen','Tendons',/\b(tendo|tendines|tendon)\b/i],fascia:['Fascia','Fascia',/\bfascia\b/i],cartilage:['Kraakbeen','Cartilage',/\b(cartilago|cartilagines|cartilage)\b/i],lymph:['Lymfatische structuren','Lymphatic structures',/lymph|lymf/i]};
 const GRADE_KEY:Record<Grade,Key>={again:'gradeAgain',hard:'gradeHard',good:'gradeGood',easy:'gradeEasy'};
 const words:Record<Kind,[string,string]>={name:['Identificatie','Identification'],region:['Regio','Region'],origin:['Origo','Origin'],insertion:['Insertio','Insertion'],action:['Werking','Action'],nerve:['Innervatie','Innervation'],blood:['Bloedvoorziening','Blood supply'],course:['Verloop','Course'],branches:['Vertakkingen','Branches'],innervates:['Innerveert','Innervates'],function:['Functie','Function']};
 const label=(lang:Lang,k:Kind)=>words[k][lang==='nl'?0:1];
@@ -45,14 +46,14 @@ function makeCards(boot:Bootstrap,lang:Lang,wd:WdPack|null,nerves:NervePack|null
 export function Flashcards({lang,boot,engine,quiz,updateQuiz,onExit}:Props){
  const nl=lang==='nl',T=(a:string,b:string)=>nl?a:b;
  const [target,setTarget]=useState<string|null>(()=>readStructureFlash());
- const [layer,setLayer]=useState('all'),[region,setRegion]=useState('all'),[kind,setKind]=useState('all'),[search,setSearch]=useState(''),[length,setLength]=useState(20);
+ const [layer,setLayer]=useState('all'),[region,setRegion]=useState('all'),[kind,setKind]=useState('all'),[search,setSearch]=useState(''),[group,setGroup]=useState('all'),[length,setLength]=useState(20);
  const [wd,setWd]=useState<WdPack|null>(null),[nerves,setNerves]=useState<NervePack|null>(null),[dataReady,setDataReady]=useState(false);
  const [queue,setQueue]=useState<Card[]>([]),[started,setStarted]=useState(false),[shown,setShown]=useState(false),[done,setDone]=useState(0),[visual,setVisual]=useState<'loading'|'ready'|'text'>('text');
  const requeued=useRef(new Set<string>());
- useEffect(()=>{clearStructureFlash();let alive=true;void Promise.all([loadWikidata(),loadNerves()]).then(([w,n])=>{if(alive){setWd(w);setNerves(n);setDataReady(true);}});return()=>{alive=false;};},[]);
+ useEffect(()=>{clearStructureFlash();let alive=true;void Promise.all([loadWikidata().catch(()=>null),loadNerves().catch(()=>null)]).then(([w,n])=>{if(alive){setWd(w);setNerves(n);setDataReady(true);}});return()=>{alive=false;};},[]);
  const cards=useMemo(()=>makeCards(boot,lang,wd,nerves),[boot,lang,wd,nerves]);
  const structures=useMemo(()=>boot.layers.flatMap(l=>l.structures),[boot]);
- const pool=useMemo(()=>cards.filter(c=>(!target||c.s.id===target)&&(layer==='all'||c.s.layer===layer)&&(region==='all'||c.s.region===region)&&(kind==='all'||c.kind===kind)&&(!search||[c.s.latin,c.s.dutch,...c.s.dutchSynonyms].some(x=>x.toLowerCase().includes(search.toLowerCase().trim())))),[cards,target,layer,region,kind,search]);
+ const pool=useMemo(()=>cards.filter(c=>(!target||c.s.id===target)&&(layer==='all'||c.s.layer===layer)&&(region==='all'||c.s.region===region)&&(kind==='all'||c.kind===kind)&&(group==='all'||CARD_GROUPS[group]?.[2].test(c.s.latin+' '+c.s.dutch))&&(!search||[c.s.latin,c.s.dutch,...c.s.dutchSynonyms].some(x=>x.toLowerCase().includes(search.toLowerCase().trim())))),[cards,target,layer,region,kind,search,group]);
  const sum=summary(quiz.srs,pool.map(c=>c.id),Date.now());
  const current=started?queue[0]:undefined;
  const initialName=target?structures.find(s=>s.id===target)?.latin:undefined;
@@ -101,11 +102,12 @@ export function Flashcards({lang,boot,engine,quiz,updateQuiz,onExit}:Props){
    {initialName&&<div className="vs-card-target"><b>{initialName}</b><button className="chip" onClick={()=>setTarget(null)}>{T('Alle structuren','All structures')}</button></div>}
    {!target&&<>
     <label>{T('Zoek structuur','Find structure')}<input type="search" value={search} onChange={e=>setSearch(e.target.value)} placeholder={T('Latijnse of andere naam','Latin or other name')}/></label>
-    {!!search.trim()&&<div className="vs-card-matches">{structures.filter(s=>[s.latin,s.dutch,...s.dutchSynonyms].some(x=>x.toLowerCase().includes(search.trim().toLowerCase()))).slice(0,12).map(s=><button className="chip" key={s.id} onClick={()=>{setTarget(s.id);setSearch('');setLayer('all');setRegion('all');setKind('all');}}>{s.latin} {s.side==='midline'?'':s.side}</button>)}</div>}
+    {!!search.trim()&&<div className="vs-card-matches">{structures.filter(s=>[s.latin,s.dutch,...s.dutchSynonyms].some(x=>x.toLowerCase().includes(search.trim().toLowerCase()))).slice(0,12).map(s=><button className="chip" key={s.id} onClick={()=>{setTarget(s.id);setSearch('');setLayer('all');setRegion('all');setKind('all');setGroup('all');}}>{s.latin} {s.side==='midline'?'':s.side}</button>)}</div>}
     <div className="vs-card-grid">
     <label>{T('Laag','Layer')}<select value={layer} onChange={e=>{setLayer(e.target.value);setRegion('all');}}><option value="all">{T('Alles','All')}</option>{boot.layers.map(l=><option key={l.id} value={l.id}>{nl?l.dutch:l.english}</option>)}</select></label>
     <label>{T('Regio','Region')}<select value={region} onChange={e=>setRegion(e.target.value)}><option value="all">{T('Alles','All')}</option>{boot.regions.filter(r=>structures.some(s=>s.region===r.id&&(layer==='all'||s.layer===layer))).map(r=><option key={r.id} value={r.id}>{nl?r.dutch:r.english}</option>)}</select></label>
     </div></>}
+    <label>{T('Anatomische groep','Anatomical group')}<select value={group} onChange={e=>setGroup(e.target.value)}><option value="all">{T('Alles','All')}</option>{Object.entries(CARD_GROUPS).map(([id,g])=><option key={id} value={id}>{g[nl?0:1]}</option>)}</select></label>
     <div className="vs-card-grid"><label>{T('Kaarttype','Card type')}<select value={kind} onChange={e=>setKind(e.target.value)}><option value="all">{T('Alles','All')}</option>{(Object.keys(words) as Kind[]).map(k=><option key={k} value={k}>{label(lang,k)}</option>)}</select></label>{!target&&<label>{T('Aantal','Session size')}<select value={length} onChange={e=>setLength(Number(e.target.value))}>{[10,20,30,50].map(n=><option key={n}>{n}</option>)}</select></label>}</div>
     <div className="stat-cards"><div className="stat-card"><small>{t(lang,'flashDue')}</small><b>{sum.due}</b></div><div className="stat-card"><small>{t(lang,'flashNew')}</small><b>{sum.fresh}</b></div><div className="stat-card"><small>{t(lang,'flashLearnedWord')}</small><b>{sum.learned}</b></div></div>
     <p className="muted small" role="status">{pool.length} {T('kaarten','cards')}{!dataReady?' · '+T('Extra gegevens laden…','Loading extra data…'):''}</p>
