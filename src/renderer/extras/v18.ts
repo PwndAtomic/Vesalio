@@ -136,7 +136,7 @@ function injectNote(): void {
   ta.addEventListener('blur', () => { window.clearTimeout(timer); saveNote(name, ta.value); });
   ta.addEventListener('keydown', (e) => e.stopPropagation()); // letters in the note are not shortcuts
   sec.append(ta, meta);
-  body.insertBefore(sec, body.querySelector('.source-line'));
+  body.insertBefore(sec, body.querySelector('.source-line, .info-source'));
 }
 
 function searchFor(term: string): void {

@@ -38,9 +38,10 @@ let modelList: Promise<ModelList> | null = null;
 function models(): Promise<ModelList> {
   if (!modelList) {
     modelList = json<{ files: string[]; base?: unknown }>('models/manifest.json').then((m) => {
+      if (!Array.isArray(m.files) || !m.files.every((f) => typeof f === 'string')) throw new Error('Invalid model manifest');
       const b = typeof m.base === 'string' && /^https:\/\//.test(m.base) ? m.base : '';
       return { present: new Set(m.files), base: b && !b.endsWith('/') ? b + '/' : b };
-    }).catch(() => ({ present: new Set<string>(), base: '' }));
+    }).catch(() => { window.setTimeout(() => { modelList = null; }, 5000); return { present: new Set<string>(), base: '' }; });
   }
   return modelList;
 }

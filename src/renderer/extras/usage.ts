@@ -3,7 +3,7 @@
 // search words that found nothing (letters only, at most 24), errors, a frame rate class and the loading speed class of a layer. The numbers go out with the next beat.
 // It reaches the viewer through window.__vesalioEngine and the page through observers; it changes nothing in the app.
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import { track, trackStructure, trackEmptySearch } from '../profile';
+import { track, trackStructure } from '../profile';
 
 const eng = (): any => (window as any).__vesalioEngine ?? null;
 const slug = (s: string): string => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, '').slice(0, 28);
@@ -132,7 +132,7 @@ function watchDom(): void {
       if (term.length < 3) return;
       track('search');
       const results = document.querySelectorAll('[role="option"], [class*="search" i] li, [class*="hit" i]').length;
-      if (results === 0 && /^[a-z\u00e0-\u00ff ]{3,24}$/.test(term)) { track('search_empty'); trackEmptySearch(term); }
+      if (results === 0 && /^[a-z\u00e0-\u00ff ]{3,24}$/.test(term)) { track('search_empty'); }
     }, 1600);
   }, true);
 }

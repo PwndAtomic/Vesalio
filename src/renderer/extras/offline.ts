@@ -96,6 +96,7 @@ export async function showOfflineModal(): Promise<void> {
         return;
       }
       armed = false;
+      void navigator.storage?.persist?.().catch(() => false);
       const ctl = new AbortController(); abort = ctl;
       all.textContent = T('Stoppen', 'Stop'); barWrap.hidden = false; bar.style.width = '0';
       void (async () => {

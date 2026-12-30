@@ -8,7 +8,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import type { Bootstrap, LayerId, Structure } from '../../shared/types';
 import type { ViewerEngine } from '../viewer/engine';
 import { Icon } from './States';
-import { CourseDockButton, scheduleFit, useCourseLayout } from './courseLayout';
+import { CourseDockButton, cancelFit, scheduleFit, useCourseLayout } from './courseLayout';
 import '../course.css';
 import '../mrcs.css';
 import '../tools.css';
@@ -40,6 +40,11 @@ export function NerveMapTab({ boot, engine, onClose }: { boot: Bootstrap; engine
   const [region, setRegion] = useState('');
   const [sel, setSel] = useState<string | null>(null);
   const [open, setOpen] = useState(true);
+  const [side, setSide] = useState<'dexter' | 'sinister' | 'both'>('dexter');
+  const [withMuscles, setWithMuscles] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [failed, setFailed] = useState(false);
+  const request = useRef(0);
   const [dock, setDock] = useCourseLayout(engine);
   const body = useRef<HTMLDivElement>(null);
 
@@ -68,14 +73,39 @@ export function NerveMapTab({ boot, engine, onClose }: { boot: Bootstrap; engine
   const nodes = data ? data.nodes.filter((n) => n.region === region) : [];
   const regionTitle = (r: Region): string => (en ? r.title : REGION_NL[r.id]?.[0] ?? r.title);
   const regionSub = (r: Region): string | undefined => (en ? r.subtitle : REGION_NL[r.id]?.[1] ?? r.subtitle);
-  const show = async (ids: string[]): Promise<void> => {
-    const ss = [...new Set(ids)].map((id) => structById.get(id)).filter((s): s is Structure => !!s);
-    for (const l of new Set(ss.map((s) => s.layer))) await ce.ensureLayer(l);
-    if (ss.length) {
-      ce.courseShow([], ss.map((s) => s.id), ss.map((s) => s.id), null);
-      scheduleFit(engine, ss.map((s) => s.id)); // fit and centre what is shown in the free part of the window (computer)
-    }
-  };
+  const direct = (node?.directNerveRecordIds ?? []).flatMap(idsForKey);
+  const extra = (node?.extraHighlightIds ?? []).flatMap(idsForKey);
+  const down = new Set([...(node?.downstreamNerveIds ?? []), ...(node?.directNerveRecordIds ?? [])]);
+  const muscles = notes.filter((n) => n.type === 'muscle' && (n.facts ?? []).some((f) => down.has(f.target)));
+  const muscleIds = muscles.flatMap(idsForNote);
+  const primary = direct.length ? direct : extra;
+  const hasBoth = primary.some((id) => structById.get(id)?.side === 'dexter') && primary.some((id) => structById.get(id)?.side === 'sinister');
+  const sided = (ids: string[]) => ids.filter((id) => !hasBoth || side === 'both' || structById.get(id)?.side === side || structById.get(id)?.side === 'midline');
+  const focusIds = [...new Set(sided(primary))];
+  const shownIds = [...new Set(sided([...direct, ...extra, ...(withMuscles ? muscleIds : [])]))];
+  const focusKey = focusIds.join('|'), shownKey = shownIds.join('|');
+  useEffect(() => {
+    const token = ++request.current;
+    cancelFit();
+    if (!node || !focusIds.length) { setBusy(false); setFailed(false); return; }
+    setBusy(true); setFailed(false);
+    void (async () => {
+      try {
+        const ss = shownIds.map((id) => structById.get(id)).filter((s): s is Structure => !!s);
+        for (const l of new Set(ss.map((s) => s.layer))) {
+          await ce.ensureLayer(l);
+          if (token !== request.current) return;
+        }
+        const shown = shownIds.filter((id) => engine.hasEntry(id));
+        const focal = focusIds.filter((id) => engine.hasEntry(id));
+        if (!focal.length) { setFailed(true); return; }
+        ce.courseShow([], shown, focal, null);
+        scheduleFit(engine, focal);
+      } catch { if (token === request.current) setFailed(true); }
+      finally { if (token === request.current) setBusy(false); }
+    })();
+    return () => { request.current++; cancelFit(); };
+  }, [node?.id, focusKey, shownKey, engine]); // focus and visible IDs fully describe this request
 
   const header = (title: string, back: (() => void) | null) => (
     <header className="crs-top">
@@ -90,20 +120,20 @@ export function NerveMapTab({ boot, engine, onClose }: { boot: Bootstrap; engine
   if (maps === 'loading') content = <div className="atlas-empty"><span className="spinner" /></div>;
   else if (!data || data.nodes.length === 0) content = <div className="atlas-empty">{T('{en ? "The nerve maps are not in the app yet. Run the “MRCS import” workflow in the private repository and build the app again." : "De zenuwkaarten zijn nog niet in de app gezet. Start de workflow “MRCS import” in de private repository en bouw de app opnieuw."}', 'The nerve maps are not in the app yet. Run the workflow “MRCS import” in the private repository and build the app again.')}</div>;
   else if (node) {
-    const nerveIds = (node.directNerveRecordIds ?? []).flatMap(idsForKey);
-    const extra = (node.extraHighlightIds ?? []).flatMap(idsForKey);
-    const down = new Set([...(node.downstreamNerveIds ?? []), ...(node.directNerveRecordIds ?? [])]);
-    const muscles = notes.filter((n) => n.type === 'muscle' && (n.facts ?? []).some((f) => down.has(f.target)));
-    const muscleIds = muscles.flatMap(idsForNote);
     const rows: [string, string | undefined][] = [[T('Wortels', 'Roots'), node.roots], [T('Hoe het misgaat', 'How it goes wrong'), node.eponymOrMechanism], [T('Motorisch', 'Motor'), node.motorSummary], [T('Gevoel', 'Sensation'), node.sensoryDeficit], [T('Klinisch beeld', 'Clinical picture'), node.clinicalPicture]];
     content = (
       <div className="crs-scroll" ref={body}>
         <p className="crs-tags">{node.level && <span>{(en ? LEVEL_EN : LEVEL_NL)[node.level] ?? node.level}</span>}{node.roots && <span>{node.roots}</span>}</p>
+        {hasBoth && <div className="crs-actions" role="group" aria-label={T('Lichaamszijde', 'Body side')}>
+          {([['sinister', T('Links', 'Left')], ['dexter', T('Rechts', 'Right')], ['both', T('Beide', 'Both')]] as const).map(([id, label]) => <button key={id} className={'chip' + (side === id ? ' on' : '')} aria-pressed={side === id} onClick={() => setSide(id)}>{label}</button>)}
+        </div>}
         <div className="crs-actions">
-          <button className="study-test" disabled={nerveIds.length + extra.length === 0} onClick={() => void show([...nerveIds, ...extra])}>{T('Toon zenuw', 'Show nerve')}</button>
-          {muscleIds.length > 0 && <button className="study-test alt" onClick={() => void show([...nerveIds, ...extra, ...muscleIds])}>{T('Met spieren', 'With muscles')} ({muscles.length})</button>}
+          <button className="study-test" aria-pressed={!withMuscles} disabled={!primary.length} onClick={() => { setWithMuscles(false); if (focusIds.length) scheduleFit(engine, focusIds); }}>{T('Toon zenuw', 'Show nerve')}</button>
+          {muscleIds.length > 0 && <button className="study-test alt" aria-pressed={withMuscles} onClick={() => setWithMuscles(true)}>{T('Met spieren', 'With muscles')} ({muscles.length})</button>}
         </div>
-        {nerveIds.length + extra.length === 0 && <p className="crs-note">{node.schematicOnlyInModel ? T((en ? 'This pathway is schematic only and is not a part of the model.' : 'Deze baan is alleen schematisch en zit niet als onderdeel in het model.'), 'This pathway is only schematic and is not a part of the model.') : T((en ? 'This part is not in the model you are using.' : 'Dit onderdeel zit niet in het model dat je nu gebruikt.'), 'This part is not in the model you are using now.')}</p>}
+        {busy && <p className="crs-note" role="status">{T('Model laden…', 'Loading model…')}</p>}
+        {failed && <p className="crs-note" role="status">{T('Het model kon niet worden geladen.', 'The model could not be loaded.')}</p>}
+        {!primary.length && <p className="crs-note">{node.schematicOnlyInModel ? T((en ? 'This pathway is schematic only and is not a part of the model.' : 'Deze baan is alleen schematisch en zit niet als onderdeel in het model.'), 'This pathway is only schematic and is not a part of the model.') : T((en ? 'This part is not in the model you are using.' : 'Dit onderdeel zit niet in het model dat je nu gebruikt.'), 'This part is not in the model you are using now.')}</p>}
         {rows.filter(([, t]) => t).map(([k, t]) => <section key={k}><h3 className="crs-h">{k}</h3><p className="mr-text">{t}</p></section>)}
         {muscles.length > 0 && <section><h3 className="crs-h">{T('Spieren die deze zenuw voorziet', 'Muscles this nerve supplies')}</h3><p className="mr-text">{muscles.map((m) => m.name).join(', ')}</p></section>}
         {node.source && <p className="crs-meta">{T('Bron', 'Source')}: {node.source}</p>}
@@ -115,7 +145,7 @@ export function NerveMapTab({ boot, engine, onClose }: { boot: Bootstrap; engine
     content = (
       <div className="crs-scroll" ref={body}>
         <p className="crs-lead">{meta ? regionSub(meta) : ''}. {T('Kies een zenuw of baan om een laesie na te bootsen.', 'Pick a nerve or pathway to imitate a lesion.')}</p>
-        {nodes.map((n) => <button key={n.id} className="crs-row" onClick={() => setSel(n.id)}><strong>{n.shortLabel ?? n.label}</strong><span>{n.roots ?? ''}</span></button>)}
+        {nodes.map((n) => <button key={n.id} className="crs-row" onClick={() => { setWithMuscles(false); setSel(n.id); }}><strong>{n.shortLabel ?? n.label}</strong><span>{n.roots ?? ''}</span></button>)}
       </div>
     );
   } else {

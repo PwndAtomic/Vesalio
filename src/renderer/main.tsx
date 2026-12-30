@@ -30,6 +30,7 @@ import './crumbs.css'; // location bar: the most precise place in full, earlier 
 import './calm.css'; // the calm interface: flat surfaces, small corners, one accent, less noise (class vs-glass on the html element brings the glass back)
 import './controls.css'; // controls like professional 3D software: flat toolbars, bottom viewer toolbar, thin sliders, underline tabs
 import './refine.css'; // the refine pass (1.8.7): type scale, uniform toolbars, side panel hierarchy, one dialog design, minimal workspace
+import './workspacePolish.css';
 import './standalone.css'; // home-screen web app: no rubber-band scrolling (last)
 
 declare const __OSTEO_BUILD__: string | undefined;

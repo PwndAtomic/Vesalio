@@ -1,6 +1,6 @@
 // Search bar with autocomplete (Latin, Dutch and synonyms) and search history. ARIA combobox pattern.
 // The first results show a small 3D picture of the structure (made by the shared ThumbService, kept in memory and on disk, asked for only after a short pause).
-import { forwardRef, useEffect, useMemo, useState } from 'react';
+import { forwardRef, useEffect, useId, useMemo, useState } from 'react';
 import { t, type Key, type Lang } from '../i18n';
 import type { SearchHit, SearchIndex } from '../search/searchIndex';
 import type { FocusTarget } from '../viewer/regionIndex';
@@ -37,24 +37,30 @@ function SearchThumb({ id }: { id: string }) {
 export const SearchBar = forwardRef<HTMLInputElement, Props>(function SearchBar({ lang, index, history, onPick }, ref) {
   const [q, setQ] = useState('');
   const [open, setOpen] = useState(false);
-  const [active, setActive] = useState(0);
+  const [active, setActive] = useState(-1);
   const hits = useMemo(() => index.search(q, 9), [index, q]);
   const showHistory = open && q.trim() === '' && history.length > 0;
-  const listId = 'search-listbox';
+  const listId = useId();
+  const count = showHistory ? Math.min(6, history.length) : q.trim() ? hits.length : 0;
+  useEffect(() => { if (open && active >= 0) document.getElementById(listId + '-' + active)?.scrollIntoView({ block: 'nearest' }); }, [active, open, listId]);
   const withThumbs = open && q.trim() !== '' && sharedThumbs() !== null;
 
   const choose = (i: number) => {
+    if (showHistory) { const term = history[i]; if (term) { setQ(term); setActive(-1); } return; }
     const h = hits[i];
     if (!h) return;
     onPick(h, q);
-    setQ(''); setOpen(false); setActive(0);
+    setQ(''); setOpen(false); setActive(-1);
   };
 
   const onKeyDown = (e: React.KeyboardEvent) => {
-    if (e.key === 'ArrowDown') { e.preventDefault(); setOpen(true); setActive((a) => Math.min(hits.length - 1, a + 1)); }
-    else if (e.key === 'ArrowUp') { e.preventDefault(); setActive((a) => Math.max(0, a - 1)); }
-    else if (e.key === 'Enter') { e.preventDefault(); choose(active); }
-    else if (e.key === 'Escape') { setOpen(false); (e.target as HTMLElement).blur(); }
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+      e.preventDefault(); setOpen(true);
+      const n = q.trim() ? hits.length : Math.min(6, history.length);
+      setActive((a) => !n ? -1 : e.key === 'ArrowDown' ? (a + 1) % n : a <= 0 ? n - 1 : a - 1);
+    } else if (e.key === 'Enter' && open) { e.preventDefault(); choose(Math.max(0, active)); }
+    else if (e.key === 'Escape') { e.preventDefault(); setOpen(false); setActive(-1); }
+
   };
 
   return (
@@ -65,25 +71,26 @@ export const SearchBar = forwardRef<HTMLInputElement, Props>(function SearchBar(
         type="search"
         role="combobox"
         aria-label={t(lang, 'searchLabel')}
-        aria-expanded={open}
+        aria-expanded={open && (q.trim() !== '' || showHistory)}
         aria-controls={listId}
         aria-autocomplete="list"
-        aria-activedescendant={open && hits[active] ? `sr-${active}` : undefined}
+        aria-activedescendant={open && active >= 0 && active < count ? listId + '-' + active : undefined}
         placeholder={t(lang, 'searchPlaceholder')}
         value={q}
-        onChange={(e) => { setQ(e.target.value); setActive(0); setOpen(true); }}
-        onFocus={() => setOpen(true)}
+        onChange={(e) => { setQ(e.target.value); setActive(-1); setOpen(true); }}
+        onFocus={() => { setOpen(true); setActive(-1); }}
         onKeyDown={onKeyDown}
         spellCheck={false}
         autoComplete="off"
       />
+      {q && <button type="button" className="search-clear" aria-label={lang === 'nl' ? 'Zoekveld wissen' : 'Clear search'} onMouseDown={(e) => e.preventDefault()} onClick={() => { setQ(''); setActive(-1); setOpen(true); }}><Icon name="close" size={16} /></button>}
       {open && (q.trim() !== '' || showHistory) && (
         <div className="search-pop glass" id={listId} role="listbox">
           {showHistory && (
             <>
               <div className="pop-head">{t(lang, 'recentSearches')}</div>
-              {history.slice(0, 6).map((h) => (
-                <button key={h} className="pop-row" role="option" aria-selected={false} onMouseDown={(e) => e.preventDefault()} onClick={() => setQ(h)}>{h}</button>
+              {history.slice(0, 6).map((h, i) => (
+                <button key={h} id={listId + '-' + i} className={'pop-row' + (i === active ? ' active' : '')} role="option" aria-selected={i === active} onMouseDown={(e) => e.preventDefault()} onClick={() => choose(i)}>{h}</button>
               ))}
             </>
           )}
@@ -98,7 +105,7 @@ export const SearchBar = forwardRef<HTMLInputElement, Props>(function SearchBar(
             );
             const thumb = withThumbs && i < MAX_THUMBS;
             return (
-              <button key={h.doc.id} id={`sr-${i}`} className={'pop-row' + (i === active ? ' active' : '') + (thumb ? ' has-thumb' : '')} role="option" aria-selected={i === active}
+              <button key={h.doc.id} id={listId + '-' + i} className={'pop-row' + (i === active ? ' active' : '') + (thumb ? ' has-thumb' : '')} role="option" aria-selected={i === active}
                 onMouseDown={(e) => e.preventDefault()} onMouseEnter={() => setActive(i)} onClick={() => choose(i)}>
                 {thumb ? <><SearchThumb id={h.doc.structureId} /><span className="pop-text">{main}{sub}</span></> : <>{main}{sub}</>}
               </button>

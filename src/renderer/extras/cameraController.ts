@@ -39,7 +39,7 @@ export class CameraController {
     let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9, behind = false;
     for (let i = 0; i < 8; i++) {
       v.set(i & 1 ? b.max.x : b.min.x, i & 2 ? b.max.y : b.min.y, i & 4 ? b.max.z : b.min.z).project(this.e.camera);
-      if (v.z > 1) behind = true;
+      if (v.z > 1 || v.z < -1 || !Number.isFinite(v.z)) behind = true;
       x0 = Math.min(x0, v.x); x1 = Math.max(x1, v.x); y0 = Math.min(y0, v.y); y1 = Math.max(y1, v.y);
     }
     return { onScreen: !behind && x0 >= -1 && x1 <= 1 && y0 >= -1 && y1 <= 1, frac: (y1 - y0) / 2 };

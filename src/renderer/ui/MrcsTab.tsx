@@ -66,12 +66,13 @@ export function MrcsTab({ boot, engine, onClose }: { boot: Bootstrap; engine: Vi
   }, [notes, q, type]);
   const note = sel ? byId.get(sel) : undefined;
 
-  const show = async (ids: string[]): Promise<void> => {
+  const show = async (ids: string[], focus: string[] = ids): Promise<void> => {
     const ss = ids.map((id) => structById.get(id)).filter((s): s is Structure => !!s);
     for (const l of new Set(ss.map((s) => s.layer))) await ce.ensureLayer(l);
     if (ss.length) {
-      ce.courseShow([], ss.map((s) => s.id), ss.map((s) => s.id), null);
-      scheduleFit(engine, ss.map((s) => s.id)); // fit and centre what is lit in the free part of the window (computer)
+      const primary = focus.filter((id) => engine.hasEntry(id));
+      ce.courseShow([], ss.map((s) => s.id), primary, null);
+      scheduleFit(engine, primary); // fit and centre what is lit in the free part of the window (computer)
     }
   };
   const go = (id: string): void => { if (byId.has(id)) { setSel(id); setView('info'); } };
@@ -103,7 +104,7 @@ export function MrcsTab({ boot, engine, onClose }: { boot: Bootstrap; engine: Vi
         {note.latinName && <p className="crs-meta" lang="la">{note.latinName}</p>}
         <div className="crs-actions">
           <button className="study-test" disabled={ids.length === 0} onClick={() => void show(ids)}>{en ? "Show in 3D" : "Toon in 3D"}</button>
-          {linked.length > 0 && <button className="study-test alt" disabled={ids.length === 0} onClick={() => void show([...new Set([...ids, ...linked])])}>{en ? "With connections" : "Met verbanden"}</button>}
+          {linked.length > 0 && <button className="study-test alt" disabled={ids.length === 0} onClick={() => void show([...new Set([...ids, ...linked])], ids)}>{en ? "With connections" : "Met verbanden"}</button>}
         </div>
         {ids.length === 0 && <p className="crs-note">{en ? "This part is not in the model you are using." : "Dit onderdeel zit niet in het model dat je nu gebruikt."}</p>}
         {(note.facts ?? []).length > 0 && (

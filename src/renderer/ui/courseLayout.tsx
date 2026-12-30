@@ -7,7 +7,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
-import * as THREE from 'three';
+
 import '../courseDock.css';
 
 const DOCK_KEY = 'osteo.ui.dock';
@@ -15,51 +15,14 @@ const readDock = (): boolean => { try { return localStorage.getItem(DOCK_KEY) ==
 const writeDock = (v: boolean): void => { try { localStorage.setItem(DOCK_KEY, v ? '1' : '0'); } catch { /* storage not available: the choice is kept for this session only */ } };
 
 let fitToken = 0;
-function applyFit(e: any, ids: string[], token: number): void {
-  const cam = e?.camera as THREE.PerspectiveCamera | undefined;
-  const ctl = e?.controls as { target: THREE.Vector3; update(): void } | undefined;
-  const entries = e?.entries as Map<string, { root: THREE.Object3D }> | undefined;
-  if (!cam || !ctl || !entries) return;
-  let box = new THREE.Box3();
-  for (const id of ids) { const en = entries.get(id); if (en?.root) box.expandByObject(en.root); }
-  if (box.isEmpty() && typeof e.bodyBox === 'function') { try { box = (e.bodyBox() as THREE.Box3).clone(); } catch { /* no body box */ } }
-  if (box.isEmpty()) return;
-  const sphere = box.getBoundingSphere(new THREE.Sphere());
-  if (!(sphere.radius > 0) || !Number.isFinite(sphere.radius)) return;
-  const vHalf = THREE.MathUtils.degToRad(cam.fov / 2);
-  const hHalf = Math.atan(Math.tan(vHalf) * Math.max(0.2, cam.aspect));
-  const dist = Math.min(14, (sphere.radius / Math.sin(Math.min(vHalf, hHalf))) * 1.12);
-  const dir = cam.position.clone().sub(ctl.target);
-  if (dir.lengthSq() < 1e-8) dir.set(0, 0.2, 1);
-  dir.normalize();
-  const fromT = ctl.target.clone(), fromP = cam.position.clone();
-  const toT = sphere.center.clone(), toP = toT.clone().addScaledVector(dir, dist);
-  const start = performance.now(), dur = 380;
-  const step = (): void => {
-    if (token !== fitToken) return;
-    const k = Math.min(1, (performance.now() - start) / dur), s = k * k * (3 - 2 * k);
-    ctl.target.lerpVectors(fromT, toT, s);
-    cam.position.lerpVectors(fromP, toP, s);
-    ctl.update();
-    try { e.invalidate?.(); } catch { /* the viewer draws on its own */ }
-    if (k < 1) requestAnimationFrame(step);
-  };
-  requestAnimationFrame(step);
-}
-
-/** Fit and centre these structures (an empty list: the whole body) in the free part of the window. Computer only. */
+/** Reframe after the desktop panel has resized, through the viewer's own camera controller. */
 export function scheduleFit(engine: unknown, ids: string[]): void {
-  if (window.innerWidth < 900) return;
   const token = ++fitToken;
-  const e = engine as any;
-  const t0 = performance.now();
-  const tick = (): void => {
-    if (token !== fitToken) return;
-    const t = performance.now() - t0;
-    if (t < 450 || (e?.flying && t < 4000)) { window.setTimeout(tick, 80); return; }
-    applyFit(e, ids, token);
-  };
-  window.setTimeout(tick, 80);
+  if (window.innerWidth < 900) return;
+  const e = engine as { frameStructures?(ids: string[]): boolean };
+  window.setTimeout(() => {
+    if (token === fitToken) e?.frameStructures?.(ids);
+  }, 360);
 }
 export const cancelFit = (): void => { fitToken++; };
 

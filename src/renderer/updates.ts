@@ -57,11 +57,10 @@ function injectCss(): void {
   if (document.getElementById('osu-css')) return;
   const s = document.createElement('style');
   s.id = 'osu-css';
-  s.textContent = '.osu-note{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 14px);transform:translateX(-50%);z-index:2500;display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:center;max-width:min(560px,calc(100vw - 24px));padding:10px 14px;border-radius:14px;border:1px solid #2a3446;background:#1b2230;color:#e8edf5;box-shadow:0 10px 30px rgba(0,0,0,.4);font:13px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}'
-    + 'html[data-theme=light] .osu-note{background:#fffaf0;color:#2b2a27;border-color:#e3d9c6}'
-    + '.osu-note button{border:0;border-radius:9px;padding:7px 14px;font:600 13px system-ui,sans-serif;cursor:pointer;background:rgba(127,127,127,.25);color:inherit}'
+  s.textContent = '.osu-note{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 14px);transform:translateX(-50%);z-index:2500;display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:center;max-width:min(560px,calc(100vw - 24px));padding:10px 14px;border-radius:var(--ui-radius-lg, 12px);border:1px solid var(--line);background:var(--bg);color:var(--text);box-shadow:var(--vs-elev-2);font:inherit}'
+    + '.osu-note button{border:0;border-radius:var(--ui-radius-md, 8px);padding:7px 14px;font:inherit;cursor:pointer;background:rgba(127,127,127,.25);color:inherit}'
     + '.osu-note button:disabled{opacity:.55;cursor:default}'
-    + '.osu-note button.osu-main{background:#59d2e0;color:#0b1220}'
+    + '.osu-note button.osu-main{background:var(--accent);color:var(--on-accent)}'
     + '.osu-note label{flex-basis:100%;text-align:center;font-size:12px;opacity:.85;cursor:pointer}';
   document.head.appendChild(s);
 }

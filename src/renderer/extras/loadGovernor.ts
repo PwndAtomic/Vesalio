@@ -1,6 +1,6 @@
 // The load governor: the viewer only loads what is needed, watches the memory, cancels background downloads that are no longer needed, repairs failed downloads and keeps the stored models tidy.
 // It reaches the running viewer through window.__vesalioEngine and changes nothing in the engine file. The rules themselves are in extras/perfCore.ts (tested in scripts/test-perf.mjs).
-// 1. ONLY WHAT IS NEEDED. A layer that somebody asks for is always loaded. A layer that the viewer would load in the background (the loop preloadAll, recognised by the stack of the call) is only loaded
+// 1. ONLY WHAT IS NEEDED. A layer that somebody asks for is always loaded. A layer that the viewer would load in the background (the loop preloadAll, explicitly marked as background) is only loaded
 //    on a good connection (no data saver, no mobile data, not 3G or slower), with no memory pressure and while the loaded triangles stay under 80% of what this kind of device can carry. Otherwise it is skipped
 //    and loads the moment it is switched on. The setting "load everything in the background" keeps working: this only holds back what the device cannot carry.
 // 2. MEMORY. Every 5 seconds: triangles that are loaded, the JavaScript heap (where the browser tells it), textures and geometries. High pressure stops background loading and cancels running background downloads and tidies the stored
@@ -106,11 +106,11 @@ export function startLoadGovernor(e: any): void {
 
   // ---- the gate in front of every layer load
   const ensure0 = e.ensureLayer.bind(e);
-  e.ensureLayer = async (id: string): Promise<void> => {
+  e.ensureLayer = async (id: string, intent: 'foreground' | 'background' = 'foreground'): Promise<void> => {
     const rt = e.layers.get(id);
     const state = rt?.state;
     if (!rt || !state || state.load === 'loaded' || state.load === 'unavailable') return ensure0(id);
-    const background = isBackgroundPreload(new Error().stack ?? '');
+    const background = isBackgroundPreload(intent, state.visible);
     if (background) {
       const s = snapshot(e);
       const dev = deviceNow();

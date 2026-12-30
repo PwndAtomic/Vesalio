@@ -11,7 +11,9 @@ import { getCameraController } from './cameraController';
 const DRAG_PX = 6;
 const isPhone = (): boolean => !!document.querySelector('.app.phone');
 const log = (msg: string): void => { try { (window as any).osteo?.log?.('info', 'cameraPolicy: ' + msg); } catch { /* the log is only a help */ } };
-const oldClickZoom = (): boolean => { try { return localStorage.getItem('osteo.ui.clickZoom') === '1'; } catch { return false; } };
+export const oldClickZoom = (): boolean => { try { return localStorage.getItem('osteo.ui.clickZoom') === '1'; } catch { return false; } };
+
+export function setClickZoom(on: boolean): void { try { localStorage.setItem('osteo.ui.clickZoom', on ? '1' : '0'); } catch { /* storage unavailable */ } }
 
 export function startCameraPolicy(e: any): void {
   if (e.__vsPolicy) return;
@@ -28,7 +30,7 @@ export function startCameraPolicy(e: any): void {
     if (downAt && ev.buttons && Math.hypot(ev.clientX - downAt.x, ev.clientY - downAt.y) > DRAG_PX) ctl.markManual();
   }, { passive: true });
   window.addEventListener('pointerup', (ev) => {
-    if (ev.target === el && ev.button === 0) ctl.markClick();
+    if (ev.target === el && ev.button === 0 && downAt && Math.hypot(ev.clientX - downAt.x, ev.clientY - downAt.y) <= (ev.pointerType === 'touch' ? 12 : DRAG_PX)) ctl.markClick();
     downAt = null;
   }, true);
 
@@ -38,7 +40,7 @@ export function startCameraPolicy(e: any): void {
     e.setFocus = (t: any, o: any = {}) => {
       ctl.markProgram();
       if (!isPhone() && t?.kind === 'structure' && e.tools?.autoZoom !== false && !o.detail && !o.forceCamera && !o.keepCamera) {
-        if (ctl.shouldKeep(t.id, !oldClickZoom() && ctl.clickRecent())) o = { ...o, keepCamera: true };
+        if (!(oldClickZoom() && ctl.clickRecent()) && ctl.shouldKeep(t.id, ctl.clickRecent())) o = { ...o, keepCamera: true };
       }
       return setFocus0(t, o);
     };
@@ -51,10 +53,10 @@ export function startCameraPolicy(e: any): void {
   // ---- 5. a layer that finishes loading does not throw the camera back
   const ensure0 = typeof e.ensureLayer === 'function' ? e.ensureLayer.bind(e) : null;
   if (ensure0) {
-    e.ensureLayer = (id: string) => {
+    e.ensureLayer = (id: string, ...rest: unknown[]) => {
       const before = ctl.lastManualAt > 0 && e.ready ? { p: e.camera.position.clone(), t: e.controls.target.clone() } : null;
       const m0 = ctl.lastManualAt, p0 = ctl.lastProgramAt;
-      const p: Promise<void> = ensure0(id);
+      const p: Promise<void> = ensure0(id, ...rest);
       if (!before) return p;
       return Promise.resolve(p).then(() => {
         if (ctl.lastManualAt !== m0 || ctl.lastProgramAt !== p0 || e.flying) return; // somebody moved the camera on purpose meanwhile

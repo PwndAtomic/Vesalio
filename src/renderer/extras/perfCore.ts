@@ -33,8 +33,8 @@ export function preloadVerdict(d: Device, p: Pressure, loadedTriangles: number, 
 }
 
 /** The viewer loads layers in the background from a method called preloadAll: a call that has it in its stack is such a call. */
-export function isBackgroundPreload(stack: string): boolean {
-  return /\bpreloadAll\b/.test(stack || '');
+export function isBackgroundPreload(intent: 'foreground' | 'background', visible: boolean): boolean {
+  return intent === 'background' && !visible;
 }
 
 export function percentile(values: number[], p: number): number {

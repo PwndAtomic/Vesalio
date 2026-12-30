@@ -6,19 +6,18 @@
 //   name display, accent colour, screen orientation, touch yes or no, system colour scheme, reduced motion yes or no, browser language, load speed class, where the visitor came from (class: direct, GitHub, Google ...),
 //   time zone (whole hours), days-in-a-row class and daily goal class. With every beat it also says whether the person is ACTIVE (clicked, tapped, scrolled or typed in the last minute) or idle.
 //   Since 1.8.0 it also sends counts of usage events (see extras/usage.ts): which screens were opened, quiz and flashcard starts and finishes, which layers were switched on, the Latin names of structures
-//   that were looked at, search words that found nothing (letters only), errors and speed classes. Never the text of a note, never a pin, never what was typed except those empty search words.
+//   that were looked at, counts of searches without results, errors and speed classes. Never the text of a note, a pin, or a search.
 //   No address, no device number, nothing that needs a permission. The service forgets the code 90 seconds after the last sign. Country, region and city are worked out by the network from the connection;
 //   the live view shows them (and a position rounded to about 11 km) only while the session is open, the totals only count them.
-//   Settings, Profile has the switch and a test button.
-// A new user sees one short line about this before anything is sent.
+//   Settings, Data has the statistics switch; sharing is opt-in.
+// No usage statistics are sent without an explicit opt-in.
 
 declare const __OSTEO_APP__: string | undefined;
 
 const STATS_URL = 'https://osteoatlas-stats.pwndatomic.workers.dev';
 // the version comes from app.config.json (set at build time), so a new version number never has to be typed here
 const VERSION = typeof __OSTEO_APP__ === 'string' && /^[0-9][0-9.]{0,9}$/.test(__OSTEO_APP__) ? __OSTEO_APP__ : '1.8.1';
-const K_STATS = 'osteo.profile.stats'; // '0' = off
-const K_ASKED = 'osteo.profile.asked'; // the notice has been shown
+const K_STATS = 'osteo.profile.stats'; // explicit '1' = on; otherwise off
 const K_GOAL = 'osteo.profile.goal';
 const K_FIRST = 'osteo.profile.first'; // time of the first visit (stays on this device, only a class is sent)
 const K_VISITS = 'osteo.profile.visits'; // number of visits (stays on this device, only a class is sent)
@@ -70,8 +69,6 @@ const isActive = (): boolean => document.visibilityState === 'visible' && Date.n
 // ---- usage counters, filled by extras/usage.ts and sent with the next beat
 const pendingEv: Record<string, number> = {};
 const pendingSt: Record<string, number> = {};
-const pendingEs: Record<string, number> = {};
-const pendingEr: Array<Record<string, string>> = []; // error details (where and what), sent with the next beat
 const addTo = (o: Record<string, number>, k: string, cap: number): void => { if (k in o || Object.keys(o).length < cap) o[k] = (o[k] || 0) + 1; };
 
 /** Counts one usage event (a name of letters, digits and underscores). Only counted while the statistics are on and running. */
@@ -84,23 +81,17 @@ export function trackStructure(latin: string): void {
   if (!started || !statsEnabled() || latin.length < 2 || latin.length > 60) return;
   addTo(pendingSt, latin, 30);
 }
-/** Counts a search word that found nothing (letters only, at most 24). */
-export function trackEmptySearch(term: string): void {
-  if (!started || !statsEnabled() || !/^[a-z\u00e0-\u00ff ]{3,24}$/.test(term)) return;
-  addTo(pendingEs, term, 20);
-}
 function takePending(): { ev?: Record<string, number>; st?: Record<string, number>; es?: Record<string, number> } {
   const out: { ev?: Record<string, number>; st?: Record<string, number>; es?: Record<string, number> } = {};
-  for (const [key, src] of [['ev', pendingEv], ['st', pendingSt], ['es', pendingEs]] as const) {
+  for (const [key, src] of [['ev', pendingEv], ['st', pendingSt]] as const) {
     if (Object.keys(src).length) { out[key] = { ...src }; for (const k of Object.keys(src)) delete src[k]; }
   }
   return out;
 }
 
-/** Keeps the details of one error (kind, where, what, screen, last button); at most 6 wait for the next beat. */
+/** Count only known error categories; never send raw error messages, addresses or UI text. */
 export function trackError(e: Record<string, string>): void {
-  if (!started || !statsEnabled() || pendingEr.length >= 6) return;
-  pendingEr.push(e);
+  if (['res', 'js', 'promise', 'csp', 'model', 'net'].includes(e.k ?? '')) track('err_' + e.k);
 }
 
 /** Where the visitor came from, as a class. */
@@ -182,7 +173,7 @@ export interface StatsStatus { ok: boolean; code: number; at: number }
 let status: StatsStatus = { ok: false, code: -1, at: 0 };
 export function getStatus(): StatsStatus { return status; }
 
-export function statsEnabled(): boolean { return read(K_STATS) !== '0' && read('osteo.owner') !== '1'; }
+export function statsEnabled(): boolean { return read(K_STATS) === '1' && read('osteo.owner') !== '1'; }
 
 function send(first: boolean): Promise<void> {
   if (!sid) sid = randomCode();
@@ -194,7 +185,7 @@ function send(first: boolean): Promise<void> {
       credentials: 'omit',
       keepalive: true,
       headers: { 'Content-Type': 'text/plain' },
-      body: JSON.stringify({ sid, first, act: isActive(), platform: platform(), device: device(), theme: theme(), lang, version: VERSION, ...(first ? classes() : {}), ...takePending(), ...(pendingEr.length ? { er: pendingEr.splice(0, 3) } : {}) }),
+      body: JSON.stringify({ sid, first, act: isActive(), platform: platform(), device: device(), theme: theme(), lang, version: VERSION, ...(first ? classes() : {}), ...takePending() }),
     }).then((r) => { status = { ok: r.ok, code: r.status, at: Date.now() }; })
       .catch(() => { status = { ok: false, code: 0, at: Date.now() }; });
   } catch { status = { ok: false, code: 0, at: Date.now() }; return Promise.resolve(); }
@@ -210,7 +201,7 @@ function stopStats(): void {
   if (timer) { window.clearInterval(timer); timer = 0; }
   started = false;
   sid = '';
-  for (const o of [pendingEv, pendingSt, pendingEs]) for (const k of Object.keys(o)) delete o[k];
+  for (const o of [pendingEv, pendingSt]) for (const k of Object.keys(o)) delete o[k];
 }
 
 function startStats(): void {
@@ -226,8 +217,8 @@ function startStats(): void {
 // ---------------------------------------------------------------- what Settings, Profile uses
 
 export function setStatsEnabled(on: boolean): void {
-  write(K_ASKED, '1');
-  if (on) { erase(K_STATS); startStats(); } else { write(K_STATS, '0'); stopStats(); }
+  document.querySelector('.osp-note')?.remove();
+  if (on) { write(K_STATS, '1'); startStats(); } else { write(K_STATS, '0'); stopStats(); }
 }
 
 export function getGoal(): number {
@@ -271,30 +262,29 @@ export function readOverview(): Overview {
 // ---------------------------------------------------------------- the one-time notice
 
 function showNotice(): void {
-  if (document.querySelector('.osp-note')) return;
+  if (read('osteo.owner') === '1' || read(K_STATS) !== null || document.querySelector('.osp-note')) return;
   if (!document.getElementById('osp-css')) {
     const s = document.createElement('style');
     s.id = 'osp-css';
-    s.textContent = '.osp-note{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 16px);transform:translateX(-50%);z-index:2000;box-sizing:border-box;display:flex;align-items:center;gap:14px;width:max-content;max-width:min(440px,calc(100vw - 24px));padding:10px 10px 10px 16px;border-radius:14px;border:1px solid #2a3446;background:#1b2230;color:#e8edf5;box-shadow:0 10px 30px rgba(0,0,0,.4);font:13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;text-align:left}'
-      + 'html[data-theme=light] .osp-note{background:#fffaf0;color:#2b2a27;border-color:#e3d9c6}'
-      + '.osp-note span{flex:1 1 auto;min-width:0}'
-      + '.osp-note button{flex:none;align-self:center;min-width:56px;border:0;border-radius:9px;padding:7px 14px;font:600 13px system-ui,sans-serif;line-height:1.2;cursor:pointer;background:#59d2e0;color:#0b1220}';
+    s.textContent = '.osp-note{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 16px);transform:translateX(-50%);z-index:2000;box-sizing:border-box;display:flex;flex-wrap:wrap;align-items:center;gap:var(--ui-gap, 8px);width:max-content;max-width:min(440px,calc(100vw - 24px));padding:10px 10px 10px 16px;border-radius:var(--ui-radius-lg, 12px);border:1px solid var(--line);background:var(--bg);color:var(--text);box-shadow:var(--vs-elev-2);font:inherit;text-align:left}'
+      + '.osp-note span{flex:1 1 100%;min-width:0}'
+      + '.osp-note button{flex:none;align-self:center;min-width:56px;border:0;border-radius:var(--ui-radius-md, 8px);padding:10px 14px;font:inherit;line-height:1.2;cursor:pointer;background:var(--fill);color:var(--text)}';
     document.head.appendChild(s);
   }
   const box = document.createElement('div');
   box.className = 'osp-note';
   box.setAttribute('role', 'status');
   const msg = document.createElement('span');
-  msg.textContent = T('Vesalio telt anoniem hoe de app wordt gebruikt. Geen naam of adres. Uitzetten kan bij Instellingen, Profiel.', 'Vesalio counts how the app is used, anonymously. No name or address. Turn it off in Settings, Profile.');
+  msg.textContent = T('Wil je gebruiksstatistieken delen? Dit is optioneel en kan altijd worden gewijzigd in Instellingen, Gegevens.', 'Share usage statistics? This is optional and can always be changed in Settings, Data.');
   const ok = document.createElement('button');
   ok.type = 'button';
-  ok.textContent = 'OK';
-  let done = false;
-  const close = (): void => { if (done) return; done = true; box.remove(); write(K_ASKED, '1'); startStats(); };
-  ok.addEventListener('click', close);
-  box.append(msg, ok);
+  ok.textContent = T('Delen', 'Share');
+  const no = document.createElement('button');
+  no.type = 'button'; no.textContent = T('Niet delen', 'Do not share');
+  ok.addEventListener('click', () => setStatsEnabled(true));
+  no.addEventListener('click', () => setStatsEnabled(false));
+  box.append(msg, no, ok);
   document.body.appendChild(box);
-  window.setTimeout(close, 20000);
 }
 
 /** Shows the notice once the welcome dialog (language, theme, colour) is gone, at the latest after 30 seconds. */
@@ -314,8 +304,8 @@ export function startProfile(): void {
   // what is new, the keyboard overview, notes and pins (works with the statistics off as well)
   void import('./extras/v18').then((m) => m.startV18()).catch(() => undefined);
   const go = (): void => {
-    if (!statsEnabled()) { write(K_ASKED, '1'); return; }
-    if (read(K_ASKED) === '1') startStats(); else whenCalm(showNotice);
+    if (statsEnabled()) startStats();
+    else if (read(K_STATS) === null) whenCalm(showNotice);
   };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go, { once: true });
   else go();

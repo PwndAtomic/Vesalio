@@ -247,14 +247,17 @@ export function App() {
   const searchIndex = useMemo(() => (boot ? new SearchIndex(buildSearchDocs(boot.layers, boot.landmarks)) : null), [boot]);
   const thumbs = useMemo(() => (engine && boot && report?.webgl ? new ThumbService(engine, boot.modelSignatures) : null), [engine, boot, report]);
 
+  const navigationRequest = useRef(0);
   const goToStructure = useCallback(async (id: string, detail: boolean) => {
     if (!engine || !boot) return;
+    const token = ++navigationRequest.current;
     const s = boot.layers.flatMap((l) => l.structures).find((x) => x.id === id);
     if (!s) return;
+    engine.setLayerVisible(s.layer, true);
     if (!engine.hasEntry(id)) {
-      engine.setLayerVisible(s.layer, true);
       await engine.ensureLayer(s.layer);
     }
+    if (token !== navigationRequest.current) return;
     if (!engine.hasEntry(id)) { setToast(`${t(lang, 'layerUnavailableTitle')}: ${s.layer}`); return; }
     if (detail) engine.focusDetail(id); else engine.focusTarget({ kind: 'structure', id });
   }, [engine, boot, lang]);
@@ -274,7 +277,7 @@ export function App() {
     }
     const marked = list.map((s) => s.id).filter((id) => engine.hasEntry(id));
     if (marked.length === 0) { setToast(lang === 'nl' ? 'Deze structuren zijn niet beschikbaar in het 3D-model.' : 'These structures are not available in the 3D model.'); return; }
-    api.courseShow(marked, marked, marked, null);
+    api.courseShow(marked, marked, marked.slice(0, 1), null);
   }, [engine, boot, goToStructure]);
   const clearMarking = useCallback(() => { (engine as unknown as MarkApi | null)?.courseClear?.(); }, [engine]);
 
@@ -359,6 +362,7 @@ export function App() {
 
   return (
     <div className={'app' + (presentation ? ' presentation' : '') + (phone ? ' phone' : '')}>
+      <a className="viewer-skip" href="#viewer-stage" onClick={(e) => { e.preventDefault(); (stageRef.current?.querySelector('canvas') ?? stageRef.current)?.focus(); }}>{lang === 'nl' ? 'Naar het 3D-model' : 'Skip to the 3D model'}</a>
       {!presentation && !phone && (
         <TopBar
           lang={lang} shortName={boot.config.shortName} fullName={boot.config.fullName}
@@ -394,7 +398,7 @@ export function App() {
         )}
 
         <main className="stage">
-          <div ref={stageRef} className="viewer" />
+          <div ref={stageRef} id="viewer-stage" className="viewer" tabIndex={-1} />
           <div ref={labelRef} className="label-host" />
           {!report && <div className="stage-skeleton" aria-busy="true" aria-label={t(lang, 'loading')} />}
           {ui && !presentation && mode === 'explore' && (

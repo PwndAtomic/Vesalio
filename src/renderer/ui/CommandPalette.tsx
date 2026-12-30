@@ -2,7 +2,7 @@
 // Anatomy = structures and landmarks (search/searchIndex.ts, picked with onPickHit as before). Body parts open the body part in Studeren (phone) or filter the model (computer). Atlas and learning material (quiz, flashcards, course, CT, ear, MRCS) press the same buttons the tabs have,
 // so they work wherever those tabs exist (phone: the Atlas and Leermateriaal tabs). Commands (Actions) are the existing ones.
 // The local filters (the lists of the left panel, the Atlas) are not touched.
-import { useMemo, useRef, useState } from 'react';
+import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import { BODY_PARTS } from '../../shared/bodyParts';
 import { t, type Lang } from '../i18n';
 import { filterCommands, type Command } from '../search/commands';
@@ -30,7 +30,8 @@ export function CommandPalette({ lang, index, commands, onPickHit, onClose }: Pr
   const ref = useRef<HTMLDivElement>(null);
   const [q, setQ] = useState('');
   const [cat, setCat] = useState<Cat>('all');
-  const [active, setActive] = useState(0);
+  const [active, setActive] = useState(-1);
+  const listId = useId();
   const nl = lang === 'nl';
   useDialog(ref, onClose);
   const cmds = useMemo(() => filterCommands(commands, q, 6), [commands, q]);
@@ -75,6 +76,7 @@ export function CommandPalette({ lang, index, commands, onPickHit, onClose }: Pr
     return out;
   }, [cmds, hits, q, cat, nl, onClose, onPickHit]);
 
+  useEffect(() => { if (active >= 0) document.getElementById(listId + '-' + active)?.scrollIntoView({ block: 'nearest' }); }, [active, listId]);
   const cats: [Cat, string][] = [['all', nl ? 'Alles' : 'All'], ['anatomy', nl ? 'Anatomie' : 'Anatomy'], ['parts', nl ? 'Lichaamsdelen' : 'Body parts'], ['atlas', 'Atlas'], ['learn', nl ? 'Leermateriaal' : 'Learning'], ['actions', nl ? 'Acties' : 'Actions']];
   const groupName = (g: Row['group']): string => cats.find(([id]) => id === g)?.[1] ?? '';
 
@@ -85,24 +87,29 @@ export function CommandPalette({ lang, index, commands, onPickHit, onClose }: Pr
           className="palette-input"
           placeholder={t(lang, 'paletteHint')}
           aria-label={t(lang, 'paletteTitle')}
+          role="combobox" aria-expanded="true" aria-controls={listId} aria-autocomplete="list" aria-activedescendant={rows[active] ? listId + '-' + active : undefined}
           value={q}
-          onChange={(e) => { setQ(e.target.value); setActive(0); }}
+          onChange={(e) => { setQ(e.target.value); setActive(-1); }}
           onKeyDown={(e) => {
-            if (e.key === 'ArrowDown') { e.preventDefault(); setActive((a) => Math.min(rows.length - 1, a + 1)); }
-            else if (e.key === 'ArrowUp') { e.preventDefault(); setActive((a) => Math.max(0, a - 1)); }
-            else if (e.key === 'Enter') { e.preventDefault(); rows[active]?.run(); }
+            if (e.key === 'ArrowDown') { e.preventDefault(); setActive((a) => rows.length ? (a + 1) % rows.length : -1); }
+            else if (e.key === 'ArrowUp') { e.preventDefault(); setActive((a) => rows.length ? (a <= 0 ? rows.length - 1 : a - 1) : -1); }
+            else if (e.key === 'Enter') { e.preventDefault(); rows[Math.max(0, active)]?.run(); }
           }}
           spellCheck={false}
         />
-        <div className="palette-cats" role="tablist" aria-label={nl ? 'Categorieën' : 'Categories'} style={{ display: 'flex', gap: 4, overflowX: 'auto', padding: '4px 8px' }}>
-          {cats.map(([id, label]) => <button key={id} role="tab" aria-selected={cat === id} className={'chip' + (cat === id ? ' on' : '')} style={{ flex: 'none' }} onClick={() => { setCat(id); setActive(0); }}>{label}</button>)}
+        <div className="palette-cats" onKeyDown={(e) => {
+          const i = cats.findIndex(([id]) => id === cat);
+          const next = e.key === "Home" ? 0 : e.key === "End" ? cats.length - 1 : e.key === "ArrowRight" ? (i + 1) % cats.length : e.key === "ArrowLeft" ? (i + cats.length - 1) % cats.length : -1;
+          if (next < 0) return; e.preventDefault(); setCat(cats[next]![0]); setActive(-1); (e.currentTarget.querySelectorAll<HTMLButtonElement>('[role="tab"]')[next])?.focus();
+        }} role="tablist" aria-label={nl ? 'Categorieën' : 'Categories'} style={{ display: 'flex', gap: 4, overflowX: 'auto', padding: '4px 8px' }}>
+          {cats.map(([id, label]) => <button key={id} role="tab" tabIndex={cat === id ? 0 : -1} aria-selected={cat === id} className={'chip' + (cat === id ? ' on' : '')} style={{ flex: 'none' }} onClick={() => { setCat(id); setActive(-1); }}>{label}</button>)}
         </div>
-        <div className="palette-list" role="listbox">
+        <div className="palette-list" id={listId} role="listbox">
           {rows.length === 0 && <EmptyState compact icon="search" title={t(lang, 'noResults')} text={t(lang, 'noResultsHint')} />}
           {rows.map((r, i) => (
             <div key={r.key} style={{ display: 'contents' }}>
               {(i === 0 || rows[i - 1]!.group !== r.group) && cat === 'all' && <div className="pop-head">{groupName(r.group)}</div>}
-              <button role="option" aria-selected={i === active} className={'pop-row' + (i === active ? ' active' : '')} onMouseEnter={() => setActive(i)} onClick={r.run}>
+              <button id={listId + '-' + i} role="option" aria-selected={i === active} className={'pop-row' + (i === active ? ' active' : '')} onMouseEnter={() => setActive(i)} onClick={r.run}>
                 <span className="pop-main">{r.main}</span>
                 {r.sub && <span className="pop-sub">{r.sub}</span>}
                 {r.hint && <kbd>{r.hint}</kbd>}

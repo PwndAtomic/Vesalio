@@ -10,3 +10,15 @@
   html .modal select, html .modal input:not([type="checkbox"]):not([type="radio"]):not([type="range"]) { max-width: 100%; box-sizing: border-box; }
   html .modal input[type="range"] { width: 100%; max-width: 100%; }
 }
+
+/* The categories are real responsive controls, not a row with intrinsic minimum widths. */
+@media (max-width: 600px) {
+  html .modal.wide:has(#settings-title) { width: min(100%, calc(100vw - 16px)); min-width: 0; }
+  html .modal .settings-tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--ui-space-1, 4px); }
+  html .modal .settings-tabs button { min-width: 0; width: 100%; padding-inline: var(--ui-space-1, 4px); white-space: normal; min-height: 44px; }
+  html .modal .settings-panel { min-height: 0; min-width: 0; }
+  html .modal :is(.segmented, .swatches, .btn-row) { min-width: 0; max-width: 100%; flex-wrap: wrap; }
+  html .modal .swatches { justify-content: flex-start; }
+  html .modal .prof-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  html .modal .modal-foot { flex-wrap: wrap; }
+}

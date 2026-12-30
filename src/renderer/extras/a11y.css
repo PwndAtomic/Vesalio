@@ -37,3 +37,6 @@ html.ex18-hc .muted, html.ex18-hc small, html.ex18-hc .small, html.ex18-hc .kick
 html.ex18-hc .label-host * { background: var(--ex18-bg) !important; color: var(--ex18-fg) !important; border-color: var(--ex18-line) !important; text-shadow: none !important; }
 html.ex18-hc *:focus-visible { outline: 3px solid var(--ex18-acc) !important; outline-offset: 2px !important; }
 html.ex18-hc .ex18-pin { border-color: var(--ex18-line); }
+
+.viewer-skip { position: fixed; top: 8px; left: 8px; z-index: 3000; transform: translateY(-200%); padding: 12px 16px; background: var(--bg); color: var(--text); border: 2px solid var(--accent); border-radius: var(--ui-radius-md, 8px); }
+.viewer-skip:focus { transform: none; }

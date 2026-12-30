@@ -326,7 +326,7 @@ export class ViewerEngine {
       this.preload.label = L.info.latin;
       this.emit();
       await this.whenIdle();
-      await this.ensureLayer(L.info.id);
+      await this.ensureLayer(L.info.id, 'background');
       if (L.state.load === 'loaded' && (navigator.hardwareConcurrency || 8) > 4) { await this.whenIdle(); this.warmUp(L); }
       this.preload.done++;
       this.emit();
@@ -370,7 +370,7 @@ export class ViewerEngine {
     this.invalidate();
   }
 
-  ensureLayer(id: LayerId): Promise<void> {
+  ensureLayer(id: LayerId, _intent: 'foreground' | 'background' = 'foreground'): Promise<void> {
     const rt = this.layers.get(id);
     if (!rt) return Promise.resolve();
     if (rt.state.load === 'loaded' || rt.state.load === 'unavailable') return Promise.resolve();
@@ -697,6 +697,43 @@ export class ViewerEngine {
     }
   }
 
+  /** Frame actual projected bounds rather than a bounding sphere, especially for thin nerves and bones. */
+  private framePrecise(box: THREE.Box3, snap: boolean, fill = 0.85): void {
+    if (box.isEmpty()) return;
+    const center = box.getCenter(new THREE.Vector3());
+    const dir = this.camera.position.clone().sub(this.controls.target);
+    if (dir.lengthSq() < 1e-8) dir.set(0, 0.12, 1);
+    dir.normalize();
+    const right = new THREE.Vector3().crossVectors(this.camera.up, dir);
+    if (right.lengthSq() < 1e-8) right.set(1, 0, 0);
+    right.normalize();
+    const up = new THREE.Vector3().crossVectors(dir, right).normalize();
+    const free = Math.max(0.35, Math.min(1, (this as unknown as { insetFree?: number }).insetFree ?? 1));
+    const v = Math.tan(THREE.MathUtils.degToRad(this.camera.fov / 2));
+    const h = v * Math.max(0.1, this.camera.aspect);
+    let distance = this.controls.minDistance;
+    const corner = new THREE.Vector3();
+    for (let i = 0; i < 8; i++) {
+      corner.set(i & 1 ? box.max.x : box.min.x, i & 2 ? box.max.y : box.min.y, i & 4 ? box.max.z : box.min.z).sub(center);
+      distance = Math.max(distance, corner.dot(dir) + Math.max(Math.abs(corner.dot(right)) / (h * fill), Math.abs(corner.dot(up)) / (v * fill * free), this.camera.near * 2));
+    }
+    const pos = center.clone().addScaledVector(dir, Math.min(this.controls.maxDistance, distance));
+    this.focusRadius = Math.max(0.003, box.getBoundingSphere(new THREE.Sphere()).radius);
+    if (snap) this.snapCamera([pos.x, pos.y, pos.z], [center.x, center.y, center.z]);
+    else this.flyTo(pos, center);
+  }
+
+  frameStructures(ids: string[], snap = false): boolean {
+    const box = ids.length ? new THREE.Box3() : this.bodyBox();
+    for (const id of ids) {
+      const entry = this.entries.get(id);
+      if (entry) box.expandByObject(entry.root);
+    }
+    if (box.isEmpty()) return false;
+    this.framePrecise(box, snap);
+    return true;
+  }
+
   private flyTo(pos: THREE.Vector3, target: THREE.Vector3): void {
     if (this.reduced) { this.snapCamera([pos.x, pos.y, pos.z], [target.x, target.y, target.z]); return; }
     const c = this.camera.position, t = this.controls.target;
@@ -862,7 +899,8 @@ export class ViewerEngine {
       if (!box.isEmpty()) this.focusRadius = Math.max(0.003, box.getBoundingSphere(new THREE.Sphere()).radius);
     } else if (!o.keepCamera && (this.tools.autoZoom || o.forceCamera)) {
       const factor = t.kind === 'body' ? 1.1 : t.kind === 'structure' ? (o.detail ? 1.0 : 2.4) : 1.35;
-      this.fitCameraToBox(this.boxOfTarget(t), false, t.kind !== 'body', factor, t.kind === 'structure' && !o.detail && (!o.forceCamera || o.minDist !== undefined), o.minDist ?? (t.kind === 'structure' && !o.detail ? 0.3 : 0));
+      if (t.kind === 'structure' && o.forceCamera) this.framePrecise(this.boxOfTarget(t), false, o.detail ? 0.92 : 0.83);
+      else this.fitCameraToBox(this.boxOfTarget(t), false, t.kind !== 'body', factor, t.kind === 'structure' && !o.detail && (!o.forceCamera || o.minDist !== undefined), o.minDist ?? (t.kind === 'structure' && !o.detail ? 0.3 : 0));
     }
     if (o.record !== false) this.history.push(focusKey(t) + (o.detail ? '!' : ''), this.snapshot(t, !!o.detail));
     this.zoom = this.computeZoom();
@@ -1647,11 +1685,13 @@ export class ViewerEngine {
     for (const id of ids) { const en = this.entries.get(id); if (en) box.union(new THREE.Box3().setFromObject(en.root)); }
     if (!box.isEmpty()) {
       const c = box.getCenter(new THREE.Vector3());
-      const a = THREE.MathUtils.degToRad(angle ?? 0);
-      this.camera.position.copy(c).add(new THREE.Vector3(Math.sin(a), 0.12, Math.cos(a)).normalize().multiplyScalar(3));
+      const direction = this.camera.position.clone().sub(this.controls.target);
+      if (angle !== null) { const a = THREE.MathUtils.degToRad(angle); direction.set(Math.sin(a), 0.12, Math.cos(a)); }
+      if (direction.lengthSq() < 1e-8) direction.set(0, 0.12, 1);
+      this.camera.position.copy(c).addScaledVector(direction.normalize(), 3);
       this.controls.target.copy(c);
       this.setFocus({ kind: 'body' }, { record: false, keepCamera: true });
-      this.fitCameraToBox(box, true, true, 1.25);
+      this.framePrecise(box, true);
       this.fitIntoFree(box);
     }
     this.shadowDirty = true; this.invalidate(); this.emit();
@@ -1736,7 +1776,7 @@ export class ViewerEngine {
   private refitCourse(): void {
     const b = this.courseBox;
     if (!b || b.isEmpty() || this.disposed) return;
-    this.fitCameraToBox(b, true, true, 1.25);
+    this.framePrecise(b, true);
     this.fitIntoFree(b);
   }
 

@@ -248,6 +248,7 @@ export function InfoPanel({ lang, boot, selectionId, nameDisplay, pronunciation,
                   </Disclosure>
                 )}
 
+                {lang === 'nl' && plainNl(s) && <Disclosure id="plainNl" label="In gewone taal" preview={plainNl(s) ?? ''}>{plainNl(s)}</Disclosure>}
                 <div className="info-name-edit"><NameEdit lang={lang} s={s} label={tt.editName} /></div>
               </>
             )}
