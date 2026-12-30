@@ -1,217 +1,98 @@
-// The new phone layer: the 3D view fills the screen, a slim top bar, a bottom navigation (Explore, Layers, Study, More), draggable bottom sheets,
-// a selection card with quick actions, a quick menu on long press and a double tap that focuses on the selected structure.
-// It takes the same props as PhoneChrome (ui/PhoneChrome.tsx), so it can replace it; it is only shown when the switch ?m2=1 is on (see mobileFlag.ts).
-import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
-import type { Bootstrap, Settings, Structure } from '../../shared/types';
+// Mobile workspace: independent navigation, search and layer controls, backed by the shared anatomical viewer.
+import { lazy,Suspense,useEffect,useMemo,useRef,useState,type ReactNode } from 'react';
+import type { Bootstrap,LayerId,Settings,Structure } from '../../shared/types';
 import { BODY_PARTS } from '../../shared/bodyParts';
-import { t, type Lang } from '../i18n';
+import { t,type Lang } from '../i18n';
 import type { ViewerEngine } from '../viewer/engine';
 import type { ViewerState } from '../viewer/state';
 import { tissueColor } from '../viewer/tissue';
 import { Icon } from '../ui/States';
+import { AnatomySubLayers } from '../ui/AnatomySubLayers';
+import { MusclePeel } from '../ui/DissectionControls';
 import { BottomSheet } from './BottomSheet';
-import { attachGestures } from './gestures';
-import { buzz, hapticsOn, setHaptics } from './haptics';
+import { buzz,hapticsOn,setHaptics } from './haptics';
 import { setMobile } from './mobileFlag';
-import './mobile.css';
 import { openStructureFlash } from '../lab/flashRequest';
-import { MobileWorkbench, openMobileMove } from './MobileWorkbench';
-
+import { MobileWorkbench,openMobileMove } from './MobileWorkbench';
+import './mobile.css';
+const AtlasHub=lazy(()=>import('../ui/AtlasHub').then(m=>({default:m.AtlasHub})));
 export interface ShellProps {
-  lang: Lang; boot: Bootstrap; vs: ViewerState; engine: ViewerEngine; mode: 'explore' | 'quiz' | 'flash';
-  selectionId: string | null; nameDisplay: Settings['nameDisplay'];
-  layers: ReactNode; info: ReactNode; tools: ReactNode; modePanel: ReactNode;
-  onSearch: () => void; onQuiz: () => void; onFlash: () => void; onSettings: () => void; onAbout: () => void; onLanguage: () => void; onTour: () => void;
+  lang:Lang;boot:Bootstrap;vs:ViewerState;engine:ViewerEngine;mode:'explore'|'quiz'|'flash';
+  selectionId:string|null;nameDisplay:Settings['nameDisplay'];
+  layers:ReactNode;info:ReactNode;tools:ReactNode;modePanel:ReactNode;
+  onSearch:()=>void;onQuiz:()=>void;onFlash:()=>void;onSettings:()=>void;onAbout:()=>void;onLanguage:()=>void;onTour:()=>void;
+}
+type Sheet='layers'|'study'|'atlas'|'more'|'info'|'quiz'|'search'|'view'|'list';
+const views=[['ventral','Ventraal','Ventral'],['dorsal','Dorsaal','Dorsal'],['lateral-right','Rechts','Right'],['lateral-left','Links','Left'],['cranial','Craniaal','Cranial'],['caudal','Caudaal','Caudal']] as const;
+const normal=(s:string)=>s.normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
+const model=()=>{try{return localStorage.getItem('osteo.modelSet')==='bodyparts3d'?'BodyParts3D':'Z-Anatomy';}catch{return 'Z-Anatomy';}};
+const switchModel=()=>{try{localStorage.setItem('osteo.modelSet',model()==='Z-Anatomy'?'bodyparts3d':'z-anatomy');location.reload();}catch{/* storage unavailable */}};
+const colors:Partial<Record<LayerId,string>>={skeleton:'#c8ba9d',joints:'#a9c4d8',ligaments:'#d9c995',muscles:'#b35b5d',vessels:'#d74449',nerves:'#e0bd48',organs:'#c97a70',skin:'#bd8d77',insertions:'#ee9159',bodyregions:'#78a3b8',reference:'#9d93ba'};
+
+function MobileLayers({p,onList}:{p:ShellProps;onList:()=>void}){
+ const {lang,boot,engine,vs}=p;const nl=lang==='nl';const [expanded,setExpanded]=useState<LayerId|null>(null);
+ return <div className="m2-pad">
+ <div className="m2-section-label">{nl?'Snelle weergaven':'Quick views'}</div>
+ <div className="m2-grid">{([['skeleton','Skelet','Skeleton'],['muscles','Spieren','Muscles'],['neurovascular','Zenuwen en vaten','Nerves and vessels'],['full','Volledig','Full']] as const).map(([id,a,b])=><button key={id} onClick={()=>engine.applyPreset(id)}>{nl?a:b}</button>)}</div>
+ <div className="m2-section-label">{nl?'Lichaamsdeel':'Body region'}</div>
+ <select aria-label={nl?'Lichaamsdeel':'Body region'} value={vs.tools.bodyPart??''} onChange={e=>engine.setTools({bodyPart:e.target.value||null})}><option value="">{nl?'Hele lichaam':'Whole body'}</option>{BODY_PARTS.map(b=><option key={b.id} value={b.id}>{nl?b.dutch:b.english}</option>)}</select>
+ <div className="m2-section-label">{nl?'Anatomische systemen':'Anatomical systems'}</div>
+ {boot.layers.map(info=>{const st=vs.layers.find(l=>l.id===info.id);if(!st)return null;const open=expanded===info.id,disabled=info.status!=='ready';return <article className="m2-layer" key={info.id}>
+ <div className="m2-layer-row"><button className="m2-eye" disabled={disabled} aria-pressed={st.visible} aria-label={(st.visible?(nl?'Verberg ':'Hide '):(nl?'Toon ':'Show '))+(nl?info.dutch:info.english)} onClick={()=>engine.setLayerVisible(info.id,!st.visible)}>{st.visible?'✓':'○'}</button>
+ <button className="m2-layer-name" disabled={disabled} aria-expanded={open} onClick={()=>setExpanded(open?null:info.id)}><i style={{background:colors[info.id]??'#999'}}/><span><b>{nl?info.dutch:info.english}</b><small>{st.load==='loading'?(nl?'Laden…':'Loading…'):info.structures.length+' '+(nl?'structuren':'structures')}</small></span><span>{open?'−':'+'}</span></button></div>
+ {open&&<div className="m2-layer-detail"><label>{nl?'Doorzichtigheid':'Opacity'} <span>{Math.round(st.opacity*100)}%</span><input type="range" min={0} max={1} step={.01} value={st.opacity} onChange={e=>engine.setLayerOpacity(info.id,Number(e.target.value))}/></label>
+ <button className="m2-wide" onClick={()=>engine.soloLayer(info.id)}>{nl?'Alleen dit systeem':'Solo system'}</button>
+ <AnatomySubLayers info={info} lang={lang} engine={engine} vs={vs}/>
+ {info.id==='muscles'&&<MusclePeel lang={lang} boot={boot} vs={vs} engine={engine}/>}</div>}</article>;})}
+ <button className="m2-wide" onClick={onList}>{nl?'Regio’s, favorieten en structuurlijst':'Regions, favourites and structure list'}</button>
+ </div>;
 }
 
-type SheetId = 'layers' | 'study' | 'more' | 'info' | 'quiz';
-type StudyView = 'ventral' | 'dorsal' | 'lateral-left' | 'lateral-right' | 'cranial' | 'caudal';
-const VIEWS: { id: StudyView; nl: string; en: string }[] = [
-  { id: 'ventral', nl: 'Ventraal', en: 'Ventral' }, { id: 'dorsal', nl: 'Dorsaal', en: 'Dorsal' },
-  { id: 'lateral-right', nl: 'Lateraal rechts', en: 'Right lateral' }, { id: 'lateral-left', nl: 'Lateraal links', en: 'Left lateral' },
-  { id: 'cranial', nl: 'Craniaal', en: 'Cranial' }, { id: 'caudal', nl: 'Caudaal', en: 'Caudal' },
-];
-const MODEL_KEY = 'osteo.modelSet';
-const currentModel = (): 'z-anatomy' | 'bodyparts3d' => { try { return localStorage.getItem(MODEL_KEY) === 'bodyparts3d' ? 'bodyparts3d' : 'z-anatomy'; } catch { return 'z-anatomy'; } };
-const hex = (c: number): string => '#' + c.toString(16).padStart(6, '0');
-
-export function MobileShell(p: ShellProps) {
-  const { lang, engine, mode, selectionId } = p;
-  const nl = lang === 'nl';
-  const [sheet, setSheet] = useState<SheetId | null>(null);
-  const [snap, setSnap] = useState(1);
-  const [sheetH, setSheetH] = useState(0);
-  const [menu, setMenu] = useState<{ x: number; y: number } | null>(null);
-  const [part, setPart] = useState<string | null>(null);
-  const [view, setView] = useState<StudyView>('ventral');
-  const [, bump] = useState(0);
-  const started = useRef(false);
-  const selRef = useRef<string | null>(selectionId);
-  selRef.current = selectionId;
-  const crumbsRef = useRef<HTMLDivElement>(null);
-  const byId = useMemo(() => new Map<string, Structure>(p.boot.layers.flatMap((l) => l.structures.map((s): [string, Structure] => [s.id, s]))), [p.boot]);
-  const sel = selectionId ? byId.get(selectionId) : undefined;
-  const eng = engine as unknown as { focusDetail?: (id: string) => void; hideStructure?: (id: string) => void; phoneStart?: () => void };
-  const title = (s: Structure): string => (p.nameDisplay === 'dutch' && s.dutch !== s.latin ? s.dutch : s.latin);
-  const dot = (s: Structure): string => hex(tissueColor(s.layer, s) ?? 0xc97a70);
-  const regionName = (s: Structure): string => { const r = p.boot.regions.find((x) => x.id === s.region); return r ? (nl && r.dutch !== r.latin ? r.dutch : r.latin) : s.category; };
-
-  useEffect(() => { document.documentElement.classList.add('m2'); return () => document.documentElement.classList.remove('m2'); }, []);
-  useEffect(() => { if (mode !== 'explore') { setSheet('quiz'); setSnap(0); } else setSheet((s) => (s === 'quiz' ? null : s)); }, [mode]);
-  useEffect(() => {
-    setMenu(null);
-    setSheet((s) => (s === 'layers' || s === 'more' ? null : !selectionId && s === 'info' ? null : s));
-  }, [selectionId]);
-  useEffect(() => {
-    if (sheet === 'study') { engine.setStudyMode(true); engine.studyView(view); } else engine.setStudyMode(false);
-    // the buttons call studyView themselves
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [sheet, engine]);
-  useEffect(() => { const el = crumbsRef.current; if (el) el.scrollTo({ left: el.scrollWidth, behavior: 'smooth' }); }, [p.vs.crumbs]);
-
-  // keep the model in the free part of the screen
-  useEffect(() => {
-    const id = window.setTimeout(() => {
-      const bar = document.querySelector('.m2-top') as HTMLElement | null;
-      const tabs = document.querySelector('.m2-tabs') as HTMLElement | null;
-      const low = document.querySelector('.m2-sheet, .m2-peek') as HTMLElement | null;
-      const bottom = low ? window.innerHeight - low.getBoundingClientRect().top : tabs ? tabs.getBoundingClientRect().height : 60;
-      engine.setViewInsets(bar ? bar.getBoundingClientRect().bottom : 8, Math.min(bottom, window.innerHeight * 0.62));
-    }, 350);
-    return () => window.clearTimeout(id);
-  }, [sheet, sheetH, sel, mode, engine, p.vs.isolated]);
-
-  // the whole body from the front, once the skeleton has loaded
-  useEffect(() => {
-    if (started.current || sel) return;
-    const sk = p.vs.layers.find((l) => l.id === 'skeleton');
-    if (!sk || sk.load !== 'loaded') return;
-    const id = window.setTimeout(() => { if (!started.current) { started.current = true; eng.phoneStart?.(); } }, 750);
-    return () => window.clearTimeout(id);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [p.vs.layers, sel, engine]);
-
-  // double tap and long press on the 3D view
-  useEffect(() => {
-    let off: (() => void) | null = null;
-    const find = window.setInterval(() => {
-      const el = (document.querySelector('.viewer canvas') || document.querySelector('.viewer')) as HTMLElement | null;
-      if (!el) return;
-      window.clearInterval(find);
-      off = attachGestures(el, {
-        onDouble: () => { const id = selRef.current; if (id) eng.focusDetail?.(id); },
-        onLong: (x, y) => { if (selRef.current) { buzz('select'); setMenu({ x, y }); } },
-      });
-    }, 400);
-    return () => { window.clearInterval(find); off?.(); };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [engine]);
-
-  const open = (id: SheetId): void => { buzz('tap'); setSnap(1); setSheet((s) => (s === id ? null : id)); };
-  const leaveStudy = (): void => { engine.setTools({ bodyPart: null }); setPart(null); setSheet(null); };
-  const pickPart = (id: string | null): void => { setPart(id); engine.setTools({ bodyPart: id }); window.setTimeout(() => engine.studyView(view), 60); };
-  const pickView = (v: StudyView): void => { setView(v); engine.studyView(v); };
-  const switchModel = (): void => { try { localStorage.setItem(MODEL_KEY, currentModel() === 'bodyparts3d' ? 'z-anatomy' : 'bodyparts3d'); } catch { /* storage not available */ } window.location.reload(); };
-  const hide = (s: Structure): void => { eng.hideStructure?.(s.id); engine.deselect(); };
-
-  const tabs: { id: string; label: string; icon: string; active: boolean; run: () => void }[] = [
-    { id: 'explore', label: nl ? 'Verken' : 'Explore', icon: 'box', active: sheet === null && mode === 'explore', run: () => { buzz('tap'); setSheet(null); if (p.vs.isolated) engine.showAll(); if (p.vs.focus.kind !== 'body') engine.backToBody(); } },
-    { id: 'layers', label: nl ? 'Lagen' : 'Layers', icon: 'layers', active: sheet === 'layers', run: () => open('layers') },
-    { id: 'study', label: nl ? 'Studeren' : 'Study', icon: 'presentation', active: sheet === 'study' || mode !== 'explore', run: () => { if (mode !== 'explore') (mode === 'quiz' ? p.onQuiz() : p.onFlash()); else if (sheet === 'study') leaveStudy(); else open('study'); } },
-    { id: 'more', label: nl ? 'Meer' : 'More', icon: 'gear', active: sheet === 'more', run: () => open('more') },
-  ];
-
-  return (
-    <>
-      {mode === 'explore' && (
-        <header className="m2-top">
-          <button className="m2-btn" disabled={!p.vs.canBack} onClick={() => engine.goBack()} aria-label={t(lang, 'back')}>‹</button>
-          <nav className="m2-crumbs" ref={crumbsRef} aria-label="breadcrumbs">
-            {p.vs.crumbs.map((c, i) => (
-              <button key={c.label + i} className={'m2-crumb' + (i === p.vs.crumbs.length - 1 ? ' current' : '')} onClick={() => engine.focusTarget(c.target)}>{i > 0 ? '› ' : ''}{c.label}</button>
-            ))}
-          </nav>
-          <MobileWorkbench lang={lang} boot={p.boot} vs={p.vs} engine={engine} selectionId={selectionId} tools={p.tools} onOpen={()=>{setSheet(null);setMenu(null);}} onQuiz={p.onQuiz} onFlash={p.onFlash} onLearn={()=>{setSnap(1);setSheet('study');}} />
-          <button className="m2-btn" onClick={p.onSearch} aria-label={nl ? 'Zoeken' : 'Search'}><Icon name="search" size={20} /></button>
-        </header>
-      )}
-
-      {sel && sheet === null && mode === 'explore' && (
-        <div className="m2-peek" role="group" aria-label={title(sel)}>
-          <div className="m2-peek-main" onClick={() => { setSheet('info'); setSnap(1); }}>
-            <i className="m2-dot" style={{ background: dot(sel) }} />
-            <div className="m2-peek-text"><strong lang="la">{title(sel)}</strong><span>{sel.dutch !== sel.latin && p.nameDisplay === 'both' ? sel.dutch + ' · ' : ''}{regionName(sel)}</span></div>
-            <button className="m2-x" onClick={(e) => { e.stopPropagation(); engine.deselect(); }} aria-label="Sluiten">×</button>
-          </div>
-          <div className="m2-actions">
-            <button onClick={openMobileMove}>{nl ? 'Verplaats' : 'Move'}</button>
-            <button onClick={() => engine.openApart(sel.id)}>{nl ? 'Isoleer' : 'Isolate'}</button>
-            <button onClick={() => engine.focusTarget({ kind: 'region', id: sel.region })}>{nl ? 'Regio' : 'Region'}</button>
-            <button onClick={() => openStructureFlash(sel.id)}>{nl?'Kaarten':'Cards'}</button>
-            <button onClick={() => hide(sel)}>{nl ? 'Verberg' : 'Hide'}</button>
-            {p.vs.isolated ? <button onClick={() => engine.showAll()}>{nl ? 'Alles' : 'All'}</button> : <button onClick={() => { setSheet('info'); setSnap(1); }}>Info</button>}
-          </div>
-        </div>
-      )}
-
-      {menu && sel && (
-        <>
-          <div className="m2-scrim" onPointerDown={() => setMenu(null)} />
-          <div className="m2-menu" style={{ left: Math.min(Math.max(8, menu.x - 80), window.innerWidth - 168), top: Math.min(Math.max(70, menu.y - 150), window.innerHeight - 260) }} role="menu">
-            <strong lang="la">{title(sel)}</strong>
-            <button role="menuitem" onClick={() => { setMenu(null); openMobileMove(); }}>{nl ? "Verplaats" : "Move"}</button>
-            <button role="menuitem" onClick={() => { setMenu(null); engine.openApart(sel.id); }}>{nl ? 'Isoleer' : 'Isolate'}</button>
-            <button role="menuitem" onClick={() => { setMenu(null); hide(sel); }}>{nl ? 'Verberg' : 'Hide'}</button>
-            <button role="menuitem" onClick={() => { setMenu(null); eng.focusDetail?.(sel.id); }}>{nl ? 'Focus' : 'Focus'}</button>
-            <button role="menuitem" onClick={() => { setMenu(null); setSheet('info'); setSnap(1); }}>Info</button>
-          </div>
-        </>
-      )}
-
-      {sheet === 'info' && sel && <BottomSheet title={title(sel)} snap={snap} onSnap={setSnap} onHeight={setSheetH} onClose={() => setSheet(null)}>{p.info}</BottomSheet>}
-      {sheet === 'layers' && <BottomSheet title={nl ? 'Lagen en lijst' : 'Layers and list'} snap={snap} onSnap={setSnap} onHeight={setSheetH} onClose={() => setSheet(null)}>{p.layers}</BottomSheet>}
-      {sheet === 'quiz' && mode !== 'explore' && <BottomSheet title={mode === 'quiz' ? 'Quiz' : 'Flashcards'} snap={snap} onSnap={setSnap} onHeight={setSheetH} onClose={() => (mode === 'quiz' ? p.onQuiz() : p.onFlash())}>{p.modePanel}</BottomSheet>}
-      {sheet === 'study' && (
-        <BottomSheet title={nl ? 'Studeren' : 'Study'} snap={snap} onSnap={setSnap} onHeight={setSheetH} onClose={leaveStudy}>
-          <div className="m2-pad">
-            <div className="m2-label">{nl ? 'Lichaamsdeel' : 'Body part'}</div>
-            <div className="m2-chips">
-              <button className={part === null ? 'on' : ''} onClick={() => pickPart(null)}>{nl ? 'Alles' : 'All'}</button>
-              {BODY_PARTS.map((b) => <button key={b.id} className={part === b.id ? 'on' : ''} onClick={() => pickPart(b.id)}>{nl ? b.dutch : b.english}</button>)}
-            </div>
-            <div className="m2-label">{nl ? 'Richting' : 'Direction'}</div>
-            <div className="m2-grid">{VIEWS.map((v) => <button key={v.id} className={view === v.id ? 'on' : ''} onClick={() => pickView(v.id)}>{nl ? v.nl : v.en}</button>)}</div>
-            <div className="m2-label">{nl ? 'Testen' : 'Test yourself'}</div>
-            <div className="m2-grid">
-              <button onClick={() => { leaveStudy(); p.onQuiz(); }}>{nl ? 'Quiz starten' : 'Start a quiz'}</button>
-              <button onClick={() => { leaveStudy(); p.onFlash(); }}>Flashcards</button>
-            </div>
-          </div>
-        </BottomSheet>
-      )}
-      {sheet === 'more' && (
-        <BottomSheet title={nl ? 'Meer' : 'More'} snap={snap} onSnap={setSnap} onHeight={setSheetH} onClose={() => setSheet(null)}>
-          <div className="m2-list">
-            {document.querySelector('base[data-vesalio-app]') && <button onClick={()=>{window.location.href=new URL(nl?'nl/':'./',document.baseURI).href;}}>{nl?'Startpagina':'Homepage'}</button>}
-            <button onClick={() => { setSheet(null); p.onSettings(); }}>{nl ? 'Instellingen' : 'Settings'}</button>
-            <button onClick={() => { setSheet(null); p.onTour(); }}>{nl ? 'Rondleiding' : 'Tour'}</button>
-            <button onClick={switchModel}>{nl ? 'Model wisselen' : 'Switch model'}<em>{currentModel() === 'bodyparts3d' ? 'BodyParts3D' : 'Z-Anatomy'}</em></button>
-            <button onClick={p.onLanguage}>{nl ? 'Taal: Nederlands → English' : 'Language: English → Nederlands'}</button>
-            <button onClick={() => { setHaptics(!hapticsOn()); bump((n) => n + 1); buzz('tap'); }}>{nl ? 'Trillen bij aanraking' : 'Haptic feedback'}<em>{hapticsOn() ? (nl ? 'aan' : 'on') : (nl ? 'uit' : 'off')}</em></button>
-            <button onClick={() => { setSheet(null); p.onAbout(); }}>{nl ? 'Over en bronnen' : 'About and sources'}</button>
-            <button onClick={() => setMobile(false)}>{nl ? 'Oude telefoonweergave gebruiken' : 'Use the old phone layout'}</button>
-          </div>
-          {p.tools}
-        </BottomSheet>
-      )}
-
-      <nav className="m2-tabs" aria-label={nl ? 'Hoofdmenu' : 'Main menu'}>
-        {tabs.map((tb) => (
-          <button key={tb.id} className={tb.active ? 'active' : ''} aria-current={tb.active ? 'page' : undefined} onClick={tb.run}>
-            <Icon name={tb.icon} size={24} /><span>{tb.label}</span>
-          </button>
-        ))}
-      </nav>
-    </>
-  );
+export function MobileShell(p:ShellProps){
+ const {lang,engine,mode,vs,selectionId}=p; const nl=lang==='nl',T=(a:string,b:string)=>nl?a:b;
+ const [sheet,setSheet]=useState<Sheet|null>(null),[snap,setSnap]=useState(1),[height,setHeight]=useState(0),[query,setQuery]=useState(''),[filter,setFilter]=useState('all'),[error,setError]=useState(''),[pending,setPending]=useState<string|null>(null),[,bump]=useState(0);
+ const [view,setView]=useState<string>('ventral');const top=useRef<HTMLElement>(null),nav=useRef<HTMLElement>(null),peek=useRef<HTMLElement>(null),input=useRef<HTMLInputElement>(null),token=useRef(0);
+ const all=useMemo(()=>p.boot.layers.flatMap(l=>l.structures),[p.boot]);const byId=useMemo(()=>new Map(all.map(s=>[s.id,s])),[all]);const sel=selectionId?byId.get(selectionId):undefined;
+ const name=(s:Structure)=>p.nameDisplay==='dutch'&&s.dutch!==s.latin?s.dutch:s.latin;
+ const open=(id:Sheet,level=1)=>{buzz('tap');setError('');setSnap(level);setSheet(s=>s===id?null:id);};
+ const close=()=>{token.current++;setPending(null);setSheet(null);};
+ const exitStudy=()=>{if(mode!=='explore')(mode==='quiz'?p.onQuiz:p.onFlash)();};
+ const go=(fn:()=>void)=>{close();fn();};
+ const event=(id:string)=>go(()=>window.dispatchEvent(new Event(id)));
+ const matches=useMemo(()=>{const q=normal(query);const words=q.split(/\s+/).filter(Boolean);if(!words.length)return [];return all.filter(s=>filter==='all'||s.layer===filter).map(s=>{const n=normal(s.latin),alias=normal([s.dutch,...s.dutchSynonyms].join(' ')),meta=normal(s.category+' '+s.side);const text=n+' '+alias+' '+meta;return {s,score:words.every(w=>text.includes(w))?(n===q?100:n.startsWith(q)?70:alias.startsWith(q)?60:n.includes(q)?50:30):0};}).filter(x=>x.score).sort((a,b)=>b.score-a.score||a.s.latin.localeCompare(b.s.latin)).slice(0,100).map(x=>x.s);},[all,query,filter]);
+ const select=async(s:Structure)=>{const ticket=++token.current;setPending(s.id);setError('');try{engine.revealForSearch(s.id);engine.setLayerVisible(s.layer,true);const members=all.filter(x=>s.members?.includes(x.id));for(const l of new Set(members.map(x=>x.layer)))engine.setLayerVisible(l,true);await Promise.all([...new Set([s.layer,...members.map(x=>x.layer)])].map(l=>engine.ensureLayer(l)));if(ticket!==token.current)return;if(!engine.hasEntry(s.id)&&!s.members?.some(id=>engine.hasEntry(id))){setError(T('Geen 3D-model beschikbaar voor deze structuur.','No 3D mesh available for this structure.'));return;}setSheet(null);requestAnimationFrame(()=>{if(ticket===token.current){engine.revealForSearch(s.id);engine.focusDetail(s.id);}});}catch{if(ticket===token.current)setError(T('Model kon niet geladen worden.','Model could not be loaded.'));}finally{if(ticket===token.current)setPending(null);}};
+ useEffect(()=>{document.documentElement.classList.add('m2','vesalio-mobile');return()=>{document.documentElement.classList.remove('m2','vesalio-mobile');};},[]);
+ useEffect(()=>{if(mode!=='explore'){setSheet('quiz');setSnap(2);}else setSheet(s=>s==='quiz'?null:s);},[mode]);
+ useEffect(()=>{if(!selectionId)setSheet(s=>s==='info'?null:s);},[selectionId]);
+ useEffect(()=>{if(sheet==='search'){const id=requestAnimationFrame(()=>input.current?.focus());return()=>cancelAnimationFrame(id);}},[sheet]);
+ useEffect(()=>{const esc=(e:KeyboardEvent)=>{if(e.key==='Escape'&&sheet){if(sheet==='quiz')exitStudy();else close();}};window.addEventListener('keydown',esc);return()=>window.removeEventListener('keydown',esc);},[sheet,mode]);
+ useEffect(()=>{const update=()=>{const r=nav.current?.getBoundingClientRect();const panel=document.querySelector<HTMLElement>('.m2-sheet,.m2-peek,.vs-mw');const lower=panel?.getBoundingClientRect();const viewport=window.visualViewport?.height??window.innerHeight;engine.setViewInsets(top.current?.getBoundingClientRect().bottom??0,Math.min(viewport*.68,Math.max(0,viewport-(lower?.top??r?.top??viewport))));};const ro=new ResizeObserver(update);for(const el of [top.current,nav.current,peek.current,document.querySelector('.m2-sheet')])if(el)ro.observe(el);window.visualViewport?.addEventListener('resize',update);update();return()=>{ro.disconnect();window.visualViewport?.removeEventListener('resize',update);};},[engine,sheet,height,selectionId,mode]);
+ const btn=(label:string,icon:string,fn:()=>void,disabled=false)=><button type="button" className="m2-action" onClick={fn} disabled={disabled}><Icon name={icon} size={19}/><span>{label}</span></button>;
+ const title:Record<Sheet,string>={layers:T('Lagen','Layers'),study:T('Studeren','Study'),atlas:'Atlas',more:T('Meer','More'),info:sel?name(sel):'Info',quiz:mode==='quiz'?'Quiz':'Flashcards',search:T('Zoeken','Search'),view:T('Weergave','View'),list:T('Structuurlijst','Structure list')};
+ const tabs=[['explore',T('Verken','Explore'),'box'],['layers',T('Lagen','Layers'),'layers'],['study',T('Studeren','Study'),'presentation'],['atlas','Atlas','sidebar'],['more',T('Meer','More'),'gear']] as const;
+ return <>
+ <header className="m2-top" ref={top}>
+ <button className="m2-btn" aria-label={t(lang,'back')} disabled={!vs.canBack} onClick={()=>engine.goBack()}>‹</button>
+ <button className="m2-search-trigger" onClick={()=>open('search',2)}><Icon name="search" size={19}/><span>{T('Zoek anatomie','Search anatomy')}</span></button>
+ <MobileWorkbench lang={lang} boot={p.boot} vs={vs} engine={engine} selectionId={selectionId} tools={p.tools} onOpen={close} onQuiz={p.onQuiz} onFlash={p.onFlash} onLearn={()=>open('study',2)}/>
+ </header>
+ {mode==='explore'&&!sheet&&<div className="m2-viewbar"><button onClick={()=>open('view')}>{T('Weergave','View')}</button><button onClick={()=>engine.backToBody()}>{T('Hele lichaam','Whole body')}</button>{(vs.hiddenCount>0||vs.isolated||vs.tools.bodyPart||!!vs.tools.anatomyGroupsOff?.length)&&<button onClick={()=>{engine.showAll();engine.setTools({bodyPart:null});}}>{T('Alles tonen','Show all')}</button>}</div>}
+ {sel&&!sheet&&mode==='explore'&&<section ref={peek} className="m2-peek" aria-label={name(sel)}>
+ <div className="m2-peek-main"><button className="m2-selection" onClick={()=>open('info',1)}><i style={{background:'#'+(tissueColor(sel.layer,sel)??0xc97a70).toString(16).padStart(6,'0')}}/><span><strong>{name(sel)}</strong><small>{sel.dutch!==sel.latin?sel.dutch:sel.category}</small></span><span>›</span></button><button className="m2-x" onClick={()=>engine.deselect()} aria-label={T('Selectie sluiten','Clear selection')}>×</button></div>
+ <div className="m2-actions">{btn(T('Focus','Focus'),'box',()=>engine.focusDetail(sel.id))}{btn(T('Apart','Isolate'),'layers',()=>engine.openApart(sel.id))}{btn(T('Verplaats','Move'),'command',openMobileMove)}{btn(T('Kaarten','Cards'),'check',()=>openStructureFlash(sel.id))}{btn(T('Verberg','Hide'),'close',()=>engine.hideStructure(sel.id))}{btn('Info','info',()=>open('info'))}</div></section>}
+ {sheet&&<BottomSheet key={sheet} title={title[sheet]} language={lang} snap={snap} onSnap={setSnap} onHeight={setHeight} onClose={sheet==='quiz'?exitStudy:close}>
+ {sheet==='layers'&&<MobileLayers p={p} onList={()=>open('list',2)}/>}
+ {sheet==='list'&&<div className="m2-embedded">{p.layers}</div>}
+ {sheet==='info'&&<div className="m2-embedded">{p.info}</div>}
+ {sheet==='quiz'&&<div className="m2-embedded">{p.modePanel}</div>}
+ {sheet==='search'&&<div className="m2-pad"><div className="m2-search-row"><input ref={input} type="search" value={query} onChange={e=>setQuery(e.target.value)} placeholder={T('Latijnse, Nederlandse of Engelse naam','Latin, Dutch or English name')} aria-label={T('Zoek structuur','Find structure')}/></div><select value={filter} onChange={e=>setFilter(e.target.value)} aria-label={T('Systeem','System')}><option value="all">{T('Alle systemen','All systems')}</option>{p.boot.layers.map(l=><option key={l.id} value={l.id}>{nl?l.dutch:l.english}</option>)}</select>
+ <p className="m2-status" role="status">{pending?T('Model laden…','Loading model…'):error|| (query.trim()?matches.length+' '+T('resultaten (max. 100)','results (up to 100)'):T('Typ een anatomische naam.','Enter an anatomical name.'))}</p>
+ <div className="m2-results">{matches.map(s=><button disabled={pending!==null} key={s.id} onClick={()=>void select(s)}><i style={{background:colors[s.layer]??'#999'}}/><span><b>{s.latin} {s.side!=='midline'?' · '+t(lang,s.side):''}</b><small>{s.dutch!==s.latin?s.dutch:s.category}</small></span><span>›</span></button>)}</div><button className="m2-wide" onClick={()=>go(p.onSearch)}>{T('Uitgebreid zoeken en opdrachten','Advanced search and commands')}</button></div>}
+ {sheet==='study'&&<div className="m2-pad"><div className="m2-section-label">{T('Oefenen','Practice')}</div><div className="m2-grid">{btn('Quiz','presentation',()=>go(p.onQuiz))}{btn('Flashcards','check',()=>go(p.onFlash))}{btn('Study+','star',()=>event('vesalio:study'))}{btn(T('Begrippenbank','Reference library'),'info',()=>event('vesalio:reference'))}{btn(T('Praktijk en andere studietools','Practice and study tools'),'layers',()=>event('vesalio:study'))}{btn(T('Kaarten van selectie','Selection cards'),'check',()=>sel&&go(()=>openStructureFlash(sel.id)),!sel)}</div><button className="m2-wide" onClick={()=>open('view')}>{T('Kies lichaamsdeel en richting','Choose region and direction')}</button></div>}
+ {sheet==='atlas'&&<div className="m2-embedded m2-atlas"><Suspense fallback={<p>{T('Atlas laden…','Loading atlas…')}</p>}><AtlasHub lang={lang} boot={p.boot} engine={engine} onClose={close} onShow3D={id=>{const s=byId.get(id);if(s)void select(s);}}/></Suspense></div>}
+ {sheet==='view'&&<div className="m2-pad"><div className="m2-section-label">{T('Lichaamsdeel','Body part')}</div><div className="m2-grid"><button aria-pressed={!vs.tools.bodyPart} onClick={()=>engine.setTools({bodyPart:null})}>{T('Alles','All')}</button>{BODY_PARTS.map(b=><button key={b.id} aria-pressed={vs.tools.bodyPart===b.id} onClick={()=>engine.setTools({bodyPart:b.id})}>{nl?b.dutch:b.english}</button>)}</div><div className="m2-section-label">{T('Richting','Direction')}</div><div className="m2-grid">{views.map(([id,a,b])=><button key={id} aria-pressed={view===id} onClick={()=>{setView(id);engine.studyView(id);}}>{T(a,b)}</button>)}</div><div className="m2-section-label">{T('Model','Model')}</div><div className="m2-grid"><button aria-pressed={vs.tools.labels} onClick={()=>engine.setTools({labels:!vs.tools.labels})}>{T('Namen','Labels')}</button><button aria-pressed={vs.tools.autoZoom} onClick={()=>engine.setTools({autoZoom:!vs.tools.autoZoom})}>Autozoom</button><button aria-pressed={vs.tools.xray} onClick={()=>engine.setTools({xray:!vs.tools.xray})}>{T('Röntgen','X-ray')}</button><button onClick={()=>{close();if(sel)engine.focusDetail(sel.id);else engine.backToBody();}}>{T('Centreer','Center')}</button></div></div>}
+ {sheet==='more'&&<div className="m2-pad"><div className="m2-list"><button onClick={()=>go(p.onSettings)}>{T('Instellingen','Settings')}<span>›</span></button><button onClick={()=>event('vesalio:extra')}>{T('Meten, tekenen en delen','Measure, draw and share')}<span>›</span></button><button onClick={()=>go(p.onTour)}>{T('Rondleiding','Tutorial')}<span>›</span></button><button onClick={switchModel}>{T('Anatomisch model','Anatomical model')}<small>{model()}</small></button><button onClick={p.onLanguage}>{T('Taal','Language')}<small>{nl?'Nederlands':'English'}</small></button><button onClick={()=>{setHaptics(!hapticsOn());bump(n=>n+1);}}>{T('Trillen','Haptics')}<small>{hapticsOn()?T('Aan','On'):T('Uit','Off')}</small></button><button onClick={()=>go(p.onAbout)}>{T('Over en bronnen','About and credits')}<span>›</span></button>{document.querySelector('base[data-vesalio-app]')&&<button onClick={()=>{location.href=new URL(nl?'nl/':'./',document.baseURI).href;}}>{T('Startpagina','Homepage')}<span>›</span></button>}<button onClick={()=>setMobile(false)}>{T('Vorige interface (hersteloptie)','Previous interface (fallback)')}</button></div></div>}
+ </BottomSheet>}
+ <nav className="m2-tabs" ref={nav} aria-label={T('Hoofdmenu','Main navigation')}>{tabs.map(([id,label,icon])=>{const active=id==='explore'?!sheet:id==='study'?sheet==='study'||sheet==='quiz':sheet===id;return <button key={id} className={active?'active':''} aria-current={active?'page':undefined} onClick={()=>{if(mode!=='explore'){exitStudy();if(id==='explore'||id==='study')return;}if(id==='explore')close();else open(id,id==='atlas'?2:1);}}><Icon name={icon} size={23}/><span>{label}</span></button>;})}</nav>
+ </>;
 }

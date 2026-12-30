@@ -375,7 +375,7 @@ function PhoneChromeLegacy(p: Props) {
   );
 }
 
-/** The new phone layer (mobile/, only with ?m2=1) or the existing one. */
+/** The new phone layer (mobile/, default, opt out with ?m2=0) or the existing one. */
 export function PhoneChrome(p: Props) {
   return mobileOn() ? <MobileShell {...p} /> : <PhoneChromeLegacy {...p} />;
 }

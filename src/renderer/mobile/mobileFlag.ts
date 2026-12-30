@@ -1,17 +1,14 @@
-// The new phone layer (src/renderer/mobile/) is behind a switch: open the site with ?m2=1 to turn it on, ?m2=0 to turn it off. The choice is kept on this device.
-const KEY = 'osteo.m2';
-
+// The redesigned interface is the default on touch layouts. ?m2=0 is an
+// explicit recovery option; existing anatomy progress is not moved or erased.
+const KEY='osteo.m2';
 export function mobileOn(): boolean {
   try {
-    const q = new URLSearchParams(location.search).get('m2');
-    if (q === '1') localStorage.setItem(KEY, '1');
-    else if (q === '0') localStorage.removeItem(KEY);
-    return localStorage.getItem(KEY) === '1';
-  } catch { return false; }
+    const q=new URLSearchParams(location.search).get('m2');
+    if(q==='0'||q==='1')localStorage.setItem(KEY,q);
+    return q==='0'?false:q==='1'?true:localStorage.getItem(KEY)!=='0';
+  }catch{return true;}
 }
-
-/** Turns the new layer on or off and reloads the page. */
-export function setMobile(on: boolean): void {
-  try { if (on) localStorage.setItem(KEY, '1'); else localStorage.removeItem(KEY); } catch { /* storage not available */ }
-  window.location.reload();
+export function setMobile(on:boolean):void {
+  try{localStorage.setItem(KEY,on?'1':'0');}catch{/* storage unavailable */}
+  const url=new URL(location.href);url.searchParams.delete('m2');location.replace(url.href);
 }

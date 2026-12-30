@@ -24,11 +24,88 @@ export const anatomyGroups: Definition[] = [
   {id:'reproductive',layers:['organs'],nl:'Voortplantingsstelsel',en:'Reproductive system',pattern:/\b(uterus|ovarium|ovary|vagina|testis|testes|prostata|prostate|epididymis|penis|scrotum|tuba uterina)\b/i},
   {id:'endocrine',layers:['organs'],nl:'Endocriene organen',en:'Endocrine organs',pattern:/thyroidea|thyroid|parathyroid|suprarenal|adrenal|hypophysis|pituitary/i},
   {id:'senses',layers:['organs'],nl:'Zintuigen',en:'Sense organs',pattern:/\b(bulbus oculi|eyeball|cornea|sclera|cochlea|auris|tympanum|retina)\b/i},
-  {id:'other',layers:['vessels','nerves','muscles','ligaments','joints','organs','skeleton'],nl:'Overige structuren',en:'Other structures',pattern:/.*/},
+  // Z-Anatomy source categories (not inferred from mesh location).
+  {id:'cranial-bones',layers:['skeleton'],nl:'Schedel en gehoorbeentjes',en:'Skull and auditory ossicles',pattern:/Ossa cranii|Ossicula auditus/i},
+  {id:'spine',layers:['skeleton'],nl:'Wervelkolom',en:'Vertebral column',pattern:/Vertebrae|Columna vertebralis/i},
+  {id:'ribs-sternum',layers:['skeleton'],nl:'Ribben en borstbeen',en:'Ribs and sternum',pattern:/Costae|Ossa thoracis/i},
+  {id:'upper-bones',layers:['skeleton'],nl:'Botten bovenste lidmaat',en:'Upper limb bones',pattern:/Ossa.*membr[io].*superior/i},
+  {id:'lower-bones',layers:['skeleton'],nl:'Botten onderste lidmaat',en:'Lower limb bones',pattern:/Ossa.*membr[io].*inferior|Ossa (tarsi|metatarsi|pedis)|Phalanges pedis/i},
+  {id:'muscle-superficial',layers:['muscles'],nl:'Oppervlakkige spieren',en:'Superficial muscles',pattern:/superficialis|superficiales/i},
+  {id:'muscle-deep',layers:['muscles'],nl:'Diepe spieren',en:'Deep muscles',pattern:/profunda|profundi|profundus|profundum/i},
+  {id:'facial-muscles',layers:['muscles'],nl:'Gelaat en kauwspieren',en:'Facial and masticatory muscles',pattern:/Musculi faciales|Musculi masticatorii/i},
+  {id:'eye-muscles',layers:['muscles'],nl:'Oogspieren',en:'Eye muscles',pattern:/Musculi externi bulbi oculi/i},
+  {id:'neck-muscles',layers:['muscles'],nl:'Hals en strottenhoofd',en:'Neck and laryngeal muscles',pattern:/Musculi colli|Musculi laryngis/i},
+  {id:'trunk-muscles',layers:['muscles'],nl:'Romp- en rugspieren',en:'Trunk and back muscles',pattern:/Musculi.*(thoracis|abdominis|dorsi)/i},
+  {id:'upper-muscles',layers:['muscles'],nl:'Spieren bovenste lidmaat',en:'Upper limb muscles',pattern:/brachii|antebrachii|Musculi manus/i},
+  {id:'lower-muscles',layers:['muscles'],nl:'Spieren onderste lidmaat',en:'Lower limb muscles',pattern:/femoris|cruris|Musculi pedis|Musculi glutei/i},
+  {id:'pulmonary-arteries',layers:['vessels'],nl:'Longarteriën',en:'Pulmonary arteries',pattern:/^Arteriae pulmonales$/i},
+  {id:'pulmonary-veins',layers:['vessels'],nl:'Longvenen',en:'Pulmonary veins',pattern:/^Venae pulmonales$/i},
+  {id:'coronary-arteries',layers:['vessels'],nl:'Kransslagaders',en:'Coronary arteries',pattern:/^Arteriae cardiacae$/i},
+  {id:'coronary-veins',layers:['vessels'],nl:'Hartvenen',en:'Cardiac veins',pattern:/^Venae cardiacae$/i},
+  {id:'venous-sinuses',layers:['vessels'],nl:'Veneuze sinussen',en:'Venous sinuses',pattern:/Sinus durae matris/i},
+  {id:'portal-veins',layers:['vessels'],nl:'Poortadersysteem',en:'Portal venous system',pattern:/vena[e]? portae hepatis/i},
+  {id:'cranial-nerves',layers:['nerves'],nl:'Hersenzenuwen',en:'Cranial nerves',pattern:/Nervi craniales/i},
+  {id:'spinal-nerves',layers:['nerves'],nl:'Spinale zenuwen',en:'Spinal nerves',pattern:/Nervi spinales/i},
+  {id:'brachial-plexus',layers:['nerves'],nl:'Plexus brachialis',en:'Brachial plexus',pattern:/plexus brachialis/i},
+  {id:'lumbar-plexus',layers:['nerves'],nl:'Plexus lumbalis',en:'Lumbar plexus',pattern:/plexus lumbalis/i},
+  {id:'sacral-plexus',layers:['nerves'],nl:'Plexus sacralis',en:'Sacral plexus',pattern:/plexus sacralis/i},
+  {id:'frontal-lobe',layers:['nerves'],nl:'Frontaalkwab',en:'Frontal lobe',pattern:/Lobus frontalis/i},
+  {id:'parietal-lobe',layers:['nerves'],nl:'Pariëtaalkwab',en:'Parietal lobe',pattern:/Lobus parietalis/i},
+  {id:'temporal-lobe',layers:['nerves'],nl:'Temporaalkwab',en:'Temporal lobe',pattern:/Lobus temporalis/i},
+  {id:'occipital-lobe',layers:['nerves'],nl:'Occipitaalkwab',en:'Occipital lobe',pattern:/Lobus occipitalis/i},
+  {id:'limbic-lobe',layers:['nerves'],nl:'Limbische kwab',en:'Limbic lobe',pattern:/Lobus limbicus/i},
+  {id:'cerebellum',layers:['nerves'],nl:'Kleine hersenen',en:'Cerebellum',pattern:/Cerebellum/i},
+  {id:'brainstem',layers:['nerves'],nl:'Hersenstam',en:'Brainstem',pattern:/Tru[n]?cus encephali|Mesencephalon|Pons|Medulla oblongata/i},
+  {id:'diencephalon',layers:['nerves'],nl:'Tussenhersenen',en:'Diencephalon',pattern:/Diencephalon/i},
+  {id:'spinal-cord',layers:['nerves'],nl:'Ruggenmerg',en:'Spinal cord',pattern:/medullae spinalis|Medulla spinalis/i},
+  {id:'ocular',layers:['nerves'],nl:'Oog en traanapparaat',en:'Eye and lacrimal apparatus',pattern:/Bulbus oculi|Apparatus lacrimalis/i},
+  {id:'lymph-nodes',layers:['organs'],nl:'Lymfeklieren',en:'Lymph nodes',pattern:/^Nodi /i},
+  {id:'salivary',layers:['organs'],nl:'Speekselklieren',en:'Salivary glands',pattern:/Glandulae salivariae/i},
+  {id:'bronchial-tree',layers:['organs'],nl:'Bronchiaalboom',en:'Bronchial tree',pattern:/^Bronchi$/i},
+  {id:'large-bowel',layers:['organs'],nl:'Dikke darm',en:'Large bowel',pattern:/^Colon$/i},
+  {id:'joint-upper',layers:['joints'],nl:'Gewrichten bovenste lidmaat',en:'Upper limb joints',pattern:/(Juncturae|Articulationes).*membr[io].*superior|Articulationes manus|cinguli pecoralis/i},
+  {id:'joint-lower',layers:['joints'],nl:'Gewrichten onderste lidmaat',en:'Lower limb joints',pattern:/(Juncturae|Articulationes).*membr[io].*inferior|Articulatio (genus|coxae)|Articulationes.*pedis/i},
+  {id:'joint-axial',layers:['joints'],nl:'Axiale gewrichten',en:'Axial joints',pattern:/Juncturae (thoracis|cranii|columnar vertebralis|laryngis)/i},
+  {id:'ref-planes',layers:['reference'],nl:'Referentievlakken',en:'Reference planes',pattern:/^Planum|^Plana/i},
+  {id:'ref-lines',layers:['reference'],nl:'Referentielijnen',en:'Reference lines',pattern:/^Linea|^Lineae/i},
+  {id:'ref-motion',layers:['reference'],nl:'Bewegingen en richtingen',en:'Movements and directions',pattern:/Abductio|Adductio|Circumductio|Rotatio|Flexio|Extensio|Pronatio|Supinatio|Dorsalis|Ventralis|Cranialis|Caudalis/i},
+  {id:'part-caput',layers:['insertions','bodyregions','ligaments'],nl:'Hoofd',en:'Head',pattern:/^$/},
+  {id:'part-collum',layers:['insertions','bodyregions','ligaments'],nl:'Hals',en:'Neck',pattern:/^$/},
+  {id:'part-thorax',layers:['insertions','bodyregions','ligaments'],nl:'Borstkas',en:'Thorax',pattern:/^$/},
+  {id:'part-abdomen',layers:['insertions','bodyregions','ligaments'],nl:'Buik',en:'Abdomen',pattern:/^$/},
+  {id:'part-pelvis',layers:['insertions','bodyregions','ligaments'],nl:'Bekken',en:'Pelvis',pattern:/^$/},
+  {id:'part-membrum-superius',layers:['insertions','bodyregions','ligaments'],nl:'Bovenste lidmaat',en:'Upper limb',pattern:/^$/},
+  {id:'part-membrum-inferius',layers:['insertions','bodyregions','ligaments'],nl:'Onderste lidmaat',en:'Lower limb',pattern:/^$/},
+  {id:'other',layers:['vessels','nerves','muscles','ligaments','joints','organs','skeleton','reference','insertions','bodyregions'],nl:'Overige structuren',en:'Other structures',pattern:/.*/},
 ];
+const fineGroups=anatomyGroups.slice(anatomyGroups.findIndex(g=>g.id==='cranial-bones'),-1).filter(g=>!g.id.startsWith('part-'));
 export function anatomyGroup(s: Structure): string | undefined {
   const name=[s.latin,s.dutch,...s.dutchSynonyms].join(' ');
-  // Names take precedence over broad categories (e.g. arterial region around a vein).
-  if (/tendon sheath|vagina synovialis/i.test(name) && ['muscles','joints'].includes(s.layer)) return 'bursae';
-  return anatomyGroups.find(g=>g.layers.includes(s.layer)&&g.pattern.test(name))?.id;
+  // Keep tissue types separate, then use the existing Z-Anatomy category metadata.
+  const category=s.category ?? '';
+  if(['insertions','bodyregions','ligaments'].includes(s.layer)&&s.bodyPart){
+    const region='part-'+s.bodyPart;if(anatomyGroups.some(g=>g.id===region&&g.layers.includes(s.layer)))return region;
+  }
+  if (s.layer==='muscles') {
+    const tissue=anatomyGroups.filter(g=>['bursae','fascia','tendons'].includes(g.id)).find(g=>g.pattern.test(name)||g.pattern.test(category));
+    if (/tendon sheath|vagina synovialis/i.test(name)) return 'bursae';
+    if(tissue)return tissue.id;
+  }
+  if(s.layer==='skeleton'){
+    const tissue=anatomyGroups.find(g=>['cartilage','teeth'].includes(g.id)&&g.layers.includes(s.layer)&&(g.pattern.test(name)||g.pattern.test(category)));
+    if(tissue)return tissue.id;
+  }
+  if(s.layer==='joints'){
+    const tissue=anatomyGroups.find(g=>['discs','cartilage','capsules','ligaments'].includes(g.id)&&g.layers.includes(s.layer)&&g.pattern.test(name));if(tissue)return tissue.id;
+  }
+  const exact=fineGroups.find(g=>g.layers.includes(s.layer)&&g.pattern.test(s.layer==='reference'?name:category));
+  if(exact)return exact.id;
+  // Broad source categories also classify small branches and unnamed lymph nodes.
+  const broad: Record<string,string> = {
+    'Arteriae systematicae':'arteries','Venae systemicae':'veins','Bifurcation aortae':'arteries','Aorta':'arteries',
+    'Complexus valvularis cordis':'cardiac','Cor':'cardiac','Systema digestorium':'digestive','Systema urinarium':'urinary',
+    'Systema respiratorium':'respiratory','Glandulae endocrinae':'endocrine','Organa genitalia masculina interna':'reproductive','Organa genitalia feminina interna':'reproductive'
+  };
+  if(broad[category]&&anatomyGroups.some(g=>g.id===broad[category]&&g.layers.includes(s.layer)))return broad[category];
+  return anatomyGroups.find(g=>!g.id.startsWith('part-')&&g.layers.includes(s.layer)&&g.pattern.test(name))?.id;
 }

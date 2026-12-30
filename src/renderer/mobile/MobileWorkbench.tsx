@@ -171,7 +171,22 @@ export function MobileWorkbench({lang, boot, vs, engine, selectionId, tools, onO
             </div>
             <p className="vs-mw-note" role="status">{notice || T('Verplaatsingen zijn tijdelijk; anatomische gegevens worden niet gewijzigd.','Moves are temporary; anatomical data is not changed.')}</p>
           </>}
-          {page==='all' && <div className="vs-mw-all">{tools}</div>}
+          {page==='all' && <>
+            <h3>{T('Doorsnede','Section')}</h3>
+            <button type="button" aria-pressed={vs.tools.clipEnabled} onClick={()=>engine.setTools({clipEnabled:!vs.tools.clipEnabled})}>{T('Doorsnede tonen','Show section')}</button>
+            {vs.tools.clipEnabled&&<>
+              <label>{T('As','Axis')}<select value={vs.tools.clipAxis} onChange={e=>engine.setTools({clipAxis:e.target.value as 'x'|'y'|'z'})}><option value="x">X · {T('Sagittaal','Sagittal')}</option><option value="y">Y · {T('Transversaal','Transverse')}</option><option value="z">Z · {T('Frontaal','Coronal')}</option></select></label>
+              <label>{T('Positie','Position')}<input type="range" min={-1} max={1} step={.01} value={vs.tools.clipPosition} onChange={e=>engine.setTools({clipPosition:Number(e.target.value)})}/></label>
+              <button type="button" aria-pressed={vs.tools.clipFlip} onClick={()=>engine.setTools({clipFlip:!vs.tools.clipFlip})}>{T('Keer zijde om','Flip side')}</button>
+            </>}
+            <h3>{T('Uit elkaar en transparantie','Explode and transparency')}</h3>
+            <label>{T('Afstand','Distance')}<input type="range" min={0} max={1} step={.01} value={vs.tools.explode} onChange={e=>engine.setTools({explode:Number(e.target.value)})}/></label>
+            <label>{T('Transparantie','Transparency')}<input type="range" min={0} max={1} step={.01} value={vs.tools.transparency} onChange={e=>engine.setTools({transparency:Number(e.target.value)})}/></label>
+            <div className="vs-mw-grid"><button type="button" aria-pressed={vs.tools.explodePlaying} onClick={()=>engine.setTools({explodePlaying:!vs.tools.explodePlaying})}>{T('Afspelen','Play')}</button><button type="button" onClick={()=>engine.setTools({explode:0,transparency:0,clipEnabled:false})}>{T('Herstellen','Reset')}</button></div>
+            <h3>{T('Camera en labels','Camera and labels')}</h3>
+            <div className="vs-mw-grid"><button type="button" aria-pressed={vs.tools.autoZoom} onClick={()=>engine.setTools({autoZoom:!vs.tools.autoZoom})}>Autozoom</button><button type="button" aria-pressed={vs.tools.autoRotate} onClick={()=>engine.setTools({autoRotate:!vs.tools.autoRotate})}>{T('Draaien','Rotate')}</button><button type="button" aria-pressed={vs.tools.labels} onClick={()=>engine.setTools({labels:!vs.tools.labels})}>{T('Namen','Labels')}</button><button type="button" aria-pressed={vs.tools.landmarks} onClick={()=>engine.setTools({landmarks:!vs.tools.landmarks})}>{T('Botpunten','Landmarks')}</button></div>
+            <details className="vs-mw-all"><summary>{T('Geavanceerde instellingen','Advanced settings')}</summary>{tools}</details>
+          </>}
         </div>
       </section>}
     </>, document.body)}

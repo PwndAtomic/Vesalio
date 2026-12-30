@@ -1,59 +1,20 @@
-// A bottom sheet that follows the finger and snaps to 25, 50 or 90 % of the screen. A tap on the header toggles 50 / 90, a flick down below 14 % closes it.
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { buzz } from './haptics';
-
-const SNAPS = [0.25, 0.5, 0.9];
-const lim = (v: number, a: number, b: number): number => Math.min(b, Math.max(a, v));
-const px = (i: number): number => Math.round(window.innerHeight * SNAPS[i]!);
-
-interface Props { title: string; snap: number; onSnap: (i: number) => void; onClose: () => void; onHeight?: (h: number) => void; children: ReactNode }
-
-export function BottomSheet({ title, snap, onSnap, onClose, onHeight, children }: Props) {
-  const [h, setH] = useState(() => px(snap));
-  const [drag, setDrag] = useState(false);
-  const st = useRef<{ y: number; h: number; t: number; moved: boolean } | null>(null);
-  const cb = useRef(onHeight);
-  cb.current = onHeight;
-  useEffect(() => { if (!st.current) setH(px(snap)); }, [snap]);
-  useEffect(() => { cb.current?.(h); }, [h]);
-
-  const end = (y: number): void => {
-    const s = st.current;
-    st.current = null;
-    setDrag(false);
-    if (!s) return;
-    if (!s.moved) { onSnap(snap === 2 ? 1 : 2); buzz('snap'); return; }
-    const dy = s.y - y;
-    const v = dy / Math.max(1, performance.now() - s.t);
-    const target = lim(s.h + dy + v * 160, 0, window.innerHeight * 0.95);
-    if (target < window.innerHeight * 0.14) { onClose(); return; }
-    let best = 0;
-    SNAPS.forEach((_, i) => { if (Math.abs(px(i) - target) < Math.abs(px(best) - target)) best = i; });
-    setH(px(best));
-    onSnap(best);
-    buzz('snap');
-  };
-
-  return (
-    <section className="m2-sheet" style={{ height: h, transition: drag ? 'none' : undefined }} aria-label={title}>
-      <header
-        className="m2-sheet-head"
-        onPointerDown={(e) => { e.currentTarget.setPointerCapture(e.pointerId); st.current = { y: e.clientY, h, t: performance.now(), moved: false }; setDrag(true); }}
-        onPointerMove={(e) => {
-          const s = st.current;
-          if (!s) return;
-          const dy = s.y - e.clientY;
-          if (Math.abs(dy) > 6) s.moved = true;
-          if (s.moved) setH(lim(s.h + dy, 48, window.innerHeight * 0.92));
-        }}
-        onPointerUp={(e) => end(e.clientY)}
-        onPointerCancel={(e) => end(e.clientY)}
-      >
-        <span className="m2-grab" />
-        <h2>{title}</h2>
-        <button className="m2-x" onPointerDown={(e) => e.stopPropagation()} onClick={onClose} aria-label="Sluiten">×</button>
-      </header>
-      <div className="m2-sheet-body">{children}</div>
-    </section>
-  );
+const snaps=[.32,.56,.84];
+const viewport=()=>window.visualViewport?.height??window.innerHeight;
+const px=(i:number)=>Math.round(viewport()*snaps[Math.max(0,Math.min(2,i))]);
+interface Props{title:string;snap:number;onSnap:(i:number)=>void;onClose:()=>void;onHeight?:(h:number)=>void;children:ReactNode;language?:'nl'|'en'}
+export function BottomSheet({title,snap,onSnap,onClose,onHeight,children,language='nl'}:Props){
+ const [height,setHeight]=useState(()=>px(snap)),[drag,setDrag]=useState(false);
+ const start=useRef<{y:number;height:number}|null>(null),root=useRef<HTMLElement>(null),cb=useRef(onHeight);cb.current=onHeight;
+ useEffect(()=>{const update=()=>{if(!start.current)setHeight(px(snap));};update();window.visualViewport?.addEventListener('resize',update);window.addEventListener('resize',update);return()=>{window.visualViewport?.removeEventListener('resize',update);window.removeEventListener('resize',update);};},[snap]);
+ useEffect(()=>{const el=root.current;if(!el)return;const ro=new ResizeObserver(()=>cb.current?.(el.getBoundingClientRect().height));ro.observe(el);return()=>ro.disconnect();},[]);
+ const end=(dy:number)=>{const a=start.current;start.current=null;setDrag(false);if(!a)return;if(dy>95&&snap===0){onClose();return;}const target=a.height-dy;let best=snap;if(Math.abs(dy)>18)snaps.forEach((_,i)=>{if(Math.abs(px(i)-target)<Math.abs(px(best)-target))best=i;});setHeight(px(best));onSnap(best);buzz('snap');};
+ const nl=language==='nl';
+ return <section ref={root} className="m2-sheet" style={{height,transition:drag?'none':undefined}} aria-label={title}>
+ <header className="m2-sheet-head">
+  <button className="m2-size" aria-label={snap===2?(nl?'Verklein paneel':'Collapse panel'):(nl?'Vergroot paneel':'Expand panel')} onClick={()=>onSnap(snap===2?1:2)}>{snap===2?'−':'+'}</button>
+  <div className="m2-handle" onPointerDown={e=>{e.currentTarget.setPointerCapture(e.pointerId);start.current={y:e.clientY,height};setDrag(true);}} onPointerMove={e=>{if(start.current)setHeight(Math.max(100,Math.min(px(2),start.current.height+start.current.y-e.clientY)));}} onPointerUp={e=>end(e.clientY-(start.current?.y??e.clientY))} onPointerCancel={()=>{start.current=null;setDrag(false);setHeight(px(snap));}}><span className="m2-grab"/><h2>{title}</h2></div>
+  <button className="m2-x" onClick={onClose} aria-label={nl?'Sluiten':'Close'}>×</button>
+ </header><div className="m2-sheet-body">{children}</div></section>;
 }

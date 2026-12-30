@@ -23,3 +23,6 @@ html .app.phone .peek .peek-actions, .m2-peek .m2-actions { display:grid!importa
 html .app.phone .peek .pact { min-width:0; padding-inline:4px!important; }
 @media (max-width:380px) { .vs-mw { bottom:calc(60px + env(safe-area-inset-bottom,0px)); left:4px; right:4px; } .vs-mw-grid button { font-size:13px; } }
 @media (orientation:landscape) and (max-height:520px) { .vs-mw { top:calc(env(safe-area-inset-top,0px) + 4px); bottom:8px; left:auto; right:8px; width:min(46vw,420px); max-height:none; } .vs-mw-moving { left:72px; } }
+.vs-mw-content input[type=range]{width:100%;min-height:44px;min-width:0;accent-color:var(--accent)}
+.vs-mw-all summary{padding:12px 4px;cursor:pointer;min-height:44px}
+.vs-mw-grid>button{min-width:0!important;overflow-wrap:normal;word-break:normal}
