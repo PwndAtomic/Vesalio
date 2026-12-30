@@ -1,6 +1,6 @@
 // The picture quality follows the device (point 10 of the plan).
 // While the model is being moved, the frame rate is looked at once a second. Three samples in a row under 34 frames per second step the quality one level down
-// (high, balanced, low, eco: the levels of the engine), at most once every 6 seconds and at most three times. It never steps up by itself and it always says so (a message once).
+// (high, balanced, low, eco: the levels of the engine), at most once every 6 seconds and at most three times. Recovery steps up only after sustained high FPS, with a cooldown and the selected maximum.
 // The level it settled on is remembered per device together with the level the settings had at that moment; at the next start it is used again only while the settings still say the same,
 // so a level chosen in Settings is never overruled. localStorage osteo.ui.autoQuality = '0' switches it off. The Settings screen has an on/off switch and keeps showing the chosen maximum level.
 /* eslint-disable @typescript-eslint/no-explicit-any */
@@ -19,7 +19,7 @@ export function setAutoQualityEnabled(on: boolean): void {
 export function startAutoQuality(e: any): void {
   if (typeof e.setQuality !== 'function' || e.__vsAuto) return;
   e.__vsAuto = true;
-  const settingsLevel: string = e.quality;
+  let settingsLevel: string = e.quality;
 
   // use what this device settled on before, but only while the settings still say what they said then
   try {
@@ -30,7 +30,9 @@ export function startAutoQuality(e: any): void {
     }
   } catch { /* nothing remembered */ }
 
-  let motionAt = 0, steps = 0, changedAt = 0;
+  let motionAt = 0, steps = 0, changedAt = 0, highSamples=0;
+  let managedQuality:string=e.quality;
+  const setManaged=(level:string)=>{e.setQuality(level);managedQuality=level;};
   const samples: number[] = [];
   const moved = (): void => { motionAt = performance.now(); };
   e.controls.addEventListener?.('change', moved);
@@ -38,8 +40,13 @@ export function startAutoQuality(e: any): void {
   e.renderer.domElement.addEventListener('pointermove', (ev: PointerEvent) => { if (ev.buttons) moved(); }, { passive: true });
 
   window.setInterval(() => {
-    if (!autoQualityEnabled() || document.visibilityState !== 'visible' || steps >= MAX_STEPS) { samples.length = 0; return; }
-    if (performance.now() - motionAt > 700 || !(e.fps > 0)) { samples.length = 0; return; } // only while the model is moving
+    if (!autoQualityEnabled() || document.visibilityState !== 'visible') { samples.length = 0; highSamples=0; return; }
+    if(e.quality!==managedQuality){settingsLevel=e.quality;managedQuality=e.quality;steps=0;highSamples=0;samples.length=0;changedAt=Date.now();}
+    if (performance.now() - motionAt > 700 || !(e.fps > 0)) { samples.length = 0; highSamples=0; return; } // only while the model is moving
+    highSamples=e.fps>=55?highSamples+1:0;
+    const current=LADDER.indexOf(e.quality),ceiling=LADDER.indexOf(settingsLevel);
+    if(highSamples>=15 && Date.now()-changedAt>=60000 && current>ceiling && ceiling>=0){const next=LADDER[current-1];setManaged(next);changedAt=Date.now();highSamples=0;steps=Math.max(0,steps-1);samples.length=0;try{localStorage.setItem(KEY_LAST,JSON.stringify({from:settingsLevel,to:next}));}catch{/* storage unavailable */}log('stable motion: quality -> '+next);return;}
+    if(steps>=MAX_STEPS)return;
     samples.push(e.fps);
     if (samples.length > SAMPLES) samples.shift();
     if (samples.length < SAMPLES || samples.some((f) => f >= LOW_FPS)) return;
@@ -48,7 +55,7 @@ export function startAutoQuality(e: any): void {
     if (at < 0 || at >= LADDER.length - 1) return;
     const next = LADDER[at + 1];
     const avg = samples.reduce((a, b) => a + b, 0) / samples.length;
-    e.setQuality(next);
+    setManaged(next);
     samples.length = 0; changedAt = Date.now(); steps++;
     log(`about ${avg.toFixed(0)} fps while moving: ${LADDER[at]} -> ${next}`);
     try { localStorage.setItem(KEY_LAST, JSON.stringify({ from: settingsLevel, to: next })); } catch { /* storage not available */ }

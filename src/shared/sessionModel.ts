@@ -10,7 +10,7 @@ export interface Session {
   focus: { kind: 'body' | 'division' | 'region' | 'structure'; id?: string };
   camera: { pos: [number, number, number]; target: [number, number, number] } | null;
   panels: { left: number; info: number; infoOpen: boolean; toolsOpen: boolean; leftTab: LeftTab };
-  tools: { anatomyGroupsOff?: string[]; labels: boolean; landmarks: boolean; ambientOcclusion: boolean; difficulty: 'beginner' | 'intermediate' | 'expert' };
+  tools: { structureOpacity?: Record<string,number>; anatomyGroupsOff?: string[]; labels: boolean; landmarks: boolean; ambientOcclusion: boolean; difficulty: 'beginner' | 'intermediate' | 'expert' };
 }
 
 export const defaultSession = (): Session => ({
@@ -54,6 +54,10 @@ export function sanitizeSession(raw: unknown): Session | null {
   }
   const t = r.tools as Record<string, unknown> | undefined;
   if (t && typeof t === 'object') {
+    if (t.structureOpacity && typeof t.structureOpacity === 'object' && !Array.isArray(t.structureOpacity)) {
+      const pairs = Object.entries(t.structureOpacity).filter(([id,v])=>/^[A-Za-z0-9._@-]{1,200}$/.test(id)&&typeof v==='number'&&Number.isFinite(v)).slice(0,10000);
+      out.tools.structureOpacity=Object.fromEntries(pairs.map(([id,v])=>[id,clamp(v,0.05,1,1)]));
+    }
     if (Array.isArray(t.anatomyGroupsOff)) {
       const valid = new Set(anatomyGroups.flatMap(g=>g.layers.map(l=>l+':'+g.id)));
       out.tools.anatomyGroupsOff = [...new Set(t.anatomyGroupsOff.filter((x): x is string=>typeof x==='string' && valid.has(x)))];

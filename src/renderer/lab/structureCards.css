@@ -36,3 +36,6 @@
 .vs-structure-cards .grades .grade-good{border-color:#458f73}
 .vs-structure-cards .vs-card-skip{align-self:center}
 @media(pointer:coarse){.vs-structure-cards .grades kbd{display:none}.vs-card-illustration{max-height:min(260px,36svh)}}
+
+.vs-card-gesture-hint{display:none}
+@media(pointer:coarse){.vs-card-gesture-hint{display:block;color:var(--muted);font-size:12px;margin:0 0 5px;text-align:center}.vs-structure-cards .question-card{touch-action:pan-y}.vs-structure-cards .grades{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.vs-structure-cards .grades button{min-height:52px;font-size:14px}.vs-structure-cards .vs-card-illustration{max-height:min(34dvh,300px)}.vs-structure-cards .vs-card-illustration img{max-height:100%;object-fit:contain}html.m2 .vs-structure-cards .quiz-top{display:none}}

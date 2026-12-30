@@ -50,6 +50,7 @@ export function Flashcards({lang,boot,engine,quiz,updateQuiz,onExit}:Props){
  const [queue,setQueue]=useState<Card[]>([]),[started,setStarted]=useState(false),[shown,setShown]=useState(false),[done,setDone]=useState(0),[visual,setVisual]=useState<'loading'|'ready'|'text'>('text');
  const [angle,setAngle]=useState(0),[context,setContext]=useState(true),[picture,setPicture]=useState<{key:string;url:string|null}|null>(null),[skipped,setSkipped]=useState(0);
  const locked=useRef(false);
+ const swipe=useRef<{x:number;y:number}|null>(null);
  const requeued=useRef(new Set<string>());
  useEffect(()=>{clearStructureFlash();let alive=true;void Promise.all([loadWikidata().catch(()=>null),loadNerves().catch(()=>null)]).then(([w,n])=>{if(alive){setWd(w);setNerves(n);setDataReady(true);}});return()=>{alive=false;};},[]);
  const cards=useMemo(()=>makeCards(boot,lang,wd,nerves),[boot,lang,wd,nerves]);
@@ -126,9 +127,9 @@ export function Flashcards({lang,boot,engine,quiz,updateQuiz,onExit}:Props){
     <button className="primary start-btn" disabled={!dataReady||sum.due+sum.fresh===0} onClick={()=>start(false)}>{t(lang,'flashStart')}</button>
     <button className="chip" disabled={!dataReady||!pool.length} onClick={()=>start(true)}>{target?T('Oefen alle kaarten van dit onderdeel','Practise every card for this structure'):T('Vrij oefenen (ook geplande kaarten)','Free practice (including scheduled cards)')}</button>
   </div>}
-  {current&&<div className="quiz-run"><div className="quiz-head"><span>{done+skipped+1} / {done+skipped+queue.length}</span><button className="chip" onClick={()=>{setStarted(false);setQueue([]);}}>{T('Deck kiezen','Choose deck')}</button></div>
+  {current&&<div className="quiz-run"><p className="vs-card-gesture-hint">{shown?T('Veeg links: opnieuw · rechts: goed','Swipe left: again · right: got it'):T('Veeg om het antwoord te tonen','Swipe to reveal the answer')}</p><div className="quiz-head"><span>{done+skipped+1} / {done+skipped+queue.length}</span><button className="chip" onClick={()=>{setStarted(false);setQueue([]);}}>{T('Deck kiezen','Choose deck')}</button></div>
    <progress className="vs-card-progress" value={done+skipped} max={done+skipped+queue.length} aria-label={T('Voortgang','Progress')}/>
-   <div className="question-card">
+   <div className="question-card" onTouchStart={e=>{if(e.touches.length===1&&!((e.target as HTMLElement).closest('button,input,select,a')))swipe.current={x:e.touches[0].clientX,y:e.touches[0].clientY};else swipe.current=null;}} onTouchCancel={()=>{swipe.current=null;}} onTouchEnd={e=>{const start=swipe.current;swipe.current=null;const touch=e.changedTouches[0];if(!start||!touch)return;const dx=touch.clientX-start.x,dy=touch.clientY-start.y;if(Math.abs(dx)<65||Math.abs(dx)<Math.abs(dy)*1.5)return;if(!shown&&!(current.kind==='name'&&(visual==='loading'||cannotIdentify))){setShown(true);play('select');}else if(shown)grade(dx>0?'good':'again');}}>
     <h3>{current.kind==='name'?T('Wat is de Latijnse naam?','What is the Latin name?'):label(lang,current.kind)}</h3>
     {current.kind!=='name'&&<div className="prompt-name" lang="la">{current.s.latin} {current.s.side==='midline'?'':t(lang,current.s.side)}</div>}
     {visual==='ready'&&<><div className="vs-card-illustration">

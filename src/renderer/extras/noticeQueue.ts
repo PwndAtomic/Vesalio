@@ -31,7 +31,7 @@ export function visibleElement(selector: string): HTMLElement | null {
 const BLOCKERS = '.modal-backdrop, .ex18-back, .fb-back, .rt-host, .rt-pop, .inst-card, .osp-note, .osu-note, .ex-hint, .tr3-root, .vs-mobile-tour, .tour-overlay, .ex-menu, .app.presentation, .app.phone .sheet, .m2-sheet, .vs-mw, .vs-mw-moving, .ex18-pop, .ex-ruler-chip, .ex-drawbar, [role="dialog"][aria-modal="true"]';
 export function noticesBlocked(): boolean {
   const focus = document.activeElement;
-  return document.hidden || activePointers.size > 0 || document.documentElement.classList.contains('vs-orbiting') ||
+  return document.hidden || activePointers.size > 0 || (document.documentElement.classList.contains('vs-orbiting') || document.documentElement.classList.contains('m2-focus')) ||
     !!visibleElement(BLOCKERS) || (focus instanceof HTMLElement && (focus.matches('input:not([type=button]),textarea,select') || focus.isContentEditable));
 }
 function bind(): void {

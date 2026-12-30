@@ -58,7 +58,7 @@ function tapAt(eng: EngineLite, canvas: HTMLElement, x: number, y: number): void
   try { eng.onPointerDown?.(make('pointerdown')); eng.onPointerUp?.(make('pointerup')); } catch { /* the viewer works differently here: nothing happens */ }
 }
 
-function closePicker(): void { document.querySelector('.tg-picker')?.remove(); }
+function closePicker(): void { document.querySelectorAll('.tg-picker').forEach(e=>e.remove()); }
 
 function showPicker(eng: EngineLite, hits: Hit[], x: number, y: number): void {
   closePicker();
@@ -92,6 +92,7 @@ function showPicker(eng: EngineLite, hits: Hit[], x: number, y: number): void {
 export function installTouchGuard(): void {
   if (typeof window === 'undefined' || typeof PointerEvent === 'undefined') return;
   const down = new Map<number, Down>();
+  const longPressed = new Set<number>();
   let multi = false;
   let longTimer = 0;
   const onCanvas = (t: EventTarget | null): boolean => t instanceof HTMLCanvasElement && t.classList.contains('viewer-canvas');
@@ -113,11 +114,14 @@ export function installTouchGuard(): void {
     const x = e.clientX, y = e.clientY;
     longTimer = window.setTimeout(() => {
       longTimer = 0;
-      if (down.size !== 1 || multi || document.documentElement.classList.contains('m2')) return;
+      if (down.size !== 1 || multi) return;
       const en = engineNow();
       if (!en) return;
       const hits = hitsAt(en, x, y);
-      if (hits.length >= 2) showPicker(en, hits, x, y);
+      if (document.documentElement.classList.contains('m2') && hits.length) {
+        longPressed.add(e.pointerId);
+        window.dispatchEvent(new CustomEvent('vesalio:mobile-context',{detail:hits}));
+      } else if (hits.length >= 2) { longPressed.add(e.pointerId); showPicker(en, hits, x, y); }
     }, LONG_MS);
   }, true);
 
@@ -130,6 +134,7 @@ export function installTouchGuard(): void {
     if (!e.isTrusted || e.pointerType !== 'touch') return;
     clearLong();
     const d = down.get(e.pointerId);
+    const held = longPressed.delete(e.pointerId);
     if (!d) return;
     down.delete(e.pointerId);
     const last = down.size === 0;
@@ -137,7 +142,7 @@ export function installTouchGuard(): void {
     if (last) multi = false;
     if (!e.target || !onCanvas(e.target)) return;
     const canvas = e.target as HTMLCanvasElement;
-    if (wasMulti) { e.stopPropagation(); pass(canvas, e, e.clientX + 10000, e.clientY + 10000); return; }
+    if (wasMulti || held) { e.stopPropagation(); pass(canvas, e, e.clientX + 10000, e.clientY + 10000); return; }
     const moved = Math.hypot(e.clientX - d.x, e.clientY - d.y);
     const quick = performance.now() - d.t < TAP_MS;
     if (moved > 5 && moved <= TAP_PX && quick) { e.stopPropagation(); pass(canvas, e, d.x, d.y); }
@@ -156,7 +161,7 @@ export function installTouchGuard(): void {
 
   window.addEventListener('pointercancel', (e) => {
     clearLong();
-    down.delete(e.pointerId);
+    down.delete(e.pointerId);longPressed.delete(e.pointerId);
     if (down.size === 0) multi = false;
   }, true);
 }

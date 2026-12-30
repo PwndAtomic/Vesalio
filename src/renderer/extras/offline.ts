@@ -82,13 +82,23 @@ export async function showOfflineModal(): Promise<void> {
     body.appendChild(el('p', '', T('De pagina en de gegevens worden vanzelf bewaard. De 3D-modellen worden bewaard zodra je ze opent. Met de knop hieronder haal je alle modellen van het anatomiemodel dat je gebruikt in een keer binnen, zodat alles ook zonder internet werkt. Het andere anatomiemodel (Instellingen) wordt niet gedownload.', 'The page and the data are saved automatically. The 3D models are saved once you open them. The button below fetches all the models of the anatomy model you use at once, so everything also works without internet. The other anatomy model (Settings) is not downloaded.')));
 
     const msg = el('p', '', ''); msg.setAttribute('role', 'status');
+    const choose = el('select') as HTMLSelectElement;
+    choose.setAttribute('aria-label',T('Kies modellen','Choose models'));
+    const allOption = document.createElement('option');allOption.value='all';allOption.textContent=T('Alle modellen','All models');choose.append(allOption);
+    const families = ['skeleton','joints','ligaments','muscles','vessels','nerves','organs','skin','insertions','lymphoid','regions','reference'];
+    const familyLabels:Record<string,string>={skeleton:T('Skelet','Skeleton'),joints:T('Gewrichten','Joints'),ligaments:T('Banden','Ligaments'),muscles:T('Spieren','Muscles'),vessels:T('Vaten','Vessels'),nerves:T('Zenuwen','Nerves'),organs:T('Organen','Organs'),skin:T('Huid','Skin'),insertions:T('Aanhechtingen','Attachments'),lymphoid:T('Lymfatisch','Lymphatic'),regions:T('Regio’s','Regions'),reference:T('Referentie','Reference')};
+    const byFamily=(f:string)=>families.find(k=>new RegExp('(?:^|[/_-])'+k+'(?:[._/-]|$)','i').test(f));
+    for(const f of families)if(files.some(x=>byFamily(x)===f)){const opt=document.createElement('option');opt.value=f;opt.textContent=familyLabels[f];choose.append(opt);}
+    if(choose.options.length>1){const label=el('label');label.append(document.createTextNode(T('Download per anatomisch systeem','Download by anatomical system')),choose);body.append(label);}
+    const chosen=()=>choose.value==='all'?files:files.filter(f=>byFamily(f)===choose.value);
     const barWrap = el('div', 'ex18-bar-progress'); const bar = el('i'); barWrap.appendChild(bar); barWrap.hidden = true;
 
-    const all = el('button', 'ex18-btn primary', T('Alles opslaan voor offline gebruik', 'Save everything for offline use')); all.type = 'button';
+    const all = el('button', 'ex18-btn primary', T('Gekozen modellen opslaan', 'Save selected models')); all.type = 'button';
     let armed = false;
+    choose.addEventListener('change',()=>{armed=false;msg.textContent=chosen().length+' '+T('modelbestanden','model files');});
     all.addEventListener('click', () => {
       if (abort) { abort.abort(); return; }
-      if (!mf || !files.length) { msg.textContent = T('De lijst met modellen is nu niet te laden. Probeer het later.', 'The model list cannot be loaded now. Try again later.'); return; }
+      if (!mf || !chosen().length) { msg.textContent = T('De lijst met modellen is nu niet te laden. Probeer het later.', 'The model list cannot be loaded now. Try again later.'); return; }
       const cellular = (navigator as Navigator & { connection?: { type?: string; saveData?: boolean } }).connection;
       if (!armed) {
         armed = true;
@@ -98,10 +108,10 @@ export async function showOfflineModal(): Promise<void> {
       armed = false;
       void navigator.storage?.persist?.().catch(() => false);
       const ctl = new AbortController(); abort = ctl;
-      all.textContent = T('Stoppen', 'Stop'); barWrap.hidden = false; bar.style.width = '0';
+      choose.disabled=true;all.textContent = T('Stoppen', 'Stop'); barWrap.hidden = false; bar.style.width = '0';
       void (async () => {
         const cache = await caches.open(MODELS);
-        const queue = [...files]; const total = queue.length; let done = 0, failed = 0;
+        const queue = [...chosen()]; const total = queue.length; let done = 0, failed = 0;
         const worker = async (): Promise<void> => {
           while (queue.length && !ctl.signal.aborted) {
             const f = queue.shift()!; const key = keyOf(mf, f);
@@ -113,9 +123,9 @@ export async function showOfflineModal(): Promise<void> {
           }
         };
         await Promise.all([worker(), worker(), worker()]);
-        abort = null; all.textContent = T('Alles opslaan voor offline gebruik', 'Save everything for offline use');
-        savedEl.textContent = (await savedCount(mf, files)) + ' / ' + total;
-        msg.textContent = ctl.signal.aborted ? T('Gestopt. Wat al binnen is blijft bewaard.', 'Stopped. What is already saved stays.') : failed ? T('Klaar, maar ' + failed + ' bestanden zijn niet gelukt. Probeer het nog een keer.', 'Done, but ' + failed + ' files failed. Try again.') : T('Klaar: alles is opgeslagen.', 'Done: everything is saved.');
+        abort = null; choose.disabled=false; all.textContent = T('Gekozen modellen opslaan', 'Save selected models');
+        savedEl.textContent = (await savedCount(mf, files)) + ' / ' + files.length;
+        msg.textContent = ctl.signal.aborted ? T('Gestopt. Wat al binnen is blijft bewaard.', 'Stopped. What is already saved stays.') : failed ? T('Klaar, maar ' + failed + ' bestanden zijn niet gelukt. Probeer het nog een keer.', 'Done, but ' + failed + ' files failed. Try again.') : T('Klaar: gekozen modellen zijn opgeslagen.', 'Done: selected models are saved.');
       })();
     });
 

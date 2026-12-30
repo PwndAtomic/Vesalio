@@ -15,18 +15,18 @@ type Scope = 'any' | 'selected' | 'region' | 'part';
 type MoveApi = {
   setMoveMode?: (on: boolean) => void; isMoveMode?: () => boolean;
   setMoveGroup?: (ids: string[] | null) => void;
-  resetMoves?: (ids?: string[]) => void;
+  resetMoves?: (ids?: string[]) => void; undoMove?:()=>boolean; redoMove?:()=>boolean;
   moveBy?: (ids: string[], x: number, y: number, z: number) => void;
   isolateMoveGroup?: (ids: string[]) => void; frameMoveGroup?: (ids: string[]) => boolean;
 };
 interface Props {
   lang: Lang; boot: Bootstrap; vs: ViewerState; engine: ViewerEngine;
-  selectionId: string | null; tools: ReactNode;
+  selectionId: string | null; selectionIds?: string[]; tools: ReactNode;
   onOpen: () => void; onQuiz: () => void; onFlash: () => void; onLearn: () => void;
 }
 const OPEN = 'vesalio:mobile-workbench';
 
-export function MobileWorkbench({lang, boot, vs, engine, selectionId, tools, onOpen, onQuiz, onFlash, onLearn}: Props) {
+export function MobileWorkbench({lang, boot, vs, engine, selectionId, selectionIds, tools, onOpen, onQuiz, onFlash, onLearn}: Props) {
   const nl = lang === 'nl', T = (a: string,b: string) => nl ? a : b;
   const api = engine as ViewerEngine & MoveApi;
   const [page,setPage] = useState<Page | null>(null);
@@ -45,7 +45,7 @@ export function MobileWorkbench({lang, boot, vs, engine, selectionId, tools, onO
   const target = selected ? byId.get(selected) : undefined;
   const ids = useMemo(() => {
     const matches = (s: Structure): boolean => {
-      if (scope === 'selected') return s.id === selected;
+      if (scope === 'selected') return selectionIds?.length ? selectionIds.includes(s.id) : s.id === selected;
       if (scope === 'region') return s.region === region && (side === 'all' || s.side === side);
       if (scope === 'part') return s.bodyPart === part && (side === 'all' || s.side === side);
       return false;
@@ -53,11 +53,11 @@ export function MobileWorkbench({lang, boot, vs, engine, selectionId, tools, onO
     const out = new Set<string>(); const seen = new Set<string>();
     const expand = (id: string): void => { if (seen.has(id)) return; seen.add(id); const members = byId.get(id)?.members; if (members?.length) members.forEach(expand); else out.add(id); };
     all.filter(matches).forEach(s=>expand(s.id)); return [...out];
-  }, [all, byId, scope, selected, region, part, side]);
+  }, [all, byId, scope, selected, region, part, side, selectionIds]);
 
   const open = (next: Page): void => {
     onOpen(); setNotice(''); setPage(next);
-    if (!moving && !selectionId && next === 'move') setScope('any');
+    if (!moving && !selectionId && next === 'move') setScope(selectionIds?.length?'selected':'any');
     if (!moving && selectionId) {
       const current = byId.get(selectionId);
       setSelected(selectionId); setRegion(current?.region ?? ''); setPart(current?.bodyPart ?? part);
@@ -85,6 +85,7 @@ export function MobileWorkbench({lang, boot, vs, engine, selectionId, tools, onO
   },[page]);
 
   const stop = () => { api.setMoveMode?.(false); api.setMoveGroup?.(null); setMoving(false); };
+  const ensureGroup = async () => { const layers=[...new Set(ids.flatMap(id=>{const s=byId.get(id);return s?[s.layer]:[];}))];for(const l of layers)engine.setLayerVisible(l,true);await Promise.all(layers.map(l=>engine.ensureLayer(l))); };
   const start = () => {
     if (!api.setMoveMode || (scope !== 'any' && ids.length === 0)) return;
     api.setMoveGroup?.(scope === 'any' ? null : ids);
@@ -103,13 +104,15 @@ export function MobileWorkbench({lang, boot, vs, engine, selectionId, tools, onO
   const changeScope = (next:Scope) => { setScope(next); setNotice(''); };
   const hasGroup = scope !== 'any' && ids.length > 0;
   const movingText = T('Sleep onderdeel','Drag part');
+  useEffect(()=>{const root=document.documentElement;root.classList.toggle('m2-workbench-open',!!page);return()=>root.classList.remove('m2-workbench-open');},[page]);
+  useEffect(()=>{const stopMove=()=>{api.setMoveMode?.(false);api.setMoveGroup?.(null);setMoving(false);setPage(null);};window.addEventListener('vesalio:mobile-stop-move',stopMove);return()=>window.removeEventListener('vesalio:mobile-stop-move',stopMove);},[api]);
 
   return <>
     <button ref={launcher} type="button" className="vs-mw-launch" aria-label={T('3D-gereedschap','3D tools')} aria-expanded={page!==null} onClick={()=>page?setPage(null):open('quick')}>
       <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16M9 3v6M15 9v6M8 15v6"/></svg>
     </button>
     {createPortal(<>
-      {moving && !page && <div className="vs-mw-moving"><button type="button" onClick={()=>open('move')}>{movingText}</button><button type="button" onClick={restore}>{T('Herstel','Restore')}</button><button type="button" onClick={stop}>{T('Klaar','Done')}</button></div>}
+      {moving && !page && <div className="vs-mw-moving"><button type="button" onClick={()=>open('move')}>{movingText}</button><button type="button" aria-label={T('Ongedaan maken','Undo move')} onClick={()=>api.undoMove?.()}>↶</button><button type="button" aria-label={T('Opnieuw','Redo move')} onClick={()=>api.redoMove?.()}>↷</button><button type="button" onClick={stop}>{T('Klaar','Done')}</button></div>}
       {page && <section className="vs-mw" data-page={page} aria-label={T('3D-gereedschap','3D tools')}>
         <header className="vs-mw-head"><h2>{T('Gereedschap','Tools')}</h2><button ref={header} type="button" onClick={()=>{setPage(null);launcher.current?.focus();}} aria-label={T('Sluiten','Close')}><Icon name="close" size={22}/></button></header>
         <div className="vs-mw-tabs" role="group" aria-label={T('Gereedschapcategorie','Tool category')}>
@@ -146,7 +149,7 @@ export function MobileWorkbench({lang, boot, vs, engine, selectionId, tools, onO
             <div className="vs-mw-grid" role="group" aria-label={T('Onderdeel kiezen','Choose part')}>
               {([['any',T('Los onderdeel','Any structure')],['selected',T('Selectie','Selection')],['region',T('Regio','Region')],['part',T('Lichaamsdeel','Body part')]] as [Scope,string][]).map(([id,label])=><button key={id} type="button" aria-pressed={scope===id} onClick={()=>changeScope(id)}>{label}</button>)}
             </div>
-            {scope==='selected' && <p className="vs-mw-note">{target ? (nl?target.dutch:target.latin) : T('Selecteer eerst een structuur in het 3D-model.','Select a structure in the 3D model first.')}</p>}
+            {scope==='selected' && <p className="vs-mw-note">{selectionIds && selectionIds.length>1 ? selectionIds.length+' '+T('geselecteerde structuren','selected structures') : target ? (nl?target.dutch:target.latin) : T('Selecteer eerst een structuur in het 3D-model.','Select a structure in the 3D model first.')}</p>}
             {scope==='region' && <label>{T('Regio','Region')}<select value={region} onChange={e=>setRegion(e.target.value)}><option value="">{T('Kies een regio','Choose a region')}</option>{boot.regions.map(r=><option key={r.id} value={r.id}>{nl?r.dutch:r.latin}</option>)}</select></label>}
             {scope==='part' && <label>{T('Lichaamsdeel','Body part')}<select value={part} onChange={e=>setPart(e.target.value)}>{BODY_PARTS.map(b=><option key={b.id} value={b.id}>{nl?b.dutch:b.english}</option>)}</select></label>}
             {(scope==='part'||scope==='region') && <label>{T('Zijde','Side')}<select value={side} onChange={e=>setSide(e.target.value as Side|'all')}><option value="all">{T('Alle zijden','All sides')}</option><option value="sinister">{T('Links','Left')}</option><option value="dexter">{T('Rechts','Right')}</option><option value="midline">{T('Middellijn','Midline')}</option></select></label>}
@@ -154,8 +157,8 @@ export function MobileWorkbench({lang, boot, vs, engine, selectionId, tools, onO
             <button type="button" className="vs-mw-primary" disabled={!api.setMoveMode || (scope!=='any'&&!hasGroup)} onClick={moving?stop:start}>{moving?T('Stop verplaatsen','Stop moving'):T('Start slepen in 3D','Start dragging in 3D')}</button>
             {hasGroup && <>
               <div className="vs-mw-grid">
-                <button type="button" disabled={!api.isolateMoveGroup} onClick={()=>{stop();api.isolateMoveGroup?.(ids);setPage(null);}}>{T('Alleen dit tonen','Isolate group')}</button>
-                <button type="button" onClick={()=>{stop();setPage(null);api.frameMoveGroup?.(ids);}}>{T('Centreer groep','Center group')}</button>
+                <button type="button" disabled={!api.isolateMoveGroup} onClick={()=>{stop();setPage(null);void ensureGroup().then(()=>api.isolateMoveGroup?.(ids));}}>{T('Alleen dit tonen','Isolate group')}</button>
+                <button type="button" onClick={()=>{stop();setPage(null);void ensureGroup().then(()=>api.frameMoveGroup?.(ids));}}>{T('Centreer groep','Center group')}</button>
               </div>
               <label>{T('Stapgrootte','Step size')}<select value={step} onChange={e=>setStep(Number(e.target.value))}><option value={0.01}>1 cm</option><option value={0.02}>2 cm</option><option value={0.05}>5 cm</option><option value={0.1}>10 cm</option></select></label>
               <div className="vs-mw-grid vs-mw-nudge">
@@ -166,7 +169,7 @@ export function MobileWorkbench({lang, boot, vs, engine, selectionId, tools, onO
               <button type="button" onClick={()=>{api.resetMoves?.(ids);setNotice(T('Deze groep is teruggezet.','This group was restored.'));}}>{T('Zet deze groep terug','Restore this group')}</button>
             </>}
             <div className="vs-mw-grid">
-              <button type="button" onClick={restore}>{T('Alle posities herstellen','Restore all positions')}</button>
+              <button type="button" onClick={()=>setNotice(api.undoMove?.()?T('Verplaatsing ongedaan gemaakt.','Movement undone.'):T('Geen verplaatsing om terug te draaien.','No movement to undo.'))}>{T('Ongedaan maken','Undo move')}</button><button type="button" onClick={()=>setNotice(api.redoMove?.()?T('Verplaatsing opnieuw gedaan.','Movement redone.'):T('Geen verplaatsing om opnieuw te doen.','No movement to redo.'))}>{T('Opnieuw','Redo move')}</button><button type="button" onClick={restore}>{T('Alle posities herstellen','Restore all positions')}</button>
               <button type="button" onClick={reveal}>{T('Alles tonen','Show all')}</button>
             </div>
             <p className="vs-mw-note" role="status">{notice || T('Verplaatsingen zijn tijdelijk; anatomische gegevens worden niet gewijzigd.','Moves are temporary; anatomical data is not changed.')}</p>

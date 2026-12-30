@@ -737,7 +737,7 @@ export class ViewerEngine {
     const box = ids.length ? new THREE.Box3() : this.bodyBox();
     for (const id of ids) {
       const entry = this.entries.get(id);
-      if (entry) box.expandByObject(entry.root);
+      if (entry) for (const mesh of entry.meshes) { if (!mesh.geometry.boundingBox) mesh.geometry.computeBoundingBox(); if (mesh.geometry.boundingBox) { mesh.updateWorldMatrix(true,false); box.union(mesh.geometry.boundingBox.clone().applyMatrix4(mesh.matrixWorld)); } }
     }
     if (box.isEmpty()) return false;
     this.framePrecise(box, snap);
@@ -804,6 +804,29 @@ export class ViewerEngine {
   private moveDrag: { pointerId: number; plane: THREE.Plane; start: THREE.Vector3; bases: Map<string, THREE.Vector3> } | null = null;
   private ignoredMovePointers = new Set<number>();
   private moveRevision = 0;
+  private moveUndo: Map<string, THREE.Vector3>[] = [];
+  private moveRedo: Map<string, THREE.Vector3>[] = [];
+  private moveBefore: Map<string, THREE.Vector3> | null = null;
+  private moveSnapshot(): Map<string, THREE.Vector3> { return new Map([...this.userMoves].map(([id,v])=>[id,v.clone()])); }
+  private saveMoveStep(before: Map<string, THREE.Vector3>): void {
+    this.moveUndo.push(before); if (this.moveUndo.length > 30) this.moveUndo.shift();
+    this.moveRedo.length = 0;
+  }
+  private restoreMoveSnapshot(s: Map<string, THREE.Vector3>): void {
+    this.userMoves.clear(); for (const [id,v] of s) this.userMoves.set(id,v.clone());
+    this.refreshUserMoves();
+    window.dispatchEvent(new Event('vesalio:part-moved'));
+  }
+  undoMove(): boolean {
+    if (this.quizMode || this.moveDrag) return false;
+    const prev = this.moveUndo.pop(); if (!prev) return false;
+    this.moveRedo.push(this.moveSnapshot()); this.restoreMoveSnapshot(prev); return true;
+  }
+  redoMove(): boolean {
+    if (this.quizMode || this.moveDrag) return false;
+    const next = this.moveRedo.pop(); if (!next) return false;
+    this.moveUndo.push(this.moveSnapshot()); this.restoreMoveSnapshot(next); return true;
+  }
 
   private readonly onMoveDown = (ev: PointerEvent): void => {
     if (!this.moveMode || this.quizMode || ev.target !== this.renderer.domElement) return;
@@ -817,6 +840,7 @@ export class ViewerEngine {
     this.cancelFlight();
     const dir = this.camera.getWorldDirection(new THREE.Vector3());
     const plane = new THREE.Plane().setFromNormalAndCoplanarPoint(dir, hit.point);
+    this.moveBefore = this.moveSnapshot();
     this.moveDrag = { pointerId: ev.pointerId, plane, start: hit.point.clone(), bases: new Map(ids.map(id => [id, (this.userMoves.get(id) ?? new THREE.Vector3()).clone()])) };
     try { this.renderer.domElement.setPointerCapture(ev.pointerId); } catch { /* capture not available */ }
     this.renderer.domElement.style.cursor = 'grabbing';
@@ -843,8 +867,10 @@ export class ViewerEngine {
     if (this.moveDrag?.pointerId !== ev.pointerId) return;
     ev.stopImmediatePropagation(); ev.preventDefault();
     const moved = ev.type === 'pointerup' && [...this.moveDrag.bases].some(([id,base]) => (this.userMoves.get(id) ?? new THREE.Vector3()).distanceTo(base) > 0.0005);
+    const before = this.moveBefore; this.moveBefore = null;
     this.finishMoveDrag();
-    if (moved) window.dispatchEvent(new Event('vesalio:part-moved'));
+    if (moved && before) { this.saveMoveStep(before); window.dispatchEvent(new Event('vesalio:part-moved')); }
+    else if (ev.type === 'pointercancel' && before) this.restoreMoveSnapshot(before);
   };
 
   private finishMoveDrag(): void {
@@ -882,6 +908,7 @@ export class ViewerEngine {
       window.removeEventListener('pointerup', this.onMoveUp, true);
       window.removeEventListener('pointercancel', this.onMoveUp, true);
       this.ignoredMovePointers.clear();
+      if (this.moveBefore) { this.restoreMoveSnapshot(this.moveBefore); this.moveBefore = null; }
       this.finishMoveDrag();
     }
     this.invalidate();
@@ -891,6 +918,8 @@ export class ViewerEngine {
   moveBy(ids: string[], x: number, y: number, z: number): void {
     if (this.quizMode || ![x,y,z].every(Number.isFinite)) return;
     const delta = new THREE.Vector3(x,y,z);
+    if (!ids.length || delta.lengthSq() === 0) return;
+    this.saveMoveStep(this.moveSnapshot());
     for (const id of new Set(ids)) {
       if (!this.index.structures.has(id)) continue;
       this.userMoves.set(id, (this.userMoves.get(id) ?? new THREE.Vector3()).clone().add(delta).clampLength(0,3));
@@ -901,6 +930,8 @@ export class ViewerEngine {
 
   /** Puts every moved part, or just the given group, back where it was. */
   resetMoves(ids?: string[]): void {
+    if (!this.userMoves.size || (ids && !ids.some(id=>this.userMoves.has(id)))) return;
+    this.saveMoveStep(this.moveSnapshot());
     if (ids) for (const id of ids) this.userMoves.delete(id);
     else this.userMoves.clear();
     this.refreshUserMoves();
@@ -923,7 +954,7 @@ export class ViewerEngine {
     const box = new THREE.Box3();
     for (const id of ids) {
       const e = this.entries.get(id);
-      if (e?.meshes.length && this.layers.get(e.layer)?.state.visible) box.expandByObject(e.root);
+      if (e?.meshes.length && this.layers.get(e.layer)?.state.visible) for (const m of e.meshes) { if (!m.geometry.boundingBox) m.geometry.computeBoundingBox(); if (m.geometry.boundingBox) { m.updateWorldMatrix(true,false); box.union(m.geometry.boundingBox.clone().applyMatrix4(m.matrixWorld)); } }
     }
     if (box.isEmpty()) return false;
     this.framePrecise(box, false, 0.82);
@@ -1169,7 +1200,7 @@ export class ViewerEngine {
     const selected = e.id === this.selectionId, hovered = e.id === this.hoverId;
     let mul = 1 - this.tools.transparency;
     if (this.tools.xray && !selected && !hovered) mul *= 0.26;
-    const eff = e.fade.value * this.layerOpacity(e.layer) * mul;
+    const eff = e.fade.value * this.layerOpacity(e.layer) * mul * (this.quizMode ? 1 : (this.tools.structureOpacity?.[e.id] ?? 1));
     e.effective = eff;
     e.pickable = eff > 0.1;
     e.root.visible = eff > 0.01;
@@ -1200,6 +1231,23 @@ export class ViewerEngine {
     if (visible && L.state.load === 'idle') void this.ensureLayer(id);
     this.recompute();
     this.emit();
+  }
+
+  /** Per-structure transparency is independent of the containing layer. */
+  setStructureOpacity(id: string, value: number): void {
+    if (!Number.isFinite(value) || this.quizMode) return;
+    const opacity = Math.max(0.05, Math.min(1, value));
+    const overrides = { ...this.tools.structureOpacity };
+    const seen = new Set<string>();
+    const apply = (key: string): void => {
+      if (seen.has(key)) return;
+      seen.add(key);
+      const structure = this.index.structures.get(key);
+      if (!structure) return;
+      if (opacity >= 0.995) delete overrides[key]; else overrides[key] = opacity;
+      structure.members?.forEach(apply);
+    };
+    apply(id); this.setTools({structureOpacity:overrides});
   }
 
   setLayerOpacity(id: LayerId, opacity: number): void {
@@ -1642,7 +1690,7 @@ export class ViewerEngine {
       layers,
       focus: this.focus.kind === 'body' ? { kind: 'body' } : { kind: this.focus.kind, id: this.focus.id },
       camera: { pos: [p.x, p.y, p.z], target: [t.x, t.y, t.z] },
-      tools: { anatomyGroupsOff: this.tools.anatomyGroupsOff ?? [], labels: this.tools.labels, landmarks: this.tools.landmarks, ambientOcclusion: this.tools.ambientOcclusion, difficulty: this.tools.difficulty },
+      tools: { structureOpacity: {...this.tools.structureOpacity}, anatomyGroupsOff: this.tools.anatomyGroupsOff ?? [], labels: this.tools.labels, landmarks: this.tools.landmarks, ambientOcclusion: this.tools.ambientOcclusion, difficulty: this.tools.difficulty },
     };
   }
 
@@ -1658,7 +1706,7 @@ export class ViewerEngine {
       if (l.visible) toLoad.push(this.ensureLayer(L.info.id));
     }
     await Promise.all(toLoad);
-    this.tools = { ...this.tools, ...s.tools };
+    this.tools = { ...this.tools, ...s.tools, structureOpacity: s.tools.structureOpacity ?? {} };
     this.applyQuality();
     const f = s.focus;
     const valid = f.kind !== 'body' && !!f.id && (f.kind === 'structure' ? this.entries.has(f.id) : f.kind === 'region' ? this.index.regions.has(f.id) : this.index.divisions.has(f.id));

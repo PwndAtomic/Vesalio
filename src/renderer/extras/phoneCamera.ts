@@ -30,7 +30,7 @@ const hashStr = (s: string): number => { let h = 0; for (let i = 0; i < s.length
 function free(): { top: number; bottom: number } {
   const bar = document.querySelector('.ptop,.m2-top') as HTMLElement | null, low = [...document.querySelectorAll<HTMLElement>('.sheet,.peek,.m2-sheet,.m2-peek,.vs-mw')].filter(e=>{ const r=e.getBoundingClientRect();return r.height>0 && r.width>=innerWidth*.65 && getComputedStyle(e).visibility!=='hidden' && getComputedStyle(e).display!=='none'; }).sort((a,b)=>a.getBoundingClientRect().top-b.getBoundingClientRect().top)[0], tab = document.querySelector('.tabbar,.m2-tabs') as HTMLElement | null;
   const top = bar ? bar.getBoundingClientRect().bottom : 8;
-  if (landscape()) return { top, bottom: 0 };
+  if (landscape() && !document.documentElement.classList.contains('m2')) return { top, bottom: 0 };
   const bottom = low ? window.innerHeight - low.getBoundingClientRect().top : tab ? tab.getBoundingClientRect().height : 60;
   return { top, bottom: Math.min(bottom, window.innerHeight * 0.62) };
 }
@@ -115,12 +115,14 @@ function hook(e: any): void {
     if (part) cacheKey = '';
     return r;
   };
+  let studyRequest=0;
   const studyView0 = e.studyView?.bind(e);
   if (studyView0) e.studyView = (v: string) => {
     cacheKey = '';
     if (e.flying) e.cancelFlight();
     studyView0(v);
-    for (const ms of [250, 700]) window.setTimeout(() => { if (e.studyOn) { cacheKey = ''; if (e.flying) e.cancelFlight(); studyView0(v); } }, ms);
+    const request=++studyRequest;
+    for (const ms of [250, 700]) window.setTimeout(() => { if (request===studyRequest && e.studyOn && Date.now()-manualAt>MANUAL_MS) { cacheKey = ''; if (e.flying) e.cancelFlight(); studyView0(v); } }, ms);
   };
 
   const project = (box: THREE.Box3): { x0: number; x1: number; y0: number; y1: number; behind: boolean } => {
@@ -135,6 +137,7 @@ function hook(e: any): void {
     return { x0, x1, y0, y1, behind };
   };
   const subjectBox = (id: string | null): THREE.Box3 | null => {
+    if (id && typeof e.boxOfTarget === 'function') { const b=e.boxOfTarget({kind:'structure',id}); if(b && !b.isEmpty()) return b; }
     const en = id ? e.entries?.get(id) : null;
     if (en?.meshes?.length) { const b = new THREE.Box3(); meshesBox(en.meshes, b, new THREE.Box3()); if (!b.isEmpty()) return b; }
     const b = e.bodyBox?.();
@@ -162,6 +165,7 @@ function hook(e: any): void {
     if (pts.size === 1) {
       const dx = ev.clientX - p.x, dy = ev.clientY - p.y;
       p.x = ev.clientX; p.y = ev.clientY;
+      if(Math.abs(dx)+Math.abs(dy)>2)manualAt=Date.now();
       if (e.rigMode === 'rotate' && e.studyOn) { const f0 = e.rigFocalPx(); e.rigPan(-dx / f0, dy / f0, sp); }
       else if (e.rigMode === 'rotate') { const s = Math.PI / Math.min(660, Math.max(260, Math.min(e.viewW, e.viewH))); e.rigOrbit(-dx * s, dy * s, sp); }
       else if (e.rigMode === 'pan') { const f = e.rigFocalPx(); e.rigPan(-dx / f, dy / f, sp); }
@@ -188,7 +192,7 @@ function hook(e: any): void {
     const box = subjectBox(id);
     if (!box) return false;
     const p = project(box), fr = free(), freeH = window.innerHeight - fr.top - fr.bottom, h = p.y1 - p.y0;
-    return !p.behind && p.y0 >= fr.top - 4 && p.y1 <= window.innerHeight - fr.bottom + 4 && p.x0 >= -4 && p.x1 <= window.innerWidth + 4 && h >= freeH * 0.12 && h <= freeH;
+    return !p.behind && p.y0 >= fr.top - 4 && p.y1 <= window.innerHeight - fr.bottom + 4 && p.x0 >= el.getBoundingClientRect().left - 4 && p.x1 <= el.getBoundingClientRect().right + 4 && h >= freeH * 0.12 && h <= freeH;
   };
   const setFocus0 = e.setFocus.bind(e);
   e.setFocus = (t: any, o: any = {}) => {
@@ -224,16 +228,17 @@ function hook(e: any): void {
   let fitTimer = 0;
   const setInsets0 = e.setViewInsets.bind(e);
   e.setViewInsets = (top: number, bottom: number) => {
-    setInsets0(top, isPhone() && landscape() ? 0 : bottom);
+    setInsets0(top, isPhone() && landscape() && !document.documentElement.classList.contains('m2') ? 0 : bottom);
     window.clearTimeout(fitTimer);
     fitTimer = window.setTimeout(() => {
-      if (!isPhone() || e.studyOn || Date.now() - manualAt < REFIT_QUIET_MS) return;
+      if (!isPhone() || e.studyOn || e.isMoveMode?.() || Date.now() - manualAt < REFIT_QUIET_MS) return;
       const box = subjectBox(e.selectionId ?? null);
       if (!box) return;
       const p = project(box), fr = free(), freeH = window.innerHeight - fr.top - fr.bottom, h = p.y1 - p.y0;
-      if (p.behind || h <= freeH) return;
+      const w=p.x1-p.x0, freeW=Math.max(100,el.getBoundingClientRect().width);
+      if (p.behind || (h <= freeH && w <= freeW)) return;
       e.rigEnsure();
-      e.rigGoal.dist = Math.min(e.controls.maxDistance, e.rigGoal.dist * (h / (freeH * 0.9)));
+      e.rigGoal.dist = Math.min(e.controls.maxDistance, e.rigGoal.dist * Math.max(1,h / (Math.max(120,freeH)*0.9),w/(freeW*0.9)));
       e.rigClamp(); e.rigSpeed = 8; e.invalidate();
     }, 500);
   };

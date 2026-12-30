@@ -24,15 +24,16 @@ import { mobileOn } from '../mobile/mobileFlag';
 import { openStructureFlash } from '../lab/flashRequest';
 import { MobileWorkbench, openMobileMove } from '../mobile/MobileWorkbench';
 
-const QUERY = '(pointer: coarse) and (max-width: 1100px)';
+const QUERY = '(pointer: coarse) and (max-width: 1400px), (any-pointer: coarse) and (max-width: 760px)';
+const tabletTouch = ():boolean => /iPad/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints>1);
 const MODEL_KEY = 'osteo.modelSet';
 
 /** True on a phone or small tablet (touch screen, narrow window). */
 export function usePhone(): boolean {
-  const [match, setMatch] = useState(() => window.matchMedia(QUERY).matches);
+  const [match, setMatch] = useState(() => window.matchMedia(QUERY).matches || tabletTouch());
   useEffect(() => {
     const mq = window.matchMedia(QUERY);
-    const on = (): void => setMatch(mq.matches);
+    const on = (): void => setMatch(mq.matches || tabletTouch());
     mq.addEventListener('change', on);
     return () => mq.removeEventListener('change', on);
   }, []);

@@ -23,6 +23,7 @@ export interface LayerState {
 
 export interface ToolState {
   anatomyGroupsOff?: string[];
+  structureOpacity?: Record<string,number>;
   xray: boolean;
   transparency: number;          // 0 = opaque, 1 = fully transparent
   explodePlaying: boolean;

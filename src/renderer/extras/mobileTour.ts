@@ -11,8 +11,8 @@ const steps: Step[] = [
   { title: ['Draai het lichaam','Rotate the body'], instruction: ['Sleep over het model met één vinger en bekijk het van een andere kant.','Drag over the model with one finger to see it from another side.'], hint: ['Laat de achtergrond vrij om te draaien.','Leave the background free for navigation.'] },
   { title: ['Zoom in en uit','Zoom in and out'], instruction: ['Zet twee vingers op het 3D-model en beweeg ze uit elkaar. Knijp samen om uit te zoomen.','Put two fingers on the model and spread them apart. Pinch together to zoom out.'], hint: ['Je kunt ook met twee vingers verschuiven.','You can also pan with two fingers.'] },
   { title: ['Kies een structuur','Pick a structure'], instruction: ['Tik op een bot, spier of ander zichtbaar onderdeel. De naam verschijnt bij je selectie.','Tap a visible bone, muscle or other part. Its name appears with the selection.'], hint: ['Dubbeltik om het onderdeel van dichtbij te bekijken.','Double-tap to view the part up close.'] },
-  { title: ['Bekijk de informatie','Explore the details'], instruction: ['Open Info bij de selectie om de naam, anatomische gegevens en studiekaarten te bekijken.','Open Info on your selection to see its name, anatomy and study cards.'], hint: ['Sluit het paneel met × als je klaar bent.','Close the panel with × when finished.'] },
-  { title: ['Bekijk een onderdeel apart','View a part alone'], instruction: ['Open Gereedschap via het schuifjespictogram en kies Isoleer selectie.','Open 3D tools via the sliders icon and choose Isolate selection.'], hint: ['Kies Alles tonen of Verken om het lichaam terug te zien.','Choose Show all or Explore to see the body again.'] },
+  { title: ['Bekijk de informatie','Explore the details'], instruction: ['Open de geselecteerde naam of tik op + en Meer bij de selectie om de naam, anatomische gegevens en studiekaarten te bekijken.','Tap the selected name or expand its actions to see its name, anatomy and study cards.'], hint: ['Sluit het paneel met × als je klaar bent.','Close the panel with × when finished.'] },
+  { title: ['Bekijk een onderdeel apart','View a part alone'], instruction: ['Open Gereedschap via het schuifjespictogram en kies Isoleer selectie.','Open 3D tools via the sliders icon and choose Isolate selection.'], hint: ['Kies Alles tonen of Hele lichaam om het lichaam terug te zien.','Choose Show all or Whole body to see the body again.'] },
   { title: ['Verplaats een onderdeel','Move a part'], instruction: ['Open Gereedschap → Verplaatsen, kies Los onderdeel en tik op Start slepen in 3D. Sleep een zichtbaar onderdeel met één vinger.','Open Tools → Move, choose Any structure and tap Start dragging in 3D. Drag a visible part with one finger.'], hint: ['Tik op Klaar om te stoppen. Herstel de positie via Verplaatsen.','Tap Done to stop. Restore positions from Move.'] },
   { title: ['Wissel anatomische lagen','Change anatomical layers'], instruction: ['Open Lagen in de navigatiebalk. Zet een laag aan of uit om dieper in het lichaam te kijken.','Open Layers in the navigation bar. Toggle a layer to explore deeper anatomy.'], hint: ['Sluit Lagen om weer vrij te bewegen.','Close Layers to move freely again.'] },
   { title: ['Zoek en studeer','Search and study'], instruction: ['Gebruik het vergrootglas bovenaan om een structuur te zoeken, of open Studeren voor quizzen en flashcards.','Use the search icon above to find a structure, or open Study for quizzes and flashcards.'], hint: ['Je kunt deze rondleiding opnieuw openen via Meer of Instellingen.','Replay this tour from More or Settings.'] },
@@ -59,7 +59,7 @@ export function beginMobileTour(force: boolean): void {
   const updateLayout = (): void => {
     activeFrame = 0;
     if (!card.isConnected) return;
-    const modal = visibleElement('.modal-backdrop,.ex18-back,.fb-back,.rt-host,.rt-pop,.msheet,.m2-search,.command-palette,.tour-overlay,[role="dialog"][aria-modal="true"]');
+    const modal = visibleElement('.modal-backdrop,.ex18-back,.fb-back,.rt-host,.rt-pop,.msheet,.m2-sheet-full,.m2-search,.command-palette,.tour-overlay,[role="dialog"][aria-modal="true"]');
     card.hidden = !!modal;
     if (modal) return;
     const vp = window.visualViewport;
@@ -171,7 +171,7 @@ export function beginMobileTour(force: boolean): void {
     const target = e.target.closest('button,[role="button"],.peek,.m2-peek');
     if (!target) return;
     const text = ((target.getAttribute('aria-label')||'')+' '+(target.textContent||'')).trim().toLowerCase();
-    if (index===3 && (text.includes('info') || target.matches('.peek,.m2-peek'))) {
+    if (index===3 && (text.includes('info') || target.matches('.peek,.m2-peek,.m2-selection'))) {
       window.setTimeout(()=>{if(!signal.aborted && index===3 && visibleElement('.sheet .info-panel,.m2-sheet .info-panel,.info-wrap,.sheet .info-body,.m2-sheet .info-body'))done();},160);
     }
     if (index===7 && /zoek|search|stude|study|leren|learn|flashcard|quiz/.test(text)) done();
