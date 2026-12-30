@@ -48,8 +48,13 @@ try {
   const appHtml = path.join(OUT, 'index.html');
   if (fs.existsSync(appHtml)) {
     const html = fs.readFileSync(appHtml, 'utf8');
-    fs.writeFileSync(appHtml, html.replace(/connect-src[^;]*;/, (directive) =>
-      directive.includes('https://cdn.humanatlas.io') ? directive : directive.slice(0, -1) + ' https://cdn.humanatlas.io;'));
+    const policy = html.replace(/connect-src[^;]*;/, (directive) =>
+      directive.includes('https://cdn.humanatlas.io') ? directive : directive.slice(0, -1) + ' https://cdn.humanatlas.io;')
+      .replace(/img-src[^;]*;/, (directive) => {
+        const hosts = ['https://upload.wikimedia.org', 'https://commons.wikimedia.org'].filter(host => !directive.includes(host));
+        return directive.slice(0,-1) + (hosts.length ? ' ' + hosts.join(' ') : '') + ';';
+      });
+    fs.writeFileSync(appHtml, policy);
   }
 
   // the BodyParts3D models were just made as plain meshes: compress them before they are copied and fingerprinted (a failure keeps the plain file)

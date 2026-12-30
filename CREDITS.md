@@ -144,3 +144,171 @@ Generated from CREDITS.json by scripts/generate-legal.mjs. Do not edit by hand.
 - Used for: Atlas Lab reference anatomy and optional WebXR preview
 - Status: On-demand original GLB from the HRA CDN. Display only: fitted camera and lighting, no edits to source geometry. Separate from Z-Anatomy.
 
+### Normal posteroanterior (PA) chest radiograph (X-ray).jpg
+- Attribution: Mikael Häggström — Normal posteroanterior (PA) chest radiograph (X-ray).jpg — CC0 1.0
+- Author: Mikael Häggström
+- License: CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/)
+- Source: https://commons.wikimedia.org/wiki/File:Normal_posteroanterior_(PA)_chest_radiograph_(X-ray).jpg
+- Used for: Atlas Labs / radiology
+- Status: Original source image loaded from Wikimedia Commons on demand. No changes to the file; optional display-only zoom/contrast.
+
+### Normal lateral chest radiograph (X-ray).jpg
+- Attribution: Mikael Häggström — Normal lateral chest radiograph (X-ray).jpg — CC0 1.0
+- Author: Mikael Häggström
+- License: CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/)
+- Source: https://commons.wikimedia.org/wiki/File:Normal_lateral_chest_radiograph_(X-ray).jpg
+- Used for: Atlas Labs / radiology
+- Status: Original source image loaded from Wikimedia Commons on demand. No changes to the file; optional display-only zoom/contrast.
+
+### X-ray of normal wrist by dorsoplantar projection.jpg
+- Attribution: Mikael Häggström — X-ray of normal wrist by dorsoplantar projection.jpg — CC0 1.0
+- Author: Mikael Häggström
+- License: CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/)
+- Source: https://commons.wikimedia.org/wiki/File:X-ray_of_normal_wrist_by_dorsoplantar_projection.jpg
+- Used for: Atlas Labs / radiology
+- Status: Original source image loaded from Wikimedia Commons on demand. No changes to the file; optional display-only zoom/contrast.
+
+### X-ray of a normal knee by lateral projection.jpg
+- Attribution: Mikael Häggström — X-ray of a normal knee by lateral projection.jpg — CC0 1.0
+- Author: Mikael Häggström
+- License: CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/)
+- Source: https://commons.wikimedia.org/wiki/File:X-ray_of_a_normal_knee_by_lateral_projection.jpg
+- Used for: Atlas Labs / radiology
+- Status: Original source image loaded from Wikimedia Commons on demand. No changes to the file; optional display-only zoom/contrast.
+
+### X-ray of normal ankle - lateral.jpg
+- Attribution: Mikael Häggström — X-ray of normal ankle - lateral.jpg — CC0 1.0
+- Author: Mikael Häggström
+- License: CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/)
+- Source: https://commons.wikimedia.org/wiki/File:X-ray_of_normal_ankle_-_lateral.jpg
+- Used for: Atlas Labs / radiology
+- Status: Original source image loaded from Wikimedia Commons on demand. No changes to the file; optional display-only zoom/contrast.
+
+### CT Scan General Illustration Upper Abdomen.jpg
+- Attribution: Ptrump16 — CT Scan General Illustration Upper Abdomen.jpg — CC BY-SA 4.0
+- Author: Ptrump16
+- License: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)
+- Source: https://commons.wikimedia.org/wiki/File:CT_Scan_General_Illustration_Upper_Abdomen.jpg
+- Used for: Atlas Labs / radiology
+- Status: Original source image loaded from Wikimedia Commons on demand. No changes to the file; optional display-only zoom/contrast.
+
+### KidneyStone.JPG
+- Attribution: James Heilman, MD — KidneyStone.JPG — CC BY-SA 3.0
+- Author: James Heilman, MD
+- License: CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/)
+- Source: https://commons.wikimedia.org/wiki/File:KidneyStone.JPG
+- Used for: Atlas Labs / radiology
+- Status: Original source image loaded from Wikimedia Commons on demand. No changes to the file; optional display-only zoom/contrast.
+
+### Brain-T2-axial.png
+- Attribution: Sean Novak — Brain-T2-axial.png — CC BY-SA 4.0
+- Author: Sean Novak
+- License: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)
+- Source: https://commons.wikimedia.org/wiki/File:Brain-T2-axial.png
+- Used for: Atlas Labs / radiology
+- Status: Original source image loaded from Wikimedia Commons on demand. No changes to the file; optional display-only zoom/contrast.
+
+### MRI Brain T1 Axial (7).jpg
+- Attribution: 511KeV — MRI Brain T1 Axial (7).jpg — CC BY-SA 4.0
+- Author: 511KeV
+- License: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)
+- Source: https://commons.wikimedia.org/wiki/File:MRI_Brain_T1_Axial_(7).jpg
+- Used for: Atlas Labs / radiology
+- Status: Original source image loaded from Wikimedia Commons on demand. No changes to the file; optional display-only zoom/contrast.
+
+### NLM Visible Human Project - section through the abdomen of a human male.jpg
+- Attribution: National Library of Medicine / Visible Human Project — NLM Visible Human Project - section through the abdomen of a human male.jpg — US public domain
+- Author: National Library of Medicine / Visible Human Project
+- License: US public domain (https://www.nlm.nih.gov/databases/download/vhp.html)
+- Source: https://commons.wikimedia.org/wiki/File:NLM_Visible_Human_Project_-_section_through_the_abdomen_of_a_human_male.jpg
+- Used for: Atlas Labs / sections
+- Status: Original source image loaded from Wikimedia Commons on demand. No changes to the file; optional display-only zoom/contrast.
+
+### NLM Visible Human Project - Section through the head of a human male.jpg
+- Attribution: National Library of Medicine / Visible Human Project — NLM Visible Human Project - Section through the head of a human male.jpg — US public domain
+- Author: National Library of Medicine / Visible Human Project
+- License: US public domain (https://www.nlm.nih.gov/databases/download/vhp.html)
+- Source: https://commons.wikimedia.org/wiki/File:NLM_Visible_Human_Project_-_Section_through_the_head_of_a_human_male.jpg
+- Used for: Atlas Labs / sections
+- Status: Original source image loaded from Wikimedia Commons on demand. No changes to the file; optional display-only zoom/contrast.
+
+### Visible Human head slice.jpg
+- Attribution: National Library of Medicine / Visible Human Project; Looie496 (modification) — Visible Human head slice.jpg — US public domain
+- Author: National Library of Medicine / Visible Human Project; Looie496 (modification)
+- License: US public domain (https://www.nlm.nih.gov/databases/download/vhp.html)
+- Source: https://commons.wikimedia.org/wiki/File:Visible_Human_head_slice.jpg
+- Used for: Atlas Labs / sections
+- Status: Original source image loaded from Wikimedia Commons on demand. No changes to the file; optional display-only zoom/contrast.
+
+### PLEXUS BRACHIALIS.jpg
+- Attribution: Anatomist90 — PLEXUS BRACHIALIS.jpg — CC BY-SA 3.0
+- Author: Anatomist90
+- License: CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/)
+- Source: https://commons.wikimedia.org/wiki/File:PLEXUS_BRACHIALIS.jpg
+- Used for: Atlas Labs / dissection
+- Status: Original source image loaded from Wikimedia Commons on demand. No changes to the file; optional display-only zoom/contrast.
+
+### Brachial region.jpg
+- Attribution: Anatomist90 — Brachial region.jpg — CC BY-SA 3.0
+- Author: Anatomist90
+- License: CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/)
+- Source: https://commons.wikimedia.org/wiki/File:Brachial_region.jpg
+- Used for: Atlas Labs / dissection
+- Status: Original source image loaded from Wikimedia Commons on demand. No changes to the file; optional display-only zoom/contrast.
+
+### Dermatomes labeled, male front-back 3d-shaded.svg
+- Attribution: Goran_tek-en; anatomical input Rob Hurt — Dermatomes labeled, male front-back 3d-shaded.svg — CC BY-SA 4.0
+- Author: Goran_tek-en; anatomical input Rob Hurt
+- License: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)
+- Source: https://commons.wikimedia.org/wiki/File:Dermatomes_labeled%2C_male_front-back_3d-shaded.svg
+- Used for: Atlas Labs / neuro
+- Status: Original source image loaded from Wikimedia Commons on demand. No changes to the file; optional display-only zoom/contrast.
+
+### Dermatomes labeled, female front-back 3d-shaded.svg
+- Attribution: Goran_tek-en; anatomical input Rob Hurt — Dermatomes labeled, female front-back 3d-shaded.svg — CC BY-SA 4.0
+- Author: Goran_tek-en; anatomical input Rob Hurt
+- License: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)
+- Source: https://commons.wikimedia.org/wiki/File:Dermatomes_labeled%2C_female_front-back_3d-shaded.svg
+- Used for: Atlas Labs / neuro
+- Status: Original source image loaded from Wikimedia Commons on demand. No changes to the file; optional display-only zoom/contrast.
+
+### 202105 Corticospinal tract.svg
+- Attribution: DataBase Center for Life Science (DBCLS) — 202105 Corticospinal tract.svg — CC BY 4.0
+- Author: DataBase Center for Life Science (DBCLS)
+- License: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)
+- Source: https://commons.wikimedia.org/wiki/File:202105_Corticospinal_tract.svg
+- Used for: Atlas Labs / neuro
+- Status: Original source image loaded from Wikimedia Commons on demand. No changes to the file; optional display-only zoom/contrast.
+
+### 202105 Vestibulsospinal tract.svg
+- Attribution: DataBase Center for Life Science (DBCLS) — 202105 Vestibulsospinal tract.svg — CC BY 4.0
+- Author: DataBase Center for Life Science (DBCLS)
+- License: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)
+- Source: https://commons.wikimedia.org/wiki/File:202105_Vestibulsospinal_tract.svg
+- Used for: Atlas Labs / neuro
+- Status: Original source image loaded from Wikimedia Commons on demand. No changes to the file; optional display-only zoom/contrast.
+
+### Spinal Cord Sectional Anatomy.png
+- Attribution: BruceBlaus — Spinal Cord Sectional Anatomy.png — CC BY-SA 4.0
+- Author: BruceBlaus
+- License: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)
+- Source: https://commons.wikimedia.org/wiki/File:Spinal_Cord_Sectional_Anatomy.png
+- Used for: Atlas Labs / neuro
+- Status: Original source image loaded from Wikimedia Commons on demand. No changes to the file; optional display-only zoom/contrast.
+
+### Signaling spinal cord.png
+- Attribution: Bettina Guebeli — Signaling spinal cord.png — CC BY-SA 4.0
+- Author: Bettina Guebeli
+- License: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)
+- Source: https://commons.wikimedia.org/wiki/File:Signaling_spinal_cord.png
+- Used for: Atlas Labs / neuro
+- Status: Original source image loaded from Wikimedia Commons on demand. No changes to the file; optional display-only zoom/contrast.
+
+### OpenEar library
+- Attribution: Sieber et al., OpenEar library (2019), DOI 10.5281/zenodo.1473724.
+- Author: Daniel Manuel Sieber, Peter Erfurt, Samuel John, Gabriel Ribeiro dos Santos, Daniel Schurzig, Mads Sølvsten Sørensen, Thomas Lenarz
+- License: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)
+- Source: https://zenodo.org/records/1473724
+- Used for: Reference resource library
+- Status: External link only; source dataset not redistributed. User may import individual compatible files.
+
