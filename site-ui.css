@@ -1,0 +1,82 @@
+/* Shared look for the guide, region and structure pages, and polish for the landing page. Loaded after landing.css (public/landing.css), so it uses the same tokens: --scene, --bg, --fill, --ink, --muted, --line, --accent. */
+html{scroll-behavior:smooth}
+.skip{position:absolute;top:-150px;left:8px;z-index:20;background:var(--bg);color:var(--ink);padding:10px;border-radius:var(--radius)}.skip:focus{top:8px}
+
+/* ---------- landing preview: the model never sits under the caption ---------- */
+.preview-stage{background:radial-gradient(ellipse 58% 72% at 67% 52%,color-mix(in srgb,var(--accent) 14%,var(--fill)),var(--fill) 74%)}
+.preview-stage img{left:auto;right:3%;top:2%;height:96%;width:60%;object-position:center;filter:drop-shadow(0 10px 16px #0002)}
+:root[data-theme=dark] .preview-stage img{filter:drop-shadow(0 10px 18px #0007)}
+.preview-caption{width:min(34%,250px);box-shadow:0 1px 0 var(--line)}
+.preview-stage img.swap{animation:ui-swap .35s var(--ease)}
+@keyframes ui-swap{from{opacity:0;translate:0 10px}to{opacity:1;translate:0 0}}
+@media(max-width:800px){
+  .preview-stage{height:auto;min-height:0;display:flex;flex-direction:column}
+  .preview-stage img{position:static;width:100%;height:clamp(290px,74vw,430px);margin:0}
+  .preview-caption{position:static;width:auto;border:0;border-top:1px solid var(--line);border-radius:0;padding:14px 16px}
+  .preview-controls{z-index:3}
+}
+
+/* ---------- motion ---------- */
+.ui-reveal .reveal{opacity:0;transform:translateY(14px)}
+.ui-reveal .reveal.is-in{opacity:1;transform:none;transition:opacity .5s var(--ease) var(--d,0ms),transform .5s var(--ease) var(--d,0ms)}
+.button:active{transform:translateY(1px)}
+.system-card:hover,.study-card:hover,.download-card:hover{transform:translateY(-2px)}
+.system-card,.study-card,.download-card{transition:background .15s var(--ease),border-color .15s var(--ease),transform .2s var(--ease)}
+@keyframes ui-rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.page>*{animation:ui-rise .5s var(--ease) both}
+.page>*:nth-child(2){animation-delay:.04s}.page>*:nth-child(3){animation-delay:.08s}.page>*:nth-child(4){animation-delay:.12s}.page>*:nth-child(5){animation-delay:.16s}.page>*:nth-child(n+6){animation-delay:.2s}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.ui-reveal .reveal{opacity:1;transform:none}}
+
+/* ---------- sub pages (.page) ---------- */
+.page{width:min(860px,calc(100% - 64px));padding-block:40px 56px;min-height:60vh}
+.page a{color:var(--accent)}
+.page>nav:first-child{font-size:13px;color:var(--muted);margin:0 0 18px}
+.page>nav:first-child a{color:var(--muted)}
+.page>nav:first-child a:hover{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+.page h1{font-size:clamp(32px,4.6vw,52px);line-height:1.08;letter-spacing:-.045em;font-weight:650;margin:0 0 14px;max-width:18em}
+.page h2{font-size:clamp(21px,2.4vw,27px);line-height:1.2;letter-spacing:-.03em;font-weight:650;margin:42px 0 14px}
+.page p,.page li,.page dd{max-width:68ch;line-height:1.65}
+.page p{margin:0 0 14px;color:var(--muted);font-size:16px}
+.page .term{font-size:17px;font-style:italic;color:var(--accent);margin:-4px 0 16px}
+.page p a:not(.cta),.page dd a,.page .study-box a{text-decoration:underline;text-underline-offset:3px;font-weight:550}
+.page p a:not(.cta):hover,.page dd a:hover{text-decoration-thickness:2px}
+.page .cta{min-height:46px;display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:11px 18px;border-radius:var(--radius);background:var(--accent);color:var(--on-accent);font-weight:620;font-size:14px;line-height:1.35;text-decoration:none;border:1px solid transparent;transition:background .15s var(--ease),border-color .15s var(--ease),transform .1s var(--ease)}
+.page .cta:hover{background:color-mix(in srgb,var(--accent) 87%,var(--ink));color:var(--on-accent)}
+.page .cta:active{transform:translateY(1px)}
+.page .model-actions{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 6px}
+.page .model-actions .cta:nth-child(n+2){background:var(--bg);color:var(--ink);border-color:var(--line)}
+.page .model-actions .cta:nth-child(n+2):hover{background:var(--fill);border-color:var(--accent);color:var(--ink)}
+.page ol{counter-reset:step;list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.page ol li{counter-increment:step;display:flex;gap:14px;align-items:flex-start;background:var(--bg);border:1px solid var(--line);border-radius:var(--radius-lg);padding:13px 16px;max-width:none;color:var(--ink);font-size:15px}
+.page ol li::before{content:counter(step);flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--accent) 12%,var(--fill));color:var(--accent);font-size:12px;font-weight:650;margin-top:1px}
+.page .structure-links{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:9px;list-style:none;padding:0;margin:0}
+.page .structure-links li{position:relative;display:flex;flex-direction:column;gap:3px;min-width:0;max-width:none;background:var(--bg);border:1px solid var(--line);border-radius:var(--radius-lg);padding:14px 36px 14px 16px;transition:background .15s var(--ease),border-color .15s var(--ease),transform .2s var(--ease)}
+.page .structure-links li:hover{background:var(--fill);border-color:color-mix(in srgb,var(--accent) 42%,var(--line));transform:translateY(-2px)}
+.page .structure-links li::after{content:"\2197";position:absolute;right:14px;top:13px;color:var(--accent);font-weight:650}
+.page .structure-links a{color:var(--ink);font-weight:650;font-size:15px;line-height:1.35;text-decoration:none}
+.page .structure-links a::before{content:"";position:absolute;inset:0;border-radius:inherit}
+.page .structure-links span{font-size:12.5px;font-style:italic;color:var(--muted);line-height:1.4}
+.page ul:not([class]){list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:7px}
+.page ul:not([class]) li{max-width:none}
+.page ul:not([class]) a{display:flex;align-items:center;min-height:45px;padding:10px 12px;border-bottom:1px solid var(--line);color:var(--ink);font-size:14px;font-weight:600;text-decoration:none}
+.page ul:not([class]) a:hover{color:var(--accent);background:var(--fill)}
+.page nav ul:not([class]){display:flex;flex-wrap:wrap;gap:8px}
+.page nav ul:not([class]) a{min-height:40px;padding:8px 14px;background:var(--bg);border:1px solid var(--line);border-radius:var(--radius);font-size:13px;font-weight:550}
+.page nav ul:not([class]) a:hover{border-color:var(--accent);background:var(--bg)}
+.page dl{display:grid;grid-template-columns:max-content 1fr;margin:0;background:var(--bg);border:1px solid var(--line);border-radius:var(--radius-xl);overflow:hidden}
+.page dt,.page dd{margin:0;padding:12px 18px;border-top:1px solid var(--line);font-size:14.5px}
+.page dt{color:var(--muted);font-weight:550}
+.page dd{color:var(--ink)}
+.page dt:first-of-type,.page dt:first-of-type+dd{border-top:0}
+.page .study-box{background:var(--fill);border:1px solid var(--line);border-radius:var(--radius-xl);padding:22px 24px;margin:34px 0 0}
+.page .study-box h2{margin:0 0 10px;font-size:20px}
+.page .study-box p:last-child{margin-bottom:0}
+
+/* ---------- footer on sub pages ---------- */
+.page~.site-footer{border-top:1px solid var(--line);margin-top:8px;flex-wrap:wrap}
+.page~.site-footer .foot-text{max-width:520px}
+.page~.site-footer .foot-text p{margin:0 0 8px}
+.page~.site-footer>div:last-child{max-width:340px;justify-content:flex-end}
+
+@media(max-width:800px){.page{width:calc(100% - 36px);padding-block:26px 40px}.page dl{grid-template-columns:1fr}.page dt{padding-bottom:0;border-top:1px solid var(--line)}.page dt+dd{border-top:0;padding-top:2px}.page dt:first-of-type{border-top:0}.page~.site-footer>div:last-child{justify-content:flex-start}}
+@media(max-width:480px){.page{width:calc(100% - 28px)}.page .model-actions .cta{flex:1 1 100%}}
