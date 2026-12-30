@@ -9,15 +9,18 @@
 //   that were looked at, counts of searches without results, errors and speed classes. Never the text of a note, a pin, or a search.
 //   No address, no device number, nothing that needs a permission. The service forgets the code 90 seconds after the last sign. Country, region and city are worked out by the network from the connection;
 //   the live view shows them (and a position rounded to about 11 km) only while the session is open, the totals only count them.
-//   Settings, Data has the statistics switch; sharing is opt-in.
-// No usage statistics are sent without an explicit opt-in.
+//   Settings, Data has the statistics switch. Sharing is ON by default: on the first visit, once the welcome dialog is gone, a one-time notice says that anonymous statistics are shared and that they can be turned off in Settings, Data.
+//   The notice has a "Do not share" button (switches the statistics off at once) and an OK button; it closes by itself after 15 seconds, and the statistics then stay on.
+// Nothing is sent before that notice has been shown, and nothing at all once the switch is off (osteo.profile.stats = '0').
 
 declare const __OSTEO_APP__: string | undefined;
 
 const STATS_URL = 'https://osteoatlas-stats.pwndatomic.workers.dev';
 // the version comes from app.config.json (set at build time), so a new version number never has to be typed here
 const VERSION = typeof __OSTEO_APP__ === 'string' && /^[0-9][0-9.]{0,9}$/.test(__OSTEO_APP__) ? __OSTEO_APP__ : '1.8.1';
-const K_STATS = 'osteo.profile.stats'; // explicit '1' = on; otherwise off
+const K_STATS = 'osteo.profile.stats'; // '1' = on, '0' = switched off (notice or Settings); empty = first visit (switched on when the notice is shown)
+const K_NOTICE = 'osteo.profile.notice'; // '1' = the information notice has been shown
+const NOTICE_MS = 15000; // the notice closes by itself after this time
 const K_GOAL = 'osteo.profile.goal';
 const K_FIRST = 'osteo.profile.first'; // time of the first visit (stays on this device, only a class is sent)
 const K_VISITS = 'osteo.profile.visits'; // number of visits (stays on this device, only a class is sent)
@@ -261,13 +264,16 @@ export function readOverview(): Overview {
 
 // ---------------------------------------------------------------- the one-time notice
 
+/** Says that anonymous statistics are shared and where to turn that off. "Do not share" switches them off at once, OK closes the notice, and it closes by itself after 15 seconds (the statistics then stay on). */
 function showNotice(): void {
-  if (read('osteo.owner') === '1' || read(K_STATS) !== null || document.querySelector('.osp-note')) return;
+  if (read('osteo.owner') === '1' || read(K_NOTICE) === '1' || document.querySelector('.osp-note')) return;
+  write(K_NOTICE, '1');
   if (!document.getElementById('osp-css')) {
     const s = document.createElement('style');
     s.id = 'osp-css';
     s.textContent = '.osp-note{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 16px);transform:translateX(-50%);z-index:2000;box-sizing:border-box;display:flex;flex-wrap:wrap;align-items:center;gap:var(--ui-gap, 8px);width:max-content;max-width:min(440px,calc(100vw - 24px));padding:10px 10px 10px 16px;border-radius:var(--ui-radius-lg, 12px);border:1px solid var(--line);background:var(--bg);color:var(--text);box-shadow:var(--vs-elev-2);font:inherit;text-align:left}'
       + '.osp-note span{flex:1 1 100%;min-width:0}'
+      + '.osp-note span+button{margin-left:auto}'
       + '.osp-note button{flex:none;align-self:center;min-width:56px;border:0;border-radius:var(--ui-radius-md, 8px);padding:10px 14px;font:inherit;line-height:1.2;cursor:pointer;background:var(--fill);color:var(--text)}';
     document.head.appendChild(s);
   }
@@ -275,19 +281,22 @@ function showNotice(): void {
   box.className = 'osp-note';
   box.setAttribute('role', 'status');
   const msg = document.createElement('span');
-  msg.textContent = T('Wil je gebruiksstatistieken delen? Dit is optioneel en kan altijd worden gewijzigd in Instellingen, Gegevens.', 'Share usage statistics? This is optional and can always be changed in Settings, Data.');
+  msg.textContent = T('Vesalio deelt anonieme gebruiksstatistieken om de app te verbeteren. Je kunt dit altijd uitzetten in Instellingen, Gegevens.', 'Vesalio shares anonymous usage statistics to improve the app. You can turn this off at any time in Settings, Data.');
+  const no = document.createElement('button');
+  no.type = 'button';
+  no.textContent = T('Niet delen', 'Do not share');
   const ok = document.createElement('button');
   ok.type = 'button';
-  ok.textContent = T('Delen', 'Share');
-  const no = document.createElement('button');
-  no.type = 'button'; no.textContent = T('Niet delen', 'Do not share');
-  ok.addEventListener('click', () => setStatsEnabled(true));
-  no.addEventListener('click', () => setStatsEnabled(false));
+  ok.textContent = 'OK';
+  const close = (): void => { window.clearTimeout(gone); box.remove(); };
+  const gone = window.setTimeout(() => box.remove(), NOTICE_MS);
+  no.addEventListener('click', () => { window.clearTimeout(gone); setStatsEnabled(false); });
+  ok.addEventListener('click', close);
   box.append(msg, no, ok);
   document.body.appendChild(box);
 }
 
-/** Shows the notice once the welcome dialog (language, theme, colour) is gone, at the latest after 30 seconds. */
+/** Runs once the welcome dialog (language, theme, colour) is gone, at the latest after 30 seconds. */
 function whenCalm(run: () => void): void {
   const t0 = Date.now();
   const tick = (): void => { if (!document.querySelector('.modal-backdrop') || Date.now() - t0 > 30000) run(); else window.setTimeout(tick, 1500); };
@@ -305,7 +314,8 @@ export function startProfile(): void {
   void import('./extras/v18').then((m) => m.startV18()).catch(() => undefined);
   const go = (): void => {
     if (statsEnabled()) startStats();
-    else if (read(K_STATS) === null) whenCalm(showNotice);
+    // first visit: switched on together with the notice, so nothing is sent before the notice is shown; a choice made in the notice or in Settings ('0') is never overridden
+    else if (read(K_STATS) === null && read('osteo.owner') !== '1') whenCalm(() => { write(K_STATS, '1'); startStats(); showNotice(); });
   };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go, { once: true });
   else go();
