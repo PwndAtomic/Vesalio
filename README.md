@@ -26,10 +26,21 @@ Vesalio is named after Andreas Vesalius, founder of modern anatomy.
 
 - 🧍 Full 3D body with layers: skeleton, joints, ligaments, muscles, vessels, nerves and organs
 - 🏷️ Latin and Dutch names (Latin only at the first start, Dutch and English optional)
-- 📝 Quiz, flashcards, atlas and course
+- 📝 Quiz, spaced-repetition flashcards for each structure, atlas, course, Study+ and exams
+- 🔎 Anatomy reference library with 2,519 human-linked Uberon terms, synonyms, FMA IDs and classifications
+- 🧠 Structure-specific cards for origin, insertion, function, innervation, blood supply, course and region when data exists
+- 📱 Adaptive phone and tablet panels, touch-friendly tools, adjustable sheets and selected-structure study shortcuts
+- 🗺️ Individual anatomy pages and regional study guides (English / Dutch)
 - 🔒 No account, no ads, progress stays on your device
 
 ---
+
+## Start learning
+
+- [Open the interactive 3D atlas](https://pwndatomic.github.io/Vesalio/app/)
+- [Study guides in English](https://pwndatomic.github.io/Vesalio/learn/) · [Nederlandse anatomiegids](https://pwndatomic.github.io/Vesalio/nl/anatomie/)
+- [Download center](https://pwndatomic.github.io/Vesalio/#downloads) · [Latest native release](https://github.com/PwndAtomic/Vesalio/releases/latest)
+- Select any structure and choose **Practise this structure** to open its flashcard deck. Filter cards by layer, region, name or knowledge field. Extra reference terms are searchable in the anatomy reference library; terms without a model match are explicitly marked as reference-only.
 
 ## 📥 Installation
 
@@ -147,6 +158,9 @@ Wait for the upstream Browser version workflow to publish the deployment helper 
 | [Z-Anatomy](https://www.z-anatomy.com/) (Lluis Vinent Juanico and contributors) | 3D models, Latin names | CC BY-SA 4.0 |
 | [BodyParts3D](https://lifesciencedb.jp/bp3d/) (DBCLS) | Bone, muscle, vessel and organ meshes inside Z-Anatomy | CC BY 4.0 (older files CC BY-SA 2.1 JP) |
 | Wikipedia | Short descriptions | CC BY-SA 3.0 |
+| [Wikidata](https://www.wikidata.org/wiki/Wikidata:Copyright) | Muscle, nerve and skeletal facts | CC0 |
+| [Uberon contributors](https://obophenotype.github.io/uberon/) | 2,519 human-linked anatomy terms, synonyms, FMA cross-references, is-a relations; filtered from [2026-11-05 release](https://github.com/obophenotype/uberon/releases/tag/v2026-11-05) | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
+| [NCI SEER Training Modules: Anatomy & Physiology](https://training.seer.cancer.gov/anatomy/) (NIH, National Cancer Institute) | Original bilingual function summaries with section-level citations; no graphic assets | [NCI reuse policy](https://www.cancer.gov/policies/copyright-reuse), text copyright-free unless otherwise noted |
 | [Anatomy Standard](https://www.anatomystandard.com/) (J. Šavlovskis, K. Raits) | Terms, pages, pictures | CC BY-NC 4.0 (**non-commercial**) |
 
 ### Taken from other projects
@@ -175,7 +189,7 @@ Details of the CT slices: [`public/ct/ATTRIBUTION.txt`](public/ct/ATTRIBUTION.tx
 - Any build containing the Z-Anatomy model must offer those model parts under **CC BY-SA 4.0**.
 - Anatomy Standard material may be used **for non-commercial purposes only**.
 - Two Z-Anatomy parts (kidney, inner ear) are reported by a third party as non-commercial; this is not verified.
-- The course and notes from the source projects have not been reviewed by a teacher or institution.
+- The course and notes from the source projects have not been reviewed by a teacher or institution. The new ontology matches are automatic and not reviewed; Uberon is cross-species. The National Cancer Institute (NCI) does not endorse this translation and no endorsement by NCI should be inferred.
 
 Full details: [`NOTICE.md`](NOTICE.md) · [`CREDITS.md`](CREDITS.md) · [`THIRD_PARTY_LICENSES.txt`](THIRD_PARTY_LICENSES.txt)
 
