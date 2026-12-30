@@ -1,0 +1,8 @@
+.vs-sublayers{display:grid;gap:5px;min-width:0;margin-block:8px;padding-block:8px;border-block-start:1px solid var(--line)}
+.vs-sublayers header{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.vs-sublayers .vs-sublayer{width:100%;min-width:0;display:grid;grid-template-columns:20px minmax(0,1fr) auto;gap:8px;text-align:start;align-items:center;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--fill,transparent);color:inherit;white-space:normal;overflow-wrap:anywhere}
+.vs-sublayers .vs-sublayer[aria-pressed=true]>span:first-child{color:var(--accent)}
+.vs-sublayers small{opacity:.75;font-size:12px}
+@media(pointer:coarse){.vs-sublayers button{min-height:44px}}
+
+.vs-sublayer-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px;align-items:stretch}.vs-sublayer-row>.chip{padding-inline:7px}

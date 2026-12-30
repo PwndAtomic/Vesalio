@@ -71,6 +71,18 @@
    "availability": "sourced-export",
    "unavailableReason": null,
    "modelFolder": "bodyparts3d-set"
+  },
+  {
+   "id": "skin",
+   "latin": "Cutis",
+   "dutch": "Huid",
+   "english": "Skin",
+   "order": 7,
+   "availability": "sourced-export",
+   "unavailableReason": null,
+   "dataFile": "skin.json",
+   "modelFile": "skin.glb",
+   "modelFolder": "bodyparts3d-set"
   }
  ]
 }

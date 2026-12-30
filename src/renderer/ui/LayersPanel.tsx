@@ -10,13 +10,14 @@ import type { ViewerEngine } from '../viewer/engine';
 import type { LayerState, PresetId, ViewerState } from '../viewer/state';
 import { EmptyState, Skeleton } from './States';
 import './layersPanel.css';
+import { AnatomySubLayers } from './AnatomySubLayers';
 import { MusclePeel } from './DissectionControls';
 
 const sideTag = (side: string): string => (side === 'dexter' ? ' (dext.)' : side === 'sinister' ? ' (sin.)' : '');
 
 /** The colour of each layer: the tissue colours of the 3D model (viewer/tissue.ts, scripts/ios-patch16.mjs). */
 const LAYER_COLORS: Record<string, string> = {
-  skeleton: '#c8ba9d', joints: '#9dbac6', ligaments: '#aba08a', muscles: '#b05b5c', vessels: '#c53644', nerves: '#c98508', organs: '#c97a70',
+  skeleton: '#c8ba9d', joints: '#9dbac6', ligaments: '#aba08a', muscles: '#b05b5c', vessels: '#c53644', nerves: '#c98508', organs: '#c97a70', skin: '#bd8d77',
 };
 
 function Eye({ on }: { on: boolean }) {
@@ -63,6 +64,7 @@ function LayerRow({ lang, boot, info, st, engine, vs, onChoose }: { lang: Lang; 
             <input type="range" min={0} max={1} step={0.01} value={st.opacity} disabled={!st.visible} aria-label={`${t(lang, 'opacity')}: ${info.latin}`}
               onChange={(e) => engine.setLayerOpacity(info.id, Number(e.target.value))} />
           </label>
+          <AnatomySubLayers info={info} lang={lang} engine={engine} vs={vs} />
           {info.id === 'muscles' && <MusclePeel lang={lang} boot={boot} vs={vs} engine={engine} />}
           {info.id === 'muscles' && info.structures.some(s => s.depthLevel !== undefined) && (
             <label className="depth">

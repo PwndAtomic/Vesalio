@@ -1,3 +1,4 @@
+import { anatomyGroup } from '../../shared/anatomyGroups';
 // The 3D viewer engine: scene, rendering, layers, regions, focus/camera, tools, labels, landmarks.
 // It owns all three.js objects and publishes plain state snapshots to the React UI.
 import * as THREE from 'three';
@@ -322,7 +323,7 @@ export class ViewerEngine {
   /** Loads every layer in the background behind a progress bar, so that switching layers on later is instant. Not in Eco quality (memory). */
   private async preloadAll(): Promise<void> {
     if (this.quality === 'eco' || this.disposed || this.boot.settings.preloadAll === false) return;
-    const ready = [...this.layers.values()].filter((l) => l.info.status === 'ready' && l.state.load !== 'unavailable');
+    const ready = [...this.layers.values()].filter((l) => l.info.status === 'ready' && l.state.load !== 'unavailable' && (l.info.id !== 'skin' || l.state.visible));
     const todo = ready.filter((l) => l.state.load !== 'loaded').sort((a, b) => Number(b.state.visible) - Number(a.state.visible));
     if (todo.length === 0) return;
     this.preload = { active: true, done: ready.length - todo.length, total: ready.length, label: '' };
@@ -990,6 +991,8 @@ export class ViewerEngine {
     if (!structure) return;
     this.traceIds = null; this.traceRequest++;
     this.hidden.delete(id);
+    const group = anatomyGroup(structure);
+    if (group) this.tools = {...this.tools, anatomyGroupsOff: (this.tools.anatomyGroupsOff ?? []).filter(k=>k!==structure.layer+':'+group)};
     if (this.isolatedIds && !this.isolatedIds.has(id)) this.isolatedIds = null;
     if (structure.layer === 'muscles') {
       const plane = musclePlane(structure);
@@ -1105,6 +1108,8 @@ export class ViewerEngine {
     if (!L || !L.state.visible) return 0;
     const s = e.structure;
     if (this.traceIds) return this.traceIds.has(e.id) ? 1 : 0;
+    const group = this.tools.anatomyGroupsOff?.length ? anatomyGroup(s) : undefined;
+    if (!this.quizMode && group && this.tools.anatomyGroupsOff?.includes(e.layer + ':' + group)) return 0;
     if (this.hidden.has(e.id)) return 0;
     if (this.isolatedIds && !this.isolatedIds.has(e.id)) return 0;
     if (this.tools.bodyPart && s.bodyPart !== this.tools.bodyPart && !this.selectionMembers.has(e.id)) return 0;
@@ -1221,6 +1226,7 @@ export class ViewerEngine {
       neurovascular: { skeleton: 0.35, nerves: 1, vessels: 1 },
       full: { skeleton: 1, joints: 1, ligaments: 1, muscles: 1, nerves: 1, vessels: 1, organs: 1 },
     };
+    this.tools = {...this.tools, anatomyGroupsOff: []};
     const p = plan[id];
     for (const L of this.layers.values()) {
       if (L.state.load === 'unavailable') continue;
@@ -1235,7 +1241,7 @@ export class ViewerEngine {
 
   hideStructure(id: string): void { this.hidden.add(id); if (this.selectionId === id) this.clearSelection(); this.recompute(); this.emit(); }
   isolateStructure(id: string | null): void { this.isolatedIds = id ? new Set([id]) : null; this.recompute(); this.emit(); }
-  showAll(): void { this.traceIds = null; this.traceRequest++; this.hidden.clear(); this.isolatedIds = null; this.recompute(); this.emit(); }
+  showAll(): void { this.tools = {...this.tools, anatomyGroupsOff: []}; this.traceIds = null; this.traceRequest++; this.hidden.clear(); this.isolatedIds = null; this.recompute(); this.emit(); }
 
   async showAnatomyPath(ids: string[]): Promise<number> {
     const token = ++this.traceRequest;
@@ -1636,7 +1642,7 @@ export class ViewerEngine {
       layers,
       focus: this.focus.kind === 'body' ? { kind: 'body' } : { kind: this.focus.kind, id: this.focus.id },
       camera: { pos: [p.x, p.y, p.z], target: [t.x, t.y, t.z] },
-      tools: { labels: this.tools.labels, landmarks: this.tools.landmarks, ambientOcclusion: this.tools.ambientOcclusion, difficulty: this.tools.difficulty },
+      tools: { anatomyGroupsOff: this.tools.anatomyGroupsOff ?? [], labels: this.tools.labels, landmarks: this.tools.landmarks, ambientOcclusion: this.tools.ambientOcclusion, difficulty: this.tools.difficulty },
     };
   }
 
@@ -1763,6 +1769,101 @@ export class ViewerEngine {
     for (let y = 0; y < size; y++) img.data.set(buf.subarray((size - 1 - y) * size * 4, (size - y) * size * 4), y * size * 4);
     ctx.putImageData(img, 0, 0);
     return canvas.toDataURL('image/png');
+  }
+
+  /** Study illustration using the existing anatomical geometry, independent of
+   * the user's camera, layer opacity, clipping, labels and selection. */
+  renderStudyCard(id: string, angle = 0, context = true, size = 320): string | null {
+    if (!this.ready || this.disposed || this.renderer.getContext().isContextLost()) return null;
+    const ids = new Set<string>();
+    const visit = (key: string) => {
+      if (ids.has(key)) return;
+      ids.add(key);
+      for (const child of this.index.structures.get(key)?.members ?? []) visit(child);
+    };
+    visit(id);
+    const chosen = [...ids].flatMap(key => { const e = this.entries.get(key); return e ? [e] : []; });
+    const scene = new THREE.Scene();
+    const selected = new THREE.MeshStandardMaterial({ color: 0xc8443b, roughness: 0.7, metalness: 0, side: THREE.DoubleSide });
+    const nearby = new THREE.MeshStandardMaterial({ color: 0xaaa39a, roughness: 0.85, transparent: true, opacity: 0.24, depthWrite: false });
+    const box = new THREE.Box3();
+    const meshBox = new THREE.Box3();
+    const bounds = (m: THREE.Mesh) => {
+      m.updateWorldMatrix(true, false);
+      if (!m.geometry.boundingBox) m.geometry.computeBoundingBox();
+      return m.geometry.boundingBox ? meshBox.copy(m.geometry.boundingBox).applyMatrix4(m.matrixWorld) : meshBox.makeEmpty();
+    };
+    const copy = (m: THREE.Mesh, mat: THREE.Material) => {
+      const o = new THREE.Mesh(m.geometry, mat);
+      o.matrixAutoUpdate = false;
+      o.matrix.copy(m.matrixWorld);
+      scene.add(o);
+    };
+    // Only the currently active level of detail should be copied.
+    const active = (m: THREE.Mesh, root: THREE.Object3D) => {
+      let obj: THREE.Object3D | null = m;
+      while (obj && obj !== root) {
+        if (obj.parent instanceof THREE.LOD && !obj.visible) return false;
+        obj = obj.parent;
+      }
+      return true;
+    };
+    for (const e of chosen) for (const m of e.meshes) if (active(m,e.root)) {
+      box.union(bounds(m));
+      copy(m,selected);
+    }
+    if (box.isEmpty()) { selected.dispose(); nearby.dispose(); return null; }
+    const sphere = box.getBoundingSphere(new THREE.Sphere());
+    const r = Math.max(sphere.radius, 0.0005);
+    const region = this.index.structures.get(id)?.region;
+    if (context) {
+      const candidates = [...this.entries.values()].filter(e=>!ids.has(e.id) && e.layer!=='skin' && (e.layer==='skeleton' || e.structure.region===region) && e.radius <= r*3 && e.baseCenter.distanceTo(sphere.center)<r*3+e.radius)
+        .sort((a,b)=>a.baseCenter.distanceToSquared(sphere.center)-b.baseCenter.distanceToSquared(sphere.center)).slice(0,24);
+      const margin = box.clone().expandByScalar(r*0.8);
+      let count=0;
+      for (const e of candidates) for(const m of e.meshes) {
+        if(count>=120 || !active(m,e.root) || !margin.intersectsBox(bounds(m))) continue;
+        copy(m,nearby); count++;
+      }
+    }
+    const h = r * 1.24;
+    const cam = new THREE.OrthographicCamera(-h,h,h,-h,Math.max(0.00001,r*0.02),r*30);
+    const a=angle*Math.PI/180;
+    cam.position.copy(sphere.center).addScaledVector(new THREE.Vector3(Math.sin(a),0.14,Math.cos(a)).normalize(),r*6);
+    cam.lookAt(sphere.center);
+    scene.add(new THREE.HemisphereLight(0xffffff,0x646270,2));
+    const key = new THREE.DirectionalLight(0xffffff,2.1);
+    key.position.copy(cam.position).add(new THREE.Vector3(-r,r,r));
+    scene.add(key);
+    const fill=new THREE.DirectionalLight(0xffffff,0.65);
+    fill.position.copy(sphere.center).add(new THREE.Vector3(r,r,-r));
+    scene.add(fill);
+    const rt=new THREE.WebGLRenderTarget(size,size);
+    rt.texture.colorSpace=THREE.SRGBColorSpace;
+    const prevTarget=this.renderer.getRenderTarget(), prevClip=this.renderer.clippingPlanes;
+    const prevClear=this.renderer.getClearColor(new THREE.Color()), prevAlpha=this.renderer.getClearAlpha();
+    const buf=new Uint8Array(size*size*4);
+    try {
+      this.renderer.clippingPlanes=[];
+      this.renderer.setRenderTarget(rt);
+      this.renderer.setClearColor(0x000000,0);
+      this.renderer.clear();
+      this.renderer.render(scene,cam);
+      this.renderer.readRenderTargetPixels(rt,0,0,size,size,buf);
+      const canvas=document.createElement('canvas');canvas.width=size;canvas.height=size;
+      const ctx=canvas.getContext('2d');if(!ctx)return null;
+      const pixels=ctx.createImageData(size,size);
+      for(let y=0;y<size;y++)pixels.data.set(buf.subarray((size-y-1)*size*4,(size-y)*size*4),y*size*4);
+      ctx.putImageData(pixels,0,0);
+      return canvas.toDataURL('image/png');
+    } catch { return null; }
+    finally {
+      this.renderer.setRenderTarget(prevTarget);
+      this.renderer.clippingPlanes=prevClip;
+      this.renderer.setClearColor(prevClear,prevAlpha);
+      rt.dispose(); selected.dispose(); nearby.dispose();
+      this.invalidate();
+    }
   }
 
   /** One view of a structure for the atlas: a clean picture plus the screen positions of its landmarks that can be seen from there. */

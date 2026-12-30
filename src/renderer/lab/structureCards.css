@@ -21,3 +21,18 @@
 .vs-structure-cards .grades button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:52px;padding:8px}
 .vs-structure-cards .quiz-body{min-width:0;overscroll-behavior:contain}
 @media(pointer:coarse){.vs-structure-cards .question-card{padding:12px;gap:10px}.vs-structure-cards .quiz-head{flex-wrap:wrap}.vs-structure-cards .question-card>.primary{min-height:48px;width:100%}}
+.vs-card-progress{display:block;width:100%;height:5px;accent-color:var(--accent);border:0;margin-block:8px 12px}
+.vs-card-illustration{aspect-ratio:1;max-height:300px;min-height:110px;width:100%;display:grid;place-items:center;overflow:hidden;border-radius:12px;background:#eeeae4;color:#302d2a}
+.vs-card-illustration img{width:100%;height:100%;object-fit:contain;display:block}
+.vs-card-illustration p{padding:10px;text-align:center}
+.vs-card-view-controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+.vs-card-view-controls button{min-width:0;padding:6px;white-space:normal}
+.vs-card-center{grid-column:1/-1}
+.vs-card-answer small{display:block;font-size:12px;font-weight:500;opacity:.7;margin-bottom:5px}
+.vs-structure-cards .grades button{position:relative;min-height:64px}
+.vs-structure-cards .grades kbd{position:absolute;top:3px;inset-inline-end:4px;font-size:10px;opacity:.65}
+.vs-structure-cards .grades .grade-again{border-color:#b54c4c}
+.vs-structure-cards .grades .grade-hard{border-color:#ab853d}
+.vs-structure-cards .grades .grade-good{border-color:#458f73}
+.vs-structure-cards .vs-card-skip{align-self:center}
+@media(pointer:coarse){.vs-structure-cards .grades kbd{display:none}.vs-card-illustration{max-height:min(260px,36svh)}}

@@ -1,6 +1,7 @@
+import { anatomyGroups } from './anatomyGroups';
 // Pure model of the saved view session (active layers, opacities, last region, camera, panel sizes).
 
-export const LAYER_IDS = ['skeleton', 'joints', 'ligaments', 'muscles', 'nerves', 'vessels', 'organs', 'insertions', 'bodyregions', 'reference'] as const;
+export const LAYER_IDS = ['skeleton', 'joints', 'ligaments', 'muscles', 'nerves', 'vessels', 'organs', 'skin', 'insertions', 'bodyregions', 'reference'] as const;
 export type LeftTab = 'layers' | 'regions' | 'mylist';
 
 export interface Session {
@@ -9,7 +10,7 @@ export interface Session {
   focus: { kind: 'body' | 'division' | 'region' | 'structure'; id?: string };
   camera: { pos: [number, number, number]; target: [number, number, number] } | null;
   panels: { left: number; info: number; infoOpen: boolean; toolsOpen: boolean; leftTab: LeftTab };
-  tools: { labels: boolean; landmarks: boolean; ambientOcclusion: boolean; difficulty: 'beginner' | 'intermediate' | 'expert' };
+  tools: { anatomyGroupsOff?: string[]; labels: boolean; landmarks: boolean; ambientOcclusion: boolean; difficulty: 'beginner' | 'intermediate' | 'expert' };
 }
 
 export const defaultSession = (): Session => ({
@@ -53,6 +54,10 @@ export function sanitizeSession(raw: unknown): Session | null {
   }
   const t = r.tools as Record<string, unknown> | undefined;
   if (t && typeof t === 'object') {
+    if (Array.isArray(t.anatomyGroupsOff)) {
+      const valid = new Set(anatomyGroups.flatMap(g=>g.layers.map(l=>l+':'+g.id)));
+      out.tools.anatomyGroupsOff = [...new Set(t.anatomyGroupsOff.filter((x): x is string=>typeof x==='string' && valid.has(x)))];
+    }
     out.tools.labels = t.labels !== false;
     out.tools.landmarks = t.landmarks !== false;
     out.tools.ambientOcclusion = t.ambientOcclusion !== false;

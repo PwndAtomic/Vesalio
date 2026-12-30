@@ -4,6 +4,8 @@ import type { Structure, LocalizedText } from '../../shared/types';
 export interface StudyFact { names: string[]; topic: string; url: string; title: string; answer: LocalizedText }
 const root = 'https://training.seer.cancer.gov/anatomy/';
 const sections = {
+ skeletal: ['skeletal/review.html','Review: Introduction to the Skeletal System'],
+ lymph: ['lymphatic/components/nodes.html','Lymph Nodes'],
  heart: ['cardiovascular/heart/structure.html','Structure of the Heart'],
  vessels: ['cardiovascular/review.html','Review: Introduction to the Cardiovascular System'],
  urinary: ['urinary/review.html','Review: Introduction to the Urinary System'],
@@ -15,6 +17,10 @@ const sections = {
 type Section = keyof typeof sections;
 const f = (names: string, section: Section, nl: string, en: string): StudyFact => ({names:names.split('|'),topic:'function',url:root+sections[section][0],title:sections[section][1],answer:{nl,en}});
 export const studyFacts: StudyFact[] = [
+ {names:['cutis','skin','huid'],topic:'function',url:'https://training.seer.cancer.gov/melanoma/anatomy/',title:'Anatomy of the Skin',answer:{nl:'Vormt een beschermende barrière, helpt de lichaamstemperatuur regelen en neemt gevoelsprikkels waar.',en:'Provides a protective barrier, helps control body temperature and detects sensory stimuli.'}},
+ f('skeleton|systema skeletale|skelet','skeletal','Ondersteunt en beschermt het lichaam; botten dragen bij aan beweging, mineraalopslag en de vorming van bloedcellen.','Supports and protects the body; bones contribute to movement, mineral storage and blood cell formation.'),
+ f('nodus lymphaticus|lymph node|lymfeklier','lymph','Filtert lymfe voordat die terugkeert naar het bloed en bevat immuuncellen.','Filters lymph before its return to the bloodstream and contains immune cells.'),
+
  f('cor|heart','heart','Het hart pompt bloed door de longcirculatie en de lichaamscirculatie.','The heart drives both pulmonary and systemic blood flow.'),
  f('atrium dextrum|right atrium','heart','Ontvangt veneus bloed uit de lichaamscirculatie en geeft het door aan de rechterventrikel.','Receives systemic venous blood and passes it into the right ventricle.'),
  f('atrium sinistrum|left atrium','heart','Ontvangt bloed uit de longvenen en geeft het door aan de linkerventrikel.','Receives blood from the pulmonary veins and passes it into the left ventricle.'),

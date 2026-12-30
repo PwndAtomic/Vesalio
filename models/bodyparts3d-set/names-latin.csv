@@ -1507,7 +1507,7 @@ FJ2806;muscles;right vocalis;Musculus vocalis.r;yes
 FJ2807;joints;thyro-epiglottic ligament;Ligamentum thyreoepiglotticum;yes
 FJ2808;joints;thyroid cartilage;Cartilago thyreoidea;yes
 FJ2809;muscles;transverse arytenoid;Musculus arytenoideus transversus;yes
-FJ2810;organs;skin;Cutis;yes
+FJ2810;skin;skin;Cutis;yes
 FJ2811;organs;external ear;Auris externa;yes
 FJ2812;organs;eyebrow;Supercilium;yes
 FJ2813;organs;hair of head;Hair of head;no

@@ -22,6 +22,7 @@ export interface LayerState {
 }
 
 export interface ToolState {
+  anatomyGroupsOff?: string[];
   xray: boolean;
   transparency: number;          // 0 = opaque, 1 = fully transparent
   explodePlaying: boolean;
@@ -79,7 +80,7 @@ export interface ViewerState {
 }
 
 export const DEFAULT_TOOLS: ToolState = {
-  xray: false, transparency: 0, explodePlaying: false, detailMode: 'auto', musclePeel: 0, hideUnclassifiedMuscles: false, clipScope: 'body', explode: 0, clipEnabled: false, clipAxis: 'x', clipPosition: 0, clipFlip: false,
+  anatomyGroupsOff: [], xray: false, transparency: 0, explodePlaying: false, detailMode: 'auto', musclePeel: 0, hideUnclassifiedMuscles: false, clipScope: 'body', explode: 0, clipEnabled: false, clipAxis: 'x', clipPosition: 0, clipFlip: false,
   labels: true, labelLayers: {}, labelCategoriesOff: [], difficulty: 'expert', difficultyHidesModel: false,
   muscleDepth: 99, fascia: false, landmarks: true, ambientOcclusion: false, bodyPart: null, autoZoom: true, exposure: 1, fov: 32, autoRotate: false, wireframe: false, shadows: false,
 };

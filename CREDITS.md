@@ -19,8 +19,8 @@ Generated from CREDITS.json by scripts/generate-legal.mjs. Do not edit by hand.
 - Author: The Database Center for Life Science (DBCLS)
 - License: CC BY-SA 2.1 Japan (https://creativecommons.org/licenses/by-sa/2.1/jp/)
 - Source: https://lifesciencedb.jp/bp3d/
-- Used for: Most bone, muscle, vessel and organ meshes inside Z-Anatomy
-- Status: Z-Anatomy is built on BodyParts3D. The publisher now lists BodyParts3D as CC BY 4.0; older files carry CC BY-SA 2.1 Japan; the stricter credit is kept.
+- Used for: Meshes inside Z-Anatomy and the separate BodyParts3D model set, including skin and study-card renders
+- Status: Z-Anatomy is built on BodyParts3D. The standalone BodyParts3D 4.0 export also separates skin mesh FJ2810 (Cutis) into its own GLB. Changes: OBJ-to-GLB conversion, rescaling to metres, model alignment and compression. The publisher lists CC BY 4.0 at https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html; older files carry CC BY-SA 2.1 Japan; the stricter credit is kept.
 
 ### Wikipedia (definitions stored in the Z-Anatomy file)
 - Attribution: Wikipedia - CC-BY-SA 3.0

@@ -2,9 +2,10 @@
 // A row is: a neutral eye (press it to show or hide the layer; crossed out when hidden), a small dot in the tissue colour, and the name. Pressing the NAME selects the row: it opens the opacity slider
 // (and for the muscles the depth slider) under it; pressing it on a hidden layer shows the layer first. Nothing else is visible until a row is open.
 // Main layers, always visible: Skeleton, Muscles, Ligaments, Vessels, Nerves, Organs. Behind "More" (closed): the quick views (skeleton, muscles, nerves and vessels, everything) and the other layers.
-// Arteries and veins are one layer (Vessels) in the data of the viewer; showing them separately needs the viewer engine to hide them by kind, which is not built.
+// Anatomical sublayers share the loaded meshes; individual groups can be hidden.
 // onChoose is called after a real choice (a row or a quick view); the picker leaves it to the caller (it stays open).
 import { useState } from 'react';
+import { AnatomySubLayers } from './AnatomySubLayers';
 import { MusclePeel } from './DissectionControls';
 import type { Bootstrap, LayerInfo } from '../../shared/types';
 import { t, type Key, type Lang } from '../i18n';
@@ -15,7 +16,7 @@ import { KitIcon } from './kit/Icon';
 const PRESETS: [PresetId, Key][] = [['skeleton', 'presetSkeleton'], ['muscles', 'presetMuscles'], ['neurovascular', 'presetNeuro'], ['full', 'presetFull']];
 const MAIN = ['skeleton', 'muscles', 'ligaments', 'vessels', 'nerves', 'organs'];
 const SHORT: Record<string, [string, string]> = {
-  skeleton: ['Skelet', 'Skeleton'], muscles: ['Spieren', 'Muscles'], ligaments: ['Banden', 'Ligaments'], vessels: ['Vaten', 'Vessels'], nerves: ['Zenuwen', 'Nerves'], organs: ['Organen', 'Organs'],
+  skeleton: ['Skelet', 'Skeleton'], muscles: ['Spieren', 'Muscles'], ligaments: ['Banden', 'Ligaments'], vessels: ['Vaten', 'Vessels'], nerves: ['Zenuwen', 'Nerves'], organs: ['Organen', 'Organs'], skin: ['Huid', 'Skin'],
 };
 
 interface Row { info: LayerInfo; st: LayerState }
@@ -45,6 +46,7 @@ function PickRow({ boot, lang, row, engine, vs, open, onOpen, onChoose }: RowPro
       {expanded && (
         <div className="vs-pick-extra">
           <input type="range" min={0} max={1} step={0.01} value={st.opacity} aria-label={opacityLabel} onChange={(e) => engine.setLayerOpacity(info.id, Number(e.target.value))} />
+          <AnatomySubLayers info={info} lang={lang} engine={engine} vs={vs} />
           {info.id === 'muscles' && <MusclePeel lang={lang} boot={boot} vs={vs} engine={engine} />}
           {info.id === 'muscles' && info.structures.some(s => s.depthLevel !== undefined) && (
             <label>

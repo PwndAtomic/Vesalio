@@ -7,6 +7,9 @@
 - Credit lines: "Z-Anatomy - The libre 3D atlas of anatomy, CC BY-SA 4.0"; "BodyParts3D, (c) The Database Center for Life Science licensed under CC Attribution-Share Alike 2.1 Japan"; "Wikipedia - CC-BY-SA 3.0".
 - Possible non-commercial parts: kidney (CC BY-NC) and inner ear (CC BY-NC-SA), reported by a third party, not verified.
 
+## BodyParts3D standalone set
+The alternate set is exported from the existing BodyParts3D 4.0 OBJ archive. The skin mesh FJ2810 (Cutis) is exported separately to `skin.glb`; the original structure ID is retained. The export converts dimensions to metres, normalises the model to the common body coordinates, and converts/compresses meshes into GLB. The [DBCLS licence page](https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html) lists CC BY 4.0; retain the older CC BY-SA 2.1 Japan attribution and conditions where applicable. These meshes are not new clinical scans. Visual flashcards render the selected mesh in red with optional nearby existing geometry.
+
 ## Not used
 open-anatomy-3d (CC BY 4.0) and Ecorche were used in earlier versions and are not part of this one.
 

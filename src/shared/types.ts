@@ -6,7 +6,7 @@ import type { QuizData } from './quizModel';
 
 export type Side = 'dexter' | 'sinister' | 'midline';
 export type Difficulty = 'beginner' | 'intermediate' | 'expert';
-export type LayerId = 'skeleton' | 'joints' | 'ligaments' | 'muscles' | 'nerves' | 'vessels' | 'organs' | 'insertions' | 'bodyregions' | 'reference';
+export type LayerId = 'skeleton' | 'joints' | 'ligaments' | 'muscles' | 'nerves' | 'vessels' | 'organs' | 'skin' | 'insertions' | 'bodyregions' | 'reference';
 export type LayerStatus = 'ready' | 'models-missing' | 'not-available';
 
 export interface LocalizedText { nl: string; en: string }

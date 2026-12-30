@@ -65,6 +65,7 @@ function tissueColorBase(layer: LayerId, s: Structure): number | null {
       if (/lymph|ductus thoracicus|thoracic duct|trunc(us)? lymph/i.test(text)) return 0xcfe08a;
       if (/arteri|aorta|truncus (coeliac|brachiocephal|pulmonal)|trunk/i.test(text)) return 0xe5442f;
       return 0x3b5bb8;
+    case 'skin': return 0xbd8d77;
     case 'organs': return pick(ORGANS, text) ?? 0xc97a70;
     default: return null;
   }
