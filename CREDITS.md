@@ -136,3 +136,11 @@ Generated from CREDITS.json by scripts/generate-legal.mjs. Do not edit by hand.
 - Used for: Latin names in data/*.json
 - Status: UNVERIFIED against the official file; see UNVERIFIED.md.
 
+### Human Reference Atlas – female reference organ set v1.10
+- Attribution: Browne, Kristen; Schlehlein, Heidi. 3D Reference Organ Set for Female, v1.10. HuBMAP (2026). DOI 10.48539/HBM637.DWBM.744. CC BY 4.0.
+- Author: Kristen Browne and Heidi Schlehlein / HuBMAP
+- License: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)
+- Source: https://humanatlas.io/3d-reference-library
+- Used for: Atlas Lab reference anatomy and optional WebXR preview
+- Status: On-demand original GLB from the HRA CDN. Display only: fitted camera and lighting, no edits to source geometry. Separate from Z-Anatomy.
+

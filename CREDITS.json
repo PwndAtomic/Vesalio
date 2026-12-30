@@ -211,6 +211,19 @@
       "bundled": true,
       "status": "Original short Dutch and English educational summaries of organ function, with links to the relevant modules. No illustrations, logos or third-party assets copied. Not clinically reviewed.",
       "usedFor": "Function cards and structure information"
+    },
+    {
+      "id": "hra-female-reference",
+      "kind": "model",
+      "name": "Human Reference Atlas – female reference organ set v1.10",
+      "author": "Kristen Browne and Heidi Schlehlein / HuBMAP",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "sourceUrl": "https://humanatlas.io/3d-reference-library",
+      "attribution": "Browne, Kristen; Schlehlein, Heidi. 3D Reference Organ Set for Female, v1.10. HuBMAP (2026). DOI 10.48539/HBM637.DWBM.744. CC BY 4.0.",
+      "bundled": false,
+      "status": "On-demand original GLB from the HRA CDN. Display only: fitted camera and lighting, no edits to source geometry. Separate from Z-Anatomy.",
+      "usedFor": "Atlas Lab reference anatomy and optional WebXR preview"
     }
   ]
 }

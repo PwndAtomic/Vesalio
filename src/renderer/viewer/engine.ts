@@ -733,6 +733,33 @@ export class ViewerEngine {
     else this.flyTo(pos, center);
   }
 
+  /** Independent, disposable snapshot of selected anatomical meshes. No changes to the main scene or its materials. */
+  cloneStudyMeshes(ids: string[]): THREE.Group {
+    const group = new THREE.Group();
+    const seen = new Set<THREE.Mesh>();
+    for (const id of ids) {
+      const entry = this.entries.get(id);
+      if (!entry) continue;
+      const part = new THREE.Group();
+      part.name = entry.structure.latin;
+      part.userData = { structureId: id, latin: entry.structure.latin, layer: entry.layer };
+      for (const mesh of entry.meshes) {
+        if (seen.has(mesh) || !mesh.geometry) continue;
+        seen.add(mesh);
+        mesh.updateWorldMatrix(true, false);
+        const geometry = mesh.geometry.clone();
+        geometry.applyMatrix4(mesh.matrixWorld);
+        const source = Array.isArray(mesh.material) ? mesh.material[0] : mesh.material;
+        const color = ('color' in source && source.color instanceof THREE.Color) ? source.color.clone() : new THREE.Color(0xd8d0bc);
+        const copy = new THREE.Mesh(geometry, new THREE.MeshStandardMaterial({ color, roughness: .8, metalness: 0, side: THREE.DoubleSide }));
+        copy.name = mesh.name;
+        part.add(copy);
+      }
+      if (part.children.length) group.add(part);
+    }
+    return group;
+  }
+
   frameStructures(ids: string[], snap = false): boolean {
     const box = ids.length ? new THREE.Box3() : this.bodyBox();
     for (const id of ids) {

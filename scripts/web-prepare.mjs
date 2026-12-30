@@ -44,6 +44,14 @@ try {
   process.stdout.write(r.stdout ?? ''); process.stderr.write(r.stderr ?? '');
   if (r.status !== 0) fail('vite build failed', clean((r.stdout ?? '') + '\n' + (r.stderr ?? '')).trim().split('\n').slice(-25).join('\n'));
 
+  // Allow the opt-in HRA reference in the built app, after all existing CSP patches.
+  const appHtml = path.join(OUT, 'index.html');
+  if (fs.existsSync(appHtml)) {
+    const html = fs.readFileSync(appHtml, 'utf8');
+    fs.writeFileSync(appHtml, html.replace(/connect-src[^;]*;/, (directive) =>
+      directive.includes('https://cdn.humanatlas.io') ? directive : directive.slice(0, -1) + ' https://cdn.humanatlas.io;'));
+  }
+
   // the BodyParts3D models were just made as plain meshes: compress them before they are copied and fingerprinted (a failure keeps the plain file)
   if (fs.existsSync('scripts/compress-bp3d.mjs')) {
     const c = spawnSync(process.execPath, ['scripts/compress-bp3d.mjs', 'models/bodyparts3d-set'], { stdio: 'inherit' });
