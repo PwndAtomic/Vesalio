@@ -11,7 +11,7 @@ import '../visual.css';
 import './phoneFix.css';
 import './phoneFix';
 
-const SELECTORS = ['.sidebar', '.left-panel', '.tools-wrap', '.info-wrap', '.info-panel', '.web-layers-fab', '#web-layers-dock.is-open'];
+const SELECTORS = ['.sidebar', '.left-panel', '.tools-wrap', '.info-wrap', '.info-panel', '#web-layers-dock.is-open'];
 const BAR = '.web-right .web-card[aria-label="Weergave"], .web-right .web-card[aria-label="Display"]';
 const BAND = 70, GAP = 8, MIN_FREE = 300, READY_MS = 800;
 
@@ -33,7 +33,11 @@ export function startToolbarPlace(): void {
         else r = Math.max(r, iw - rect.left + GAP);
       });
     }
-    if (iw - l - r < MIN_FREE) { l = 0; r = 0; }
+    if (iw - l - r < MIN_FREE) {
+      const dock = document.querySelector('#web-layers-dock.is-open')?.getBoundingClientRect();
+      if (dock && dock.width > 0) { l = Math.round(dock.right + GAP); r = 0; }
+      else { l = 0; r = 0; }
+    }
     const sl = Math.round(l) + 'px', sr = Math.round(r) + 'px';
     if (sl !== lastL) { root.style.setProperty('--vs-tb-l', sl); lastL = sl; }
     if (sr !== lastR) { root.style.setProperty('--vs-tb-r', sr); lastR = sr; }

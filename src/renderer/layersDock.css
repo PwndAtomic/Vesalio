@@ -1,75 +1,95 @@
-/* The layer picker (ui/LayersDock.tsx and LayersPicker.tsx): a round button at the bottom left and a small panel that opens horizontally out of it, to the right, level with the bottom of the button.
-   Simple rows with a visibility icon. The place of the panel is written by the script (inline), so that it overlaps nothing. Tokens (--vs-*) with the old values as fallback. */
+/* Desktop workspace: a shared alignment grid, a rail entry for layers, and a dock that never sits on top of the canvas. */
+html .app:not(.phone) {
+  --vs-work-edge:16px;
+  --vs-work-gap:12px;
+  --vs-work-rail:48px;
+  --vs-layer-start:calc(var(--vs-work-edge) + var(--vs-work-rail) + var(--vs-work-gap));
+  --vs-layer-width:clamp(264px,26vw,344px);
+  --vs-layer-stage:calc(var(--vs-layer-start) + var(--vs-layer-width) + var(--vs-work-gap));
+}
+html body .app:not(.phone) .web-rail {
+  left:var(--vs-work-edge)!important;top:var(--vs-work-edge)!important;
+  width:var(--vs-work-rail)!important;box-sizing:border-box;align-items:center;
+  padding:4px!important;gap:3px!important;margin:0!important;
+}
+html body .app:not(.phone) .web-rail > button,
+html body .app:not(.phone) .web-rail > .web-fly-wrap > button {
+  width:38px!important;height:38px!important;min-width:0!important;min-height:0;
+  display:grid;place-items:center;flex:none;margin:0!important;padding:0!important;
+}
+html body .app:not(.phone) .web-rail > .web-fly-wrap{width:38px}
+html body .app:not(.phone):has(.web-rail) .navbar,
+html body .app:not(.phone):has(.web-rail) .body:has(.sidebar) .navbar {
+  top:var(--vs-work-edge)!important;left:var(--vs-layer-start)!important;
+  min-height:48px;height:48px;box-sizing:border-box;
+}
+html body .app:not(.phone) .web-right {top:var(--vs-work-edge)!important;right:var(--vs-work-edge)!important;bottom:var(--vs-work-edge)!important;padding:0!important;gap:8px}
+html body .app:not(.phone):has(.web-rail) .sidebar:not(:has(.quiz-panel)),
+html body .app:not(.phone):has(.web-rail) .tools-wrap {left:var(--vs-layer-start)!important;top:calc(var(--vs-work-edge) + 48px + var(--vs-work-gap))!important}
+.web-rail .web-layers-fab.on{color:var(--accent)}
+.web-layers-dock {
+  position:fixed!important;z-index:8;display:flex;flex-direction:column;box-sizing:border-box;
+  top:var(--vs-work-edge)!important;bottom:var(--vs-work-edge)!important;left:var(--vs-layer-start)!important;right:auto!important;
+  width:var(--vs-layer-width)!important;max-height:none!important;height:auto!important;min-width:0;
+  overflow:hidden;padding:0!important;border:1px solid var(--line);border-radius:var(--vs-radius-md,8px);
+  background:var(--bg);color:var(--text);isolation:isolate;
+}
+html .app:not(.phone):has(#web-layers-dock.is-open) .stage {
+  left:var(--vs-layer-stage)!important;min-width:0;
+}
+html body:not(.qz-open):not(.crs-open) .app:not(.phone):has(#web-layers-dock.is-open) .navbar {
+  left:var(--vs-work-gap)!important;width:min(330px,calc(100% - 104px))!important;
+}
+html .app:not(.phone):has(#web-layers-dock.is-open) .loading-bar {left:var(--vs-work-gap)!important;min-width:0;max-width:calc(100% - 24px)}
+html .app:not(.phone):has(#web-layers-dock.is-open) .sidebar:not(:has(.quiz-panel)),
+html .app:not(.phone):has(#web-layers-dock.is-open) .tools-wrap {display:none!important}
+html .app:not(.phone):has(#web-layers-dock.is-open) .web-rail {opacity:1!important;pointer-events:auto!important}
+html .app:not(.phone):has(#web-layers-dock.is-open) .web-layers-fab {opacity:1!important;pointer-events:auto!important}
+html.ex-clean .app:not(.phone):has(#web-layers-dock.is-open) .stage,
+body.qz-open .app:not(.phone):has(#web-layers-dock.is-open) .stage,
+body.crs-open .app:not(.phone):has(#web-layers-dock.is-open) .stage {left:0!important}
+html.ex-clean .web-layers-dock,body.qz-open .web-layers-dock,body.crs-open .web-layers-dock,
+.app.phone .web-layers-dock {display:none!important}
+.vs-layer-dock-header {display:flex;align-items:center;gap:8px;min-height:47px;padding:0 12px 0 12px;border-bottom:1px solid var(--line);flex:none}
+.vs-layer-dock-header > svg{color:var(--muted);flex:none}
+.vs-layer-dock-header h2{flex:1;font-size:16px;font-weight:650;margin:0;color:var(--text)}
+.vs-layer-close{width:30px;height:30px;display:grid;place-items:center;border:0;border-radius:8px;color:var(--muted);background:transparent;cursor:pointer;padding:0}
+.vs-layer-close:hover{background:var(--hover);color:var(--text)}
+html body .app:not(.phone) .web-layers-dock .web-layers-body{flex:1 1 auto!important;min-height:0!important;min-width:0;overflow-y:auto!important;overflow-x:hidden!important;overscroll-behavior:contain;padding:12px!important;box-sizing:border-box;scrollbar-width:thin}
+.vs-layer-overview,.vs-layer-detail{display:flex;flex-direction:column;gap:8px;min-width:0}
+.vs-layer-summary,.vs-layer-detail-actions{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:12px;color:var(--muted)}
+.vs-layer-action,.vs-layer-back{border:1px solid var(--line);border-radius:8px;min-height:30px;padding:4px 8px;font:inherit;font-size:12px;background:transparent;color:var(--text);cursor:pointer}
+.vs-layer-action[aria-pressed=true]{color:var(--accent);border-color:var(--accent)}
+.vs-layer-action:hover,.vs-layer-back:hover{background:var(--hover)}
+.vs-layer-search{width:100%;min-width:0;box-sizing:border-box;min-height:36px;border:1px solid var(--line);border-radius:8px;padding:8px 12px;background:var(--fill,transparent);color:var(--text);font:inherit;font-size:13px}
+.vs-layer-section-title{font-size:12px;font-weight:650;color:var(--muted);margin:8px 0 0;letter-spacing:0;text-transform:none}
+.vs-pick-presets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;padding:0}
+.vs-pick-presets button{min-width:0;min-height:34px;padding:4px 8px;font:inherit;font-size:12px;line-height:1.2;background:var(--hover);border:1px solid var(--line);border-radius:8px;color:var(--text);cursor:pointer;white-space:normal;word-break:normal;overflow-wrap:normal}
+.vs-pick-presets button:hover{border-color:var(--accent)}
+.vs-pick-list{list-style:none;padding:0;margin:0;display:grid;gap:2px;min-width:0}
+.vs-pick-main{display:flex;align-items:center;gap:2px;min-width:0;border-bottom:1px solid color-mix(in srgb,var(--line) 55%,transparent)}
+.web-layers-dock .vs-pick-eye{width:34px;min-width:34px;min-height:38px;flex:none}
+.web-layers-dock .vs-pick-name{min-width:0;min-height:38px;padding:4px 4px 4px 3px;gap:8px;text-align:left}
+.web-layers-dock .vs-pick-name > span{flex:1;min-width:0;white-space:normal;overflow-wrap:normal;word-break:normal;line-height:1.25}
+.web-layers-dock .vs-pick-name > svg{flex:none;transform:rotate(-90deg);color:var(--muted)}
+.vs-layer-empty,.vs-layer-count{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.vs-layer-back{align-self:flex-start;display:flex;align-items:center;gap:4px;color:var(--muted)}
+.vs-layer-back svg{transform:rotate(90deg)}
+.vs-layer-detail-title{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.vs-layer-detail-title h3{margin:0;min-width:0;font-size:18px;line-height:1.25}
+.vs-layer-opacity{display:flex;flex-direction:column;gap:8px;font-size:12px;color:var(--muted);margin-top:4px}
+.vs-layer-opacity span{display:flex;justify-content:space-between}
+.vs-layer-opacity output{color:var(--text);font-variant-numeric:tabular-nums}
+.vs-layer-opacity input{width:100%;min-width:0;margin:0;box-sizing:border-box}
+@media(max-width:900px){html .app:not(.phone){--vs-work-edge:12px;--vs-work-gap:8px;--vs-layer-width:min(38vw,290px)}}
+@media(max-height:650px){html body .app:not(.phone) .web-rail{gap:1px!important;padding:3px!important}html body .app:not(.phone) .web-rail > button,html body .app:not(.phone) .web-rail > .web-fly-wrap > button{height:clamp(26px,5.6vh,36px)!important}}
+@media(pointer:coarse){.web-layers-dock .vs-pick-eye{width:44px;min-width:44px}.web-layers-dock .vs-pick-name,.web-layers-dock .vs-pick-eye,.vs-layer-close,.vs-layer-action,.vs-layer-back,.vs-layer-search,.vs-pick-presets button{min-height:44px}}
+/* Keep the legacy/native Layers tab; the web rail is the single entry in desktop browser mode. */
+html.vs-layers-docked #tab-layers{display:none}
+html.vs-layers-docked #tabpanel-layers > *{display:none!important}
+html.vs-layers-docked:lang(nl) #tabpanel-layers::before{content:"Kies lagen via de lagenknop links.";display:block;padding:16px;color:var(--muted)}
+html.vs-layers-docked:lang(en) #tabpanel-layers::before{content:"Choose layers using the layers button on the left.";display:block;padding:16px;color:var(--muted)}
 
-/* the button: fixed at the bottom left, whatever other rules (the class glass, the rail) say about position */
-html .web-layers-fab { position: fixed !important; left: 20px !important; bottom: 16px !important; top: auto !important; right: auto !important; margin: 0 !important; z-index: 7; width: 44px; height: 44px; display: grid; place-items: center; padding: 0; border-radius: var(--vs-radius-lg, 10px); border: 1px solid var(--line, rgba(127, 127, 127, .3)); color: var(--text, #fff); cursor: pointer;
-  transition: background-color var(--vs-dur-fast, 150ms), color var(--vs-dur-fast, 150ms); }
-.web-layers-fab:hover { background: color-mix(in srgb, var(--text, #fff) 10%, var(--glass, rgba(30, 34, 40, .7))); }
-.web-layers-fab.on { background: var(--accent, #59d2e0); border-color: transparent; color: var(--on-accent, #fff); }
-.web-layers-fab:focus-visible { outline: 2px solid var(--accent, #59d2e0); outline-offset: 2px; }
-/* not while a quiz or a course tab has the screen to itself, or in the clean view */
-body.qz-open .web-layers-fab, body.crs-open .web-layers-fab, html.ex-clean .web-layers-fab { display: none !important; }
-
-/* ONE layers button: the Layers button of the rail is hidden, because the round button at the bottom left does the same. Only when the window is so low that the round button would sit on the rail
-   (the script then puts the class vs-fab-off on <html>) the rail button is there again. */
-html:not(.vs-fab-off) .web-rail button[aria-label="Lagen"], html:not(.vs-fab-off) .web-rail button[aria-label="Layers"] { display: none !important; }
-
-/* the panel: it opens sideways out of the button (a clip that widens, plus a short slide and fade); the clip leaves room around it so the shadow is not cut off */
-.web-layers-dock { position: fixed; z-index: 7; display: flex; flex-direction: column; box-sizing: border-box; overflow: hidden; padding: 4px; border-radius: var(--vs-radius-xl, 12px);
-  clip-path: inset(0 100% 0 0); opacity: 0; transform: translateX(-8px); pointer-events: none;
-  transition: clip-path var(--vs-dur-base, 200ms) cubic-bezier(.2, .8, .2, 1), opacity var(--vs-dur-fast, 150ms) ease, transform var(--vs-dur-base, 200ms) cubic-bezier(.2, .8, .2, 1), left var(--vs-dur-fast, 150ms) ease; }
-.web-layers-dock.is-open { clip-path: inset(-24px -40px -24px 0); opacity: 1; transform: none; pointer-events: auto; }
-.web-layers-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; }
-body.qz-open .web-layers-dock, body.crs-open .web-layers-dock, html.ex-clean .web-layers-dock { display: none !important; }
-
-/* rows: a visibility icon in the tissue colour and a name */
-.vs-pick-list { list-style: none; margin: 0; padding: 0; }
-.vs-pick-main { display: flex; align-items: center; }
-.vs-pick-toggle { --lc: var(--text, #fff); flex: 1 1 auto; min-width: 0; display: flex; align-items: center; gap: 12px; min-height: 32px; padding: 0 8px; border: 0; border-radius: var(--vs-radius-sm, 6px); background: transparent; color: var(--text, #fff); font: inherit; font-size: 13px; text-align: left; cursor: pointer; }
-.vs-pick-toggle > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.vs-pick-toggle > svg { flex: none; color: var(--lc); }
-.vs-pick-toggle:hover:not(:disabled) { background: color-mix(in srgb, var(--text, #fff) 8%, transparent); }
-.vs-pick-toggle[aria-pressed="false"] { color: var(--muted, #999); }
-.vs-pick-toggle[aria-pressed="false"] > svg { color: var(--muted, #999); }
-.vs-pick-toggle:disabled { opacity: var(--vs-disabled-opacity, .4); }
-.vs-pick-toggle:focus-visible, .vs-pick-more:focus-visible, .vs-pick-presets button:focus-visible, .vs-pick-group > summary:focus-visible { outline: 2px solid var(--accent, #59d2e0); outline-offset: -2px; }
-.vs-pick-toggle[data-layer="skeleton"] { --lc: #d9c7a0; }
-.vs-pick-toggle[data-layer="joints"] { --lc: #a9c4d8; }
-.vs-pick-toggle[data-layer="ligaments"] { --lc: #ede0a0; }
-.vs-pick-toggle[data-layer="muscles"] { --lc: #c4504a; }
-.vs-pick-toggle[data-layer="vessels"] { --lc: #e5442f; }
-.vs-pick-toggle[data-layer="nerves"] { --lc: #f2d95c; }
-.vs-pick-toggle[data-layer="organs"] { --lc: #c97a70; }
-html[data-theme="light"] .vs-pick-toggle[data-layer="skeleton"] { --lc: #9d9072; }
-html[data-theme="light"] .vs-pick-toggle[data-layer="joints"] { --lc: #6f98b3; }
-html[data-theme="light"] .vs-pick-toggle[data-layer="ligaments"] { --lc: #b3a24e; }
-html[data-theme="light"] .vs-pick-toggle[data-layer="muscles"] { --lc: #7e1f22; }
-html[data-theme="light"] .vs-pick-toggle[data-layer="vessels"] { --lc: #d63a26; }
-html[data-theme="light"] .vs-pick-toggle[data-layer="nerves"] { --lc: #b8921a; }
-html[data-theme="light"] .vs-pick-toggle[data-layer="organs"] { --lc: #b0614f; }
-
-/* opacity (and muscle depth), only when asked for with the small arrow */
-.vs-pick-more { flex: none; width: 28px; height: 28px; display: grid; place-items: center; padding: 0; border: 0; border-radius: var(--vs-radius-sm, 6px); background: transparent; color: var(--muted, #999); cursor: pointer; }
-.vs-pick-more:hover:not(:disabled) { color: var(--text, #fff); }
-.vs-pick-more svg { transition: transform var(--vs-dur-fast, 150ms); }
-.vs-pick-more[aria-expanded="true"] svg { transform: rotate(180deg); }
-.vs-pick-extra { display: flex; flex-direction: column; gap: 8px; padding: 2px 8px 8px 36px; font-size: 12px; color: var(--muted, #999); }
-.vs-pick-extra input[type="range"] { width: 100%; box-sizing: border-box; }
-.vs-pick-extra label { display: flex; flex-direction: column; gap: 2px; }
-
-/* "More": quick views and the other layers, closed until asked for */
-.vs-pick-group { margin-top: 4px; border-top: 1px solid var(--line, rgba(127, 127, 127, .3)); }
-.vs-pick-group > summary { display: flex; align-items: center; gap: 8px; min-height: 30px; padding: 0 8px; cursor: pointer; list-style: none; color: var(--muted, #999); font-size: 12px; font-weight: 600; }
-.vs-pick-group > summary::-webkit-details-marker { display: none; }
-.vs-pick-group > summary::after { content: ""; width: 6px; height: 6px; margin-left: auto; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(-45deg); transition: transform var(--vs-dur-fast, 150ms); }
-.vs-pick-group[open] > summary::after { transform: rotate(45deg); }
-.vs-pick-presets { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; padding: 2px 0 8px; }
-.vs-pick-presets button { min-width: 0; min-height: 28px; padding: 0 8px; border: 0; border-radius: var(--vs-radius-sm, 6px); background: color-mix(in srgb, var(--text, #fff) 5%, transparent); color: var(--text, #fff); font: inherit; font-size: 12px; cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.vs-pick-presets button:hover { background: color-mix(in srgb, var(--text, #fff) 11%, transparent); }
-@media (pointer: coarse) { .vs-pick-toggle, .vs-pick-more, .vs-pick-presets button, .vs-pick-group > summary { min-height: var(--vs-hit, 44px); } }
-
-/* where the picker exists, the left panel does not repeat the layers: a short note instead, and the tab itself is hidden */
-html.vs-layers-docked #tab-layers { display: none; }
-html.vs-layers-docked #tabpanel-layers > * { display: none !important; }
-html.vs-layers-docked:lang(nl) #tabpanel-layers::before { content: "De lagen kies je met de ronde knop linksonder."; display: block; padding: 16px; color: var(--muted, #999); }
-html.vs-layers-docked:lang(en) #tabpanel-layers::before { content: "Choose the layers with the round button at the bottom left."; display: block; padding: 16px; color: var(--muted, #999); }
+/* Use the same top line for the info card and the side controls. */
+html body .app:not(.phone):has(.web-rail) .info-wrap {top:var(--vs-work-edge)!important}
+@media (pointer:coarse) and (min-height:650px){html body .app:not(.phone) .web-rail > button,html body .app:not(.phone) .web-rail > .web-fly-wrap > button{width:44px!important;height:44px!important}html body .app:not(.phone) .web-rail > .web-fly-wrap{width:44px}html .app:not(.phone){--vs-work-rail:54px}}

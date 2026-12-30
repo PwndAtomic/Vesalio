@@ -13,3 +13,7 @@
 .layer-body label { display: flex; flex-direction: column; gap: 4px; font-size: 12px; }
 .layer-body input[type="range"] { width: 100%; }
 @media (pointer: coarse) { .layer-eye, .layer-more { width: 44px; height: 44px; min-width: 44px; } .layer-body { padding-left: 52px; } }
+
+/* Shared mobile and fallback layer details use the entire panel width. */
+.layer-row .layer-body{padding-inline:6px!important;min-width:0}
+.layer-row .layer-body .vs-sublayers{width:100%;box-sizing:border-box}

@@ -14,8 +14,8 @@ import { CtTab } from './CtTab';
 import { EarTab } from './EarTab';
 import { MrcsTab } from './MrcsTab';
 import { NerveMapTab } from './NerveMapTab';
-import { LayersDock, toggleLayersDock, useLayersDock } from './LayersDock';
 import { Compass } from './Compass';
+import { LayersDock, setLayersDock, toggleLayersDock, useLayersDock } from './LayersDock';
 import '../web.css';
 import '../web4.css';
 import '../loadbar.css';
@@ -105,6 +105,7 @@ export function WebRail(p: {
 }) {
   const nl = p.lang === 'nl';
   const dockOpen = useLayersDock();
+  useEffect(() => { if (p.quizActive) setLayersDock(false); }, [p.quizActive]);
   const [fly, setFly] = useState(false);
   const [bpReady, setBpReady] = useState(false);
   const flyRef = useRef<HTMLDivElement>(null);
@@ -132,7 +133,7 @@ export function WebRail(p: {
     <nav className="web-rail" aria-label={nl ? 'Panelen' : 'Panels'}>
       {document.querySelector('base[data-vesalio-app]') && B('home', nl ? 'Naar de startpagina' : 'Back to homepage', undefined, () => { window.location.href = new URL(nl ? 'nl/' : './', document.baseURI).href; })}
       {tabs.map(([id, label]) => (
-        <button key={id} className={(id === 'layers' ? dockOpen : p.open && p.tab === id) && !p.quizActive ? 'on' : ''} aria-pressed={id === 'layers' ? dockOpen : p.open && p.tab === id} aria-label={label} data-tip={label} disabled={p.quizActive} onClick={() => (id === 'layers' ? toggleLayersDock() : p.onTab(id))}><Ico name={id} /></button>
+        <button key={id} className={(id === 'layers' ? 'web-layers-fab ' : '') + ((id === 'layers' ? dockOpen : p.open && p.tab === id && !dockOpen) && !p.quizActive ? 'on' : '')} aria-pressed={id === 'layers' ? dockOpen : p.open && p.tab === id && !dockOpen} aria-expanded={id === 'layers' ? dockOpen : undefined} aria-controls={id === 'layers' ? 'web-layers-dock' : undefined} aria-label={label} data-tip={label} disabled={p.quizActive} onClick={() => { if (id === 'layers') { if (!dockOpen) { if (p.open) p.onTab(p.tab); if (p.toolsOpen) p.onTools?.(); } toggleLayersDock(); } else { setLayersDock(false); p.onTab(id); } }}><Ico name={id} /></button>
       ))}
       <span className="web-rail-sep" />
       {B('search', nl ? 'Zoeken (Ctrl+K)' : 'Search (Ctrl+K)', false, p.onSearch)}
@@ -141,7 +142,7 @@ export function WebRail(p: {
         {fly && (
           <div className="web-fly" role="menu">
             {learn.map(([id, label]) => (
-              <button key={id} role="menuitem" onClick={() => { setFly(false); bus.dispatchEvent(new CustomEvent('learn', { detail: id })); }}><Ico name={id} size={18} /><span>{label}</span></button>
+              <button key={id} role="menuitem" onClick={() => { setFly(false); setLayersDock(false); bus.dispatchEvent(new CustomEvent('learn', { detail: id })); }}><Ico name={id} size={18} /><span>{label}</span></button>
             ))}
             {bpReady && (
               <>
@@ -152,8 +153,8 @@ export function WebRail(p: {
           </div>
         )}
       </div>
-      {B('quiz', nl ? 'Quiz' : 'Quiz', p.quizActive, p.onQuiz)}
-      {B('tools', nl ? 'Gereedschap' : 'Tools', p.toolsOpen, p.onTools, p.quizActive)}
+      {B('quiz', nl ? 'Quiz' : 'Quiz', p.quizActive, () => { setLayersDock(false); p.onQuiz?.(); })}
+      {B('tools', nl ? 'Gereedschap' : 'Tools', p.toolsOpen, () => { setLayersDock(false); p.onTools?.(); }, p.quizActive)}
       {B('info', nl ? 'Informatie' : 'Info', p.infoOpen, p.onInfo, p.quizActive)}
       <span className="web-rail-sep" />
       {B('gear', nl ? 'Instellingen' : 'Settings', false, p.onSettings)}
@@ -352,6 +353,7 @@ export function WebExtras({ lang, boot, engine, vs }: { lang: Lang; boot: Bootst
   useEffect(() => {
     const onKey = (e: KeyboardEvent): void => {
       const el = e.target as HTMLElement | null;
+      if (el?.closest('#web-layers-dock')) return;
       if (el && (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA' || el.tagName === 'SELECT' || el.isContentEditable)) return;
       if (e.ctrlKey || e.metaKey || e.altKey) return;
       if (document.querySelector('.quiz-run')) {
