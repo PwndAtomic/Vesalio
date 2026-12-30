@@ -28,6 +28,8 @@ Vesalio is named after Andreas Vesalius, founder of modern anatomy.
 - 🏷️ Latin and Dutch names (Latin only at the first start, Dutch and English optional)
 - 📝 Quiz, spaced-repetition flashcards for each structure, atlas, course, Study+ and exams
 - 🔎 Anatomy reference library with 2,519 human-linked Uberon terms, synonyms, FMA IDs and classifications
+- 🖼️ Visual flashcards built from actual anatomical 3D meshes, with red highlighting, four angles and optional neighbouring structures; no AI-generated anatomical images.
+- 🩻 Independently toggle or solo anatomical sublayers, including arteries, veins, nerves, fascia, tendons, cartilage and organ systems. A separate skin layer is available with BodyParts3D.
 - 🧠 Structure-specific cards for origin, insertion, function, innervation, blood supply, course and region when data exists
 - 📱 Adaptive phone and tablet panels, touch-friendly tools, adjustable sheets and selected-structure study shortcuts
 - 🗺️ Individual anatomy pages and regional study guides (English / Dutch)
@@ -40,7 +42,7 @@ Vesalio is named after Andreas Vesalius, founder of modern anatomy.
 - [Open the interactive 3D atlas](https://pwndatomic.github.io/Vesalio/app/)
 - [Study guides in English](https://pwndatomic.github.io/Vesalio/learn/) · [Nederlandse anatomiegids](https://pwndatomic.github.io/Vesalio/nl/anatomie/)
 - [Download center](https://pwndatomic.github.io/Vesalio/#downloads) · [Latest native release](https://github.com/PwndAtomic/Vesalio/releases/latest)
-- Select any structure and choose **Practise this structure** to open its flashcard deck. Filter cards by layer, region, name or knowledge field. Extra reference terms are searchable in the anatomy reference library; terms without a model match are explicitly marked as reference-only.
+- Select any structure and choose **Practise this structure** to open its flashcard deck. Filter cards by layer, anatomical group, side, region, name or knowledge field. Extra reference terms are searchable in the anatomy reference library; terms without a model match are explicitly marked as reference-only.
 
 ## 📥 Installation
 
@@ -148,6 +150,8 @@ Wait for the upstream Browser version workflow to publish the deployment helper 
 ---
 
 ## 📜 Licences and sources
+
+Model-based flashcard illustrations reuse the licensed geometry. The standalone BodyParts3D skin export is derived from mesh FJ2810 (Cutis); the existing ID is retained. [DBCLS licence information](https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html) lists CC BY 4.0; older assets retain CC BY-SA 2.1 Japan attribution and applicable conditions. Anatomical groupings are based on the model terminology and are not clinically verified.
 
 **Program code:** MIT. The models, data, texts and pictures below keep their own licences.
 
