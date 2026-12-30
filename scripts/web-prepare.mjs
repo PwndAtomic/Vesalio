@@ -9,6 +9,7 @@
 // MODEL_BASE (environment variable, an https address such as https://vesalio-models.pages.dev/): the models are NOT left in www-web/ but moved to www-models/ (ready to be published on that address, with a _headers file that allows
 // the site to fetch them), and the list in models/manifest.json gets that address as "base". The page then loads the models from there (src/renderer/ios/osteoShim.ts, public/sw.js, scripts/web-patch13.mjs for the content policy).
 // Without MODEL_BASE nothing changes: the models stay next to the page. The Windows app and the size report build without MODEL_BASE.
+// public/site-chrome.mjs runs last: it gives the guide, region and structure pages the header, footer and styling of the landing page (only when the landing page is built; a failure there is a warning and never stops the build).
 import { spawnSync } from 'node:child_process';
 import crypto from 'node:crypto';
 import fs from 'node:fs';
@@ -114,6 +115,7 @@ try {
   }
   if (process.env.VESALIO_LANDING === '1') prepareLanding(OUT, process.env.SITE_CANONICAL, await getLatestDownloads());
   else for (const asset of ['landing-art','landing.js','landing.css','landing-build.mjs','landing-downloads.mjs','landing-theme.js']) fs.rmSync(path.join(OUT,asset), { recursive:true, force:true });
+  try { const { applySiteChrome } = await import('../public/site-chrome.mjs'); applySiteChrome(OUT); } catch (e) { console.log('::warning title=Site chrome::' + clean(e instanceof Error ? e.message : String(e)).replace(/%/g, '%25').replace(/\r/g, '%0D').replace(/\n/g, '%0A')); }
   const bpModels = files.filter((f) => f.includes('bodyparts3d-set')).length;
   const where = base ? `, models moved to ${MODELS_OUT}/ for ${base}` : '';
   console.log(`Browser folder ready: ${dataFiles} data files, ${bpFiles} BodyParts3D data files, ${asFiles} Anatomy Standard file, ${files.length} models (${bpModels} BodyParts3D, ${modelFiles - files.length} source files), ${(bytes / 1048576).toFixed(0)} MB of models${where}, ${icons} home-screen icons, model fingerprint ${rev} (${Object.keys(revs).length} separate fingerprints).`);
