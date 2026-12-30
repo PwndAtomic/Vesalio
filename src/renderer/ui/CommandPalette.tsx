@@ -6,11 +6,12 @@ import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import { BODY_PARTS } from '../../shared/bodyParts';
 import { t, type Lang } from '../i18n';
 import { filterCommands, type Command } from '../search/commands';
-import { normalize, type SearchHit, type SearchIndex } from '../search/searchIndex';
+import { normalize, type SearchHit, type SearchIndex, type SearchFilters } from '../search/searchIndex';
 import { EmptyState } from './States';
 import { useDialog } from './useDialog';
+import './catalogSearch.css';
 
-interface Props { lang: Lang; index: SearchIndex; commands: Command[]; onPickHit: (hit: SearchHit, query: string) => void; onClose: () => void }
+interface Props { lang: Lang; index: SearchIndex; commands: Command[]; history?: string[]; initialQuery?: string; onPickHit: (hit: SearchHit, query: string) => void; onClose: () => void }
 
 type Cat = 'all' | 'anatomy' | 'parts' | 'atlas' | 'learn' | 'actions';
 interface Row { key: string; group: Exclude<Cat, 'all'>; main: string; sub?: string; hint?: string; run: () => void }
@@ -26,16 +27,21 @@ const LEARN: { nl: string; en: string; re: RegExp }[] = [
   { nl: 'CT en MRI', en: 'CT and MRI', re: /^(ct|mri)/i }, { nl: 'Oor (3D)', en: 'Ear (3D)', re: /oor|ear/i }, { nl: 'MRCS-notities', en: 'MRCS notes', re: /mrcs/i },
 ];
 
-export function CommandPalette({ lang, index, commands, onPickHit, onClose }: Props) {
+export function CommandPalette({ lang, index, commands, history = [], initialQuery = '', onPickHit, onClose }: Props) {
   const ref = useRef<HTMLDivElement>(null);
-  const [q, setQ] = useState('');
+  const [q, setQ] = useState(initialQuery);
+  const [filters, setFilters] = useState<SearchFilters>({});
+  const [limit, setLimit] = useState(60);
   const [cat, setCat] = useState<Cat>('all');
   const [active, setActive] = useState(-1);
   const listId = useId();
   const nl = lang === 'nl';
   useDialog(ref, onClose);
   const cmds = useMemo(() => filterCommands(commands, q, 6), [commands, q]);
-  const hits = useMemo(() => index.search(q, 8), [index, q]);
+  const filtered = cat === 'anatomy' || Object.values(filters).some(v => v !== undefined && v !== 'all');
+  const hits = useMemo(() => q.trim() ? index.search(q, filtered ? limit + 1 : 12, filters) : filtered ? index.browse(filters, limit + 1) : [], [index, q, filters, limit, filtered]);
+  const changeFilters = (patch: SearchFilters) => { setFilters(f => ({ ...f, ...patch })); setCat('anatomy'); setLimit(60); setActive(-1); };
+  const queryChange = (value: string) => { setQ(value); setLimit(60); setActive(-1); };
 
   const rows = useMemo<Row[]>(() => {
     const nq = normalize(q);
@@ -43,8 +49,7 @@ export function CommandPalette({ lang, index, commands, onPickHit, onClose }: Pr
     const match = (label: string): boolean => (nq ? normalize(label).includes(nq) : browse);
     const out: Row[] = [];
     const want = (g: Cat): boolean => cat === 'all' || cat === g;
-    if (want('actions')) for (const c of cmds) out.push({ key: 'c:' + c.id, group: 'actions', main: c.title, hint: c.hint, run: () => { onClose(); c.run(); } });
-    if (want('anatomy')) for (const h of hits) out.push({ key: 's:' + h.doc.id, group: 'anatomy', main: h.doc.latin, sub: h.matched === 'latin' ? h.doc.category : `${h.matchedText} · ${h.doc.category}`, run: () => { onClose(); onPickHit(h, q); } });
+    if (want('anatomy')) for (const h of hits.slice(0, filtered ? limit : 12)) out.push({ key: 's:' + h.doc.id, group: 'anatomy', main: h.doc.latin, sub: h.matched === 'latin' ? h.doc.category : `${h.matchedText} · ${h.doc.category}`, run: () => { onClose(); onPickHit(h, q); } });
     if (want('parts')) {
       for (const b of BODY_PARTS as unknown as { id: string; dutch: string; english: string }[]) {
         const label = nl ? b.dutch : b.english;
@@ -73,8 +78,9 @@ export function CommandPalette({ lang, index, commands, onPickHit, onClose }: Pr
         } });
       }
     }
+    if (want('actions')) for (const c of cmds) out.push({ key: 'c:' + c.id, group: 'actions', main: c.title, hint: c.hint, run: () => { onClose(); c.run(); } });
     return out;
-  }, [cmds, hits, q, cat, nl, onClose, onPickHit]);
+  }, [cmds, hits, q, cat, nl, onClose, onPickHit, filtered, limit]);
 
   useEffect(() => { if (active >= 0) document.getElementById(listId + '-' + active)?.scrollIntoView({ block: 'nearest' }); }, [active, listId]);
   const cats: [Cat, string][] = [['all', nl ? 'Alles' : 'All'], ['anatomy', nl ? 'Anatomie' : 'Anatomy'], ['parts', nl ? 'Lichaamsdelen' : 'Body parts'], ['atlas', 'Atlas'], ['learn', nl ? 'Leermateriaal' : 'Learning'], ['actions', nl ? 'Acties' : 'Actions']];
@@ -89,7 +95,7 @@ export function CommandPalette({ lang, index, commands, onPickHit, onClose }: Pr
           aria-label={t(lang, 'paletteTitle')}
           role="combobox" aria-expanded="true" aria-controls={listId} aria-autocomplete="list" aria-activedescendant={rows[active] ? listId + '-' + active : undefined}
           value={q}
-          onChange={(e) => { setQ(e.target.value); setActive(-1); }}
+          onChange={(e) => queryChange(e.target.value)}
           onKeyDown={(e) => {
             if (e.key === 'ArrowDown') { e.preventDefault(); setActive((a) => rows.length ? (a + 1) % rows.length : -1); }
             else if (e.key === 'ArrowUp') { e.preventDefault(); setActive((a) => rows.length ? (a <= 0 ? rows.length - 1 : a - 1) : -1); }
@@ -100,10 +106,21 @@ export function CommandPalette({ lang, index, commands, onPickHit, onClose }: Pr
         <div className="palette-cats" onKeyDown={(e) => {
           const i = cats.findIndex(([id]) => id === cat);
           const next = e.key === "Home" ? 0 : e.key === "End" ? cats.length - 1 : e.key === "ArrowRight" ? (i + 1) % cats.length : e.key === "ArrowLeft" ? (i + cats.length - 1) % cats.length : -1;
-          if (next < 0) return; e.preventDefault(); setCat(cats[next]![0]); setActive(-1); (e.currentTarget.querySelectorAll<HTMLButtonElement>('[role="tab"]')[next])?.focus();
+          if (next < 0) return; e.preventDefault(); setCat(cats[next]![0]); setLimit(60); setActive(-1); (e.currentTarget.querySelectorAll<HTMLButtonElement>('[role="tab"]')[next])?.focus();
         }} role="tablist" aria-label={nl ? 'Categorieën' : 'Categories'} style={{ display: 'flex', gap: 4, overflowX: 'auto', padding: '4px 8px' }}>
-          {cats.map(([id, label]) => <button key={id} role="tab" tabIndex={cat === id ? 0 : -1} aria-selected={cat === id} className={'chip' + (cat === id ? ' on' : '')} style={{ flex: 'none' }} onClick={() => { setCat(id); setActive(-1); }}>{label}</button>)}
+          {cats.map(([id, label]) => <button key={id} role="tab" tabIndex={cat === id ? 0 : -1} aria-selected={cat === id} className={'chip' + (cat === id ? ' on' : '')} style={{ flex: 'none' }} onClick={() => { setCat(id); setLimit(60); setActive(-1); }}>{label}</button>)}
         </div>
+        {cat === 'all' && !q.trim() && history.length > 0 && <div className="catalog-history">
+          <span>{nl ? 'Recent' : 'Recent'}</span>
+          {history.slice(0, 5).map(term => <button type="button" className="chip" key={term} onClick={() => queryChange(term)}>{term}</button>)}
+        </div>}
+        {(cat === 'anatomy' || cat === 'all') && <div className="catalog-filters">
+          <label><span>{nl ? 'Systeem' : 'System'}</span><select value={filters.layer ?? ''} onChange={e => changeFilters({ layer: e.target.value || undefined })}><option value="">{nl ? 'Alle systemen' : 'All systems'}</option>{index.layers.map(l => <option key={l.id} value={l.id}>{l.label}</option>)}</select></label>
+          <label><span>{nl ? 'Zijde' : 'Side'}</span><select value={filters.side ?? 'all'} onChange={e => changeFilters({ side: e.target.value as SearchFilters['side'] })}><option value="all">{nl ? 'Alle zijden' : 'All sides'}</option><option value="sinister">{nl ? 'Links' : 'Left'}</option><option value="dexter">{nl ? 'Rechts' : 'Right'}</option><option value="midline">{nl ? 'Middellijn' : 'Midline'}</option></select></label>
+          <label><span>{nl ? 'Type' : 'Type'}</span><select value={filters.kind ?? 'all'} onChange={e => changeFilters({ kind: e.target.value as SearchFilters['kind'] })}><option value="all">{nl ? 'Alles' : 'All'}</option><option value="structure">{nl ? 'Structuren' : 'Structures'}</option><option value="landmark">{nl ? 'Oriëntatiepunten' : 'Landmarks'}</option></select></label>
+          <button type="button" className="chip" onClick={() => { setFilters({}); setCat('anatomy'); setActive(-1); setLimit(60); }}>{nl ? 'Wissen' : 'Clear'}</button>
+        </div>}
+        {cat === 'anatomy' && <p className="catalog-count" role="status">{Math.min(limit, hits.length)}{hits.length > limit ? '+' : ''} {nl ? 'resultaten' : 'results'}</p>}
         <div className="palette-list" id={listId} role="listbox">
           {rows.length === 0 && <EmptyState compact icon="search" title={t(lang, 'noResults')} text={t(lang, 'noResultsHint')} />}
           {rows.map((r, i) => (
@@ -117,6 +134,8 @@ export function CommandPalette({ lang, index, commands, onPickHit, onClose }: Pr
             </div>
           ))}
         </div>
+        {cat === 'anatomy' && hits.length > limit && <button className="catalog-more chip" onClick={() => setLimit(n => n + 60)}>{nl ? 'Meer resultaten' : 'More results'}</button>}
+        {cat === 'all' && <button className="catalog-more chip" onClick={() => { setCat('anatomy'); setActive(-1); }}>{nl ? 'Volledige anatomielijst' : 'Browse all anatomy'}</button>}
       </div>
     </div>
   );

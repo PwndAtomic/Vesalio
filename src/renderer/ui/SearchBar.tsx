@@ -11,6 +11,7 @@ interface Props {
   lang: Lang;
   index: SearchIndex;
   history: string[];
+  onBrowse?: (query: string) => void;
   onPick: (hit: SearchHit, query: string) => void;
 }
 
@@ -34,7 +35,7 @@ function SearchThumb({ id }: { id: string }) {
   return url ? <img className="pop-thumb" src={url} alt="" width={40} height={40} /> : <span className="pop-thumb" aria-hidden="true" />;
 }
 
-export const SearchBar = forwardRef<HTMLInputElement, Props>(function SearchBar({ lang, index, history, onPick }, ref) {
+export const SearchBar = forwardRef<HTMLInputElement, Props>(function SearchBar({ lang, index, history, onPick, onBrowse }, ref) {
   const [q, setQ] = useState('');
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(-1);
@@ -71,7 +72,7 @@ export const SearchBar = forwardRef<HTMLInputElement, Props>(function SearchBar(
         type="search"
         role="combobox"
         aria-label={t(lang, 'searchLabel')}
-        aria-expanded={open && (q.trim() !== '' || showHistory)}
+        aria-expanded={open && (q.trim() !== '' || showHistory || !!onBrowse)}
         aria-controls={listId}
         aria-autocomplete="list"
         aria-activedescendant={open && active >= 0 && active < count ? listId + '-' + active : undefined}
@@ -84,7 +85,7 @@ export const SearchBar = forwardRef<HTMLInputElement, Props>(function SearchBar(
         autoComplete="off"
       />
       {q && <button type="button" className="search-clear" aria-label={lang === 'nl' ? 'Zoekveld wissen' : 'Clear search'} onMouseDown={(e) => e.preventDefault()} onClick={() => { setQ(''); setActive(-1); setOpen(true); }}><Icon name="close" size={16} /></button>}
-      {open && (q.trim() !== '' || showHistory) && (
+      {open && (q.trim() !== '' || showHistory || !!onBrowse) && (
         <div className="search-pop glass" id={listId} role="listbox">
           {showHistory && (
             <>
@@ -111,6 +112,7 @@ export const SearchBar = forwardRef<HTMLInputElement, Props>(function SearchBar(
               </button>
             );
           })}
+          {onBrowse && <button type="button" className="chip search-browse" onMouseDown={e => e.preventDefault()} onClick={() => { setOpen(false); onBrowse(q); }}>{lang === 'nl' ? 'Volledige zoekfunctie' : 'Full anatomy search'}</button>}
         </div>
       )}
     </div>

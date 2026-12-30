@@ -116,6 +116,7 @@ export default function About({ lang, boot, onClose }: { lang: Lang; boot: Boots
           {tabs.map(([id, label]) => <button key={id} role="tab" aria-selected={tab === id} className={tab === id ? 'selected' : ''} onClick={() => setTab(id)}>{label}</button>)}
         </div>
 
+        {tab === 'about' && <p><a href={lang === 'nl' ? './nl/anatomie/' : './learn/'} target="_blank" rel="noopener">{nl ? 'Gratis online anatomiegids' : 'Free online anatomy study guide'}</a></p>}
         {tab === 'about' && (
           <div className="about-body">
             <p className="about-lead">{nl ? 'Vesalio is een gratis 3D-atlas van de menselijke anatomie om mee te studeren: skelet, spieren, zenuwen, vaten en organen, met quiz en flashcards. Genoemd naar Andreas Vesalius, grondlegger van de moderne anatomie.' : 'Vesalio is a free 3D atlas of human anatomy for studying: skeleton, muscles, nerves, vessels and organs, with quizzes and flashcards. Named after Andreas Vesalius, the founder of modern anatomy.'}</p>

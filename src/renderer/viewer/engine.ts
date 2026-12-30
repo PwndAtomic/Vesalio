@@ -918,6 +918,22 @@ export class ViewerEngine {
     this.emit();
   }
 
+  /** Explicit selections must remain visible after a dissection, hide or isolate action. */
+  revealForSearch(id: string): void {
+    const structure = this.index.structures.get(id);
+    if (!structure) return;
+    this.traceIds = null; this.traceRequest++;
+    this.hidden.delete(id);
+    if (this.isolatedIds && !this.isolatedIds.has(id)) this.isolatedIds = null;
+    if (structure.layer === 'muscles') {
+      const plane = musclePlane(structure);
+      if (plane !== undefined && plane <= this.tools.musclePeel) this.tools = { ...this.tools, musclePeel: Math.max(0, plane - 1) };
+      if (plane === undefined && this.tools.hideUnclassifiedMuscles) this.tools = { ...this.tools, hideUnclassifiedMuscles: false };
+      if (structure.depthLevel !== undefined && structure.depthLevel > this.tools.muscleDepth) this.tools = { ...this.tools, muscleDepth: structure.depthLevel };
+    }
+    this.recompute();
+  }
+
   focusTarget(t: FocusTarget): void { this.setFocus(t, { forceCamera: true }); }
   backToBody(): void { this.setFocus({ kind: 'body' }, { forceCamera: true }); }
   focusDetail(id: string): void { this.setFocus({ kind: 'structure', id }, { detail: true, forceCamera: true }); }

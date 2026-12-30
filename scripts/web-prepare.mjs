@@ -14,6 +14,7 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { makeIcons } from './make-icons.mjs';
+import { prepareSeo } from '../public/seo-build.mjs';
 
 const clean = (s) => String(s ?? '').replace(/\x1b\[[0-9;]*m/g, '');
 const fail = (title, text) => { console.error(title + ': ' + text); console.log(`::error title=${title}::${clean(text).replace(/%/g, '%25').replace(/\r/g, '%0D').replace(/\n/g, '%0A')}`); process.exit(1); };
@@ -103,6 +104,7 @@ try {
   let appVersion = '';
   try { appVersion = String(JSON.parse(fs.readFileSync('app.config.json', 'utf8')).version || ''); } catch { /* no version in app.config.json */ }
   fs.writeFileSync(OUT + '/version.json', JSON.stringify({ build: BUILD_ID, app: appVersion, at: new Date().toISOString() }));
+  prepareSeo(OUT);
   // Public model assets are read-only and need CORS for both site origins. Prepare static deployment metadata only for the hosted website.
   if (base) {
     const pages = spawnSync(process.execPath, [path.join(OUT, 'pages-deploy.mjs')], {stdio: 'inherit'});
