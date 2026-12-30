@@ -34,3 +34,43 @@
  html.is-tablet .app:not(.phone) .body .stage{min-width:0}
 }
 @media (max-width:380px){html .app.phone .ptop{gap:2px!important;padding-inline:4px!important}html .app.phone .tabbar .tab span{font-size:10px}html .app.phone .sheet-body{padding-inline:12px}}
+
+/* Tools are also rendered in a portal outside the phone shell. */
+html body :is(.vs-mw-all,.mobile-tool-options) { min-width:0; max-width:100%; }
+html body :is(.vs-mw-all,.mobile-tool-options) .tools-panel {
+  display:block!important; position:static!important; width:100%!important;
+  min-width:0!important; max-width:100%!important; height:auto!important;
+  max-height:none!important; overflow:visible!important;
+  box-sizing:border-box; padding:0!important;
+}
+html body :is(.vs-mw-all,.mobile-tool-options) .tools-panel > * {
+  box-sizing:border-box; min-inline-size:0!important; max-inline-size:100%!important;
+  margin-block:0 12px;
+}
+html body :is(.vs-mw-all,.mobile-tool-options) .tools-panel fieldset { min-inline-size:0!important; width:100%; }
+html body :is(.vs-mw-all,.mobile-tool-options) .tools-panel :is(legend,label,summary) {
+  max-inline-size:100%; white-space:normal; overflow-wrap:break-word;
+}
+html body :is(.vs-mw-all,.mobile-tool-options) .tools-panel input[type="range"] {display:block; width:100%; min-width:0;}
+html body :is(.vs-mw-all,.mobile-tool-options) .part-chips {display:flex!important; flex-wrap:wrap!important; gap:8px;}
+html body :is(.vs-mw-all,.mobile-tool-options) .part-chips .chip {flex:0 1 auto!important; min-width:0; white-space:normal;}
+html body .vs-mw-content {overflow-x:hidden;}
+html body .mobile-tool-options > summary {min-height:44px; padding:12px 4px; cursor:pointer;}
+@media (pointer:coarse) {
+  body:has(.tr3-root) :is(.osp-note,.ex-hint,.peek,.m2-peek,.vs-mw) {display:none!important;}
+  body:has(.osp-note) .ex-hint {display:none!important;}
+  html body .app.phone .sheet-head .sheet-close {top:50%!important;right:6px!important;margin:0!important;transform:translateY(-50%);}
+  html body .app.phone .sheet-head h2 {min-width:0;}
+  html body .app.phone .peek[data-vs-open] .peek-actions {display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;}
+  html body .app.phone .peek .pact {min-height:44px;white-space:normal;}
+  .vs-mw-tabs button {font-size:clamp(12px,3.8vw,15px);padding-inline:3px;overflow-wrap:normal;}
+  .vs-mw-nudge {grid-template-columns:repeat(3,minmax(0,1fr));}
+}
+.tr3-root .tr3-card {display:flex;flex-direction:column;overflow:hidden!important;}
+.tr3-content {overflow:auto;min-height:0;overscroll-behavior:contain;touch-action:pan-y;}
+.tr3-actions {flex:none;}
+@media (max-width:759px) {
+  .tr3-root .tr3-actions {display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));}
+  .tr3-actions button {min-width:0;min-height:44px;white-space:normal;}
+  .tr3-actions .tr3-example {grid-column:1/-1;margin-right:0!important;}
+}

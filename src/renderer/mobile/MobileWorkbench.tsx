@@ -107,7 +107,7 @@ export function MobileWorkbench({lang, boot, vs, engine, selectionId, tools, onO
         <div className="vs-mw-tabs" role="group" aria-label={T('Gereedschapcategorie','Tool category')}>
           {([['quick',T('Snel','Quick')],['move',T('Verplaatsen','Move')],['all',T('Alle tools','All tools')]] as [Page,string][]).map(([id,label])=><button type="button" key={id} aria-pressed={page===id} onClick={()=>{setPage(id);setNotice('');}}>{label}</button>)}
         </div>
-        <div className="vs-mw-content">
+        <div className="vs-mw-content" key={page}>
           {page==='quick' && <>
             <h3>{T('3D-weergave','3D view')}</h3>
             <div className="vs-mw-grid">
