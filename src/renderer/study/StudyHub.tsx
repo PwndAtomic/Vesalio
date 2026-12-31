@@ -4,6 +4,7 @@
 // little of their own, so without Wikidata there were almost no cards and the exams could not be made.
 // English names come from the Anatomy Standard term lists (Latin and English side by side); where a term is not listed there, the Dutch name is used.
 // Everything is kept on the device (localStorage 'osteo.study'); the backup button saves it to a file. Opens from the Extra menu or with Ctrl+Shift+L.
+import './print.css';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import type { Bootstrap, LayerId } from '../../shared/types';
@@ -250,7 +251,30 @@ function Overview({ cards, store, update, label, T, onBackup }: { cards: Card[];
       <h4>{T('Zwakste kaarten', 'Weakest cards')}</h4>
       <ul className="sh-list">{weakest.map(({ c, s }) => <li key={c!.id}><span>{c!.latin} <em>{kindLabel(c!, T)}</em></span><b>{s.lapses}×</b></li>)}{weakest.length === 0 && <li><span>{T('Geen fouten tot nu toe.', 'No mistakes so far.')}</span></li>}</ul>
       {store.exams.length > 0 && (<><h4>{T('Laatste toetsen', 'Recent exams')}</h4><ul className="sh-list">{store.exams.slice(-5).reverse().map((x, k) => <li key={k}><span>{x.at.slice(0, 10)} · {x.layer}</span><b>{x.score}/{x.total}</b></li>)}</ul></>)}
+      <button className="chip" onClick={()=>{
+        const report=document.createElement('section');report.id='vesalio-study-print';
+        const line=(tag:string,v:string)=>{const el=document.createElement(tag);el.textContent=v;report.append(el);};
+        line('h1','Vesalio · '+T('Studievoortgang','Study progress'));
+        line('p',dayKey(day)+' · '+doneToday+'/'+store.goal+' · '+streak+' '+T('dagen','days'));
+        line('h2',T('Per laag','By layer'));
+        for(const [id,row] of per)line('p',label(id)+' · '+row.ok+' / '+row.seen);
+        line('h2',T('Toetsen','Exams'));
+        for(const exam of store.exams)line('p',exam.at.slice(0,10)+' · '+exam.layer+' · '+exam.score+'/'+exam.total);
+        line('h2',T('Laatste 30 dagen','Last 30 days'));
+        for(let d=day;d>day-30;d--)line('p',dayKey(d)+' · '+(store.days[dayKey(d)]||0));
+        document.body.append(report);
+        const remove=()=>report.remove();
+        window.addEventListener('afterprint',remove,{once:true});
+        try{window.print();}finally{window.setTimeout(remove,120000);}
+      }}>{T('Afdrukken / PDF','Print / PDF')}</button>
       <button className="chip" onClick={()=>onBackup(false)}>{T('Back-up opslaan', 'Save backup')}</button>
+      {typeof navigator.share==='function'&&<button className="chip" onClick={async()=>{
+        const file=new File([JSON.stringify({app:'Vesalio-study',v:1,store})],'Vesalio-study.json',{type:'application/json'});
+        try{
+          if(navigator.canShare?.({files:[file]}))await navigator.share({files:[file],title:'Vesalio'});
+          else onBackup(false);
+        }catch(e){if((e as Error).name!=='AbortError')onBackup(false);}
+      }}>{T('Deel back-up inclusief notities','Share backup including notes')}</button>}
       <button className="chip" onClick={()=>onBackup(true)}>{T('Back-up terugzetten', 'Restore backup')}</button>
     </div>
   );
@@ -413,7 +437,8 @@ function StudyHub({ onClose }: { onClose: () => void }) {
   }, [store]);
 
   const backup = async (restore: boolean): Promise<void> => {
-    if (!restore) {
+    if (!restore) { 
+      setMsg('');
       download(JSON.stringify({ app: 'Vesalio-study', v: 1, store }, null, 1), 'Vesalio-studie-' + dayKey(today()) + '.json');
       setMsg(T('Back-up opgeslagen.', 'Backup saved.'));
       return;
@@ -422,6 +447,7 @@ function StudyHub({ onClose }: { onClose: () => void }) {
     if (!text) return;
     try {
       const p = parseBackup(text);
+      if(!window.confirm(T('Voeg deze voortgang samen met dit toestel? Lokale notities hebben voorrang.','Merge progress into this device? Local notes take priority.')))return;
       update((s) => {
         const cardsM = { ...s.cards };
         for (const [id, c] of Object.entries(p.cards ?? {})) if (!cardsM[id] || c.seen > cardsM[id]!.seen) cardsM[id] = c;

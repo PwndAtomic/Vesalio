@@ -1,0 +1,7 @@
+#vesalio-study-print{display:none}
+@media print{
+ html:has(#vesalio-study-print),body:has(#vesalio-study-print){height:auto!important;overflow:visible!important;background:white!important}
+ body:has(#vesalio-study-print)>*:not(#vesalio-study-print){display:none!important}
+ #vesalio-study-print{display:block!important;background:white;color:black;padding:12mm;font:12pt/1.35 sans-serif}
+ #vesalio-study-print p{margin:4px;color:black;break-inside:avoid}
+}

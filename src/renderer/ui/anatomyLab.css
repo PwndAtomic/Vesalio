@@ -51,3 +51,16 @@
 .lab-atlas .lab-root-list button { overflow-wrap:normal; }
 .lab-atlas .lab-root-list:has(button:nth-child(-n+8):last-child) { grid-template-columns:repeat(auto-fit,minmax(110px,1fr)); }
 @media (max-width:380px) { .visual-image{height:clamp(210px,42dvh,380px);} .visual-controls{grid-template-columns:repeat(2,minmax(0,1fr));} }
+
+.vs-room{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;max-width:740px;margin-inline:auto;overflow-wrap:anywhere}
+.vs-room img{max-width:100%;height:auto;display:block;margin:auto}
+.vs-room input,.vs-room button{padding:10px;box-sizing:border-box;min-width:0;min-height:44px;font:inherit}
+.vs-room input{width:100%;background:var(--panel,#23262c);color:var(--text,#eee);border:1px solid currentColor;border-radius:8px;font-size:16px}
+.vs-room form{display:grid;gap:8px}
+.vs-room-row{display:flex;gap:8px;flex-wrap:wrap}
+.vs-room-row button{flex:1}
+.vs-room-photo{position:relative;background:#25282e;border-radius:12px}
+.vs-room-photo b{position:absolute;left:8px;top:8px;background:#fff;color:#161616;padding:7px 12px;border-radius:24px}
+@media(min-width:700px) and (pointer:coarse){.lab-atlas .lab-body{padding-inline:24px}.lab-tabs button{min-height:48px}.vs-room{gap:16px}}
+@media(forced-colors:active){.vs-room button:focus-visible,.lab-tabs button:focus-visible{outline:3px solid Highlight}}
+

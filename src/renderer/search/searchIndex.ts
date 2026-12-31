@@ -158,6 +158,15 @@ export class SearchIndex {
 
 const sideTag = (side: string): string => (side === 'dexter' ? ' (dext.)' : side === 'sinister' ? ' (sin.)' : '');
 
+const commonTerms: Record<string,string[]>={
+  clavicula:['sleutelbeen','collarbone','clavicle'],scapula:['schouderblad','shoulder blade'],
+  sternum:['borstbeen','breastbone'],patella:['knieschijf','kneecap'],tibia:['scheenbeen','shinbone'],
+  fibula:['kuitbeen','calf bone'],femur:['dijbeen','thigh bone'],humerus:['opperarmbeen','upper arm bone'],
+  radius:['spaakbeen'],ulna:['ellepijp'],mandibula:['onderkaak','lower jaw'],
+  'ligamentum cruciatum anterius':['acl','vkb','voorste kruisband'],
+  'ligamentum cruciatum posterius':['pcl','akb','achterste kruisband'],
+  'nervus ischiadicus':['sciatic nerve','heupzenuw'], 'tendo calcaneus':['achillespees','achilles tendon']
+};
 export function buildSearchDocs(layers: LayerInfo[], landmarks: Landmark[], regions: { id: string; latin: string; dutch: string; english: string }[] = []): SearchDoc[] {
   const docs: SearchDoc[] = [];
   const all = layers.flatMap((l) => l.structures);
@@ -165,7 +174,7 @@ export function buildSearchDocs(layers: LayerInfo[], landmarks: Landmark[], regi
   const layerMap = new Map(layers.map(l => [l.id, [l.latin, l.dutch, l.english].join(' / ')]));
   for (const s of all) {
     docs.push({
-      id: s.id, kind: 'structure', structureId: s.id, latin: s.latin + sideTag(s.side), dutch: s.dutch, synonyms: [...new Set([...s.dutchSynonyms, ...aliasesFor(s), s.meshName.replace(/_/g, ' ').replace(/\.[lr]$/i, '')])].filter(Boolean),
+      id: s.id, kind: 'structure', structureId: s.id, latin: s.latin + sideTag(s.side), dutch: s.dutch, synonyms: [...new Set([...s.dutchSynonyms, ...aliasesFor(s), ...(commonTerms[normalize(s.latin).replace(/\b(dexter|dextra|dextrum|sinister|sinistra|sinistrum)\b/g,'').trim()]??[]), s.meshName.replace(/_/g, ' ').replace(/\.[lr]$/i, '')])].filter(Boolean),
       layer: s.layer, category: s.category, region: s.region, side: s.side, regionLabel: regionMap.get(s.region), layerLabel: layerMap.get(s.layer), bodyPart: s.bodyPart, unverified: s.verification === 'UNVERIFIED',
     });
   }

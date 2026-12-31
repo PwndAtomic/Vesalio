@@ -371,7 +371,7 @@ The installer and the portable build contain Electron. Its license (LICENSE.elec
 components (LICENSES.chromium.html) are placed next to the executable by electron-builder.
 
 ==============================================================================
-3. NPM PACKAGES INCLUDED IN THE APP (23)
+3. NPM PACKAGES INCLUDED IN THE APP (24)
 ==============================================================================
 
 --- @fontsource-variable/inter 5.1.0 - OFL-1.1 - https://github.com/fontsource/font-files.git
@@ -1075,6 +1075,9 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+--- qrcode-generator 1.4.4 - MIT - https://github.com/kazuhikoarase/qrcode-generator.git
+(license file not found; see the license field above)
 
 --- react 18.3.1 - MIT - https://github.com/facebook/react.git
 MIT License

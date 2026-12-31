@@ -76,12 +76,14 @@ export function NerveMapTab({ boot, engine, onClose }: { boot: Bootstrap; engine
   const direct = (node?.directNerveRecordIds ?? []).flatMap(idsForKey);
   const extra = (node?.extraHighlightIds ?? []).flatMap(idsForKey);
   const down = new Set([...(node?.downstreamNerveIds ?? []), ...(node?.directNerveRecordIds ?? [])]);
-  const muscles = notes.filter((n) => n.type === 'muscle' && (n.facts ?? []).some((f) => down.has(f.target)));
-  const muscleIds = muscles.flatMap(idsForNote);
+  const muscles = notes.filter((n) => n.type === 'muscle' && (n.facts ?? []).some((f) => f.relation==='innervated_by' && down.has(f.target)));
+  const [targetMuscle,setTargetMuscle]=useState('');
+  const chosenMuscle=muscles.find(m=>m.id===targetMuscle);
+  const muscleIds = (chosenMuscle?[chosenMuscle]:muscles).flatMap(idsForNote);
   const primary = direct.length ? direct : extra;
   const hasBoth = primary.some((id) => structById.get(id)?.side === 'dexter') && primary.some((id) => structById.get(id)?.side === 'sinister');
   const sided = (ids: string[]) => ids.filter((id) => !hasBoth || side === 'both' || structById.get(id)?.side === side || structById.get(id)?.side === 'midline');
-  const focusIds = [...new Set(sided(primary))];
+  const focusIds = [...new Set(sided(withMuscles&&chosenMuscle&&muscleIds.length?[...primary,...muscleIds]:primary))];
   const shownIds = [...new Set(sided([...direct, ...extra, ...(withMuscles ? muscleIds : [])]))];
   const focusKey = focusIds.join('|'), shownKey = shownIds.join('|');
   useEffect(() => {
@@ -135,7 +137,7 @@ export function NerveMapTab({ boot, engine, onClose }: { boot: Bootstrap; engine
         {failed && <p className="crs-note" role="status">{T('Het model kon niet worden geladen.', 'The model could not be loaded.')}</p>}
         {!primary.length && <p className="crs-note">{node.schematicOnlyInModel ? T((en ? 'This pathway is schematic only and is not a part of the model.' : 'Deze baan is alleen schematisch en zit niet als onderdeel in het model.'), 'This pathway is only schematic and is not a part of the model.') : T((en ? 'This part is not in the model you are using.' : 'Dit onderdeel zit niet in het model dat je nu gebruikt.'), 'This part is not in the model you are using now.')}</p>}
         {rows.filter(([, t]) => t).map(([k, t]) => <section key={k}><h3 className="crs-h">{k}</h3><p className="mr-text">{t}</p></section>)}
-        {muscles.length > 0 && <section><h3 className="crs-h">{T('Spieren die deze zenuw voorziet', 'Muscles this nerve supplies')}</h3><p className="mr-text">{muscles.map((m) => m.name).join(', ')}</p></section>}
+        {muscles.length > 0 && <section><h3 className="crs-h">{T('Spieren die deze zenuw voorziet', 'Muscles this nerve supplies')}</h3><div className="crs-actions"><button className="study-test alt" onClick={()=>{setTargetMuscle('');setWithMuscles(true);}}>{T('Alle doelspieren','All target muscles')}</button>{muscles.map(m=><button key={m.id} className="study-test alt" disabled={!idsForNote(m).length} aria-pressed={withMuscles&&chosenMuscle?.id===m.id} onClick={()=>{setTargetMuscle(m.id);setWithMuscles(true);}}>{m.latinName||m.name}</button>)}</div></section>}
         {node.source && <p className="crs-meta">{T('Bron', 'Source')}: {node.source}</p>}
         <p className="crs-note">{T('Teksten zijn Engels en door de makers als concept gemarkeerd. Gebruik ze om mee te studeren, niet voor klinische beslissingen.', 'The texts are marked as drafts by their authors. Use them to study, not for clinical decisions.')}</p>
       </div>
@@ -145,7 +147,7 @@ export function NerveMapTab({ boot, engine, onClose }: { boot: Bootstrap; engine
     content = (
       <div className="crs-scroll" ref={body}>
         <p className="crs-lead">{meta ? regionSub(meta) : ''}. {T('Kies een zenuw of baan om een laesie na te bootsen.', 'Pick a nerve or pathway to imitate a lesion.')}</p>
-        {nodes.map((n) => <button key={n.id} className="crs-row" onClick={() => { setWithMuscles(false); setSel(n.id); }}><strong>{n.shortLabel ?? n.label}</strong><span>{n.roots ?? ''}</span></button>)}
+        {nodes.map((n) => <button key={n.id} className="crs-row" onClick={() => { setWithMuscles(false); setTargetMuscle('');setSel(n.id); }}><strong>{n.shortLabel ?? n.label}</strong><span>{n.roots ?? ''}</span></button>)}
       </div>
     );
   } else {

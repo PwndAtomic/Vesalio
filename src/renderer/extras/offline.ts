@@ -94,6 +94,9 @@ export async function showOfflineModal(): Promise<void> {
     const barWrap = el('div', 'ex18-bar-progress'); const bar = el('i'); barWrap.appendChild(bar); barWrap.hidden = true;
 
     const all = el('button', 'ex18-btn primary', T('Gekozen modellen opslaan', 'Save selected models')); all.type = 'button';
+    const pause=el('button','ex18-btn',T('Pauzeren','Pause'));pause.type='button';pause.hidden=true;
+    let paused=false;
+    pause.addEventListener('click',()=>{paused=!paused;pause.textContent=paused?T('Hervatten','Resume'):T('Pauzeren','Pause');});
     let armed = false;
     choose.addEventListener('change',()=>{armed=false;msg.textContent=chosen().length+' '+T('modelbestanden','model files');});
     all.addEventListener('click', () => {
@@ -108,25 +111,33 @@ export async function showOfflineModal(): Promise<void> {
       armed = false;
       void navigator.storage?.persist?.().catch(() => false);
       const ctl = new AbortController(); abort = ctl;
+      pause.hidden=false;paused=false;pause.textContent=T('Pauzeren','Pause');clear.disabled=true;
       choose.disabled=true;all.textContent = T('Stoppen', 'Stop'); barWrap.hidden = false; bar.style.width = '0';
       void (async () => {
         const cache = await caches.open(MODELS);
         const queue = [...chosen()]; const total = queue.length; let done = 0, failed = 0;
         const worker = async (): Promise<void> => {
           while (queue.length && !ctl.signal.aborted) {
+            if(paused||document.hidden){await new Promise(r=>setTimeout(r,500));continue;}
             const f = queue.shift()!; const key = keyOf(mf, f);
             try {
               if (!key) failed++;
-              else if (!(await cache.match(key))) { const res = await fetch(urlOf(mf, f).href, { signal: ctl.signal }); if (res.ok && res.status === 200) await cache.put(key, res); else failed++; }
+              else if (!(await cache.match(key))) { const res = await fetch(urlOf(mf, f).href, { signal: ctl.signal }); if (res.ok && res.status === 200) {
+                const bytes=await res.clone().arrayBuffer();
+                const header=new DataView(bytes);
+                if(bytes.byteLength>=12 && header.getUint32(0,true)===0x46546c67 && header.getUint32(8,true)===bytes.byteLength) await cache.put(key,res);
+                else failed++;
+              } else failed++; }
             } catch { if (ctl.signal.aborted) return; failed++; }
             done++; bar.style.width = Math.round((done / total) * 100) + '%'; msg.textContent = done + ' / ' + total;
           }
         };
-        await Promise.all([worker(), worker(), worker()]);
+        await Promise.all(Array.from({length:cellular?.saveData||cellular?.type==='cellular'?1:2},()=>worker()));
         abort = null; choose.disabled=false; all.textContent = T('Gekozen modellen opslaan', 'Save selected models');
         savedEl.textContent = (await savedCount(mf, files)) + ' / ' + files.length;
         msg.textContent = ctl.signal.aborted ? T('Gestopt. Wat al binnen is blijft bewaard.', 'Stopped. What is already saved stays.') : failed ? T('Klaar, maar ' + failed + ' bestanden zijn niet gelukt. Probeer het nog een keer.', 'Done, but ' + failed + ' files failed. Try again.') : T('Klaar: gekozen modellen zijn opgeslagen.', 'Done: selected models are saved.');
-      })();
+      })().catch(()=>{msg.textContent=T('Opslag mislukt. Controleer de vrije ruimte.','Storage failed. Check free space.');})
+      .finally(()=>{paused=false;pause.hidden=true;clear.disabled=false;abort=null;choose.disabled=false;all.textContent=T('Gekozen modellen opslaan','Save selected models');});
     });
 
     const clear = el('button', 'ex18-btn danger', T('Opgeslagen modellen wissen', 'Clear saved models')); clear.type = 'button';
@@ -141,7 +152,7 @@ export async function showOfflineModal(): Promise<void> {
         msg.textContent = T('Gewist. Je notities, pins en instellingen blijven bewaard; de modellen worden opnieuw opgehaald als je ze opent.', 'Cleared. Your notes, pins and settings stay; the models are fetched again when you open them.');
       })();
     });
-    const row2 = el('div', 'ex18-row'); row2.append(all, clear);
+    const row2 = el('div', 'ex18-row'); row2.append(all,pause,clear);
     body.append(row2, barWrap, msg);
 
     // update at a quiet moment, only when you say so

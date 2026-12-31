@@ -214,6 +214,10 @@ export function InfoPanel({ lang, boot, engine, selectionId, nameDisplay, pronun
             {activeTab === 'anatomy' && (
               <>
                 <p className="info-meta">{meta}</p>
+                {s.descriptionSource&&<details><summary style={{cursor:'pointer',paddingBlock:10}}>{lang==='nl'?'Herkomst beschrijving':'Description source'}</summary>
+                  <p>{s.descriptionSource==='template'?(lang==='nl'?'Automatisch uit modelvelden samengesteld':'Compiled from model fields'):s.descriptionSource}</p>
+                  <small>{lang==='nl'?'Model en tekst kunnen verschillende licenties hebben. Zie Over Vesalio.':'Model and text licences may differ. See About Vesalio.'}</small>
+                </details>}
 
                 {s.attachments && (
                   <>

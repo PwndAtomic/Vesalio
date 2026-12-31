@@ -356,7 +356,7 @@ export function WebExtras({ lang, boot, engine, vs }: { lang: Lang; boot: Bootst
   useEffect(() => {
     const onKey = (e: KeyboardEvent): void => {
       const el = e.target as HTMLElement | null;
-      if (el?.closest('#web-layers-dock')) return;
+      if (el?.closest('#web-layers-dock,button,a,summary,[role="slider"],[role="tab"],[role="dialog"],.lab-atlas,.vs-resize')) return;
       if (el && (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA' || el.tagName === 'SELECT' || el.isContentEditable)) return;
       if (e.ctrlKey || e.metaKey || e.altKey) return;
       if (document.querySelector('.quiz-run')) {

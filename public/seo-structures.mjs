@@ -144,6 +144,37 @@ export function prepareStructureSeo(root, {canonical, viewer = canonical, href, 
     if (!matches.length) continue;
     pages.push({layer,slug,names:{en,nl},area,desc:{en:enDesc,nl:nlDesc},task:{en:enTask,nl:nlTask},matches,latin:matches[0].latin});
   }
+  // Expand only records with distinct terms and useful source data. Keep paired sides together.
+  const regionFor={caput:'head-neck',collum:'head-neck',thorax:'trunk',abdomen:'trunk',pelvis:'trunk','membrum-superius':'upper-limb','membrum-inferius':'lower-limb'};
+  const used = new Set(pages.flatMap(p=>p.matches.map(s=>s.id)));
+  const slugs = new Set(pages.map(p=>p.slug));
+  const additional=new Map();
+  for(const [layer,items] of datasets)for(const s of items){
+    if(used.has(s.id)||!s.latin||!s.sourceName||s.members?.length||!regionFor[s.bodyPart]) continue;
+    const en=s.sourceName.replace(/\.[LR]$/i,'').replace(/_/g,' ').trim();
+    if(!en||en.includes('(')||en.includes(')')||en.length>100)continue;
+    const slug=layer+'-'+normalize(en).replace(/ +/g,'-');
+    if(slugs.has(slug)||slug.length<=layer.length+3)continue;
+    const area=regionFor[s.bodyPart];
+    const fields=[
+      ['Origo','Origin',s.attachments?.origin],['Insertio','Insertion',s.attachments?.insertion],
+      ['Werking','Action',s.attachments?.action],['Innervatie','Innervation',s.innervation],
+      ['Bloedtoevoer','Blood supply',s.bloodSupply],['Verloop','Course',s.course],
+      ['Gewrichtsverbindingen','Articulations',s.articulations?.join(', ')]
+    ].filter(x=>typeof x[2]==='string'&&x[2].trim().length>2);
+    const described=s.descriptionSource && s.descriptionSource!=='template' && s.description?.nl?.length>55 && s.description?.en?.length>55;
+    if(!described && fields.length<2)continue;
+    const latin=s.latin.trim(), nl=s.dutch||latin;
+    if(!additional.has(slug)){
+      const region=areas.find(x=>x.id===area);
+      additional.set(slug,{layer,slug,names:{en,nl},area,latin,fields,matches:[],
+        desc:described?s.description:{en:en+' · '+layers[layer].en+' · '+region.en+'.',nl:nl+' · '+layers[layer].nl+' · '+region.nl+'.'},
+        task:{en:'Find '+latin+' in the '+layers[layer].en.toLowerCase()+' layer. Hide the labels and identify it again from the opposite side.',nl:'Zoek '+latin+' in de laag '+layers[layer].nl.toLowerCase()+'. Verberg de labels en herken de structuur opnieuw vanuit het tegenovergestelde aanzicht.'}});
+    }
+    const p=additional.get(slug);
+    if(p.area===area && normalize(p.latin)===normalize(latin))p.matches.push(s);
+  }
+  pages.push(...additional.values());
   const byId = new Map(), byName = new Map();
   for (const p of pages) {
     for (const m of p.matches) byId.set(m.id,p);
@@ -210,7 +241,8 @@ export function prepareStructureSeo(root, {canonical, viewer = canonical, href, 
     const next=pages.filter(x=>x.slug!==p.slug&&x.area===p.area).sort((a,b)=>Number(b.layer===p.layer)-Number(a.layer===p.layer)).slice(0,8);
     const title=p.names[lang]+(isNl?' – anatomie in 3D':' – 3D anatomy');
     const description=p.desc[lang]+' '+(isNl?'Bekijk de structuur in de gratis interactieve 3D-atlas van Vesalio.':'Explore the structure in Vesalio’s free interactive 3D anatomy atlas.');
-    const body='<p class="term" lang="la">'+escape(p.latin)+'</p><p>'+escape(p.desc[lang])+'</p><div class="model-actions">'+ctas+'</div>'+(comparisonLinks.get(p.slug+lang)||'')+'<h2>'+(isNl?'Anatomische oriëntatie':'Anatomical orientation')+'</h2><dl><dt>'+(isNl?'Lichaamsregio':'Body region')+'</dt><dd><a href="'+href(areaRel(area.id,lang))+'">'+escape(area[lang])+'</a></dd><dt>'+(isNl?'Modelcategorie':'Model category')+'</dt><dd>'+escape(layers[p.layer][lang])+'</dd></dl><section class="study-box"><h2>'+(isNl?'Oefen in het 3D-model':'Practise in the 3D model')+'</h2><p>'+escape(p.task[lang])+'</p><p>'+(isNl?'Open het 3D-model, draai naar een tweede aanzicht en probeer de structuur opnieuw te herkennen zonder naar de naam te kijken.':'Open the 3D model, rotate to a second view and try identifying the structure again without looking at its name.')+'</p></section><h2>'+(isNl?'Bestudeer hierna':'Study next')+'</h2>'+list(next,lang)+'<p><a href="'+href(indexRel(lang))+'">'+(isNl?'Bekijk alle individuele anatomiepagina’s':'Browse the anatomy atlas index')+'</a></p>';
+    const metadata=p.fields?.length?'<dl>'+p.fields.map(f=>'<dt>'+escape(f[isNl?0:1])+'</dt><dd>'+escape(f[2])+'</dd>').join('')+'</dl><small>'+(isNl?'Bron: Vesalio-modelgegevens. Raadpleeg de atlas voor de bronlicenties. Geen klinische verificatie.':'Source: Vesalio model data. See the atlas for source licences. Not clinically verified.')+'</small>':'';
+    const body=metadata+'<p class="term" lang="la">'+escape(p.latin)+'</p><p>'+escape(p.desc[lang])+'</p><div class="model-actions">'+ctas+'</div>'+(comparisonLinks.get(p.slug+lang)||'')+'<h2>'+(isNl?'Anatomische oriëntatie':'Anatomical orientation')+'</h2><dl><dt>'+(isNl?'Lichaamsregio':'Body region')+'</dt><dd><a href="'+href(areaRel(area.id,lang))+'">'+escape(area[lang])+'</a></dd><dt>'+(isNl?'Modelcategorie':'Model category')+'</dt><dd>'+escape(layers[p.layer][lang])+'</dd></dl><section class="study-box"><h2>'+(isNl?'Oefen in het 3D-model':'Practise in the 3D model')+'</h2><p>'+escape(p.task[lang])+'</p><p>'+(isNl?'Open het 3D-model, draai naar een tweede aanzicht en probeer de structuur opnieuw te herkennen zonder naar de naam te kijken.':'Open the 3D model, rotate to a second view and try identifying the structure again without looking at its name.')+'</p></section><h2>'+(isNl?'Bestudeer hierna':'Study next')+'</h2>'+list(next,lang)+'<p><a href="'+href(indexRel(lang))+'">'+(isNl?'Bekijk alle individuele anatomiepagina’s':'Browse the anatomy atlas index')+'</a></p>';
     file(routes[lang],page({lang,routes,title,description,body,breadcrumbs:[{label:isNl?'Anatomiestructuren':'Anatomy structures',url:href(indexRel(lang))},{label:area[lang],url:href(areaRel(area.id,lang))}]}));
   }
   // Self-marked practice pages use only matched, curated structures.

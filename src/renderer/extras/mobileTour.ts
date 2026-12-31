@@ -11,7 +11,9 @@ const steps: Step[] = [
   { title: ['Draai het model','Rotate the model'], instruction: ['Sleep met één vinger over het lichaam.','Drag across the body with one finger.'] },
   { title: ['Zoom in','Zoom in'], instruction: ['Zet twee vingers op het model en spreid ze.','Place two fingers on the model and spread them apart.'] },
   { title: ['Kies een structuur','Pick a structure'], instruction: ['Tik op een bot. Tik op de naam voor meer informatie.','Tap a bone. Tap its name for more information.'] },
-  { title: ['Wissel een laag','Change a layer'], instruction: ['Tik op Lagen en gebruik een oogknop.','Tap Layers and use an eye button.'] },
+  { title: ['Toon een andere laag','Change a layer'], instruction: ['Tik op Lagen en gebruik een oogknop.','Tap Layers and use an eye button.'] },
+  { title:['Zoek een structuur','Find a structure'],instruction:['Open Zoeken en kies een ander onderdeel, bijvoorbeeld de clavicula.','Open Search and pick another structure, such as the clavicle.'] },
+  { title:['Open de informatie','Open information'],instruction:['Tik op de naam van je selectie om de anatomische details te bekijken.','Tap the selected name to open anatomical details.'] },
 ];
 
 let cleanup: (() => void) | null = null;
@@ -115,6 +117,8 @@ export function beginMobileTour(force: boolean): void {
   function done(): void {
     if (completed) return;
     completed = true;
+    status.setAttribute('aria-live','polite');
+    next.textContent=index===steps.length-1?T('Klaar','Done'):T('Verder','Continue');
     card.dataset.done = 'true';
     status.textContent = T('Gelukt!','Done!');
   }
@@ -157,9 +161,12 @@ export function beginMobileTour(force: boolean): void {
   window.addEventListener('vesalio:viewer-state',()=>{
     const s = readTourState(), prev = previousState; previousState = s;
     if (!s || !prev) return;
-    if (index===2 && s.selectionId && s.selectionId !== prev.selectionId) done();
+    if ((index===2||index===4) && s.selectionId && s.selectionId !== prev.selectionId) done();
     if (index===3 && s.layers.some(l=>prev.layers.find(p=>p.id===l.id)?.visible!==l.visible)) done();
   },{signal});
+  window.addEventListener('click',ev=>{
+    if(index===5 && ev.target instanceof Element && ev.target.closest('.m2-selection'))done();
+  },{signal,capture:true});
   window.addEventListener('keydown',e=>{ if(e.key==='Escape' && card.contains(document.activeElement)) { e.stopPropagation(); finish(false); } },{capture:true,signal});
   cleanup = () => { document.documentElement.classList.remove('vs-tour-layers','vs-tour-active'); abort.abort(); observer.disconnect(); resize.disconnect(); if(activeFrame)cancelAnimationFrame(activeFrame); card.remove(); };
   document.documentElement.classList.add('vs-tour-active');

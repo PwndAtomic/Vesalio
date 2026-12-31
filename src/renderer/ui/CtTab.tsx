@@ -220,6 +220,8 @@ export function CtTab({ onClose }: { onClose: () => void }) {
   const canPair = (PARTNER[setId] ?? []).some((id) => sets.some((s) => s.id === id));
   const partnerSlice = useMemo(() => {
     if (!partner || !slice || typeof slice.y !== 'number') return undefined;
+    const heights=partner.slices.map(s=>s.y).filter((y):y is number=>typeof y==='number'&&Number.isFinite(y));
+    if(!heights.length||slice.y<Math.min(...heights)||slice.y>Math.max(...heights))return undefined;
     let best: Slice | undefined;
     for (const s of partner.slices) if (typeof s.y === 'number' && (!best || Math.abs(s.y - (slice.y as number)) < Math.abs((best.y as number) - (slice.y as number)))) best = s;
     return best;
@@ -228,7 +230,7 @@ export function CtTab({ onClose }: { onClose: () => void }) {
 
   // 3D: the plane at the height of this slice (the camera goes to that level when the link is switched on or the series changes), and the cut
   useEffect(() => {
-    if (!link || !data || data === 'error' || !slice || typeof slice.y !== 'number' || data.xMin === undefined) { ctHidePlane(); return; }
+    if (!link || !data || data === 'error' || !slice || typeof slice.y !== 'number' || data.xMin === undefined) { ctHidePlane(); flown.current=''; return; }
     const key = setId + '|' + String(cut);
     const fly = flown.current !== key ? (cut ? 'top' : 'level') : false;
     flown.current = key;
@@ -317,6 +319,12 @@ export function CtTab({ onClose }: { onClose: () => void }) {
               {hasLab && names && !quiz && <button className="chip" onClick={startQuiz}>{en ? 'Practice' : 'Oefenen'}</button>}
               {canPair && hasY && <button className={'chip' + (pair ? ' on' : '')} onClick={() => setPair((v) => !v)}>{en ? 'CT + MRI side by side' : 'CT + MRI naast elkaar'}</button>}
             </div>
+            <div className="tl-chips">
+              <button className="chip" disabled={i===0} onClick={()=>{setI(i-1);setPicked(0);setQuiz(null);}}>{en?'Previous slice':'Vorige snede'}</button>
+              <output aria-live="polite">{i+1} / {data.slices.length}</output>
+              <button className="chip" disabled={i>=data.slices.length-1} onClick={()=>{setI(i+1);setPicked(0);setQuiz(null);}}>{en?'Next slice':'Volgende snede'}</button>
+            </div>
+            {pair&&partner&&!partnerSlice&&<p role="status">{en?'No matching slice at this height.':'Geen bijpassende snede op deze hoogte.'}</p>}
             <div className="tl-slider">
               <span>{en ? 'Head' : 'Kop'}</span>
               <input type="range" min={0} max={data.slices.length - 1} value={i} onChange={(e) => { setI(Number(e.target.value)); setPicked(0); setQuiz(null); }} aria-label={en ? 'Level' : 'Niveau'} />
@@ -325,8 +333,8 @@ export function CtTab({ onClose }: { onClose: () => void }) {
             {levels.length > 0 && <div className="tl-chips">{levels.map((l) => <button key={l} className={'chip' + (l === slice.level ? ' on' : '')} onClick={() => setI(data.slices.findIndex((s) => s.level === l) + Math.floor(data.slices.filter((s) => s.level === l).length / 2))}>{l}</button>)}</div>}
             {hasY && (
               <div className="tl-chips">
-                <button className={'chip' + (link ? ' on' : '')} onClick={() => { setLink((v) => !v); if (link) setCut(false); }}>{en ? 'Link to 3D' : 'Koppel aan 3D'}</button>
-                {link && <button className={'chip' + (cut ? ' on' : '')} onClick={() => setCut((v) => !v)}>{en ? 'Cut in 3D' : 'Doorsnede in 3D'}</button>}
+                <button aria-pressed={link} className={'chip' + (link ? ' on' : '')} onClick={() => { setLink((v) => !v); if (link) setCut(false); }}>{en ? 'Link to 3D' : 'Koppel aan 3D'}</button>
+                {link && <button aria-pressed={cut} className={'chip' + (cut ? ' on' : '')} onClick={() => setCut((v) => !v)}>{en ? 'Cut in 3D' : 'Doorsnede in 3D'}</button>}
               </div>
             )}
             {hasY && <p className="tl-note">{link

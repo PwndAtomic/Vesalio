@@ -1813,7 +1813,9 @@ export class ViewerEngine {
     this.applyQuality();
     const f = s.focus;
     const valid = f.kind !== 'body' && !!f.id && (f.kind === 'structure' ? this.entries.has(f.id) : f.kind === 'region' ? this.index.regions.has(f.id) : this.index.divisions.has(f.id));
-    if (valid && f.id) this.setFocus({ kind: f.kind, id: f.id } as FocusTarget);
+    if (valid && f.id) this.setFocus({ kind: f.kind, id: f.id } as FocusTarget,{keepCamera:!!s.camera});
+    else this.setFocus({kind:'body'},{keepCamera:!!s.camera});
+    // Restoring an explicit saved camera must not start a second focus animation.
     if (s.camera) this.snapCamera(s.camera.pos, s.camera.target);
     this.recompute();
     this.emit();
