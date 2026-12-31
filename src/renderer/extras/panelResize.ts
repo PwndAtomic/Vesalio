@@ -12,7 +12,7 @@ interface Cfg { sel: string; rootClass: string; min: number; max: number; key: k
 
 const KEY = 'osteo.ui.panels';
 const CFG: Record<Side, Cfg> = {
-  sidebar: { sel: '.app:not(.phone) .sidebar', rootClass: 'vs-side-resized', min: 240, max: 560, key: 'sidebarW', edge: 'right' },
+  sidebar: { sel: '.app:not(.phone) .sidebar', rootClass: 'vs-side-resized', min: 240, max: 360, key: 'sidebarW', edge: 'right' },
   info: { sel: '.app:not(.phone) .info-wrap', rootClass: 'vs-info-resized', min: 260, max: 520, key: 'infoW', edge: 'left' },
 };
 const SIDES: Side[] = ['sidebar', 'info'];
@@ -48,6 +48,7 @@ function apply(side: Side, w: number): void {
   const el = find(side);
   if (!el) return;
   el.style.width = w + 'px';
+  if(side==='sidebar') root().style.setProperty('--vs-sidebar-w',w+'px');
   el.classList.add('vs-sized');
   root().classList.add(CFG[side].rootClass);
   updateVars();
@@ -56,6 +57,7 @@ function apply(side: Side, w: number): void {
 function release(side: Side): void {
   const el = find(side);
   if (el) { el.style.removeProperty('width'); el.classList.remove('vs-sized'); }
+  if(side==='sidebar') root().style.removeProperty('--vs-sidebar-w');
   root().classList.remove(CFG[side].rootClass);
   handles[side]?.remove(); handles[side] = null;
 }
@@ -112,6 +114,7 @@ function ensureHandle(side: Side): void {
   };
   h.addEventListener('pointerup', end);
   h.addEventListener('pointercancel', end);
+  h.addEventListener('lostpointercapture',end);
   h.addEventListener('dblclick', () => reset(side));
   h.addEventListener('keydown', (e) => {
     const el = find(side);
@@ -134,7 +137,10 @@ function sync(): void {
     const el = find(side);
     if (!el || !ok) { if (handles[side] || root().classList.contains(CFG[side].rootClass)) release(side); continue; }
     const saved = load()[CFG[side].key];
-    if (typeof saved === 'number' && dragging === null && !el.style.width) apply(side, clamp(side, saved));
+    if (typeof saved === 'number' && Number.isFinite(saved) && dragging === null) {
+      const w=clamp(side,saved);
+      if (!el.classList.contains('vs-sized') || el.style.width!==w+'px') apply(side,w);
+    }
     ensureHandle(side);
     placeHandle(side, el);
   }
@@ -144,7 +150,19 @@ function sync(): void {
 export function startPanelResize(): void {
   if (started) return;
   started = true;
-  window.setInterval(sync, 400);
+  const resize = new ResizeObserver(sync);
+  const panels = new Map<Side,HTMLElement>();
+  function observe() {
+    for (const side of SIDES) {
+      const previous=panels.get(side), next=find(side);
+      if(previous===next)continue;
+      if(previous){resize.unobserve(previous);panels.delete(side);}
+      if(next){resize.observe(next);panels.set(side,next);}
+    }
+    sync();
+  }
+  window.setInterval(observe, 400);
+  observe();
   window.addEventListener('resize', sync);
   sync();
 }

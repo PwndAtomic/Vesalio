@@ -8,7 +8,6 @@ import type { ViewerState } from '../viewer/state';
 import { tissueColor } from '../viewer/tissue';
 import { Icon } from '../ui/States';
 import { LayersPicker } from '../ui/LayersPicker';
-import { KitIcon } from '../ui/kit/Icon';
 import { offlineSupported,showOfflineModal } from '../extras/offline';
 import { autoQualityEnabled,setAutoQualityEnabled } from '../extras/autoQuality';
 import { undo,redo } from '../extras/undo';

@@ -2,21 +2,8 @@
 // before, an !important rule of 260 px hid it (the layout test: "panel drag changes the width", "width is saved", "kept after reload"). Not on the phone layout.
 import './desktopFix.css';
 
-const root = document.documentElement;
-
-function savedWidth(): string | null {
-  try { const v = Number((JSON.parse(localStorage.getItem('osteo.ui.panels') || '{}') as { sidebarW?: number }).sidebarW); return v >= 200 && v <= 900 ? v + 'px' : null; } catch { return null; }
-}
-
-function sync(): void {
-  if (document.querySelector('.app.phone')) return;
-  const sb = document.querySelector('.sidebar') as HTMLElement | null;
-  if (!sb) return;
-  const inline = sb.style.width;
-  if (inline && /px$/.test(inline)) { if (root.style.getPropertyValue('--vs-sidebar-w') !== inline) root.style.setProperty('--vs-sidebar-w', inline); return; }
-  const saved = savedWidth();
-  if (saved && !root.style.getPropertyValue('--vs-sidebar-w')) root.style.setProperty('--vs-sidebar-w', saved);
-}
-
-sync();
-window.setInterval(sync, 100);
+// panelResize owns the width and persistence. Initialise the CSS variable before React mounts.
+try {
+  const saved = JSON.parse(localStorage.getItem('osteo.ui.panels') || '{}')?.sidebarW;
+  if (Number.isFinite(saved)) document.documentElement.style.setProperty('--vs-sidebar-w',Math.max(240,Math.min(360,saved))+'px');
+} catch { /* use the stylesheet default */ }
