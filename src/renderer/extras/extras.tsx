@@ -30,7 +30,7 @@ async function shareCurrent(): Promise<'shared' | 'copied' | 'prompt' | null> {
   if (!link) return null;
   const touch = !!window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
   if (touch && (navigator as any).share) {
-    try { await (navigator as any).share({ title: 'Vesalio', url: link }); return 'shared'; } catch { /* cancelled: copy instead */ }
+    try { await (navigator as any).share({ title: 'Anatavio', url: link }); return 'shared'; } catch { /* cancelled: copy instead */ }
   }
   try { await navigator.clipboard.writeText(link); return 'copied'; }
   catch { window.prompt(T('Kopieer deze link', 'Copy this link'), link); return 'prompt'; }

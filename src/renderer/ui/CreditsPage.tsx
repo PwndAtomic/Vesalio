@@ -1,4 +1,4 @@
-// Credits and licences: every source in Vesalio, grouped by type, each with its author, a link to the source and a link to its licence.
+// Credits and licences: every source in Anatavio, grouped by type, each with its author, a link to the source and a link to its licence.
 // Shown in the About window (tab Credits) of the iPhone app, the Android app and the website. Summary of NOTICE.md and CREDITS.json; not legal advice.
 // Some entries carry the full licence text that must travel with the data (Anatomy Studio MIT notice, 3D Slicer Part B): it is read from legal/ inside the app or site.
 import { useState } from 'react';
@@ -100,8 +100,8 @@ export function CreditsPage({ lang }: { lang: Lang }) {
   return (
     <div className="about-body credits-page">
       <h4>{x('Bronnen en licenties', 'Credits and licences')}</h4>
-      <p>{x('Alles in Vesalio dat van elders komt staat hier, met de maker, een link naar de bron en een link naar de licentie. De modellen, teksten en plaatjes behouden hun eigen licentie en mogen onder die voorwaarden worden hergebruikt, met de vermelding die erbij hoort. De 3D-modellen zijn bewerkt uit Z-Anatomy en worden gedeeld onder CC BY-SA 4.0, zoals die licentie vraagt.', 'Everything in Vesalio that comes from somewhere else is listed here, with its author, a link to the source and a link to its licence. The models, texts and pictures keep their own licences and can be reused under those terms, with the credit that goes with each one. The 3D models are adapted from Z-Anatomy and are shared under CC BY-SA 4.0, as that licence requires.')}</p>
-      <p><strong>{x('De eigen code van Vesalio', 'Vesalio’s own code')}</strong> {x('is MIT-gelicentieerd en staat in de repo', 'is MIT licensed and is in the repository')} <Link href={REPO}>github.com/PwndAtomic/Vesalio-Old</Link> ({x('door', 'by')} PwndAtomic). {x('Dat geldt alleen voor de code; modellen, gegevens, teksten en plaatjes houden hun eigen licentie.', 'This covers the code only; models, data, texts and pictures keep their own licences.')}</p>
+      <p>{x('Alles in Anatavio dat van elders komt staat hier, met de maker, een link naar de bron en een link naar de licentie. De modellen, teksten en plaatjes behouden hun eigen licentie en mogen onder die voorwaarden worden hergebruikt, met de vermelding die erbij hoort. De 3D-modellen zijn bewerkt uit Z-Anatomy en worden gedeeld onder CC BY-SA 4.0, zoals die licentie vraagt.', 'Everything in Anatavio that comes from somewhere else is listed here, with its author, a link to the source and a link to its licence. The models, texts and pictures keep their own licences and can be reused under those terms, with the credit that goes with each one. The 3D models are adapted from Z-Anatomy and are shared under CC BY-SA 4.0, as that licence requires.')}</p>
+      <p><strong>{x('De eigen code van Anatavio', 'Anatavio’s own code')}</strong> {x('is MIT-gelicentieerd en staat in de repo', 'is MIT licensed and is in the repository')} <Link href={REPO}>github.com/PwndAtomic/Vesalio-Old</Link> ({x('door', 'by')} PwndAtomic). {x('Dat geldt alleen voor de code; modellen, gegevens, teksten en plaatjes houden hun eigen licentie.', 'This covers the code only; models, data, texts and pictures keep their own licences.')}</p>
       {groups(nl).map((g) => (
         <section key={g.id}>
           <h4>{g.title}</h4>

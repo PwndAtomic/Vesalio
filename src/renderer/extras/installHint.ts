@@ -1,6 +1,6 @@
 import { enqueueNotice } from './noticeQueue';
 // "Get the app" hint, once, in the browser only:
-//  - iPhone and iPad: how to put Vesalio on the home screen (Share, then Add to Home Screen),
+//  - iPhone and iPad: how to put Anatavio on the home screen (Share, then Add to Home Screen),
 //  - Android: a link to the Android app (the APK in the latest release),
 //  - Windows: a link to the Windows app (Setup or Portable in the latest release).
 // Not shown inside the apps themselves (Windows app, Android app, iPhone app, home-screen app), on http pages, or after it was closed or had its turn once.
@@ -32,22 +32,22 @@ const SHARE = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" strok
 function message(k: Kind): string {
   if (k === 'ios') {
     return nl()
-      ? 'Zet Vesalio op je beginscherm: tik op ' + SHARE + ' en kies <b>Zet op beginscherm</b>. Dan opent de app schermvullend en werkt ze ook offline.'
-      : 'Put Vesalio on your home screen: tap ' + SHARE + ' and choose <b>Add to Home Screen</b>. The app then opens full screen and also works offline.';
+      ? 'Zet Anatavio op je beginscherm: tik op ' + SHARE + ' en kies <b>Zet op beginscherm</b>. Dan opent de app schermvullend en werkt ze ook offline.'
+      : 'Put Anatavio on your home screen: tap ' + SHARE + ' and choose <b>Add to Home Screen</b>. The app then opens full screen and also works offline.';
   }
   if (k === 'android') {
     return nl()
-      ? 'Vesalio is er ook als <b>Android-app</b>: schermvullend en sneller. Download het APK-bestand en open het; Android vraagt dan om installatie uit deze bron toe te staan.'
-      : 'Vesalio is also an <b>Android app</b>: full screen and faster. Download the APK file and open it; Android then asks you to allow installing from this source.';
+      ? 'Anatavio is er ook als <b>Android-app</b>: schermvullend en sneller. Download het APK-bestand en open het; Android vraagt dan om installatie uit deze bron toe te staan.'
+      : 'Anatavio is also an <b>Android app</b>: full screen and faster. Download the APK file and open it; Android then asks you to allow installing from this source.';
   }
   if (k === 'windows') {
     return nl()
-      ? 'Vesalio is er ook als <b>Windows-app</b>: een Setup of een Portable-bestand dat zonder installatie werkt. Download het bij de nieuwste versie.'
-      : 'Vesalio is also a <b>Windows app</b>: a Setup file or a Portable file that needs no installation. Download it from the latest version.';
+      ? 'Anatavio is er ook als <b>Windows-app</b>: een Setup of een Portable-bestand dat zonder installatie werkt. Download het bij de nieuwste versie.'
+      : 'Anatavio is also a <b>Windows app</b>: a Setup file or a Portable file that needs no installation. Download it from the latest version.';
   }
   return nl()
-    ? 'Vesalio is er ook als app voor <b>Windows, Android en iPhone/iPad</b>. Bekijk de downloads bij de nieuwste versie.'
-    : 'Vesalio is also available as an app for <b>Windows, Android and iPhone/iPad</b>. See the downloads in the latest version.';
+    ? 'Anatavio is er ook als app voor <b>Windows, Android en iPhone/iPad</b>. Bekijk de downloads bij de nieuwste versie.'
+    : 'Anatavio is also available as an app for <b>Windows, Android and iPhone/iPad</b>. See the downloads in the latest version.';
 }
 
 function count(name: string): void { void import('../profile').then((m) => m.track(name)).catch(() => undefined); }

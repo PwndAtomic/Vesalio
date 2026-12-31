@@ -1,9 +1,9 @@
 {
-  "name": "vesalio",
-  "productName": "Vesalio",
+  "name": "anatavio",
+  "productName": "Anatavio",
   "version": "1.9.0",
-  "description": "Vesalio: 3D human anatomy atlas (education only, not for diagnosis)",
-  "author": "Vesalio",
+  "description": "Anatavio: 3D human anatomy atlas (education only, not for diagnosis)",
+  "author": "Anatavio",
   "license": "MIT",
   "private": true,
   "main": "desktop/main.cjs",

@@ -74,7 +74,7 @@ function showWebBanner(latest: string): void {
   box.className = 'osu-note';
   box.setAttribute('role', 'status');
   const msg = document.createElement('span');
-  msg.textContent = T('Er is een nieuwe versie van Vesalio. Herlaad de pagina om hem te gebruiken.', 'A new version of Vesalio is available. Reload the page to use it.');
+  msg.textContent = T('Er is een nieuwe versie van Anatavio. Herlaad de pagina om hem te gebruiken.', 'A new version of Anatavio is available. Reload the page to use it.');
   const later = document.createElement('button');
   later.type = 'button';
   later.textContent = T('Later', 'Later');
@@ -111,7 +111,7 @@ function scheduleAuto(latest: string): void {
     const note = document.createElement('div');
     note.className = 'ex18-toast';
     note.setAttribute('role', 'status');
-    note.textContent = T('Vesalio wordt bijgewerkt naar de nieuwste versie...', 'Vesalio is updating to the newest version...');
+    note.textContent = T('Anatavio wordt bijgewerkt naar de nieuwste versie...', 'Anatavio is updating to the newest version...');
     document.body.appendChild(note);
     window.setTimeout(() => location.reload(), 2500);
   }, 5000);
@@ -139,7 +139,7 @@ async function showAppBanner(latest: string, version: string): Promise<void> {
   box.className = 'osu-note';
   box.setAttribute('role', 'status');
   const msg = document.createElement('span');
-  msg.textContent = T('Er is een nieuwe versie van Vesalio (' + version + ').', 'A new version of Vesalio is available (' + version + ').');
+  msg.textContent = T('Er is een nieuwe versie van Anatavio (' + version + ').', 'A new version of Anatavio is available (' + version + ').');
   const main = document.createElement('button');
   main.type = 'button';
   main.className = 'osu-main';
@@ -164,7 +164,7 @@ async function showAppBanner(latest: string, version: string): Promise<void> {
         else if (s.state === 'downloading') msg.textContent = T('Downloaden: ', 'Downloading: ') + (s.percent ?? 0) + '%';
         else if (s.state === 'none') { msg.textContent = T('Je hebt al de nieuwste versie.', 'You already have the newest version.'); main.remove(); }
         else if (s.state === 'ready') {
-          msg.textContent = T('Klaar om te installeren. Vesalio sluit even af en start daarna vanzelf weer. Je instellingen, notities en pins blijven bewaard.', 'Ready to install. Vesalio closes for a moment and starts again by itself. Your settings, notes and pins are kept.');
+          msg.textContent = T('Klaar om te installeren. Anatavio sluit even af en start daarna vanzelf weer. Je instellingen, notities en pins blijven bewaard.', 'Ready to install. Anatavio closes for a moment and starts again by itself. Your settings, notes and pins are kept.');
           main.disabled = false; main.textContent = T('Herstarten en installeren', 'Restart and install');
           main.onclick = () => { main.disabled = true; void w.vesalioUpdater.install(); };
         } else if (s.state === 'error') toPage(T('Bijwerken lukt niet vanuit de app (' + (s.error ?? '') + '). Je kunt de nieuwe versie ook zelf downloaden.', 'Updating from the app does not work (' + (s.error ?? '') + '). You can also download the new version yourself.'));
@@ -173,7 +173,7 @@ async function showAppBanner(latest: string, version: string): Promise<void> {
     };
     box.append(main, later);
   } else if (mode === 'portable') {
-    msg.textContent = T('Er is een nieuwe versie van Vesalio (' + version + '). De losse (portable) versie kan zichzelf niet bijwerken: download de nieuwe.', 'A new version of Vesalio is available (' + version + '). The portable version cannot update itself: download the new one.');
+    msg.textContent = T('Er is een nieuwe versie van Anatavio (' + version + '). De losse (portable) versie kan zichzelf niet bijwerken: download de nieuwe.', 'A new version of Anatavio is available (' + version + '). The portable version cannot update itself: download the new one.');
     main.textContent = T('Downloadpagina', 'Download page');
     main.onclick = openPage;
     box.append(main, later);
@@ -189,7 +189,7 @@ async function showAppBanner(latest: string, version: string): Promise<void> {
           const r = await fetch(API + 'v' + encodeURIComponent(version), { headers: { Accept: 'application/vnd.github+json' } });
           if (!r.ok) throw new Error('HTTP ' + r.status);
           const rel = (await r.json()) as { assets?: { name: string; browser_download_url: string; digest?: string }[] };
-          const a = (rel.assets || []).find((x) => x.name === 'Vesalio-' + version + '.apk');
+          const a = (rel.assets || []).find((x) => x.name === 'Anatavio-' + version + '.apk');
           if (!a) { msg.textContent = T('De Android-versie ' + version + ' staat er nog niet. Probeer het later opnieuw.', 'The Android version ' + version + ' is not there yet. Try again later.'); main.disabled = false; return; }
           const sha = String(a.digest || '').replace(/^sha256:/, '');
           if (!/^[0-9a-f]{64}$/i.test(sha)) { fail(T('het bestand kan niet gecontroleerd worden', 'the file cannot be checked')); return; }
@@ -205,7 +205,7 @@ async function showAppBanner(latest: string, version: string): Promise<void> {
                   main.disabled = false; main.textContent = T('Installeren', 'Install');
                   main.onclick = () => {
                     void P.install().then((o: { needsPermission?: boolean }) => {
-                      if (o && o.needsPermission) msg.textContent = T('Sta eerst "Installeren van onbekende apps" toe voor Vesalio, ga terug naar de app en tik opnieuw op Installeren.', 'First allow "Install unknown apps" for Vesalio, go back to the app and tap Install again.');
+                      if (o && o.needsPermission) msg.textContent = T('Sta eerst "Installeren van onbekende apps" toe voor Anatavio, ga terug naar de app en tik opnieuw op Installeren.', 'First allow "Install unknown apps" for Anatavio, go back to the app and tap Install again.');
                     }).catch((e: unknown) => fail(String(e)));
                   };
                 } else if (s.state === 'error') { window.clearInterval(poll); fail(s.error || 'error'); }
@@ -217,7 +217,7 @@ async function showAppBanner(latest: string, version: string): Promise<void> {
     };
     box.append(main, later);
   } else {
-    msg.textContent = T('Er is een nieuwe versie van Vesalio (' + version + '). Werk de app bij om alles te krijgen.', 'A new version of Vesalio is available (' + version + '). Update the app to get everything.');
+    msg.textContent = T('Er is een nieuwe versie van Anatavio (' + version + '). Werk de app bij om alles te krijgen.', 'A new version of Anatavio is available (' + version + '). Update the app to get everything.');
     box.append(later);
   }
   document.body.appendChild(box);

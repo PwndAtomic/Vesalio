@@ -49,13 +49,13 @@ function toast(text: string): void {
 /** Opens the share sheet of the device; without one the link is copied. */
 export async function shareApp(): Promise<void> {
   const url = appUrl();
-  const text = T('Vesalio: een gratis 3D-atlas van de menselijke anatomie om mee te studeren. Geen account en geen reclame.', 'Vesalio: a free 3D atlas of human anatomy for studying. No account and no ads.');
+  const text = T('Anatavio: een gratis 3D-atlas van de menselijke anatomie om mee te studeren. Geen account en geen reclame.', 'Anatavio: a free 3D atlas of human anatomy for studying. No account and no ads.');
   write({ answered: true });
   try { localStorage.setItem(K_SHARED, '1'); } catch { /* storage not available */ }
   count('share_app');
   const nav = navigator as Navigator & { share?: (d: ShareData) => Promise<void> };
   if (typeof nav.share === 'function') {
-    try { await nav.share({ title: 'Vesalio', text, url }); return; } catch (e) { if ((e as Error | undefined)?.name === 'AbortError') return; }
+    try { await nav.share({ title: 'Anatavio', text, url }); return; } catch (e) { if ((e as Error | undefined)?.name === 'AbortError') return; }
   }
   try { await navigator.clipboard.writeText(text + ' ' + url); toast(T('Link gekopieerd. Plak hem waar je wilt.', 'Link copied. Paste it wherever you like.')); } catch { toast(url); }
 }
@@ -83,14 +83,14 @@ function RatePopup({ onClose }: { onClose: () => void }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [onClose]);
   return (
-    <div className="rt-pop glass" role="dialog" aria-label={T('Wat vind je van Vesalio?', 'What do you think of Vesalio?')}>
+    <div className="rt-pop glass" role="dialog" aria-label={T('Wat vind je van Anatavio?', 'What do you think of Anatavio?')}>
       <button className="rt-x" onClick={onClose} aria-label={T('Sluiten', 'Close')}>×</button>
-      <h3>{T('Wat vind je van Vesalio?', 'What do you think of Vesalio?')}</h3>
+      <h3>{T('Wat vind je van Anatavio?', 'What do you think of Anatavio?')}</h3>
       <div className="rt-stars" role="radiogroup" aria-label={T('Beoordeling', 'Rating')}>
         {[1, 2, 3, 4, 5].map((n) => <button key={n} role="radio" aria-checked={rating === n} aria-label={n + ' / 5'} className={'rt-star' + (n <= rating ? ' on' : '')} onClick={() => pick(n)}>★</button>)}
       </div>
       {rating === 0 && <p className="rt-note">{T('Tik op een ster. Alleen het aantal sterren wordt anoniem geteld, zonder naam of adres.', 'Tap a star. Only the number of stars is counted, anonymously, with no name or address.')}</p>}
-      {rating >= 4 && <p className="rt-note">{T('Fijn om te horen! Help andere studenten Vesalio te vinden en deel de app.', 'Great to hear! Help other students find Vesalio and share the app.')}</p>}
+      {rating >= 4 && <p className="rt-note">{T('Fijn om te horen! Help andere studenten Anatavio te vinden en deel de app.', 'Great to hear! Help other students find Anatavio and share the app.')}</p>}
       {rating > 0 && rating <= 3 && <p className="rt-note">{T('Bedankt voor je eerlijkheid. Vertel ons wat beter kan.', 'Thanks for being honest. Tell us what could be better.')}</p>}
       <div className="rt-actions">
         <button className="primary" onClick={() => { void shareApp(); }}>{T('App delen', 'Share the app')}</button>
@@ -109,9 +109,9 @@ function SharePopup({ onClose }: { onClose: () => void }) {
     return () => { window.removeEventListener('keydown', key); window.clearTimeout(auto); };
   }, [onClose]);
   return (
-    <div className="rt-pop glass" role="dialog" aria-label={T('Deel Vesalio', 'Share Vesalio')}>
+    <div className="rt-pop glass" role="dialog" aria-label={T('Deel Anatavio', 'Share Anatavio')}>
       <button className="rt-x" onClick={onClose} aria-label={T('Sluiten', 'Close')}>×</button>
-      <h3>{T('Help andere studenten Vesalio te vinden', 'Help other students find Vesalio')}</h3>
+      <h3>{T('Help andere studenten Anatavio te vinden', 'Help other students find Anatavio')}</h3>
       <p className="rt-note">{T('Deel de gratis app met een klasgenoot.', 'Share the free app with a classmate.')}</p>
       <div className="rt-actions">
         <button className="primary" onClick={() => { onClose(); void shareApp(); }}>{T('App delen', 'Share the app')}</button>
