@@ -1,8 +1,10 @@
 // Rotating around the middle of the body instead of around the selected structure.
 // The viewer (viewer/engine.ts, OrbitControls) turns the model around the point it looks at. After you select or focus a structure that point is the structure itself (an arm, for example),
-// so the whole body swings around it. This module moves the pivot, WITHOUT changing the picture, when you start to rotate (left mouse button or one finger, no Shift, Ctrl or Cmd):
+// so the whole body swings around it. This module moves the pivot, WITHOUT changing the picture, when you start to rotate with the MOUSE (left button, no Shift, Ctrl or Cmd):
 // the new pivot is the point on the line of sight that lies closest to the vertical axis through the middle of the body (x = 0, z = 0). The camera and its viewing direction stay exactly the same,
-// so nothing jumps; only the centre of the rotation is now on the middle of the body. Panning (right button, Shift, two fingers) and zooming are not touched.
+// so nothing jumps; only the centre of the rotation is now on the middle of the body. Panning (right button, Shift) and zooming are not touched.
+// Not on a touch screen: a pinch zooms towards the pivot, so a pivot on the middle of the body made it impossible to zoom in on a small part away from that axis (the zoom stopped short and the part stayed small).
+// On touch the pivot stays on the selected structure, so a pinch goes into what you selected.
 // Skipped when the pivot is already within 12 cm of that axis, when looking straight up or down, when the camera is flying to a target, or when the new pivot would be behind the camera,
 // closer than the minimum distance or farther than the maximum distance of the controls (the controls would then pull the camera, and the model jumped).
 // Safety net: if the camera has moved after the pivot was set (the controls corrected something), the old camera and the old pivot are put back, so the picture never jumps.
@@ -21,6 +23,7 @@ export function startOrbitPivot(): void {
     pointers++;
     const t = e.target as HTMLElement | null;
     if (!t?.classList?.contains('viewer-canvas')) return;
+    if (e.pointerType === 'touch' || e.pointerType === 'pen') return; // touch: keep the pivot on the selected structure, so a pinch zooms into it
     if (pointers > 1 || e.button !== 0 || e.shiftKey || e.ctrlKey || e.metaKey || e.altKey || mode() === 'target') return;
     const eng = (window as any).__vesalioEngine;
     const controls = eng?.controls, cam = eng?.camera;
