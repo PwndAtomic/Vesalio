@@ -9,7 +9,8 @@
 //   contextRecovery.ts the 3D view comes back after the graphics card took the WebGL context away
 //   autoQuality.ts     the picture quality steps down when the device cannot keep up (never up, never without a message)
 //   filterChip.ts      one chip that says which body part, isolation or hidden structures make the model look incomplete
-//   landmarkFocus.ts   landmark points are drawn only for the selected structure
+//   landmarkFocus.ts   landmark points are drawn only for the selected structure (on the phone they follow the Landmarks tool)
+//   landmarkTap.ts     phone: a tap on a landmark point shows its name
 // All of it is switched off by localStorage osteo.ui.hooks = 'off' or by ?nohooks=1 in the address. Every step is written to the log (window.osteo.log).
 // This is a stop on the way to one CameraController (see the plan): the policies here move into it later.
 /* eslint-disable @typescript-eslint/no-explicit-any */
@@ -18,6 +19,7 @@ import { startContextRecovery } from './contextRecovery';
 import { startAutoQuality } from './autoQuality';
 import { startFilterChip } from './filterChip';
 import { startLandmarkFocus } from './landmarkFocus';
+import { startLandmarkTap } from './landmarkTap';
 import { startPerfMonitor } from './perfMonitor';
 import { startLoadGovernor } from './loadGovernor';
 
@@ -50,5 +52,5 @@ const poll = window.setInterval(() => {
   if (!e || !e.ready || !e.renderer?.domElement || !e.camera || !e.controls) return;
   window.clearInterval(poll);
   if (off()) return;
-  run(e, [['cameraPolicy', startCameraPolicy], ['contextRecovery', startContextRecovery], ['autoQuality', startAutoQuality], ['filterChip', startFilterChip], ['landmarkFocus', startLandmarkFocus]]);
+  run(e, [['cameraPolicy', startCameraPolicy], ['contextRecovery', startContextRecovery], ['autoQuality', startAutoQuality], ['filterChip', startFilterChip], ['landmarkFocus', startLandmarkFocus], ['landmarkTap', startLandmarkTap]]);
 }, 250);
