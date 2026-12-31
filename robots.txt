@@ -1,3 +1,0 @@
-User-agent: *
-Allow: /
-Sitemap: https://pwndatomic.github.io/Vesalio/sitemap.xml

@@ -1,1 +1,13 @@
-google-site-verification: google1224cc0560562635.html
+<!doctype html>
+<html lang="nl"><meta charset="utf-8"><title>Anatavio</title>
+<meta name="robots" content="noindex,follow">
+<p><a id="destination" href="https://pwndatomic.github.io/anatavio/">Open Anatavio</a></p>
+<script>
+const relative = location.pathname.replace(/^\/Vesalio(?:-Old)?\/?/i, '').replace(/^\/+/, '');
+const target = new URL('https://pwndatomic.github.io/anatavio/');
+target.pathname += relative;
+target.search = location.search;
+target.hash = location.hash;
+document.getElementById('destination').href = target.href;
+location.replace(target.href);
+</script></html>
