@@ -172,7 +172,7 @@ export function prepareSeo(root, rawCanonical = process.env.SITE_CANONICAL) {
   const urls=[...new Set([canonical,...(landing?[href('nl/')]:[]),...topics.flatMap(t=>[href(t.en),href(t.nl)]),...catalog.urls])];
   // The deployment date does not describe when each page's content changed.
   const sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+urls.map(u=>'<url><loc>'+escape(u)+'</loc></url>').join('\n')+'\n</urlset>\n';
-  const sitemapFiles = ['sitemap.xml','sitemap-pages.xml'];
+  const sitemapFiles = ['sitemap.xml'];
   for (const name of sitemapFiles) fs.writeFileSync(path.join(root,name),sitemap,'utf8');
   fs.writeFileSync(path.join(root,'robots.txt'),'User-agent: *\nAllow: /\n'+sitemapFiles.map(name=>'Sitemap: '+href(name)).join('\n')+'\n');
   console.log('SEO: generated '+urls.length+' canonical URLs for '+canonical+' in '+sitemapFiles.join(' and '));
