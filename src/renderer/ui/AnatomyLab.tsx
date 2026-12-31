@@ -126,9 +126,9 @@ function ReferenceLayers({obj,nl}:{obj:THREE.Object3D;nl:boolean}) {
   return <details className="lab-card"><summary>{nl?'Modelgroepen & zichtbaarheid':'Model groups & visibility'} ({groups.length})</summary><button onClick={()=>{groups.forEach(g=>{g.visible=true;});setHidden(new Set());}}>{nl?'Toon alle groepen':'Show all groups'}</button><div className="lab-model-groups">{groups.map((g,i)=><button key={g.uuid} aria-pressed={!hidden.has(g.uuid)} onClick={()=>toggle(g)}>{hidden.has(g.uuid)?'○':'✓'} {g.name||((nl?'Groep ':'Group ')+(i+1))}</button>)}</div></details>;
 }
 
-export function AnatomyLab(p:{lang:Lang;boot:Bootstrap;engine:ViewerEngine;onClose:()=>void;onShow3D:(id:string)=>void;switcher:ReactNode}) {
+export function AnatomyLab(p:{lang:Lang;boot:Bootstrap;engine:ViewerEngine;onClose:()=>void;onShow3D:(id:string)=>void;switcher?:ReactNode}) {
   const nl=p.lang==='nl', T=(a:string,b:string)=>nl?a:b, L=(s:Bi)=>s[nl?0:1];
-  const [lab,setLab]=useState<Lab>('roots'),[root,setRoot]=useState('C5'),[quiz,setQuiz]=useState(false),[revealed,setRevealed]=useState(false);
+  const [lab,setLab]=useState<Lab>(()=>{try{const saved=localStorage.getItem('osteo.lab.active');return (['roots','motion','reference','pathology','export','radiology','sections','dissection','neuro','peel'] as string[]).includes(saved??'')?saved as Lab:'roots';}catch{return 'roots';}}),[root,setRoot]=useState('C5'),[quiz,setQuiz]=useState(false),[revealed,setRevealed]=useState(false);
   const [side,setSide]=useState<'dexter'|'sinister'>('dexter'),[joint,setJoint]=useState<Joint>('elbow');
   const [angle,setAngle]=useState(0),[playing,setPlaying]=useState(false),[data,setData]=useState<PreviewData|null>(null);
   const [peelRegion,setPeelRegion]=useState(''),[peelLayers,setPeelLayers]=useState<LayerId[]>(['skeleton','muscles']),[peelStep,setPeelStep]=useState(0);
@@ -140,7 +140,7 @@ export function AnatomyLab(p:{lang:Lang;boot:Bootstrap;engine:ViewerEngine;onClo
   const findBone=(name:string,sideValue=side)=>{const names=aliases[name]??[name];return bones.find(s=>s.side===sideValue&&names.includes(clean(s.latin)))??bones.find(s=>s.side===sideValue&&names.includes(clean(s.meshName)));};
   const replace=(d:PreviewData|null)=>{const prior=current.current;current.current=d;setData(d);if(prior&&prior!==d)dispose(prior.obj);};
   useEffect(()=>()=>{request.current++;if(current.current)dispose(current.current.obj);},[]);
-  const change=(next:Lab)=>{request.current++;replace(null);setBusy(false);setMessage('');setPlaying(false);setLab(next);};
+  const change=(next:Lab)=>{request.current++;replace(null);setBusy(false);setMessage('');setPlaying(false);setLab(next);try{localStorage.setItem('osteo.lab.active',next);}catch{/* storage unavailable */}};
   const action=async(task:(ticket:number)=>Promise<void>)=>{const ticket=++request.current;setBusy(true);setMessage('');try{await task(ticket);}catch(e){if(ticket===request.current)setMessage(T('Niet beschikbaar: ','Unavailable: ')+(e instanceof Error?e.message:String(e)));}finally{if(ticket===request.current)setBusy(false);}};
   const showData=(ticket:number,d:PreviewData)=>{if(ticket!==request.current)dispose(d.obj);else replace(d);};
   const selected=ROOTS.find(r=>r.root===root)??ROOTS[0]!;

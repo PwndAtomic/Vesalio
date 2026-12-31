@@ -11,7 +11,7 @@ html.vesalio-mobile :is(.m2-top,.m2-tabs,.m2-sheet,.m2-peek,.m2-viewbar){box-siz
 .m2-search-trigger span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:15px}
 .m2-viewbar{position:fixed;z-index:31;left:max(10px,env(safe-area-inset-left,0px));top:var(--m2-top);display:flex;flex-wrap:wrap;gap:5px;max-width:calc(100% - 102px)}
 .m2-viewbar button{font-size:12px;min-height:44px;padding:6px 9px;border-radius:10px;border:1px solid var(--m2-border);background:var(--m2-surface)}
-.m2-tabs{position:fixed;z-index:44;bottom:0;left:0;right:0;height:var(--m2-nav);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:stretch;padding:5px max(4px,env(safe-area-inset-right,0px)) calc(5px + var(--m2-safe-bottom)) max(4px,env(safe-area-inset-left,0px));background:var(--m2-surface);border-top:1px solid var(--m2-border)}
+.m2-tabs{position:fixed;z-index:44;bottom:0;left:0;right:0;height:var(--m2-nav);display:grid;grid-template-columns:repeat(6,minmax(0,1fr));align-items:stretch;padding:5px max(4px,env(safe-area-inset-right,0px)) calc(5px + var(--m2-safe-bottom)) max(4px,env(safe-area-inset-left,0px));background:var(--m2-surface);border-top:1px solid var(--m2-border)}
 .m2-tabs button{position:relative;display:grid;place-content:center;justify-items:center;gap:4px;min-height:48px;border:0;border-radius:10px;background:transparent;color:var(--muted,var(--m2-fg));font-size:11px;line-height:1.1}
 .m2-tabs button.active{background:color-mix(in srgb,var(--m2-accent) 15%,var(--m2-surface));color:var(--m2-fg)}
 .m2-tabs button.active .icon{color:var(--m2-accent)}

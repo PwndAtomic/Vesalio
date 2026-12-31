@@ -8,6 +8,7 @@ import type { LeftTab } from '../../shared/sessionModel';
 import type { ViewerEngine } from '../viewer/engine';
 import type { ViewerState } from '../viewer/state';
 import type { Lang } from '../i18n';
+import { AnatomyLab } from './AnatomyLab';
 import { AtlasHub } from './AtlasHub';
 import { CourseTab } from './CourseTab';
 import { CtTab } from './CtTab';
@@ -20,7 +21,7 @@ import '../web.css';
 import '../web4.css';
 import '../loadbar.css';
 
-type Panel = 'atlas' | 'course' | 'ct' | 'ear' | 'mrcs' | 'nerves' | null;
+type Panel = 'labs' | 'atlas' | 'course' | 'ct' | 'ear' | 'mrcs' | 'nerves' | null;
 type Pop = 'cut' | 'opacity' | 'spread' | null;
 const MODEL_KEY = 'osteo.modelSet';
 const bus = new EventTarget();
@@ -36,6 +37,7 @@ interface CameraApi {
 
 type MoveApi = { setMoveMode(on: boolean): void; resetMoves(): void };
 const ICONS: Record<string, string> = {
+  labs: 'M9 3h6M10 3v6l-6 10a2 2 0 0 0 2 3h12a2 2 0 0 0 2-3l-6-10V3M7 16h10',
   atlas: 'M4 19.5A2.5 2.5 0 0 1 6.5 17H20|M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z',
   course: 'M22 10 12 5 2 10l10 5 10-5z|M6 12v5c3 3 9 3 12 0v-5',
   ct: 'M3 7V5a2 2 0 0 1 2-2h2|M17 3h2a2 2 0 0 1 2 2v2|M21 17v2a2 2 0 0 1-2 2h-2|M7 21H5a2 2 0 0 1-2-2v-2|M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z',
@@ -119,6 +121,7 @@ export function WebRail(p: {
   }, [fly]);
   const tabs: [LeftTab, string][] = [['layers', nl ? 'Lagen' : 'Layers'], ['regions', nl ? 'Regio\u2019s' : 'Regions'], ['mylist', nl ? 'Mijn lijst' : 'My list']];
   const learn: [Exclude<Panel, null>, string][] = [
+    ['labs', 'Labs'],
     ['atlas', 'Atlas'], ['course', nl ? 'Cursus' : 'Course'], ['ct', nl ? 'CT-doorsneden' : 'CT slices'], ['ear', nl ? 'Oor 3D' : 'Ear 3D'],
     ['mrcs', nl ? 'MRCS-notities' : 'MRCS notes'], ['nerves', nl ? 'Zenuwkaarten' : 'Nerve maps'],
   ];
@@ -382,6 +385,7 @@ export function WebExtras({ lang, boot, engine, vs }: { lang: Lang; boot: Bootst
     <>
       <WebRight lang={lang} engine={engine} vs={vs} />
       <LayersDock lang={lang} boot={boot} engine={engine} vs={vs} />
+      {panel === 'labs' && <div className="web-atlas"><AnatomyLab lang={lang} boot={boot} engine={engine} onClose={close} onShow3D={(id) => { close(); engine.focusTarget({ kind: 'structure', id }); }} /></div>}
       {panel === 'atlas' && <div className="web-atlas"><AtlasHub lang={lang} boot={boot} engine={engine} onClose={close} onShow3D={(id) => { close(); engine.focusTarget({ kind: 'structure', id }); }} /></div>}
       {panel === 'course' && <CourseTab lang={lang} boot={boot} engine={engine} onClose={close} />}
       {panel === 'ct' && <CtTab onClose={close} />}

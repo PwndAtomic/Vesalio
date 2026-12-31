@@ -23,6 +23,6 @@
 @media(max-width:350px){.vs-mobile-tour{padding-inline:8px;font-size:13px}.vs-mobile-tour header{gap:0}}
 @media(prefers-reduced-motion:reduce){.vs-mobile-tour *{animation:none!important;transition:none!important}}
 html.vs-tour-active .m2-viewbar{visibility:hidden}
-html.vs-tour-layers .m2-tabs button:nth-child(4){outline:2px solid var(--accent);outline-offset:-3px}
+html.vs-tour-layers .m2-tabs button:nth-child(5){outline:2px solid var(--accent);outline-offset:-3px}
 .vs-mobile-tour{max-width:380px}
 .vs-mobile-tour[data-compact=true] .vs-mt-progress{font-size:13px}
