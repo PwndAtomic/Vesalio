@@ -1,5 +1,7 @@
 // Engine hooks for the desktop, the tablet and the phone: a few small modules that reach the running viewer through window.__vesalioEngine,
 // the same way extras/phoneCamera.ts and extras/zoomSettings.ts do (the engine file is rewritten by many build patches, so it is not changed here).
+// As soon as the page starts (no viewer needed):
+//   noticeFit.ts      notices and popups stay fully on the visible screen, on the phone and on the computer
 // As soon as the viewer exists (it is not ready yet, the first layers are still loading):
 //   perfMonitor.ts     measures by itself: start time, frame time, memory, storage; Alt+Shift+P shows it
 //   loadGovernor.ts    only loads what is needed, watches the memory, cancels background downloads that are no longer needed, repairs failed downloads
@@ -20,6 +22,7 @@ import { startAutoQuality } from './autoQuality';
 import { startFilterChip } from './filterChip';
 import { startLandmarkFocus } from './landmarkFocus';
 import { startLandmarkTap } from './landmarkTap';
+import { startNoticeFit } from './noticeFit';
 import { startPerfMonitor } from './perfMonitor';
 import { startLoadGovernor } from './loadGovernor';
 
@@ -33,6 +36,13 @@ function run(e: any, steps: [string, (eng: any) => void][]): void {
     try { start(e); log('info', name + ' started'); } catch (err) { log('error', name + ' failed: ' + String(err)); }
   }
 }
+
+// notices do not need the viewer: start when the page body exists
+const startNotices = (): void => {
+  if (off()) return;
+  try { startNoticeFit(); log('info', 'noticeFit started'); } catch (err) { log('error', 'noticeFit failed: ' + String(err)); }
+};
+if (document.body) startNotices(); else document.addEventListener('DOMContentLoaded', startNotices, { once: true });
 
 // early: the governor must be in place before the viewer starts to load layers in the background
 let early = 0;
