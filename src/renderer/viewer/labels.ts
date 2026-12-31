@@ -115,7 +115,7 @@ export class LabelSystem {
       });
     }
 
-    const outs: LabelOutput[] = placeLabels(inputs, mask, { ...DEFAULT_LAYOUT, viewW, viewH, maxLabels: Math.min(budget.maxLabels, 8) });
+    const outs: LabelOutput[] = placeLabels(inputs, mask, { ...DEFAULT_LAYOUT, viewW, viewH, maxLabels: Math.min(budget.maxLabels, viewW < 380 ? 3 : viewW < 600 || viewH < 500 ? 5 : 8) });
     const byId = new Map(candidates.map((c) => [c.id, c]));
     const keep = new Set<string>();
     for (const o of outs) {
@@ -146,7 +146,13 @@ export class LabelSystem {
     }
     // names that did not fit (or would crowd the picture) become small dots: tap a dot to see its name
     const wanted = new Set<string>();
-    for (const i of inputs) if (!keep.has(i.id)) wanted.add(i.id);
+    const dotLimit = viewW < 600 || viewH < 500 ? 4 : viewW < 900 ? 10 : 24;
+    const dotsPlaced: {ax:number;ay:number}[] = [];
+    for (const i of [...inputs].sort((a,b)=>b.importance-a.importance)) {
+      if (wanted.size >= dotLimit) break;
+      if (keep.has(i.id) || dotsPlaced.some(d=>Math.hypot(i.ax-d.ax,i.ay-d.ay)<44)) continue;
+      dotsPlaced.push(i); wanted.add(i.id);
+    }
     let made = 0;
     for (const id of wanted) {
       const cand = byId.get(id);

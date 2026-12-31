@@ -23,6 +23,18 @@ const FRESH_MS = 10 * 60 * 1000, RETRY_MS = 20 * 1000;
 const manifestUrl = () => new URL('models/manifest.json', self.registration.scope).href;
 
 /** The model list: from the network (and stored when it is good), otherwise the stored copy. { res, live } or null when there is neither. */
+async function validManifest(response) {
+  try {
+    const m = await response.clone().json();
+    if (!m || !Array.isArray(m.files) || !m.files.length ||
+        !m.files.every(f => typeof f === 'string' && f.startsWith('models/') && !f.includes('..'))) return false;
+    if (m.base && !['https:', 'http:'].includes(new URL(m.base).protocol)) return false;
+    if (m.revs === undefined) return typeof m.rev === 'string' && m.rev.length > 0;
+    return !!m.revs && typeof m.revs === 'object' && !Array.isArray(m.revs) &&
+      Object.keys(m.revs).length === m.files.length &&
+      m.files.every(f => typeof m.revs[f] === 'string' && m.revs[f].length > 0);
+  } catch { return false; }
+}
 const manifestResponse = async () => {
   const cache = await caches.open(MANIFEST);
   const key = manifestUrl();
@@ -31,13 +43,13 @@ const manifestResponse = async () => {
     const ctl = typeof AbortController === 'function' ? new AbortController() : null;
     const slow = new Promise((_, reject) => { timer = setTimeout(() => { if (ctl) ctl.abort(); reject(new Error('slow')); }, MANIFEST_MS); });
     const res = await Promise.race([fetch(key, ctl ? { cache: 'no-store', signal: ctl.signal } : { cache: 'no-store' }), slow]);
-    if (res.ok && res.status === 200) {
+    if (res.ok && res.status === 200 && await Promise.race([validManifest(res),slow])) {
       try { await cache.put(key, res.clone()); } catch { /* not cacheable */ }
       return { res, live: true };
     }
   } catch { /* offline, or too slow */ } finally { clearTimeout(timer); }
   const hit = await cache.match(key);
-  return hit ? { res: hit, live: false } : null;
+  return hit && await validManifest(hit) ? { res: hit, live: false } : null;
 };
 
 let manifestPromise = null, manifestAt = 0, manifestLive = false;
@@ -106,7 +118,12 @@ const looksLikeModel = async (res) => {
   return true;
 };
 /** Stores a model answer under its key, after it has been checked; the page gets the answer at once. */
-const putModel = (cache, key, res) => { const copy = res.clone(); looksLikeModel(res.clone()).then((ok) => { if (ok) put(cache, key, copy); }).catch(() => undefined); };
+const putModel = async (cache, key, res) => {
+  try {
+    const copy = res.clone();
+    if (await looksLikeModel(res.clone())) await cache.put(key, copy);
+  } catch { /* quota or unavailable cache */ }
+};
 
 self.addEventListener('fetch', (event) => {
   const req = event.request;
@@ -140,7 +157,10 @@ self.addEventListener('fetch', (event) => {
         const hit = await mc.match(key);
         if (hit) return hit;
         const res = await fetch(req);
-        if (res.ok && res.status === 200) putModel(mc, key, res);
+        if (res.ok && res.status === 200) {
+          const write = putModel(mc, key, res);
+          event.waitUntil?.(write);
+        }
         return res;
       }
       // no fingerprint known (offline, or a model that is not in the list): a stored copy is used, otherwise the network

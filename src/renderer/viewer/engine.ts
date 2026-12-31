@@ -321,6 +321,8 @@ export class ViewerEngine {
   }
 
   /** Loads every layer in the background behind a progress bar, so that switching layers on later is instant. Not in Eco quality (memory). */
+  private stopPreloading(): boolean { return this.quality === 'eco' || this.boot.settings.preloadAll === false; }
+
   private async preloadAll(): Promise<void> {
     if (this.quality === 'eco' || this.disposed || this.boot.settings.preloadAll === false) return;
     const ready = [...this.layers.values()].filter((l) => l.info.status === 'ready' && l.state.load !== 'unavailable' && (l.info.id !== 'skin' || l.state.visible));
@@ -330,16 +332,17 @@ export class ViewerEngine {
     this.emit();
     for (const L of todo) {
       if (this.disposed) return;
+      if (this.stopPreloading()) break;
       this.preload.label = L.info.latin;
       this.emit();
       await this.whenIdle();
       await this.ensureLayer(L.info.id, 'background');
       if (L.state.load === 'loaded' && (navigator.hardwareConcurrency || 8) > 4) { await this.whenIdle(); this.warmUp(L); }
-      this.preload.done++;
+      if (L.state.load === 'loaded') this.preload.done++;
       this.emit();
       await nextFrame();
     }
-    this.preload = { active: false, done: ready.length, total: ready.length, label: '' };
+    this.preload = { active: false, done: this.preload.done, total: ready.length, label: '' };
     this.emit();
   }
 
@@ -392,6 +395,10 @@ export class ViewerEngine {
     return rt.promise;
   }
 
+  layerFailed(id: LayerId): boolean {
+    return this.layers.get(id)?.state.load === 'error';
+  }
+
   private readonly gltfCache = new Map<string, Promise<THREE.Group>>();
 
   /** Loads a GLB once; layers that share a file (joints and ligaments) each get their own copy of the node tree (geometry is shared). */
@@ -403,7 +410,10 @@ export class ViewerEngine {
     }
     try {
       const base = await p;
-      return base.clone(true);
+      const clone = base.clone(true);
+      const shared = [...this.layers.values()].filter(l => l.info.modelUrl === u || l.info.extraModelUrls.includes(u)).length > 1;
+      if (!shared || this.disposed) this.gltfCache.delete(u);
+      return clone;
     } catch (err) {
       this.gltfCache.delete(u);
       throw new Error(`cannot load ${u}: ${String(err)}`);
@@ -2819,6 +2829,7 @@ export class ViewerEngine {
     window.clearTimeout(this.historyTimer);
     this.clearFeedbackTimers();
     this.renderer.setAnimationLoop(null);
+    this.gltfCache.clear();
     this.adaptiveGeometry.dispose();
     const el = this.renderer.domElement;
     el.removeEventListener('pointerdown', this.onPointerDown);

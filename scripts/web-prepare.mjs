@@ -129,6 +129,18 @@ try {
   if (process.env.VESALIO_LANDING === '1') prepareLanding(OUT, process.env.SITE_CANONICAL, await getLatestDownloads());
   else for (const asset of ['landing-art','landing.js','landing.css','landing-build.mjs','landing-downloads.mjs','landing-theme.js']) fs.rmSync(path.join(OUT,asset), { recursive:true, force:true });
   try { const { applySiteChrome } = await import('../public/site-chrome.mjs'); applySiteChrome(OUT); } catch (e) { console.log('::warning title=Site chrome::' + clean(e instanceof Error ? e.message : String(e)).replace(/%/g, '%25').replace(/\r/g, '%0D').replace(/\n/g, '%0A')); }
+  if (process.env.VESALIO_LANDING === '1') {
+    const sitemap = fs.readFileSync(path.join(OUT,'sitemap.xml'),'utf8');
+    const urls = Array.from(sitemap.matchAll(/<loc>([^<]+)<\/loc>/g), m=>new URL(m[1]));
+    if (!urls.length || new Set(urls.map(url=>url.href)).size !== urls.length) fail('Sitemap', 'Empty or duplicate URLs');
+    const home = urls[0];
+    for (const url of urls) {
+      if (url.origin !== home.origin || !url.pathname.startsWith(home.pathname)) fail('Sitemap scope',url.href);
+      const target = path.join(OUT,url.pathname.slice(home.pathname.length),'index.html');
+      if (!fs.existsSync(target)) fail('Sitemap destination missing',url.href);
+    }
+    console.log('Verified '+urls.length+' sitemap destinations.');
+  }
   const bpModels = files.filter((f) => f.includes('bodyparts3d-set')).length;
   const where = base ? `, models moved to ${MODELS_OUT}/ for ${base}` : '';
   console.log(`Browser folder ready: ${dataFiles} data files, ${bpFiles} BodyParts3D data files, ${asFiles} Anatomy Standard file, ${files.length} models (${bpModels} BodyParts3D, ${modelFiles - files.length} source files), ${(bytes / 1048576).toFixed(0)} MB of models${where}, ${icons} home-screen icons, model fingerprint ${rev} (${Object.keys(revs).length} separate fingerprints).`);

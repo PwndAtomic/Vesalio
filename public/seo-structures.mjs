@@ -178,11 +178,30 @@ export function prepareStructureSeo(root, {canonical, viewer = canonical, href, 
     const body='<p class="term" lang="la">'+escape(p.latin)+'</p><p>'+escape(p.desc[lang])+'</p><div class="model-actions">'+ctas+'</div><h2>'+(isNl?'Anatomische oriëntatie':'Anatomical orientation')+'</h2><dl><dt>'+(isNl?'Lichaamsregio':'Body region')+'</dt><dd><a href="'+href(areaRel(area.id,lang))+'">'+escape(area[lang])+'</a></dd><dt>'+(isNl?'Modelcategorie':'Model category')+'</dt><dd>'+escape(layers[p.layer][lang])+'</dd></dl><section class="study-box"><h2>'+(isNl?'Oefen in het 3D-model':'Practise in the 3D model')+'</h2><p>'+escape(p.task[lang])+'</p><p>'+(isNl?'Open het 3D-model, draai naar een tweede aanzicht en probeer de structuur opnieuw te herkennen zonder naar de naam te kijken.':'Open the 3D model, rotate to a second view and try identifying the structure again without looking at its name.')+'</p></section><h2>'+(isNl?'Bestudeer hierna':'Study next')+'</h2>'+list(next,lang)+'<p><a href="'+href(indexRel(lang))+'">'+(isNl?'Bekijk alle individuele anatomiepagina’s':'Browse the anatomy atlas index')+'</a></p>';
     file(routes[lang],page({lang,routes,title,description,body,breadcrumbs:[{label:isNl?'Anatomiestructuren':'Anatomy structures',url:href(indexRel(lang))},{label:area[lang],url:href(areaRel(area.id,lang))}]}));
   }
+  // Self-marked practice pages use only matched, curated structures.
+  const practice = (id,lang) => areaRel(id,lang)+(lang==='nl'?'oefenen/':'practice/');
   for(const area of areas) for(const lang of ['en','nl']) {
     const isNl=lang==='nl', routes={en:areaRel(area.id,'en'),nl:areaRel(area.id,'nl')};
     const ps=pages.filter(p=>p.area===area.id);
+    let practiceLink = '';
+    if (ps.length >= 3) {
+      const exerciseRoutes = {en:practice(area.id,'en'),nl:practice(area.id,'nl')};
+      const title = area[lang]+(isNl?' – anatomie oefenen':' – anatomy practice');
+      const description = (isNl?'Noem de Latijnse naam van elke structuur en controleer je antwoord in 3D. ':'Recall each structure’s Latin name and check your answer in 3D. ')+area[lang]+' · '+ps.length+(isNl?' vragen':' questions');
+      const exercises = ps.map((p,i)=>{
+        const clue = p.desc[lang];
+        const answer = p.names[lang];
+        const model = new URL(viewer);
+        model.searchParams.set('structure',p.matches[0].id);
+        model.searchParams.set('q',p.latin);
+        const prompt = isNl?'Welke Latijnse term hoort bij ':'What is the Latin term for ';
+        return '<article><h2>'+(i+1)+'. '+prompt+escape(answer)+'?</h2><details><summary style="cursor:pointer;padding:12px 0">'+(isNl?'Toon antwoord':'Reveal answer')+'</summary><strong lang="la">'+escape(p.latin)+'</strong><p>'+escape(clue)+'</p><p>'+escape(p.task[lang])+'</p><a href="'+escape(href(rel(p.slug,lang)))+'">'+escape(answer)+'</a> · <a href="'+escape(model.href)+'">'+(isNl?'Bekijk in 3D':'View in 3D')+'</a></details></article>';
+      }).join('');
+      file(exerciseRoutes[lang],page({lang,routes:exerciseRoutes,title,description,body:'<p>'+escape(description)+'</p>'+exercises,breadcrumbs:[{label:area[lang],url:href(routes[lang])}]}));
+      practiceLink = '<p><a class="cta" href="'+escape(href(exerciseRoutes[lang]))+'">'+escape(title)+'</a></p>';
+    }
     const grouped=Object.keys(layers).map(l=>{const selected=ps.filter(p=>p.layer===l);return selected.length?'<h2><a href="'+escape(href(layerRel(l,lang)))+'">'+escape(layers[l][lang])+'</a></h2>'+list(selected,lang):'';}).join('');
-    const body='<p>'+escape(area.text[lang])+'</p><p><a class="cta" href="'+viewer+'">'+(isNl?'Open de gratis 3D-atlas':'Open the free 3D anatomy atlas')+'</a></p>'+grouped+'<h2>'+(isNl?'Andere lichaamsregio’s':'Other body regions')+'</h2><ul>'+areaLinks(lang)+'</ul>';
+    const body='<p>'+escape(area.text[lang])+'</p><p><a class="cta" href="'+viewer+'">'+(isNl?'Open de gratis 3D-atlas':'Open the free 3D anatomy atlas')+'</a></p>'+practiceLink+grouped+'<h2>'+(isNl?'Andere lichaamsregio’s':'Other body regions')+'</h2><ul>'+areaLinks(lang)+'</ul>';
     file(routes[lang],page({lang,routes,title:area[lang]+(isNl?' in 3D':' in 3D'),description:area.text[lang],body,breadcrumbs:[{label:isNl?'Anatomiestructuren':'Anatomy structures',url:href(indexRel(lang))}]}));
   }
   // System indexes are generated only when there are real model-backed guides to link.

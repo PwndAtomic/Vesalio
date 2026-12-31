@@ -29,7 +29,30 @@ function loadStore(): Store {
     return { cards: raw.cards ?? {}, days: raw.days ?? {}, goal: Math.min(200, Math.max(5, Number(raw.goal) || 20)), notes: raw.notes ?? {}, exams: Array.isArray(raw.exams) ? raw.exams.slice(-30) : [] };
   } catch { return { ...EMPTY }; }
 }
-function saveStore(s: Store): void { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch { /* storage full */ } }
+function parseBackup(text: string): Store {
+  const data = JSON.parse(text);
+  const record = (x: unknown): x is Record<string, unknown> =>
+    !!x && typeof x === 'object' && !Array.isArray(x) &&
+    Object.keys(x).every(k => !Object.prototype.hasOwnProperty.call(Object.prototype,k));
+  const count = (x: unknown) => typeof x === 'number' && Number.isSafeInteger(x) && x >= 0;
+  if (data?.app !== 'Vesalio-study' || data.v !== 1) throw Error('format');
+  const s = data.store as Store;
+  if (!s || !record(s.cards) || !record(s.days) || !record(s.notes) || !Array.isArray(s.exams)
+    || !Number.isFinite(s.goal) || s.goal < 5 || s.goal > 200
+    || Object.values(s.cards).some(c => !c || !Number.isFinite(c.ef) || c.ef < 1 ||
+       ![c.int,c.reps,c.due,c.lapses,c.seen,c.ok].every(count) || c.ok > c.seen)
+    || Object.entries(s.days).some(([k,n]) => !/^\d{4}-\d{2}-\d{2}$/.test(k) || !count(n))
+    || Object.values(s.notes).some(n => typeof n !== 'string')
+    || s.exams.some(e => !e || typeof e.layer !== 'string' || typeof e.at !== 'string' ||
+       !Number.isFinite(Date.parse(e.at)) || !count(e.score) || !count(e.total) || e.score > e.total))
+    throw Error('invalid study data');
+  return s;
+}
+
+function mergeExams(runs: ExamRun[]): ExamRun[] {
+  const unique = new Map(runs.map(e => [JSON.stringify([e.at,e.layer,e.score,e.total]),e] as const));
+  return [...unique.values()].sort((a,b) => Date.parse(a.at)-Date.parse(b.at)).slice(-30);
+}
 
 const today = (): number => { const d = new Date(); return Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 86400000); };
 const dayKey = (n: number): string => new Date(n * 86400000).toISOString().slice(0, 10);
@@ -185,7 +208,7 @@ function Practice({ cards, store, update, layers, label, T }: { cards: Card[]; s
   );
 }
 
-function Overview({ cards, store, update, label, T, onBackup }: { cards: Card[]; store: Store; update: (f: (s: Store) => Store) => void; label: (l: LayerId) => string; T: TFn; onBackup: () => void }) {
+function Overview({ cards, store, update, label, T, onBackup }: { cards: Card[]; store: Store; update: (f: (s: Store) => Store) => void; label: (l: LayerId) => string; T: TFn; onBackup: (restore: boolean) => void }) {
   const day = today();
   let d = day;
   if (!store.days[dayKey(d)]) d--;
@@ -219,7 +242,8 @@ function Overview({ cards, store, update, label, T, onBackup }: { cards: Card[];
       <h4>{T('Zwakste kaarten', 'Weakest cards')}</h4>
       <ul className="sh-list">{weakest.map(({ c, s }) => <li key={c!.id}><span>{c!.latin} <em>{kindLabel(c!, T)}</em></span><b>{s.lapses}×</b></li>)}{weakest.length === 0 && <li><span>{T('Geen fouten tot nu toe.', 'No mistakes so far.')}</span></li>}</ul>
       {store.exams.length > 0 && (<><h4>{T('Laatste toetsen', 'Recent exams')}</h4><ul className="sh-list">{store.exams.slice(-5).reverse().map((x, k) => <li key={k}><span>{x.at.slice(0, 10)} · {x.layer}</span><b>{x.score}/{x.total}</b></li>)}</ul></>)}
-      <button className="chip" onClick={onBackup}>{T('Back-up opslaan / terugzetten', 'Save / restore backup')}</button>
+      <button className="chip" onClick={()=>onBackup(false)}>{T('Back-up opslaan', 'Save backup')}</button>
+      <button className="chip" onClick={()=>onBackup(true)}>{T('Back-up terugzetten', 'Restore backup')}</button>
     </div>
   );
 }
@@ -231,9 +255,14 @@ function Exam({ cards, update, layers, label, T }: { cards: Card[]; update: (f: 
   const [qs, setQs] = useState<Q[] | null>(null);
   const [i, setI] = useState(0);
   const [left, setLeft] = useState(0);
+  const [seconds,setSeconds] = useState(30);
+  const deadline = useRef(0);
+  const submitted = useRef(false);
   const [finished, setFinished] = useState(false);
   const [empty, setEmpty] = useState(false);
   const finish = (list: Q[], layerName: string): void => {
+    if (submitted.current) return;
+    submitted.current = true;
     setFinished(true);
     if (list.length === 0) return;
     const score = list.filter((q) => q.picked === q.answer).length;
@@ -241,7 +270,9 @@ function Exam({ cards, update, layers, label, T }: { cards: Card[]; update: (f: 
   };
   useEffect(() => {
     if (!qs || finished) return;
-    const t = window.setInterval(() => setLeft((v) => v - 1), 1000);
+    const tick = () => setLeft(Math.max(0, Math.ceil((deadline.current-Date.now())/1000)));
+    tick();
+    const t = window.setInterval(tick, 250);
     return () => window.clearInterval(t);
   }, [qs, finished]);
   useEffect(() => { if (qs && !finished && left <= 0) finish(qs, layer === 'all' ? T('alles', 'all') : label(layer as LayerId)); }, [left]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -265,10 +296,11 @@ function Exam({ cards, update, layers, label, T }: { cards: Card[]; update: (f: 
       list.push({ card, options, answer: options.indexOf(card.back), picked: null });
     }
     if (list.length === 0) { setQs(null); setEmpty(true); return; }
-    setEmpty(false); setQs(list); setI(0); setFinished(false); setLeft(list.length * 30);
+    setEmpty(false); setQs(list); setI(0); setFinished(false); submitted.current=false; deadline.current=Date.now()+list.length*seconds*1000; setLeft(list.length * seconds);
   };
   const pick = (k: number): void => {
     if (!qs || finished) return;
+    if (Date.now() >= deadline.current) { finish(qs,layer === 'all' ? T('alles','all') : label(layer as LayerId)); return; }
     const next = qs.map((q, j) => (j === i ? { ...q, picked: k } : q));
     setQs(next);
     if (i + 1 >= next.length) finish(next, layer === 'all' ? T('alles', 'all') : label(layer as LayerId)); else setI(i + 1);
@@ -289,18 +321,19 @@ function Exam({ cards, update, layers, label, T }: { cards: Card[]; update: (f: 
       <div className="sh-pane">
         <p className="sh-done">{T('Score', 'Score')}: {score} / {qs.length} ({qs.length ? Math.round((score / qs.length) * 100) : 0}%)</p>
         <h4>{T('Fout of niet beantwoord', 'Wrong or unanswered')}</h4>
-        <ul className="sh-list">{qs.filter((q) => q.picked !== q.answer).map((q) => <li key={q.card.id}><span>{q.card.latin} <em>{kindLabel(q.card, T)}</em></span><b>{q.card.back}</b></li>)}</ul>
+        <ul className="sh-list">{qs.filter((q) => q.picked !== q.answer).map((q) => <li key={q.card.id}><span>{q.card.latin} <em>{kindLabel(q.card, T)}</em><br/>{T('Jouw antwoord','Your answer')} · {q.picked===null?T('Geen','None'):q.options[q.picked]}</span><b>{q.card.back}</b></li>)}</ul>
         <button className="primary" onClick={() => setQs(null)}>{T('Opnieuw', 'Again')}</button>
       </div>
     );
   }
   return (
     <div className="sh-pane">
-      <p className="sh-note">{T('Meerkeuzetoets zonder hints, 30 seconden per vraag.', 'Multiple-choice test without hints, 30 seconds per question.')}</p>
+      <p className="sh-note">{T('Meerkeuzetoets zonder hints. Kies je tijd per vraag.', 'Multiple-choice test without hints. Choose your time per question.')}</p>
       <p className="sh-stats"><b>{cards.filter((c) => layer === 'all' || c.layer === layer).length}</b> {T('kaarten beschikbaar', 'cards available')}</p>
       {empty && <p className="sh-done" role="alert">{T('Te weinig kaarten voor een toets met deze keuze. Kies "Alles" bij Laag.', 'Not enough cards for an exam with this choice. Pick "All" for Layer.')}</p>}
       <div className="sh-row">
         <label>{T('Laag', 'Layer')}<select value={layer} onChange={(e) => setLayer(e.target.value)}><option value="all">{T('Alles', 'All')}</option>{layers.map((l) => <option key={l} value={l}>{label(l)}</option>)}</select></label>
+        <label>{T('Tijd per vraag','Time per question')}<select value={seconds} onChange={e=>setSeconds(Number(e.target.value))}>{[30,45,60,90].map(t=><option key={t} value={t}>{t} s</option>)}</select></label>
         <label>{T('Vragen', 'Questions')}<select value={n} onChange={(e) => setN(Number(e.target.value))}><option value={10}>10</option><option value={20}>20</option><option value={40}>40</option></select></label>
       </div>
       <button className="primary" onClick={start}>{T('Start toets', 'Start exam')}</button>
@@ -350,10 +383,20 @@ function StudyHub({ onClose }: { onClose: () => void }) {
   const cards = useMemo(() => (boot ? buildCards(boot, nl, wd) : []), [boot, nl, wd]);
   const layers = useMemo(() => [...new Set(cards.map((c) => c.layer))], [cards]);
   const label = (l: LayerId): string => { const x = boot?.layers.find((y) => y.id === l); return x ? (nl ? x.dutch : x.english) : l; };
-  const update = (f: (s: Store) => Store): void => setStore((s) => { const n = f(s); saveStore(n); return n; });
+  const [unsaved, setUnsaved] = useState(false);
+  const lastSaved = useRef(store);
+  const update = (f: (s: Store) => Store): void => setStore(f);
+  useEffect(() => {
+    if (store === lastSaved.current) return;
+    try {
+      localStorage.setItem(KEY, JSON.stringify(store));
+      lastSaved.current = store;
+      setUnsaved(false);
+    } catch { setUnsaved(true); }
+  }, [store]);
 
-  const backup = async (): Promise<void> => {
-    if (window.confirm(T('OK = back-up opslaan als bestand. Annuleren = een back-up terugzetten.', 'OK = save a backup file. Cancel = restore a backup.'))) {
+  const backup = async (restore: boolean): Promise<void> => {
+    if (!restore) {
       download(JSON.stringify({ app: 'Vesalio-study', v: 1, store }, null, 1), 'Vesalio-studie-' + dayKey(today()) + '.json');
       setMsg(T('Back-up opgeslagen.', 'Backup saved.'));
       return;
@@ -361,14 +404,13 @@ function StudyHub({ onClose }: { onClose: () => void }) {
     const text = await pickFile();
     if (!text) return;
     try {
-      const p = (JSON.parse(text) as { app?: string; store?: Partial<Store> }).store;
-      if (!p) throw new Error('no store');
+      const p = parseBackup(text);
       update((s) => {
         const cardsM = { ...s.cards };
         for (const [id, c] of Object.entries(p.cards ?? {})) if (!cardsM[id] || c.seen > cardsM[id]!.seen) cardsM[id] = c;
         const days = { ...s.days };
         for (const [k, v] of Object.entries(p.days ?? {})) days[k] = Math.max(days[k] ?? 0, v);
-        return { ...s, cards: cardsM, days, notes: { ...(p.notes ?? {}), ...s.notes }, exams: [...s.exams, ...(p.exams ?? [])].slice(-30) };
+        return { ...s, cards: cardsM, days, notes: { ...(p.notes ?? {}), ...s.notes }, goal: Object.keys(s.cards).length ? s.goal : p.goal, exams: mergeExams([...s.exams, ...p.exams]) };
       });
       setMsg(T('Back-up teruggezet.', 'Backup restored.'));
     } catch { setMsg(T('Dit is geen geldig back-upbestand.', 'This is not a valid backup file.')); }
@@ -384,9 +426,10 @@ function StudyHub({ onClose }: { onClose: () => void }) {
           {failed && <p className="sh-note">{T('De gegevens konden niet worden geladen.', 'The data could not be loaded.')}</p>}
           {!boot && !failed && <p className="sh-note">{T('Laden…', 'Loading…')}</p>}
           {boot && tab === 'practice' && <Practice cards={cards} store={store} update={update} layers={layers} label={label} T={T} />}
-          {boot && tab === 'overview' && <Overview cards={cards} store={store} update={update} label={label} T={T} onBackup={() => { void backup(); }} />}
+          {boot && tab === 'overview' && <Overview cards={cards} store={store} update={update} label={label} T={T} onBackup={restore => { void backup(restore); }} />}
           {boot && tab === 'exam' && <Exam cards={cards} update={update} layers={layers} label={label} T={T} />}
           {boot && tab === 'notes' && <Notes boot={boot} store={store} update={update} T={T} />}
+          {unsaved && <div role="alert">{T('Opslaan mislukt. Bewaar je voortgang voor je sluit.', 'Storage failed. Back up your progress before closing.')} <button className="chip" onClick={()=>void backup(false)}>{T('Download back-up','Download backup')}</button></div>}
           {msg && <p className="sh-note" role="status">{msg}</p>}
         </div>
       </div>

@@ -92,6 +92,7 @@ export function MobileWorkbench({lang, boot, vs, engine, selectionId, selectionI
     const ticket=++request.current;setBusy(true);setNotice(T('Modellen laden…','Loading meshes…'));
     const layers=[...new Set(ids.flatMap(id=>{const s=byId.get(id);return s?[s.layer]:[];}))];
     try{await Promise.all(layers.map(l=>engine.ensureLayer(l)));if(ticket!==request.current)return;
+      if(layers.some(l=>engine.layerFailed(l))){setNotice(T('Niet alle lagen konden laden. Probeer opnieuw om de hele groep te verplaatsen.','Some layers failed to load. Retry to move the entire group.'));return;}
       const loaded=ids.filter(id=>engine.hasEntry(id));
       if(!loaded.length){setNotice(T('Geen beschikbare 3D-structuren in deze groep.','No available 3D structures in this group.'));return;}
       for(const l of new Set(loaded.flatMap(id=>{const s=byId.get(id);return s?[s.layer]:[];})))engine.setLayerVisible(l,true);
