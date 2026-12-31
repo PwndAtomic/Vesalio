@@ -1,6 +1,5 @@
-import { enqueueNotice, touchTourLayout } from './noticeQueue';
 // More tools for the Extra menu: saved views (with a slideshow), turntable, clean view without panels, transparent PNG, brightness, floor shadow, problem report, feedback form.
-// Also: a one-time hint that shows where the Extra menu is, and a short list of the latest errors for the problem report.
+// Also: a short list of the latest errors for the problem report. (The one-time hint that pointed at the Extra menu has been removed.)
 // Everything goes through window.__vesalioEngine (scripts/web-patch8.mjs); the engine file itself is not changed.
 import { useEffect, useState } from 'react';
 import './more.css';
@@ -17,7 +16,6 @@ const BUILD = (): string => (typeof __OSTEO_BUILD__ === 'string' ? __OSTEO_BUILD
 interface View { name: string; session: unknown }
 const K_VIEWS = 'osteo.views';
 const K_EXPO = 'osteo.exposure';
-const K_HINT = 'osteo.hint.extra';
 function loadViews(): View[] { try { const v = JSON.parse(localStorage.getItem(K_VIEWS) || '[]'); return Array.isArray(v) ? v.slice(0, 12) : []; } catch { return []; } }
 function saveViews(v: View[]): void { try { localStorage.setItem(K_VIEWS, JSON.stringify(v)); } catch { /* storage full */ } }
 
@@ -45,29 +43,7 @@ function setClean(on: boolean): void {
   if (!on) document.querySelector('.ex-unclean')?.remove();
 }
 
-/** A short note, once, that points at the Extra button. */
-function showHintOnce(): void {
-  try { if (localStorage.getItem(K_HINT)) return; } catch { return; }
-  if (touchTourLayout()) return; // the mobile tour introduces tools; no duplicate first-run tip
-  const l = document.querySelector('.ex-launch') as HTMLElement | null;
-  if (!l || document.querySelector('.ex-hint')) return;
-  const r = l.getBoundingClientRect();
-  const box = document.createElement('div');
-  box.className = 'ex-hint glass';
-  if (document.querySelector('.web-rail')) { box.style.left = r.right + 12 + 'px'; box.style.top = Math.max(8, r.top) + 'px'; }
-  else { box.style.right = '12px'; box.style.top = r.bottom + 8 + 'px'; }
-  const text = document.createElement('span');
-  text.textContent = T('Nieuw: onder Extra vind je meten, tekenen, link delen, weergaven en Study+.', 'New: Extra has measuring, drawing, share link, saved views and Study+.');
-  const ok = document.createElement('button');
-  ok.type = 'button'; ok.className = 'chip'; ok.textContent = T('Begrepen', 'Got it');
-  const close = (): void => { try { localStorage.setItem(K_HINT, '1'); } catch { /* ignore */ } box.remove(); };
-  ok.addEventListener('click', close);
-  box.append(text, ok);
-  document.body.appendChild(box);
-  window.setTimeout(close, 15000);
-}
-
-/** Applies the saved brightness once the viewer exists, keeps the latest errors for the problem report, and shows the hint. */
+/** Applies the saved brightness once the viewer exists and keeps the latest errors for the problem report. */
 export function startMore(): void {
   const errs: string[] = ((window as any).__osteoErrors = (window as any).__osteoErrors || []);
   const keep = (m: string): void => { errs.push(m.slice(0, 300)); if (errs.length > 15) errs.shift(); };
@@ -85,7 +61,6 @@ export function startMore(): void {
     const v = Number(localStorage.getItem(K_EXPO));
     if (v > 0.3 && v < 3) { e.renderer.toneMappingExposure = v; e.invalidate?.(); }
   }, 500);
-  enqueueNotice({key:'extra-hint',priority:20,delay:30000,run:showHintOnce,expire:600000});
 }
 
 export function MoreTools({ setMsg, need, close }: { setMsg: (m: string) => void; need: () => any; close: () => void }) {
