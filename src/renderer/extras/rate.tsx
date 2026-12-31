@@ -1,10 +1,11 @@
 import { enqueueNotice } from './noticeQueue';
-// "What do you think of the app?": a small popup with a star rating, a Share button and a button for the feedback form. It comes by itself 60 seconds after the app has started, but only from the THIRD visit on (localStorage osteo.profile.visits).
-// The same three actions sit permanently in Settings and in About (see scripts/rate-patch.mjs), and call openRate() and shareApp() from here.
+// "What do you think of the app?": a small popup with a star rating, a Share button and a button for the feedback form. It comes by itself 60 seconds after the app has started, at every visit.
+// "Share the app": a second small popup with a Share button, 20 seconds after the app has started, at every visit until the person has used the Share button (localStorage osteo.share.done). It closes by itself after 15 seconds.
+// The same actions sit permanently in Settings and in About (see scripts/rate-patch.mjs), and call openRate() and shareApp() from here.
 // The stars are kept on this device (localStorage 'osteo.rate') and are also counted, anonymously, in the statistics service (osteoatlas-stats) as usage events: rate_1 ... rate_5 (the final star after the person stopped tapping),
-// rate_shown (the popup came up by itself) and share_app (the Share button was used). Only a count goes out with the next beat of the statistics, nothing that identifies a person, and nothing at all when the statistics are switched off (Settings, Profile).
+// rate_shown (the popup came up by itself), share_shown (the share popup came up by itself) and share_app (the Share button was used). Only a count goes out with the next beat of the statistics, nothing that identifies a person, and nothing at all when the statistics are switched off (Settings, Profile).
 // The feedback form (feedback.tsx) sends a message only when the person presses Send.
-// The popup comes once per device. If the person closed it without answering, it comes back once after 30 days. It waits while a dialog, a panel on the phone, a tour, the Extra menu or the install card is open,
+// The popups wait while a dialog, a panel on the phone, a tour, the Extra menu or the install card is open,
 // while the model is being turned, while the page is hidden or the presentation view is on.
 import { useEffect, useRef, useState } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
@@ -12,17 +13,17 @@ import { openFeedback } from './feedback';
 import './rate.css';
 
 const KEY = 'osteo.rate';
+const K_SHARED = 'osteo.share.done';
 const SITE = 'https://pwndatomic.github.io/Vesalio-Old/';
 const DELAY_MS = 60000;
-const AGAIN_MS = 30 * 86400000;
+const SHARE_DELAY_MS = 20000;
+const SHARE_AUTO_MS = 15000;
 const SETTLE_MS = 3000;
-const MIN_VISITS = 3;
 
 interface Saved { shownAt?: number; rating?: number; answered?: boolean }
 const read = (): Saved => { try { return JSON.parse(localStorage.getItem(KEY) || '{}') as Saved; } catch { return {}; } };
 const write = (p: Partial<Saved>): void => { try { localStorage.setItem(KEY, JSON.stringify({ ...read(), ...p })); } catch { /* storage not available */ } };
-/** How many visits this device has made (unknown counts as enough). */
-const visits = (): number => { try { const raw = localStorage.getItem('osteo.profile.visits'); if (raw === null) return MIN_VISITS; const v = Number(JSON.parse(raw)); return Number.isFinite(v) ? v : MIN_VISITS; } catch { return MIN_VISITS; } };
+const sharedBefore = (): boolean => { try { return localStorage.getItem(K_SHARED) === '1'; } catch { return false; } };
 
 /** Counts one anonymous usage event (only while the statistics are on; see profile.ts). */
 const count = (name: string): void => { void import('../profile').then((m) => m.track(name)).catch(() => undefined); };
@@ -50,6 +51,7 @@ export async function shareApp(): Promise<void> {
   const url = appUrl();
   const text = T('Vesalio: een gratis 3D-atlas van de menselijke anatomie om mee te studeren. Geen account en geen reclame.', 'Vesalio: a free 3D atlas of human anatomy for studying. No account and no ads.');
   write({ answered: true });
+  try { localStorage.setItem(K_SHARED, '1'); } catch { /* storage not available */ }
   count('share_app');
   const nav = navigator as Navigator & { share?: (d: ShareData) => Promise<void> };
   if (typeof nav.share === 'function') {
@@ -99,8 +101,30 @@ function RatePopup({ onClose }: { onClose: () => void }) {
   );
 }
 
+function SharePopup({ onClose }: { onClose: () => void }) {
+  useEffect(() => {
+    const key = (e: KeyboardEvent): void => { if (e.key === 'Escape') onClose(); };
+    window.addEventListener('keydown', key);
+    const auto = window.setTimeout(onClose, SHARE_AUTO_MS);
+    return () => { window.removeEventListener('keydown', key); window.clearTimeout(auto); };
+  }, [onClose]);
+  return (
+    <div className="rt-pop glass" role="dialog" aria-label={T('Deel Vesalio', 'Share Vesalio')}>
+      <button className="rt-x" onClick={onClose} aria-label={T('Sluiten', 'Close')}>×</button>
+      <h3>{T('Help andere studenten Vesalio te vinden', 'Help other students find Vesalio')}</h3>
+      <p className="rt-note">{T('Deel de gratis app met een klasgenoot.', 'Share the free app with a classmate.')}</p>
+      <div className="rt-actions">
+        <button className="primary" onClick={() => { onClose(); void shareApp(); }}>{T('App delen', 'Share the app')}</button>
+        <button className="chip" onClick={onClose}>{T('Later', 'Later')}</button>
+      </div>
+    </div>
+  );
+}
+
 let host: HTMLDivElement | null = null;
 let root: Root | null = null;
+let shareHost: HTMLDivElement | null = null;
+let shareRoot: Root | null = null;
 
 /** Opens the popup now (from Settings and About, and after 60 seconds). */
 export function openRate(): void {
@@ -113,18 +137,30 @@ export function openRate(): void {
   root.render(<RatePopup onClose={close} />);
 }
 
+/** Opens the share popup (20 seconds after the start). */
+function openSharePrompt(): void {
+  if (shareHost) return;
+  shareHost = document.createElement('div');
+  shareHost.className = 'rt-host';
+  document.body.appendChild(shareHost);
+  shareRoot = createRoot(shareHost);
+  const close = (): void => { shareRoot?.unmount(); shareHost?.remove(); shareRoot = null; shareHost = null; };
+  shareRoot.render(<SharePopup onClose={close} />);
+}
+
 let started = false;
-/** Starts the 60 second timer, once per page. Not before the third visit. */
+/** Starts the timers, once per page: the share popup after 20 seconds, the feedback popup after 60 seconds. */
 export function startRatePrompt(): void {
   if (started) return;
   started = true;
-  const s = read();
-  if (s.shownAt && (s.answered || Date.now() - s.shownAt < AGAIN_MS)) return;
-  if (visits() < MIN_VISITS) return;
+  if (!sharedBefore()) {
+    enqueueNotice({key:'share',priority:12,delay:SHARE_DELAY_MS,ready:true,run:()=>{
+      if(host || shareHost || sharedBefore())return;
+      count('share_shown'); openSharePrompt();
+    }});
+  }
   enqueueNotice({key:'rating',priority:10,delay:DELAY_MS,ready:true,run:()=>{
-    const saved=read();
-    if(host || (saved.shownAt && (saved.answered || Date.now()-saved.shownAt<AGAIN_MS)))return;
+    if(host || shareHost)return;
     write({shownAt:Date.now()}); count('rate_shown'); openRate();
   }});
-
 }
