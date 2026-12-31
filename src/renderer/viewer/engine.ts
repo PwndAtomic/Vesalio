@@ -2,6 +2,7 @@ import { anatomyGroup } from '../../shared/anatomyGroups';
 // The 3D viewer engine: scene, rendering, layers, regions, focus/camera, tools, labels, landmarks.
 // It owns all three.js objects and publishes plain state snapshots to the React UI.
 import * as THREE from 'three';
+import {releaseTree,wantsPreload} from './layerResources';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { DRACOLoader } from 'three/examples/jsm/loaders/DRACOLoader.js';
@@ -321,12 +322,13 @@ export class ViewerEngine {
   }
 
   /** Loads every layer in the background behind a progress bar, so that switching layers on later is instant. Not in Eco quality (memory). */
-  private stopPreloading(): boolean { return this.quality === 'eco' || this.boot.settings.preloadAll === false; }
+  private released = new Set<LayerId>();
+  private stopPreloading(): boolean { return this.disposed || !wantsPreload() || this.quality === 'eco' || this.boot.settings.preloadAll === false; }
 
   private async preloadAll(): Promise<void> {
-    if (this.quality === 'eco' || this.disposed || this.boot.settings.preloadAll === false) return;
+    if (this.stopPreloading()) return;
     const ready = [...this.layers.values()].filter((l) => l.info.status === 'ready' && l.state.load !== 'unavailable' && (l.info.id !== 'skin' || l.state.visible));
-    const todo = ready.filter((l) => l.state.load !== 'loaded').sort((a, b) => Number(b.state.visible) - Number(a.state.visible));
+    const todo = ready.filter(l=>l.state.load!=='loaded').sort((a,b)=>Number(b.state.visible)-Number(a.state.visible));
     if (todo.length === 0) return;
     this.preload = { active: true, done: ready.length - todo.length, total: ready.length, label: '' };
     this.emit();
@@ -336,8 +338,13 @@ export class ViewerEngine {
       this.preload.label = L.info.latin;
       this.emit();
       await this.whenIdle();
+      if (this.stopPreloading()) break;
+      if (this.released.has(L.info.id)) continue;
       await this.ensureLayer(L.info.id, 'background');
-      if (L.state.load === 'loaded' && (navigator.hardwareConcurrency || 8) > 4) { await this.whenIdle(); this.warmUp(L); }
+      if (L.state.load === 'loaded' && (navigator.hardwareConcurrency || 8)>4) {
+        await this.whenIdle();
+        if (!this.disposed && L.state.load==='loaded') this.warmUp(L);
+      }
       if (L.state.load === 'loaded') this.preload.done++;
       this.emit();
       await nextFrame();
@@ -351,7 +358,7 @@ export class ViewerEngine {
     return new Promise((resolve) => {
       const attempt = (): void => {
         if (this.disposed) { resolve(); return; }
-        if (performance.now() - this.lastMotion < 900) { setTimeout(attempt, 400); return; }
+        if (document.hidden || performance.now() - this.lastMotion < 900) { setTimeout(attempt, 400); return; }
         const ric = (window as unknown as { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number }).requestIdleCallback;
         if (ric) ric(() => resolve(), { timeout: 1500 }); else setTimeout(resolve, 60);
       };
@@ -411,7 +418,7 @@ export class ViewerEngine {
     try {
       const base = await p;
       const clone = base.clone(true);
-      const shared = [...this.layers.values()].filter(l => l.info.modelUrl === u || l.info.extraModelUrls.includes(u)).length > 1;
+      const shared = [...this.layers.values()].filter(l => l.info.modelUrl === u || l.info.extraModelUrls?.includes(u)).length > 1;
       if (!shared || this.disposed) this.gltfCache.delete(u);
       return clone;
     } catch (err) {
@@ -479,12 +486,19 @@ export class ViewerEngine {
     rt.state.unmapped = rt.unmapped.length;
     rt.state.hasDepthLevels = rt.info.structures.some((s) => musclePlane(s) !== undefined);
     this.shadowDirty = true;
-    if (rt.info.id === 'skeleton') this.fitCameraToBox(this.bodyBox(), true, false);
+    if (rt.info.id === 'skeleton') {
+      if (this.fallbackGroup && rt.state.structures) {
+        this.fallbackGroup.removeFromParent();
+        releaseTree(this.fallbackGroup,[this.modelRoot]);
+        this.fallbackGroup=null; this.notice=null;
+      }
+      if (!this.ready) this.fitCameraToBox(this.bodyBox(), true, false);
+    }
     // Optional lower level of detail, loaded in the background after the first paint (not for the Z-Anatomy files).
-    if (zana) return;
+    if (zana || !wantsPreload() || this.tools.detailMode === 'full') return;
     const lodUrl = url.replace(/\.glb$/i, '.lod1.glb');
     this.loader.loadAsync(lodUrl).then((lod) => {
-      if (this.disposed) return;
+      if (this.disposed || scene.parent!==rt.group) { releaseTree(lod.scene,[]); return; }
       lod.scene.updateMatrixWorld(true);
       rt.state.trianglesLod = this.countTriangles(lod.scene);
       this.attachLod(rt, lod.scene);
@@ -655,6 +669,7 @@ export class ViewerEngine {
       const L = this.layers.get(e.layer);
       if (!L || !L.state.visible) continue;
       if (this.tools.bodyPart && e.structure.bodyPart !== this.tools.bodyPart) continue;
+      if (this.hidden.has(e.id) || (this.isolatedIds && !this.isolatedIds.has(e.id))) continue;
       boxes.push(new THREE.Box3().setFromObject(e.root));
     }
     if (boxes.length === 0) for (const e of this.entries.values()) if (e.meshes.length > 0) boxes.push(new THREE.Box3().setFromObject(e.root));
@@ -1067,7 +1082,10 @@ export class ViewerEngine {
       if (!structure) continue;
       keys.add(id); this.hidden.delete(id);
       const group = anatomyGroup(structure);
-      if (group) hiddenGroups.delete(structure.layer + ':' + group);
+      if (group) {
+        hiddenGroups.delete(structure.layer + ':' + group);
+        if(structure.layer==='vessels') hiddenGroups.delete('vessels:'+group.split('-')[0]);
+      }
       if (tools.bodyPart && structure.bodyPart !== tools.bodyPart) tools.bodyPart = null;
       if (structure.layer === 'muscles') {
         const plane = musclePlane(structure);
@@ -1187,7 +1205,7 @@ export class ViewerEngine {
     const s = e.structure;
     if (this.traceIds) return this.traceIds.has(e.id) ? 1 : 0;
     const group = this.tools.anatomyGroupsOff?.length ? anatomyGroup(s) : undefined;
-    if (!this.quizMode && group && this.tools.anatomyGroupsOff?.includes(e.layer + ':' + group)) return 0;
+    if (!this.quizMode && group && (this.tools.anatomyGroupsOff?.includes(e.layer + ':' + group) || (e.layer==='vessels' && this.tools.anatomyGroupsOff?.includes('vessels:'+group.split('-')[0])))) return 0;
     if (this.hidden.has(e.id)) return 0;
     if (this.isolatedIds && !this.isolatedIds.has(e.id)) return 0;
     if (this.tools.bodyPart && s.bodyPart !== this.tools.bodyPart && !this.selectionMembers.has(e.id)) return 0;
@@ -1270,12 +1288,39 @@ export class ViewerEngine {
     }
   }
 
+  releaseHiddenLayers(): number {
+    if (this.disposed || this.quizMode || this.traceIds || this.isolatedIds) return 0;
+    let count = 0;
+    for (const [id,L] of this.layers) {
+      if (L.state.visible || L.state.load!=='loaded' || L.promise || id==='skeleton') continue;
+      const urls = [L.info.modelUrl,...L.info.extraModelUrls];
+      const shared = [...this.layers.values()].some(other => other!==L &&
+        [other.info.modelUrl,...other.info.extraModelUrls].some(u=>u && urls.includes(u)));
+      if (shared && [...this.layers.values()].some(other=>other.promise)) continue;
+      const owned = [...this.entries.values()].filter(e=>e.layer===id);
+      if (owned.some(e=>this.selectionId===e.id || this.selectionMembers.has(e.id) || this.markers.some(m=>m.entryId===e.id) ||
+        e.root.position.distanceToSquared(e.baseLocalPos)>1e-8)) continue;
+      for (const e of owned) {
+        for (const mesh of e.meshes) this.adaptiveGeometry.release(mesh);
+        this.entries.delete(e.id); this.labelAnchors.delete(e.id);
+        if (this.hoverId===e.id) this.hoverId=null;
+      }
+      for (const url of urls) if (url) this.gltfCache.delete(url);
+      releaseTree(L.group,[...this.layers.values()].filter(x=>x!==L).map(x=>x.group));
+      L.unmapped.length=0; L.unmappedMaterials.length=0;
+      Object.assign(L.state,{load:'idle',error:null,triangles:0,trianglesLod:0,structures:0,unmapped:0});
+      this.released.add(id); count++;
+    }
+    if (count) { this.labelsDirty=true; this.shadowDirty=true; this.recompute(); this.emit(); }
+    return count;
+  }
+
   setLayerVisible(id: LayerId, visible: boolean): void {
     const L = this.layers.get(id);
     if (!L || L.state.load === 'unavailable') return;
     L.state.visible = visible;
     L.group.visible = visible;
-    if (visible && L.state.load === 'idle') void this.ensureLayer(id);
+    if (visible && (L.state.load === 'idle' || L.state.load === 'error')) void this.ensureLayer(id);
     this.recompute();
     this.emit();
   }
@@ -1345,6 +1390,7 @@ export class ViewerEngine {
       this.setLayerVisible(layer, true);
       await this.ensureLayer(layer);
       if (token !== this.traceRequest || this.disposed) return 0;
+      if (this.layerFailed(layer)) throw new Error('Layer unavailable');
     }
     const available = chosen.map(s => s.id).filter(id => this.entries.has(id));
     if (!available.length) return 0;

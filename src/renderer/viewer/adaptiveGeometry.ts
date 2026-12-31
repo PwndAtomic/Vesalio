@@ -65,6 +65,14 @@ export class AdaptiveGeometry {
     return changed;
   }
 
+  release(mesh: THREE.Mesh): void {
+    const v = this.variants.get(mesh);
+    if (!v) return;
+    mesh.geometry = v.full;
+    v.low?.dispose();
+    this.variants.delete(mesh);
+  }
+
   dispose(): void {
     this.disposed = true;
     for (const v of this.variants.values()) { v.mesh.geometry = v.full; v.low?.dispose(); }

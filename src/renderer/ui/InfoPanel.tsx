@@ -16,6 +16,7 @@ import { useModelSource } from './modelSource';
 import { plainNl } from '../data/plainNl';
 import { WikidataBlock } from './WikidataBlock';
 import { LinksBlock } from './LinksBlock';
+import { MuscleEvidence } from './MuscleEvidence';
 import { PathExplorer } from './PathExplorer';
 import type { ViewerEngine } from '../viewer/engine';
 import '../ui-extras.css';
@@ -235,6 +236,7 @@ export function InfoPanel({ lang, boot, engine, selectionId, nameDisplay, pronun
                 {!s.attachments && s.course && <Disclosure id="course" label={t(lang, 'course')} preview={s.course}>{s.course}</Disclosure>}
                 {s.innervation && <Disclosure id="innervation" label={t(lang, 'innervation')} preview={s.innervation}>{s.innervation}</Disclosure>}
                 {s.bloodSupply && <Disclosure id="bloodSupply" label={t(lang, 'bloodSupply')} preview={s.bloodSupply}>{s.bloodSupply}</Disclosure>}
+                {s.layer==='muscles' && <MuscleEvidence key={s.id} latin={s.latin} nl={lang==='nl'}/>}
                 {boot.anatomyStandard && asHits.length > 0 && (
                   <Disclosure id="anatomyStandard" label="Anatomy Standard" preview={asHits[0].page.title}>
                     {asHits.map((h) => (

@@ -17,6 +17,12 @@ export function AnatomySubLayers({info,lang,engine,vs}:{info:LayerInfo;lang:Lang
   }, [info]);
   if (!groups.length || groups.every(g => g.id === 'other')) return null;
   const off = vs.tools.anatomyGroupsOff ?? [];
+  const vesselSet = (arterial:boolean) => {
+    const family=arterial?['arteries','pulmonary-arteries','coronary-arteries']:['veins','pulmonary-veins','portal-veins','coronary-veins','venous-sinuses'];
+    const hide=groups.filter(g=>!family.some(id=>g.id===id||g.id.startsWith(id+'-'))).map(g=>info.id+':'+g.id);
+    engine.setTools({anatomyGroupsOff:[...off.filter(id=>!id.startsWith(info.id+':')),...hide]});
+    engine.setLayerVisible(info.id,true);
+  };
   const key = (id: string) => info.id+':'+id;
   const visible = vs.layers.some(l => l.id === info.id && l.visible);
   const enabled = visible ? groups.filter(g => !off.includes(key(g.id))).length : 0;
@@ -25,6 +31,7 @@ export function AnatomySubLayers({info,lang,engine,vs}:{info:LayerInfo;lang:Lang
   const shown = groups.filter(g => clean(g.nl+' '+g.en).includes(clean(query.trim())));
   return <section className="vs-sublayers" aria-label={nl?'Anatomische sublagen':'Anatomical sublayers'}>
     <header><div className="vs-sublayers-heading"><b>{nl?'Sublagen':'Sublayers'}</b><small>{enabled} / {groups.length}</small></div><button type="button" className="vs-sublayers-all" onClick={showAll}>{nl?'Alles tonen':'Show all'}</button></header>
+    {info.id==='vessels'&&<div className="dissect-buttons">{[true,false].map(a=><button type="button" className="chip" key={String(a)} onClick={()=>vesselSet(a)}>{a?(nl?'Alleen arteriën':'Arteries only'):(nl?'Alleen venen':'Veins only')}</button>)}</div>}
     {groups.length >= 7 && <input className="vs-sublayer-search" type="search" value={query} onChange={e => setQuery(e.target.value)} placeholder={nl?'Zoek sublagen…':'Find sublayers…'} aria-label={nl?'Zoek sublagen':'Find sublayers'}/>}
     <div className="vs-sublayer-list">
       {shown.map(g => {

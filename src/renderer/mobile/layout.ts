@@ -1,5 +1,5 @@
 // One viewport calculation for the mobile shell, camera and keyboard.
-export const sideWorkspace = () => innerWidth >= 650 || (innerWidth >= 620 && innerHeight <= 500);
+export const sideWorkspace = () => innerWidth >= 650 || (innerWidth >= 560 && innerHeight <= 500 && innerWidth>innerHeight);
 export const keyboardInset = () => Math.max(0, innerHeight - ((visualViewport?.height ?? innerHeight) + (visualViewport?.offsetTop ?? 0)));
 export function mobileInsets(): {top:number;bottom:number} {
   const canvas = document.querySelector<HTMLElement>('.viewer-canvas');

@@ -1,5 +1,6 @@
 // Exclusive, terminology-based subdivisions of existing meshes. Unknown entries
 // deliberately remain unclassified instead of guessing their anatomical identity.
+import { BODY_PARTS } from './bodyParts';
 import type { LayerId, Structure } from './types';
 type Definition = { id: string; layers: LayerId[]; nl: string; en: string; pattern: RegExp };
 export const anatomyGroups: Definition[] = [
@@ -76,6 +77,10 @@ export const anatomyGroups: Definition[] = [
   {id:'part-pelvis',layers:['insertions','bodyregions','ligaments'],nl:'Bekken',en:'Pelvis',pattern:/^$/},
   {id:'part-membrum-superius',layers:['insertions','bodyregions','ligaments'],nl:'Bovenste lidmaat',en:'Upper limb',pattern:/^$/},
   {id:'part-membrum-inferius',layers:['insertions','bodyregions','ligaments'],nl:'Onderste lidmaat',en:'Lower limb',pattern:/^$/},
+  ...BODY_PARTS.flatMap(part=>['arteries','veins'].map((type):Definition=>({
+    id:type+'-'+part.id,layers:['vessels'],nl:(type==='arteries'?'Arteriën':'Venen')+' · '+part.dutch,
+    en:(type==='arteries'?'Arteries':'Veins')+' · '+part.english,pattern:/(?!)/,
+  }))),
   {id:'other',layers:['vessels','nerves','muscles','ligaments','joints','organs','skeleton','reference','insertions','bodyregions'],nl:'Overige structuren',en:'Other structures',pattern:/.*/},
 ];
 const fineGroups=anatomyGroups.slice(anatomyGroups.findIndex(g=>g.id==='cranial-bones'),-1).filter(g=>!g.id.startsWith('part-'));
@@ -106,6 +111,8 @@ export function anatomyGroup(s: Structure): string | undefined {
     'Complexus valvularis cordis':'cardiac','Cor':'cardiac','Systema digestorium':'digestive','Systema urinarium':'urinary',
     'Systema respiratorium':'respiratory','Glandulae endocrinae':'endocrine','Organa genitalia masculina interna':'reproductive','Organa genitalia feminina interna':'reproductive'
   };
+  if(s.layer==='vessels' && s.bodyPart && (broad[category]==='arteries'||broad[category]==='veins') &&
+    BODY_PARTS.some(p=>p.id===s.bodyPart))return broad[category]+'-'+s.bodyPart;
   if(broad[category]&&anatomyGroups.some(g=>g.id===broad[category]&&g.layers.includes(s.layer)))return broad[category];
   return anatomyGroups.find(g=>!g.id.startsWith('part-')&&g.layers.includes(s.layer)&&g.pattern.test(name))?.id;
 }

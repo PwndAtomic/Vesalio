@@ -20,6 +20,7 @@ const normalize = (s: string): string => s.normalize('NFD').replace(/[\u0300-\u0
 export function LayersPicker({ lang, boot, vs, engine, onChoose }: { lang: Lang; boot: Bootstrap; vs: ViewerState | null; engine: ViewerEngine; onChoose: () => void }) {
   const [openId, setOpenId] = useState<string | null>(null);
   const [query, setQuery] = useState('');
+  const [released,setReleased]=useState<number|null>(null);
   const [activeOnly, setActiveOnly] = useState(false);
   const nl = lang === 'nl';
   if (!vs) return <p className="vs-layer-empty" role="status">{t(lang, 'loading')}</p>;
@@ -73,6 +74,8 @@ export function LayersPicker({ lang, boot, vs, engine, onChoose }: { lang: Lang;
     {!query.trim() && !activeOnly && <><h3 className="vs-layer-section-title">{t(lang, 'presets')}</h3><div className="vs-pick-presets">{PRESETS.map(([id,key]) => <button key={id} type="button" onClick={() => { engine.applyPreset(id); onChoose(); }}>{t(lang,key)}</button>)}</div></>}
     {main.length > 0 && <><h3 className="vs-layer-section-title">{nl ? 'Anatomische systemen' : 'Anatomical systems'}</h3><ul className="vs-pick-list">{main.map(render)}</ul></>}
     {extra.length > 0 && <><h3 className="vs-layer-section-title">{nl ? 'Overige lagen' : 'Additional layers'}</h3><ul className="vs-pick-list">{extra.map(render)}</ul></>}
+    <button className="vs-layer-action" type="button" onClick={()=>setReleased(engine.releaseHiddenLayers())}>{nl?'Geheugen van verborgen lagen vrijmaken':'Free hidden layer memory'}</button>
+    {released!==null && <p className="vs-layer-empty" role="status">{released} {nl?'lagen vrijgegeven. Je offlinebestanden blijven bewaard.':'layers released. Offline files are preserved.'}</p>}
     {!filtered.length && <p className="vs-layer-empty">{nl ? 'Geen lagen gevonden.' : 'No layers found.'}</p>}
   </div>;
 }

@@ -1,4 +1,5 @@
 import { useMemo } from 'react';
+import {BODY_PARTS} from '../../shared/bodyParts';
 import type { Bootstrap } from '../../shared/types';
 import type { ViewerEngine } from '../viewer/engine';
 import type { ToolState, ViewerState } from '../viewer/state';
@@ -8,7 +9,8 @@ import './dissection.css';
 
 export function MusclePeel({ lang, boot, vs, engine }: { lang: Lang; boot: Bootstrap; vs: ViewerState; engine: ViewerEngine }) {
   const nl = lang === 'nl';
-  const muscles = useMemo(() => boot.layers.find(l => l.id === 'muscles')?.structures ?? [], [boot]);
+  const part=vs.tools.bodyPart;
+  const muscles = useMemo(() => (boot.layers.find(l => l.id === 'muscles')?.structures ?? []).filter(s=>!part||s.bodyPart===part), [boot,part]);
   const levels = useMemo(() => dissectionLevels(muscles), [muscles]);
   const count = muscles.filter(s => musclePlane(s) !== undefined).length;
   const peel = vs.tools.musclePeel;
@@ -19,11 +21,25 @@ export function MusclePeel({ lang, boot, vs, engine }: { lang: Lang; boot: Boots
   };
   return <section className="dissect-controls" aria-label={nl ? 'Spierdissectie' : 'Muscle dissection'}>
     <strong>{nl ? 'Spieren laag voor laag' : 'Muscles layer by layer'}</strong>
+    <label>{nl?'Regio van het model':'Model region'}
+      <select style={{maxWidth:'100%',minHeight:44}} value={part??''} onChange={ev=>{
+        engine.setTools({bodyPart:ev.target.value||null,musclePeel:0,muscleDepth:99,hideUnclassifiedMuscles:false});
+        engine.setLayerVisible('muscles',true);
+      }}><option value="">{nl?'Hele lichaam':'Whole body'}</option>{BODY_PARTS.map(b=><option key={b.id} value={b.id}>{nl?b.dutch:b.english}</option>)}</select>
+    </label>
+    {levels.length>0&&<input type="range" min={0} max={levels.length} step={1} value={step} onChange={ev=>change(Number(ev.target.value))} aria-label={nl?'Verwijderde spierlagen':'Removed muscle planes'}/>}
     <div className="dissect-step">
       <button type="button" className="chip" disabled={step === 0} onClick={() => change(step - 1)} aria-label={nl ? 'Laag terugplaatsen' : 'Restore layer'}>−</button>
       <output aria-live="polite">{step} / {levels.length} {nl ? 'verwijderd' : 'removed'}</output>
       <button type="button" className="chip" disabled={step === levels.length} onClick={() => change(step + 1)} aria-label={nl ? 'Volgende laag verwijderen' : 'Remove next layer'}>+</button>
     </div>
+    {levels.map((level,i)=>{
+      const plane=muscles.filter(s=>musclePlane(s)===level);
+      return <details key={level}><summary style={{cursor:'pointer',paddingBlock:12}}>{nl?'Laag ':'Plane '}{level} · {plane.length} · {i<step?(nl?'verwijderd':'removed'):(nl?'behouden':'retained')}</summary>
+        <button type="button" className="chip" onClick={()=>change(i)}>{nl?'Tot hier vrijleggen':'Expose this plane'}</button>
+        <ul>{[...new Set(plane.map(s=>s.latin))].sort().map(n=><li key={n}>{n}</li>)}</ul>
+      </details>;
+    })}
     <button type="button" className="chip" onClick={() => { change(0); engine.setTools({ hideUnclassifiedMuscles: false }); }}>{nl ? 'Alle spieren herstellen' : 'Restore all muscles'}</button>
     <label className="row"><input type="checkbox" checked={vs.tools.hideUnclassifiedMuscles} onChange={e => engine.setTools({ hideUnclassifiedMuscles: e.target.checked })} />{nl ? 'Ongeclassificeerde structuren verbergen' : 'Hide unclassified structures'}</label>
     <small>{nl ? 'Diepte bekend voor' : 'Depth identified for'} {count}/{muscles.length}. {nl ? 'Overige structuren worden standaard behouden.' : 'Other structures remain visible by default.'}</small>
