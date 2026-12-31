@@ -3,6 +3,21 @@ export interface Release { v: string; date: string; nl: string[]; en: string[] }
 
 export const CHANGELOG: Release[] = [
   {
+    v: '1.9.0', date: '2026-12-31',
+    nl: [
+      'Rustiger en consistenter uiterlijk: dezelfde lettergroottes, gelijke werkbalken en een duidelijker infopaneel.',
+      'Visuele labstations, opgeslagen weergaven, structuren delen en studiegegevens exporteren.',
+      'Regionale dissectie, bronnen bij spieren en routes van bloedvaten.',
+      'Oriëntatiepunten verschijnen alleen bij de gekozen structuur. Op de telefoon zie je de naam als je op een punt tikt.',
+    ],
+    en: [
+      'A calmer, more consistent look: the same text sizes, equal toolbars and a clearer info panel.',
+      'Visual lab stations, saved views, sharing a structure and exporting your study data.',
+      'Regional dissection, sources for muscles and routes of blood vessels.',
+      'Landmark points only show for the selected structure. On the phone you see the name when you tap a point.',
+    ],
+  },
+  {
     v: '1.8.6', date: '2026-12-29',
     nl: [
       'Verbeteringen aan menu’s en lijsten op de computer.',
