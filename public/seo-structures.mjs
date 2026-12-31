@@ -164,6 +164,41 @@ export function prepareStructureSeo(root, {canonical, viewer = canonical, href, 
     const crumb = '<nav aria-label="'+(isNl?'Broodkruimelpad':'Breadcrumb')+'">'+crumbItems.map((c,i)=>i===crumbItems.length-1?'<span aria-current="page">'+escape(c.label)+'</span>':'<a href="'+escape(c.url)+'">'+escape(c.label)+'</a>').join(' / ')+'</nav>';
     return '<!doctype html><html lang="'+lang+'"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'+pageMeta(title+' | Vesalio',description,url,lang)+alternate(routes)+'<link rel="icon" href="'+href('favicon.svg')+'" type="image/svg+xml"><style>'+css+' .model-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:20px 0}.study-box{padding:16px;border:1px solid currentColor;border-radius:12px;margin:20px 0}main nav{font-size:.85rem;opacity:.85}main h1{margin-top:24px}.term{font-size:1.05rem;opacity:.85}</style><script type="application/ld+json">'+json(schema)+'</script></head><body><header><a href="'+canonical+'"><img src="'+href('favicon.svg')+'" alt=""> <strong>Vesalio</strong></a><a href="'+href(routes[isNl?'en':'nl'])+'" lang="'+(isNl?'en':'nl')+'">'+(isNl?'English':'Nederlands')+'</a></header><main>'+crumb+'<h1>'+escape(title)+'</h1>'+body+'</main><footer><p>'+escape(disclaimer[lang])+'</p><p>'+(isNl?'3D-modelreferentie: Z-Anatomy en BodyParts3D. Zie de credits en bronlicenties in de atlas. De gidsbeschrijvingen zijn eigen didactische oriëntatieteksten.':'3D model reference: Z-Anatomy and BodyParts3D. See credits and source licenses in the atlas. Guide descriptions are original educational orientation notes.')+'</p><a href="'+href(indexRel(lang))+'">'+(isNl?'Alle anatomiestructuren':'All anatomy structures')+'</a></footer></body></html>';
   };
+  const pairs = [
+    ['radius','ulna','wrist and elbow','pols en elleboog'],
+    ['tibia','fibula','knee and ankle','knie en enkel'],
+    ['atlas-c1','axis-c2','first two cervical vertebrae','eerste twee halswervels'],
+    ['acl','pcl','cruciate ligaments of the knee','kruisbanden van de knie'],
+    ['median-nerve','ulnar-nerve','nerve paths through the forearm','zenuwbanen door de onderarm'],
+    ['radial-artery','ulnar-artery','arteries of the forearm','slagaders van de onderarm'],
+    ['trachea','oesophagus','air and food passages','luchtweg en voedselweg'],
+    ['femoral-artery','femoral-vein','vessels of the thigh','bloedvaten van het bovenbeen'],
+    ['supraspinatus','infraspinatus','muscles on the scapula','spieren op het schouderblad'],
+    ['talus','calcaneus','bones of the hindfoot','botten van de achtervoet'],
+    ['mandible','maxilla','jaw bones','kaakbeenderen'],
+    ['biceps-brachii-long-head','biceps-brachii-short-head','two heads of biceps brachii','twee koppen van de biceps brachii']
+  ];
+  const comparisonLinks = new Map();
+  for (const [left,right,en,nl] of pairs) {
+    const a=pages.find(p=>p.slug===left), b=pages.find(p=>p.slug===right);
+    if(!a||!b) continue;
+    const routes={en:'anatomy/compare/'+left+'-vs-'+right+'/',nl:'nl/anatomie/vergelijk/'+left+'-en-'+right+'/'};
+    for (const lang of ['en','nl']) {
+      const isNl=lang==='nl';
+      const title=a.names[lang]+(isNl?' en ':' vs ')+b.names[lang];
+      const description=(isNl?'Vergelijk in 3D – '+nl:'Compare in 3D – '+en)+'. '+title+'.';
+      const sections=[a,b].map(p=>{
+        const url=new URL(viewer);
+        url.searchParams.set('structure',p.matches[0].id);
+        url.searchParams.set('q',p.latin);
+        comparisonLinks.set(p.slug+lang,'<p><a href="'+escape(href(routes[lang]))+'">'+(isNl?'Vergelijk':'Compare')+' · '+escape(title)+'</a></p>');
+        return '<article><h2><a href="'+escape(href(rel(p.slug,lang)))+'">'+escape(p.names[lang])+'</a></h2><p lang="la">'+escape(p.latin)+'</p><p>'+escape(p.desc[lang])+'</p><a class="cta" href="'+escape(url.href)+'">'+(isNl?'Bekijk in 3D':'View in 3D')+'</a></article>';
+      }).join('');
+      const tasks=[a,b].map(p=>'<details><summary style="padding:12px;cursor:pointer">'+escape(p.task[lang])+'</summary><p>'+escape(p.names[lang])+' · '+escape(p.latin)+'</p></details>').join('');
+      const body='<p>'+escape(description)+'</p><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:20px;overflow-wrap:anywhere">'+sections+'</div><h2>'+(isNl?'Herken je beide structuren?':'Can you identify both structures?')+'</h2>'+tasks;
+      file(routes[lang],page({lang,routes,title,description,body,breadcrumbs:[{label:isNl?'Anatomische structuren':'Anatomy structures',url:href(indexRel(lang))}]}));
+    }
+  }
   for (const p of pages) for (const lang of ['en','nl']) {
     const isNl=lang==='nl', area=areas.find(a=>a.id===p.area);
     const routes={en:rel(p.slug,'en'),nl:rel(p.slug,'nl')};
@@ -175,7 +210,7 @@ export function prepareStructureSeo(root, {canonical, viewer = canonical, href, 
     const next=pages.filter(x=>x.slug!==p.slug&&x.area===p.area).sort((a,b)=>Number(b.layer===p.layer)-Number(a.layer===p.layer)).slice(0,8);
     const title=p.names[lang]+(isNl?' – anatomie in 3D':' – 3D anatomy');
     const description=p.desc[lang]+' '+(isNl?'Bekijk de structuur in de gratis interactieve 3D-atlas van Vesalio.':'Explore the structure in Vesalio’s free interactive 3D anatomy atlas.');
-    const body='<p class="term" lang="la">'+escape(p.latin)+'</p><p>'+escape(p.desc[lang])+'</p><div class="model-actions">'+ctas+'</div><h2>'+(isNl?'Anatomische oriëntatie':'Anatomical orientation')+'</h2><dl><dt>'+(isNl?'Lichaamsregio':'Body region')+'</dt><dd><a href="'+href(areaRel(area.id,lang))+'">'+escape(area[lang])+'</a></dd><dt>'+(isNl?'Modelcategorie':'Model category')+'</dt><dd>'+escape(layers[p.layer][lang])+'</dd></dl><section class="study-box"><h2>'+(isNl?'Oefen in het 3D-model':'Practise in the 3D model')+'</h2><p>'+escape(p.task[lang])+'</p><p>'+(isNl?'Open het 3D-model, draai naar een tweede aanzicht en probeer de structuur opnieuw te herkennen zonder naar de naam te kijken.':'Open the 3D model, rotate to a second view and try identifying the structure again without looking at its name.')+'</p></section><h2>'+(isNl?'Bestudeer hierna':'Study next')+'</h2>'+list(next,lang)+'<p><a href="'+href(indexRel(lang))+'">'+(isNl?'Bekijk alle individuele anatomiepagina’s':'Browse the anatomy atlas index')+'</a></p>';
+    const body='<p class="term" lang="la">'+escape(p.latin)+'</p><p>'+escape(p.desc[lang])+'</p><div class="model-actions">'+ctas+'</div>'+(comparisonLinks.get(p.slug+lang)||'')+'<h2>'+(isNl?'Anatomische oriëntatie':'Anatomical orientation')+'</h2><dl><dt>'+(isNl?'Lichaamsregio':'Body region')+'</dt><dd><a href="'+href(areaRel(area.id,lang))+'">'+escape(area[lang])+'</a></dd><dt>'+(isNl?'Modelcategorie':'Model category')+'</dt><dd>'+escape(layers[p.layer][lang])+'</dd></dl><section class="study-box"><h2>'+(isNl?'Oefen in het 3D-model':'Practise in the 3D model')+'</h2><p>'+escape(p.task[lang])+'</p><p>'+(isNl?'Open het 3D-model, draai naar een tweede aanzicht en probeer de structuur opnieuw te herkennen zonder naar de naam te kijken.':'Open the 3D model, rotate to a second view and try identifying the structure again without looking at its name.')+'</p></section><h2>'+(isNl?'Bestudeer hierna':'Study next')+'</h2>'+list(next,lang)+'<p><a href="'+href(indexRel(lang))+'">'+(isNl?'Bekijk alle individuele anatomiepagina’s':'Browse the anatomy atlas index')+'</a></p>';
     file(routes[lang],page({lang,routes,title,description,body,breadcrumbs:[{label:isNl?'Anatomiestructuren':'Anatomy structures',url:href(indexRel(lang))},{label:area[lang],url:href(areaRel(area.id,lang))}]}));
   }
   // Self-marked practice pages use only matched, curated structures.
