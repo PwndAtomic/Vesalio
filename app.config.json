@@ -1,9 +1,9 @@
 {
-  "modelName": "Perplexity",
-  "shortName": "Vesalio",
-  "fullName": "Vesalio",
-  "fileSafeName": "Vesalio",
-  "appId": "be.vesalio.perplexity",
+  "modelName": "Anatavio",
+  "shortName": "Anatavio",
+  "fullName": "Anatavio",
+  "fileSafeName": "Anatavio",
+  "appId": "be.anatavio.app",
   "version": "1.9.0",
   "dataFolderName": "Vesalio"
 }

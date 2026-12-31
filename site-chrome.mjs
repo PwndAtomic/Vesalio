@@ -45,14 +45,14 @@ function subpage(html) {
   const alt = header[1].match(/<a href="([^"]+)"[^>]*\blang="(?:nl|en)"[^>]*>([^<]*)<\/a>/);
   const home = nl ? base + 'nl/' : base;
   const guides = nl ? base + 'nl/anatomie/' : base + 'learn/';
-  const headerHtml = '<header class="site-header"><nav class="wrap site-nav" aria-label="' + t.main + '"><a class="brand" href="' + home + '"><img src="' + base + 'favicon.svg" width="35" height="35" alt=""><span>Vesalio</span></a>'
+  const headerHtml = '<header class="site-header"><nav class="wrap site-nav" aria-label="' + t.main + '"><a class="brand" href="' + home + '"><img src="' + base + 'favicon.svg" width="35" height="35" alt=""><span>Anatavio</span></a>'
     + '<div class="nav-links"><a href="' + home + '#explore">' + t.explore + '</a><a href="' + home + '#study">' + t.study + '</a><a href="' + home + '#how">' + t.how + '</a><a href="' + home + '#downloads">' + t.down + '</a></div>'
     + '<div class="nav-actions"><button type="button" class="theme-toggle" data-theme-toggle aria-label="' + t.theme + '">' + THEME_ICON + '</button>'
     + (alt ? '<a class="language" lang="' + (nl ? 'en' : 'nl') + '" href="' + alt[1] + '">' + alt[2] + '</a>' : '')
     + '<a class="button small primary" href="' + base + 'app/">' + t.open + ' <span aria-hidden="true">\u2197</span></a></div></nav></header>';
   const paragraphs = (footer[1].match(/<p>[\s\S]*?<\/p>/g) || []).join('');
   const rest = footer[1].replace(/<p>[\s\S]*?<\/p>/g, '').trim();
-  const footerHtml = '<footer class="wrap site-footer"><a class="brand" href="' + home + '"><img src="' + base + 'favicon.svg" width="30" height="30" alt=""><span>Vesalio</span></a><div class="foot-text">' + paragraphs + '</div>'
+  const footerHtml = '<footer class="wrap site-footer"><a class="brand" href="' + home + '"><img src="' + base + 'favicon.svg" width="30" height="30" alt=""><span>Anatavio</span></a><div class="foot-text">' + paragraphs + '</div>'
     + '<div><a href="' + guides + '">' + t.guides + '</a>' + rest + '<a href="' + home + '#downloads">' + t.down + '</a><a href="' + base + 'app/">' + t.open + '</a><a href="https://github.com/PwndAtomic/Vesalio">GitHub \u2197</a></div></footer>';
   const head = '<meta name="theme-color" content="#fafafb"><script src="' + base + 'landing-theme.js"></script>'
     + (fontUrl ? '<link rel="preload" as="font" type="font/woff2" crossorigin href="' + fontUrl + '">' : '')
