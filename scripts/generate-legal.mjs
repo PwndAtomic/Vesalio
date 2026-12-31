@@ -22,7 +22,11 @@ const REQUIRED = [
 for (const e of credits.entries) for (const k of ['id', 'kind', 'name', 'author', 'license', 'licenseUrl', 'sourceUrl', 'attribution', 'status', 'usedFor']) if (!e[k]) errors.push(`CREDITS.json entry ${e.id ?? '?'} lacks "${k}"`);
 for (const r of REQUIRED) if (!credits.entries.some((e) => e.attribution === r)) errors.push(`CREDITS.json lacks the required attribution: ${r}`);
 if (credits.app !== cfg.fullName) errors.push('CREDITS.json app name differs from app.config.json fullName');
-if (credits.version !== cfg.version) errors.push(`CREDITS.json version ${credits.version} differs from app.config.json ${cfg.version}`);
+// The version in CREDITS.json only labels the generated files. A version that lags behind app.config.json is a warning, not a failure: the generated files use the app version.
+if (credits.version !== cfg.version) {
+  warnings.push(`CREDITS.json version ${credits.version} differs from app.config.json ${cfg.version}: the generated legal files use ${cfg.version}; update CREDITS.json when convenient`);
+  credits.version = cfg.version;
+}
 
 // --- npm runtime packages (production dependency closure)
 function findPkgDir(name, from) {
