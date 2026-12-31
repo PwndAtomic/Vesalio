@@ -137,15 +137,22 @@ function Practice({ cards, store, update, layers, label, T }: { cards: Card[]; s
   const pool = useMemo(() => cards.filter((c) => (layer === 'all' || c.layer === layer) && (kind === 'all' || c.kind === kind)), [cards, layer, kind]);
   const due = pool.filter((c) => { const s = store.cards[c.id]; return !!s && s.due <= day; }).length;
   const fresh = pool.filter((c) => !store.cards[c.id]).length;
-  const weak = pool.filter((c) => (store.cards[c.id]?.lapses ?? 0) > 0).length;
+  const weakCard = (c: Card) => {
+    const s = store.cards[c.id];
+    return !!s && s.lapses > 0 && (s.reps < 3 || s.ok / Math.max(1,s.seen) < .8);
+  };
+  const weak = pool.filter(weakCard).length;
+  const remaining = Math.max(0,store.goal-(store.days[dayKey(day)]??0));
+  const size = remaining ? Math.min(remaining,30) : 10;
+  const planned = Math.min(size,mode==='weak'?weak:due+fresh);
 
   const start = (): void => {
     again.current = new Set();
     let q: Card[];
-    if (mode === 'weak') q = pool.filter((c) => (store.cards[c.id]?.lapses ?? 0) > 0).sort((a, b) => (store.cards[b.id]!.lapses - store.cards[a.id]!.lapses)).slice(0, 25);
+    if (mode === 'weak') q = pool.filter(weakCard).sort((a, b) => (store.cards[b.id]!.lapses - store.cards[a.id]!.lapses)).slice(0, size);
     else {
-      const dueCards = pool.filter((c) => { const s = store.cards[c.id]; return !!s && s.due <= day; }).sort((a, b) => store.cards[a.id]!.due - store.cards[b.id]!.due).slice(0, 30);
-      q = [...dueCards, ...shuffle(pool.filter((c) => !store.cards[c.id])).slice(0, 10)];
+      const dueCards = pool.filter((c) => { const s = store.cards[c.id]; return !!s && s.due <= day; }).sort((a, b) => store.cards[a.id]!.due - store.cards[b.id]!.due).slice(0, size);
+      q = [...dueCards, ...shuffle(pool.filter((c) => !store.cards[c.id])).slice(0, Math.max(0,size-dueCards.length))];
     }
     setQueue(q); setI(0); setShown(false);
   };
@@ -203,7 +210,8 @@ function Practice({ cards, store, update, layers, label, T }: { cards: Card[]; s
       </div>
       <p className="sh-stats"><b>{pool.length}</b> {T('kaarten', 'cards')} · <b>{due}</b> {T('te herhalen', 'due')} · <b>{fresh}</b> {T('nieuw', 'new')} · <b>{weak}</b> {T('zwak', 'weak')}</p>
       {pool.length === 0 && <p className="sh-note">{T('Er zijn geen kaarten voor deze keuze. Kies een andere laag of een ander kaarttype.', 'There are no cards for this choice. Choose another layer or card type.')}</p>}
-      <button className="primary" onClick={start}>{T('Start', 'Start')}</button>
+      <p className="sh-note" role="status">{remaining?T('Nog '+remaining+' tot je dagdoel.','Only '+remaining+' left for today’s goal.'):T('Dagdoel bereikt. Extra oefenen kan altijd.','Daily goal met. Extra practice is optional.')}</p>
+      {planned>0?<button className="primary" onClick={start}>{T('Oefen','Practise')} · {planned} · ~{Math.ceil(planned/3)} min</button>: <p>{T('Geen kaarten gepland voor deze keuze.','No cards scheduled for this selection.')}</p>}
     </div>
   );
 }
@@ -322,6 +330,15 @@ function Exam({ cards, update, layers, label, T }: { cards: Card[]; update: (f: 
         <p className="sh-done">{T('Score', 'Score')}: {score} / {qs.length} ({qs.length ? Math.round((score / qs.length) * 100) : 0}%)</p>
         <h4>{T('Fout of niet beantwoord', 'Wrong or unanswered')}</h4>
         <ul className="sh-list">{qs.filter((q) => q.picked !== q.answer).map((q) => <li key={q.card.id}><span>{q.card.latin} <em>{kindLabel(q.card, T)}</em><br/>{T('Jouw antwoord','Your answer')} · {q.picked===null?T('Geen','None'):q.options[q.picked]}</span><b>{q.card.back}</b></li>)}</ul>
+        {score<qs.length&&<button className="chip" onClick={()=>{
+          const missed=shuffle(qs.filter(q=>q.picked!==q.answer)).map(q=>{
+            const options=shuffle([...q.options]);
+            return {...q,options,answer:options.indexOf(q.card.back),picked:null};
+          });
+          submitted.current=false;
+          deadline.current=Date.now()+missed.length*seconds*1000;
+          setQs(missed);setI(0);setLeft(missed.length*seconds);setFinished(false);
+        }}>{T('Herhaal gemiste vragen','Retry missed questions')} ({qs.length-score})</button>}
         <button className="primary" onClick={() => setQs(null)}>{T('Opnieuw', 'Again')}</button>
       </div>
     );

@@ -156,3 +156,11 @@ html.vesalio-mobile .m2-tabs button span{max-width:100%;overflow:hidden;text-ove
 html.vesalio-mobile .m2-tabs button{min-width:0;padding-inline:2px}
 html.vesalio-mobile .m2-sheet{overscroll-behavior:contain}
 @media(max-width:359px){html.vesalio-mobile .m2-tabs button span{font-size:11px}}
+
+.m2-comparison{margin-block:16px;line-height:1.45}
+.m2-comparison :is(h3,h4){margin:12px 0 6px;font-size:1em}
+.m2-comparison div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.m2-comparison :is(span,button){overflow-wrap:anywhere;white-space:normal;text-align:start}
+.m2-comparison button{min-height:48px;padding:10px;border:1px solid currentColor;border-radius:10px;background:transparent}
+.m2-comparison small{display:block;margin-top:4px;text-decoration:underline}
+.m2-comparison section{border-top:1px solid var(--border,#8886);margin-top:10px}

@@ -224,7 +224,21 @@ export function prepareStructureSeo(root, {canonical, viewer = canonical, href, 
   }
   for(const lang of ['en','nl']) {
     const isNl=lang==='nl',routes={en:indexRel('en'),nl:indexRel('nl')};
-    const body='<p>'+(isNl?'Zoek een bot, spier, zenuw, bloedvat, orgaan of gewricht. Elke gids bevat een directe link naar het anatomische model en een ruimtelijke studieoefening.':'Find a bone, muscle, nerve, blood vessel, organ or joint. Each guide includes a direct 3D model link and a spatial study exercise.')+'</p><p><a class="cta" href="'+viewer+'">'+(isNl?'Open interactieve atlas':'Open interactive atlas')+'</a></p><h2>'+(isNl?'Per lichaamsregio':'By body region')+'</h2><ul>'+areaLinks(lang)+'</ul>'+Object.keys(layers).map(l=>{const selected=pages.filter(p=>p.layer===l).sort((a,b)=>a.names[lang].localeCompare(b.names[lang]));return selected.length?'<h2><a href="'+escape(href(layerRel(l,lang)))+'">'+escape(layers[l][lang])+'</a></h2>'+list(selected,lang):'';}).join('');
+    const glossary = {en:'anatomy/glossary/',nl:'nl/anatomie/woordenboek/'};
+    const dictionaryTitle = isNl?'Anatomisch woordenboek Nederlands – Latijn – Engels':'Anatomy glossary English – Latin – Dutch';
+    const letters = new Map();
+    for (const item of [...pages].sort((a,b)=>a.names[lang].localeCompare(b.names[lang],lang))) {
+      const initial = item.names[lang][0].toUpperCase();
+      if (!letters.has(initial)) letters.set(initial,[]);
+      letters.get(initial).push(item);
+    }
+    const alphabet = [...letters.keys()].map(c=>'<a style="display:inline-block;padding:12px" href="#letter-'+encodeURIComponent(c)+'">'+escape(c)+'</a>').join('');
+    const other = isNl?'en':'nl';
+    const dictionary = [...letters].map(([c,items])=>'<h2 id="letter-'+escape(c)+'">'+escape(c)+'</h2><dl>'+items.map(p=>
+      '<dt><a href="'+escape(href(rel(p.slug,lang)))+'">'+escape(p.names[lang])+'</a></dt><dd><span lang="la">'+escape(p.latin)+'</span> · <span lang="'+other+'">'+escape(p.names[other])+'</span><p>'+escape(p.desc[lang])+'</p></dd>').join('')+'</dl>').join('');
+    const intro = isNl?'Zoek op Nederlandse naam en bekijk de Latijnse en Engelse termen. Open een begrip voor de 3D-weergave en oefenopdracht.':'Look up an English name to find the Latin and Dutch terms. Open a term for its 3D view and practice activity.';
+    file(glossary[lang],page({lang,routes:glossary,title:dictionaryTitle,description:intro,body:'<p>'+escape(intro)+'</p><nav aria-label="A–Z">'+alphabet+'</nav>'+dictionary,breadcrumbs:[{label:isNl?'Anatomische structuren':'Anatomy structures',url:href(indexRel(lang))}]}));
+    const body='<p><a href="'+escape(href(glossary[lang]))+'">'+escape(dictionaryTitle)+'</a></p><p>'+(isNl?'Zoek een bot, spier, zenuw, bloedvat, orgaan of gewricht. Elke gids bevat een directe link naar het anatomische model en een ruimtelijke studieoefening.':'Find a bone, muscle, nerve, blood vessel, organ or joint. Each guide includes a direct 3D model link and a spatial study exercise.')+'</p><p><a class="cta" href="'+viewer+'">'+(isNl?'Open interactieve atlas':'Open interactive atlas')+'</a></p><h2>'+(isNl?'Per lichaamsregio':'By body region')+'</h2><ul>'+areaLinks(lang)+'</ul>'+Object.keys(layers).map(l=>{const selected=pages.filter(p=>p.layer===l).sort((a,b)=>a.names[lang].localeCompare(b.names[lang]));return selected.length?'<h2><a href="'+escape(href(layerRel(l,lang)))+'">'+escape(layers[l][lang])+'</a></h2>'+list(selected,lang):'';}).join('');
     file(routes[lang],page({lang,routes,title:isNl?'Anatomische structuren in 3D':'3D anatomy structure atlas',description:isNl?'Individuele anatomiepagina’s voor botten, spieren, zenuwen, bloedvaten, organen en gewrichten.':'Individual 3D anatomy study pages for bones, muscles, nerves, blood vessels, organs and joints.',body}));
   }
   console.log('Structure SEO: '+pages.length+' matched model structures, '+urls.length+' URLs');
