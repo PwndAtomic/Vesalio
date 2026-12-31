@@ -1,8 +1,8 @@
 // Predictable camera (points 4, 5 and 6 of the plan), on top of extras/cameraController.ts. Reaches the running viewer through window.__vesalioEngine.
 // 4. Selecting a structure moves the camera only when that is needed:
-//    - a click on the model never moves it (the part is under the pointer, so it is in view); a double click still does what it did;
+//    - automatic framing on a click on the model is ON by default (Settings: "Automatisch kaderen bij klik"); localStorage osteo.ui.clickZoom = '0' switches it off, and then a click on the model never moves the camera (the part is under the pointer, so it is in view); a double click still does what it did;
 //    - a selection from a list or the search moves it only when the part is off the screen, or smaller than 10% or larger than 95% of the view height, and not for 5 s after you zoomed or dragged yourself while the part is still on the screen;
-//    - localStorage osteo.ui.clickZoom = '1' brings the old behaviour back. The phone has its own rules in extras/phoneCamera.ts and is not touched here.
+//    - The phone has its own rules in extras/phoneCamera.ts and is not touched here.
 // 5. Switching layers keeps the camera: when a layer finishes loading and the camera jumped although nobody asked for it (the skeleton fits the whole body when it has loaded), it goes back to where it was. Every ingreep is logged.
 // 6. Touch: a pinch or a two-finger move no longer ends as a tap on what lies under the remaining finger, and a cancelled touch (a system gesture) clears the tap that was waiting.
 /* eslint-disable @typescript-eslint/no-explicit-any */
@@ -11,7 +11,7 @@ import { getCameraController } from './cameraController';
 const DRAG_PX = 6;
 const isPhone = (): boolean => !!document.querySelector('.app.phone');
 const log = (msg: string): void => { try { (window as any).osteo?.log?.('info', 'cameraPolicy: ' + msg); } catch { /* the log is only a help */ } };
-export const oldClickZoom = (): boolean => { try { return localStorage.getItem('osteo.ui.clickZoom') === '1'; } catch { return false; } };
+export const oldClickZoom = (): boolean => { try { return localStorage.getItem('osteo.ui.clickZoom') !== '0'; } catch { return true; } };
 
 export function setClickZoom(on: boolean): void { try { localStorage.setItem('osteo.ui.clickZoom', on ? '1' : '0'); } catch { /* storage unavailable */ } }
 
